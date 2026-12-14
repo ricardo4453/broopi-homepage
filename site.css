@@ -107,7 +107,7 @@ h2{font-size:clamp(22px,2.2vw,27px);font-weight:800;color:#1e1446}
 .wi small{color:var(--muted);font-size:13px}
 
 /* calendar */
-.calw{position:relative}
+.calw:not(.pop){position:relative}
 .cn{position:absolute;top:0;width:38px;height:38px;border-radius:50%;border:0;background:var(--tint2);color:var(--brand);display:grid;place-items:center;z-index:1}
 .cn.p{left:4px}.cn.n{right:4px}
 .cn:disabled{opacity:.35;cursor:default}
