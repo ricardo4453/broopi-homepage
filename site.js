@@ -99,8 +99,8 @@ const P={
  yt:'<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.5 5 2.5-5 2.5z"/>'
 };
 const ic=(n,s=22,w=1.9)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]||''}</svg>`;
-const LOGO=`<svg viewBox="0 0 44 44" aria-hidden="true"><defs><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9b4dff"/><stop offset="1" stop-color="#5b16c4"/></linearGradient></defs><path d="M22 3.5 4.5 17.2c-.6.5-1 1.2-1 2V37a3.5 3.5 0 0 0 3.5 3.5h30a3.5 3.5 0 0 0 3.5-3.5V19.2c0-.8-.4-1.5-1-2z" fill="url(#lgB)"/><path d="M22 13 12 21v11.5a1.5 1.5 0 0 0 1.5 1.5h17a1.5 1.5 0 0 0 1.5-1.5V21z" fill="#fff"/><path d="M18.5 25.5h5.2a3 3 0 0 1 0 6h-5.2zm0-5h4.6a2.5 2.5 0 0 1 0 5" fill="none" stroke="#6a1fd1" stroke-width="2.4" stroke-linejoin="round"/></svg>`;
-const logo=(tag=true)=>`<a class="logo" href="index.html" aria-label="Broopi, your stay buddy, home">${LOGO}<span><b>BROOPI<sup>®</sup></b>${tag?'<small>Your Stay Buddy</small>':''}</span></a>`;
+const LOGO=`<img class="lgi" src="img/logo-icon.svg" alt="" width="44" height="44">`;
+const logo=(v='')=>`<a class="logo" href="index.html" aria-label="Broopi home"><img src="img/logo${v==='white'?'-white':''}.svg" alt="Broopi" width="2969" height="548"></a>`;
 
 /* ---------- sample data ---------- */
 const CATS=[
@@ -259,7 +259,7 @@ const NAV=[['allstays','All Stays','home','index.html#stays','all'],['homes','Ho
 function headerHTML(o){
   const mid=o.mini?`<a class="mini" href="index.html" aria-label="Change your search"><span>${ic('house',18,2)}<span id="mW">${esc(o.mini.where)}</span></span><span id="mD">${esc(o.mini.when)}</span><span id="mG">${esc(o.mini.who)}</span><i>${ic('search',18,2.6)}</i></a>`
    :`<nav class="nav" aria-label="Main">${NAV.map(([k,t,i,h,c],j)=>`<a class="nl" href="${h}" ${c&&c!=='exp'?`data-cat="${c}"`:''} ${j===0?'aria-current="page"':''}>${ic(i,20,1.9)}<span data-i="${k}">${t}</span></a>`).join('')}</nav>`;
-  return `<div class="wrap bar">${logo(!o.mini)}${mid}
+  return `<div class="wrap bar">${logo()}${mid}
    <div class="acts"><a class="lyp" href="index.html#owners">${ic('plus',18,2.4)}<span data-i="list">List Your Property</span></a>
     <button class="ib" type="button" id="wishBtn" data-pop="wishPop" aria-label="Wishlist" aria-expanded="false">${ic('heart',23,1.9)}<span class="cnt" id="wishCnt" hidden></span></button>
     <button class="ib" type="button" id="bellBtn" data-pop="bellPop" aria-label="Notifications" aria-expanded="false">${ic('bell',23,1.9)}<span class="dot"></span></button>
@@ -269,7 +269,7 @@ function drawMe(){
   const av=$('#meAv'); av.className='av'+(user?'':' anon'); av.innerHTML=user?esc(user.first[0].toUpperCase()):ic('user',20,2);
   const L=(i,t,a,b='')=>`<button type="button" class="mi" data-act="${a}">${ic(i,21,1.8)}<span>${t}</span>${b?`<span class="b">${b}</span>`:''}</button>`;
   const lang=`<div class="mlang"><span>${ic('globe',21,1.8)}Language</span><div class="lang" role="group" aria-label="Language"><button type="button" class="lEn" aria-pressed="true">EN</button><button type="button" class="lKn" aria-pressed="false" lang="kn">ಕನ್ನಡ</button></div></div>`;
-  const lcard=`<div class="mcard"><b>List your property on BROOPI</b><p>It's easy to start hosting and earn extra income.</p><a class="btn" href="index.html#owners">List Your Property ${ic('arrow',16,2.4)}</a><svg class="hs" viewBox="0 0 120 90" aria-hidden="true"><ellipse cx="62" cy="80" rx="54" ry="8" fill="#e4d6ff"/><path d="M28 44 62 16l34 28v34H28z" fill="#fff"/><path d="M22 47 62 13l40 34" fill="none" stroke="#6a1fd1" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><rect x="54" y="56" width="16" height="22" rx="2" fill="#6a1fd1"/><rect x="36" y="50" width="11" height="10" rx="1.5" fill="#f5c34b"/><rect x="77" y="50" width="11" height="10" rx="1.5" fill="#f5c34b"/><circle cx="16" cy="74" r="9" fill="#5b16c4"/><circle cx="104" cy="72" r="11" fill="#5b16c4"/></svg></div>`;
+  const lcard=`<div class="mcard"><b>List your property on BROOPI</b><p>It's easy to start hosting and earn extra income.</p><a class="btn" href="index.html#owners">List Your Property ${ic('arrow',16,2.4)}</a><svg class="hs" viewBox="0 0 120 90" aria-hidden="true"><ellipse cx="62" cy="80" rx="54" ry="8" fill="#f1d6fb"/><path d="M28 44 62 16l34 28v34H28z" fill="#fff"/><path d="M22 47 62 13l40 34" fill="none" stroke="#9512cf" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><rect x="54" y="56" width="16" height="22" rx="2" fill="#9512cf"/><rect x="36" y="50" width="11" height="10" rx="1.5" fill="#f5c34b"/><rect x="77" y="50" width="11" height="10" rx="1.5" fill="#f5c34b"/><circle cx="16" cy="74" r="9" fill="#4a2c96"/><circle cx="104" cy="72" r="11" fill="#4a2c96"/></svg></div>`;
   $('#mePop').innerHTML=user?
    `<div class="mhi"><span class="av">${esc(user.first[0].toUpperCase())}</span><span><b>Hi, ${esc(user.first)}</b><small>Broopi Verified guest</small></span></div>`+L('heart','Wishlists','wish')+L('bag','Trips','trips','1')+L('chat','Messages','msgs','2')+L('user','Profile','profile')+'<div class="msep"></div>'+L('bell','Notifications','notes','2')+L('gear','Account Settings','settings')+lang+L('help','Help Centre','help')+'<div class="msep"></div>'+lcard+'<div class="msep"></div>'+L('users','Refer a Host','refer')+L('gift','Refer a Friend','refer')+'<div class="msep"></div>'+L('logout','Log Out','logout')
    :L('user','<b>Log in or sign up</b>','login')+L('heart','Wishlists','wish')+L('help','Help Centre','help')+'<div class="msep"></div>'+lang+'<div class="msep"></div>'+lcard+L('gift','Refer a Friend','refer');
@@ -305,7 +305,7 @@ function initHeader(o={}){
   if($('#foot'))$('#foot').innerHTML=footerHTML();
   authInit();
 }
-function footerHTML(){return `<div class="wrap"><div class="fgd"><div>${logo()}<p class="lead">Verified stays across Bengaluru. Every listing is checked by our team before it goes live.</p>
+function footerHTML(){return `<div class="wrap"><div class="fgd"><div>${logo('white')}<p class="lead">Verified stays across Bengaluru. Every listing is checked by our team before it goes live.</p>
   <div class="lang" role="group" aria-label="Language"><button type="button" class="lEn" aria-pressed="true">English</button><button type="button" class="lKn" aria-pressed="false" lang="kn">ಕನ್ನಡ</button></div>
   <div class="soc">${[['ig','Instagram'],['fb','Facebook'],['li','LinkedIn'],['yt','YouTube']].map(([k,n])=>`<a href="#" aria-label="Broopi on ${n}">${ic(k,20)}</a>`).join('')}</div></div>
   <div><h4>Stays</h4><ul><li><a href="index.html#stays" data-cat="all">All stays</a></li><li><a href="index.html#stays" data-cat="homes">Homes and flats</a></li><li><a href="index.html#stays" data-cat="villa">Villas</a></li><li><a href="index.html#stays" data-cat="cottage">Cottages</a></li><li><a href="index.html#stays" data-cat="farm">Farm stays</a></li></ul></div>
@@ -322,15 +322,15 @@ function openAuth(){authStep(1);authDlg.showModal();setTimeout(()=>$('#aId').foc
 function authStep(n){$$('.ast',authDlg).forEach((s,i)=>s.hidden=i!==n-1);$('#aBack').hidden=n===1}
 function authInit(){
   document.body.insertAdjacentHTML('beforeend',`<dialog class="auth" id="authDlg" aria-label="Log in or sign up"><div class="ahd"><button class="dx" type="button" id="aBack" aria-label="Back" hidden>${ic('back',20,2.2)}</button><button class="dx" type="button" id="aX" aria-label="Close">${ic('x',20,2.2)}</button></div>
-  <form class="ast" id="a1" novalidate><div class="alogo">${LOGO}<b>BROOPI</b></div><h3>Log in or Sign up</h3><p>Book stays, manage homes and more.</p>
+  <form class="ast" id="a1" novalidate><div class="alogo"><img src="img/logo.svg" alt="Broopi" width="2969" height="548"></div><h3>Log in or Sign up</h3><p>Book stays, manage homes and more.</p>
    <label class="inp">${ic('mail',20,1.8)}<input id="aId" placeholder="Phone number or email" autocomplete="username" aria-label="Phone number or email"></label><p class="err" id="aErr"></p>
    <button class="btn wide" type="submit">Continue ${ic('arrow',18,2.4)}</button><div class="or"><span>or continue with</span></div>
    <div class="soc2"><button type="button" data-sso="Google">${G_LOGO}Google</button><button type="button" data-sso="Apple">${A_LOGO}Apple</button></div>
-   <svg class="aill" viewBox="0 0 220 60" aria-hidden="true"><path d="M0 52h220" stroke="#e4d6ff" stroke-width="3"/><path d="M120 50V28l22-16 22 16v22z" fill="#efe6ff"/><path d="M116 30l26-19 26 19" fill="none" stroke="#8b3dff" stroke-width="4" stroke-linejoin="round"/><rect x="136" y="36" width="12" height="14" fill="#8b3dff"/><path d="M60 50c0-12 6-20 6-20s6 8 6 20M190 50c0-10 5-16 5-16s5 6 5 16" fill="#c9b2f7"/></svg></form>
-  <form class="ast" id="a2" novalidate hidden><div class="alogo">${LOGO}<b>BROOPI</b></div><h3>Enter your code</h3><p id="a2p">We sent a 6-digit code.</p>
+   <svg class="aill" viewBox="0 0 220 60" aria-hidden="true"><path d="M0 52h220" stroke="#f1d6fb" stroke-width="3"/><path d="M120 50V28l22-16 22 16v22z" fill="#f6e6fd"/><path d="M116 30l26-19 26 19" fill="none" stroke="#b213ec" stroke-width="4" stroke-linejoin="round"/><rect x="136" y="36" width="12" height="14" fill="#b213ec"/><path d="M60 50c0-12 6-20 6-20s6 8 6 20M190 50c0-10 5-16 5-16s5 6 5 16" fill="#e2b3f3"/></svg></form>
+  <form class="ast" id="a2" novalidate hidden><div class="alogo"><img src="img/logo.svg" alt="Broopi" width="2969" height="548"></div><h3>Enter your code</h3><p id="a2p">We sent a 6-digit code.</p>
    <div class="otp" id="otp">${Array.from({length:6},(_,i)=>`<input inputmode="numeric" maxlength="1" aria-label="Digit ${i+1}" autocomplete="${i?'off':'one-time-code'}">`).join('')}</div>
    <button class="btn wide" type="submit">Verify and continue</button><div class="rs"><span>Demo: any 6 digits work</span><button type="button" id="resend" disabled>Resend in 30s</button></div></form>
-  <form class="ast" id="a3" novalidate hidden><div class="alogo">${LOGO}<b>BROOPI</b></div><h3>Let's create your <span>account</span></h3><p>Just a few details to get started</p>
+  <form class="ast" id="a3" novalidate hidden><div class="alogo"><img src="img/logo.svg" alt="Broopi" width="2969" height="548"></div><h3>Let's create your <span>account</span></h3><p>Just a few details to get started</p>
    <div class="fr"><div class="fl"><label for="aF">First name <em>*</em></label><input id="aF" autocomplete="given-name" placeholder="Enter first name"></div><div class="fl"><label for="aL">Last name <em>*</em></label><input id="aL" autocomplete="family-name" placeholder="Enter last name"></div></div>
    <div class="fl"><label for="aD">Date of birth <em>*</em></label><input id="aD" type="date"></div>
    <div class="fl"><label for="aE">Email <em>*</em></label><input id="aE" type="email" autocomplete="email" placeholder="Enter your email"><small>We'll email you confirmations and receipts.</small></div>
