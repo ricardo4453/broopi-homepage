@@ -226,28 +226,21 @@
 .rules span{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:#fff}
 .rules svg{color:var(--brand)}
 
-/* running ribbons */
-.runs{position:relative;padding:clamp(56px,7vw,92px) 0;overflow:clip;background:radial-gradient(60% 120% at 50% 50%,#fbefff 0%,#fff 70%)}
-.run{position:relative;width:112%;margin-left:-6%;padding:14px 0;overflow:hidden;box-shadow:0 18px 40px -16px rgba(80,18,150,.45)}
-.run.r1{background:linear-gradient(90deg,#b213ec,#7a1fc9 50%,#4a2c96);transform:rotate(-3deg);z-index:2}
-.run.r2{background:#120c2c;transform:rotate(2.4deg);margin-top:-34px;z-index:1;padding-top:28px}
-.rt{display:flex;align-items:center;width:max-content;animation:runL 48s linear infinite;will-change:transform}
-.r2 .rt{animation-name:runR;animation-duration:58s}
-.run:hover .rt,.run:focus-within .rt{animation-play-state:paused}
+/* running slider */
+.runs{position:relative;background:#170b33;border-top:3px solid transparent;border-image:linear-gradient(90deg,#b213ec,#7a1fc9,#4a2c96) 1;overflow:hidden;padding:18px 0}
+.runs::before,.runs::after{content:"";position:absolute;top:0;bottom:0;width:60px;z-index:2;pointer-events:none}
+.runs::before{left:0;background:linear-gradient(90deg,#170b33,transparent)}
+.runs::after{right:0;background:linear-gradient(-90deg,#170b33,transparent)}
+.rt{display:flex;align-items:center;width:max-content;animation:runL 70s linear infinite;will-change:transform}
+.runs:hover .rt,.runs:focus-within .rt{animation-play-state:paused}
 @keyframes runL{to{transform:translateX(-50%)}}
-@keyframes runR{from{transform:translateX(-50%)}to{transform:translateX(0)}}
-.ri{display:inline-flex;align-items:center;gap:12px;color:#fff;font-weight:800;font-size:clamp(17px,1.7vw,24px);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;padding:8px 16px;border-radius:999px;border:0;background:none;font-family:inherit;line-height:1.2;transition:background .2s,transform .2s}
-.ri:hover{background:rgba(255,255,255,.16);transform:scale(1.04)}
-.ri:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.ri .em{font-size:1.15em;line-height:1}
-.r1 .ri.o{color:transparent;-webkit-text-stroke:1.3px #fff}
-.r1 .ri.o:hover{color:#fff}
-.r2 .ri{color:#f3e8ff}
-.r2 .ri.o{color:#e9a8ff}
-.chev{display:inline-grid;place-items:center;color:rgba(255,255,255,.7);margin:0 4px;flex:none}
-.r2 .chev{color:#b213ec}
-@media(prefers-reduced-motion:reduce){.rt{animation-duration:150s}.r2 .rt{animation-duration:180s}}
-@media(max-width:640px){.run{padding:10px 0}.run.r1{transform:rotate(-2deg)}.run.r2{transform:rotate(2deg);margin-top:-4px;padding-top:14px}}
+.ri{display:inline-flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:clamp(15px,1.35vw,19px);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;padding:8px 14px;border-radius:10px;border:0;background:none;font-family:inherit;line-height:1.2;transition:background .2s,color .2s}
+.ri:hover{background:rgba(178,19,236,.22);color:#f3d4ff}
+.ri:focus-visible{outline:2px solid #e9a8ff;outline-offset:2px}
+.ri .em{font-size:1.05em;line-height:1}
+.chev{display:inline-grid;place-items:center;color:rgba(255,255,255,.5);margin:0 10px;flex:none}
+@media(prefers-reduced-motion:reduce){.rt{animation-duration:200s}}
+@media(max-width:640px){.runs{padding:12px 0}.chev{margin:0 4px}}
 /* faq */
 .fq{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,5vw,72px)}
 .fq>div>p{color:var(--muted);margin:12px 0 24px}
@@ -313,7 +306,7 @@ details p{margin:0 0 22px;color:var(--muted);max-width:66ch}
   </div>
 </section>
 
-<section class="runs" id="runs" aria-label="Stay types and adventures"><div class="run r1"><div class="rt" id="run1"></div></div><div class="run r2"><div class="rt" id="run2"></div></div></section>
+<section class="runs" id="runs" aria-label="Stay types and adventures"><div class="rt" id="run1"></div></section>
 
 <section class="band tinted" id="areas">
   <div class="wrap">
@@ -585,15 +578,13 @@ $('#fqt').addEventListener('click',e=>{const b=e.target.closest('[data-fk]');if(
 $('#helpBtn').addEventListener('click',()=>toast('Broopi Support chat opens here in the live site.'));
 
 
-/* running ribbons */
+/* running slider */
 {
-const R1=[['🏡','Homestays','homestay'],['🛋️','Cozy Stays','cottage'],['💑','Couple Friendly','couple'],['🏊','Swimming Pool','pool'],['🌄','Hill Views','views'],['👨‍👩‍👧','Family Stays','family'],['🌾','Farm Stays','farm'],['🏰','Private Villas','villa'],['💼','Workcations','work'],['💸','Budget Stays','budget'],['⛺','Glamping','unique'],['🌴','Resorts','resort']];
-const R2=[['🪂','Paragliding'],['🧗','Rock Climbing'],['🚣','Lake Kayaking'],['🔥','Bonfire Nights'],['🌌','Stargazing'],['🚴','Sunrise Rides'],['🏞️','Waterfall Treks'],['🍇','Vineyard Tours'],['🐘','Wildlife Safaris'],['⛺','Riverside Camps'],['🌧️','Monsoon Getaways'],['🎉','Party Weekends']];
-const chev=`<span class="chev" aria-hidden="true">${ic('right',20,2.6)}</span>`;
-const row=(L,dup)=>L.map(([e,t,c],i)=>(c?`<a class="ri${i%2?' o':''}" href="#stays" data-cat="${c}"`:`<button type="button" class="ri${i%2?' o':''}" data-adv="${esc(t)}"`)+(dup?' tabindex="-1"':'')+`><span class="em" aria-hidden="true">${e}</span>${esc(t)}`+(c?'</a>':'</button>')+chev).join('');
-$('#run1').innerHTML=row(R1)+`<span aria-hidden="true" style="display:contents">${row(R1,1)}</span>`;
-$('#run2').innerHTML=row(R2)+`<span aria-hidden="true" style="display:contents">${row(R2,1)}</span>`;
-$('#run2').addEventListener('click',e=>{const b=e.target.closest('[data-adv]');if(b)toast(`${b.dataset.adv} and more adventures are coming soon to Broopi.`)});
+const RUN=[['🏡','Homestays','homestay'],['🛋️','Cozy Stays','cottage'],['💑','Couple Friendly','couple'],['🏊','Swimming Pool','pool'],['🪂','Paragliding'],['🔥','Bonfire Nights'],['🌄','Hill Views','views'],['🚣','Lake Kayaking'],['🌾','Farm Stays','farm'],['🌌','Stargazing'],['🏰','Private Villas','villa'],['🧗','Rock Climbing'],['💼','Workcations','work'],['🏞️','Waterfall Treks'],['⛺','Glamping','unique'],['🎉','Party Weekends'],['💸','Budget Stays','budget']];
+const chev=`<span class="chev" aria-hidden="true">${ic('right',18,2.6)}</span>`;
+const row=dup=>RUN.map(([e,t,c])=>(c?`<a class="ri" href="#stays" data-cat="${c}"`:`<button type="button" class="ri" data-adv="${esc(t)}"`)+(dup?' tabindex="-1"':'')+`><span class="em" aria-hidden="true">${e}</span>${esc(t)}`+(c?'</a>':'</button>')+chev).join('');
+$('#run1').innerHTML=row()+`<span aria-hidden="true" style="display:contents">${row(1)}</span>`;
+$('#run1').addEventListener('click',e=>{const b=e.target.closest('[data-adv]');if(b)toast(`${b.dataset.adv} and more adventures are coming soon to Broopi.`)});
 }
 B.applyLang();
 }
