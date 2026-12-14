@@ -100,7 +100,7 @@ const P={
 };
 const ic=(n,s=22,w=1.9)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]||''}</svg>`;
 const LOGO=`<img class="lgi" src="img/logo-icon.svg" alt="" width="44" height="44">`;
-const logo=(v='')=>`<a class="logo" href="index.html" aria-label="Broopi home"><img src="img/logo-text${v==='white'?'-white':''}.svg" alt="Broopi" width="2323" height="442"></a>`;
+const logo=(v='')=>`<a class="logo" href="index.html" aria-label="Broopi home"><img src="img/logo-text${v==='white'?'-white':''}.svg?v=6" alt="Broopi" width="2323" height="442"></a>`;
 
 /* ---------- sample data ---------- */
 const CATS=[
