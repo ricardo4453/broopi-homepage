@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Broopi stay page design</title>
+<meta name="claude:search" content="A stay detail page design for Broopi, a verified-stay booking marketplace in Bengaluru. An arch-framed photo gallery, trip badges for work trips, couples and friends, highlights, bedrooms, amenities, the Broopi inspection report, an availability calendar, ratings, map, host card, house rules and a sticky booking panel with a GST invoice option, per-person split and coupons.">
+<!-- Photos: Unsplash licence. Stored in img/. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+/* top */
+.ltop{background:var(--lilac);padding-bottom:44px}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;color:var(--muted);padding-top:24px;font-weight:600}
+.crumbs a:hover{color:var(--ink);text-decoration:underline}
+.crumbs svg{opacity:.6}
+.crumbs span{color:var(--ink)}
+.lhead{display:flex;justify-content:space-between;align-items:flex-end;gap:18px 32px;flex-wrap:wrap;margin:18px 0 28px}
+.lhead .kind{font-size:14px}
+.lhead h1{font-size:clamp(28px,3.8vw,48px);margin-top:10px;max-width:20ch}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.bdg{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 13px;border-radius:999px;font-weight:700;font-size:13.5px;background:var(--card);color:var(--brand-ink)}
+.bdg.v{background:var(--violet);color:var(--gold)}
+.bdg.r{background:var(--gold);color:var(--violet)}
+.bdg.r svg{color:var(--violet)}
+.lacts{display:flex;gap:8px}
+.lacts .btn{min-height:44px;padding:0 16px;background:var(--card)}
+.lacts .btn svg{fill:none}
+.lacts .btn[aria-pressed=true]{background:var(--violet);color:var(--gold);border-color:var(--violet)}
+.lacts .btn[aria-pressed=true] svg{fill:var(--gold)}
+
+/* gallery */
+.gal{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:14px}
+.stage{position:relative;aspect-ratio:16/9;border-radius:clamp(80px,16vw,240px) clamp(80px,16vw,240px) 28px 28px;overflow:hidden;background:var(--card);touch-action:pan-y}
+.stage>img{width:100%;height:100%;object-fit:cover}
+.gn{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.94);color:var(--violet);display:grid;place-items:center;box-shadow:0 8px 20px -8px rgba(20,8,48,.5)}
+.gn:hover{background:var(--gold)}
+.gn.p{left:18px}.gn.n{right:18px}
+.gbar{position:absolute;right:18px;bottom:18px;display:flex;gap:8px;align-items:center}
+.gc{background:rgba(20,8,48,.72);color:#fff;border-radius:999px;padding:0 14px;min-height:40px;display:inline-flex;align-items:center;font-weight:700;font-size:13.5px}
+.gall{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;background:#fff;color:var(--violet);font-weight:800;font-size:13.5px;padding:0 16px;min-height:40px}
+.gall:hover{background:var(--gold)}
+.thumbs{display:grid;grid-template-rows:repeat(5,minmax(0,1fr));gap:10px}
+.thumbs button{border:0;padding:0;border-radius:999px 999px 14px 14px;overflow:hidden;background:var(--card);outline:3px solid transparent;outline-offset:2px;opacity:.72;transition:opacity .2s}
+.thumbs button:hover{opacity:1}
+.thumbs button[aria-current=true]{outline-color:var(--gold);opacity:1}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.gal .stamp{position:absolute;left:-18px;bottom:-40px;width:126px;z-index:2;height:auto}
+.jump{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:34px;padding:2px}
+.jump a{flex:none;min-height:40px;display:inline-flex;align-items:center;padding:0 15px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:700;font-size:14px}
+.jump a:hover{border-color:var(--ink)}
+.jump a:first-child{margin-left:110px}
+@media(max-width:760px){.gal{grid-template-columns:1fr}.thumbs{grid-template-rows:none;grid-template-columns:repeat(5,minmax(0,1fr))}.thumbs button{aspect-ratio:3/4}.gal .stamp{width:86px;left:auto;right:-4px;bottom:auto;top:-18px}.gn{width:40px;height:40px}.gn.p{left:10px}.gn.n{right:10px}.gbar{right:10px;bottom:10px}.gall span{display:none}.gall{padding:0 12px}.jump a:first-child{margin-left:0}}
+
+/* layout */
+.lgrid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:clamp(32px,5vw,72px);align-items:start;padding-block:56px 80px}
+.lmain>section{padding:44px 0;border-top:1px solid var(--line)}
+.lmain>section:first-child{border-top:0;padding-top:0}
+.lmain h2{font-size:clamp(22px,2.4vw,30px);display:flex;align-items:center;gap:12px}
+.lmain h2::before{content:"";width:16px;height:20px;border-radius:999px 999px 4px 4px;background:var(--gold);flex:none}
+.lmain .sub{color:var(--muted);margin:10px 0 0;max-width:62ch}
+@media(max-width:1000px){.lgrid{grid-template-columns:1fr}}
+
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.fact{background:var(--lilac);border-radius:22px;padding:18px 18px 16px}
+.fact svg{color:var(--brand-ink)}
+.fact b{display:block;font:600 21px/1.1 var(--disp);margin-top:12px}
+.fact small{color:var(--muted);font-weight:600;font-size:14px}
+@media(max-width:600px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hl{display:grid;margin-top:26px}
+.hli{display:grid;grid-template-columns:52px minmax(0,1fr);gap:18px;align-items:center;padding:12px 0}
+.hli i{width:52px;height:60px;border-radius:999px 999px 12px 12px;background:var(--violet);color:var(--gold);display:grid;place-items:center}
+.hli h3{font:700 17px/1.3 "DM Sans",sans-serif;letter-spacing:0}
+.hli p{margin:2px 0 0;color:var(--muted);font-size:15px}
+.about p{margin:16px 0 0;max-width:68ch;font-size:16.5px}
+.cnote{display:flex;gap:12px;align-items:flex-start;margin-top:22px;background:var(--lilac);border-radius:18px;padding:16px 18px;font-size:15px;font-weight:600}
+.cnote svg{color:var(--brand-ink);flex:none;margin-top:1px}
+
+.beds{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 2*16px)/2.6);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:24px;padding:2px 2px 10px}
+.bedc{scroll-snap-align:start}
+.bedc img{aspect-ratio:1/1.1;object-fit:cover;width:100%;border-radius:999px 999px 20px 20px}
+.bedc b{display:block;margin-top:12px;font-size:16px}
+.bedc small{display:block;color:var(--muted);font-size:14.5px}
+@media(max-width:600px){.beds{grid-auto-columns:58%}}
+
+.amen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px;margin-top:26px}
+.amen h3{font:700 14px "DM Sans",sans-serif;color:var(--brand-ink);letter-spacing:0}
+.amen ul{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:11px}
+.amen li{display:flex;gap:12px;align-items:center}
+.amen li svg{color:var(--brand-ink);flex:none}
+@media(max-width:600px){.amen{grid-template-columns:1fr}}
+
+.rep{position:relative;margin-top:26px;background:var(--lilac);border-radius:32px;padding:clamp(20px,3vw,34px)}
+.paper{background:var(--card);border-radius:22px;box-shadow:var(--sh);padding:24px 24px 20px}
+.ph2{padding-bottom:14px;border-bottom:1.5px dashed var(--line);padding-right:90px}
+.ph2 b{font:600 17px var(--disp)}
+.ph2 small{display:block;color:var(--muted);font-size:13.5px;margin-top:4px}
+.rows{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 28px}
+.rows li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14.5px;font-weight:600}
+.rows i{width:26px;height:26px;border-radius:50%;background:#15803d;color:#fff;display:grid;place-items:center}
+.rows span{color:var(--muted);font-weight:500;font-size:13.5px;text-align:right}
+.rep .stamp{position:absolute;right:14px;top:-26px;width:110px;height:auto}
+@media(max-width:640px){.rows{grid-template-columns:1fr}}
+
+.ical{border:1px solid var(--line);border-radius:26px;padding:20px 24px;margin-top:24px}
+.lgd{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font-size:13.5px;color:var(--muted);font-weight:600}
+.lgd span{display:inline-flex;gap:8px;align-items:center}
+.lgd i{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-style:normal;font-size:11px}
+.lgd .k1{background:var(--brand)}.lgd .k2{background:var(--lilac)}.lgd .k3{text-decoration:line-through;color:var(--muted);border:1px solid var(--line)}
+
+.rsum{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px 48px;align-items:center;margin-top:26px}
+.big{text-align:center;background:var(--violet);color:#fff;border-radius:999px 999px 28px 28px;padding:40px 30px 24px;min-width:190px}
+.big b{display:block;font:600 54px/1 var(--disp);color:var(--gold)}
+.big small{display:block;margin-top:10px;color:#d2c6f5;font-weight:600}
+.bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 32px}
+.br{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;font-weight:600;font-size:15px}
+.br i{grid-column:1/-1;height:7px;border-radius:7px;background:var(--line);overflow:hidden;display:block}
+.br i::before{content:"";display:block;height:100%;width:var(--w);background:var(--brand);border-radius:7px}
+.rvn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}
+.rvn div{background:var(--lilac);border-radius:20px;padding:18px;font-size:14.5px;color:var(--muted)}
+.rvn b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
+.newb{margin-top:24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;background:var(--lilac);border-radius:28px;padding:24px}
+.newb i{width:64px;height:74px;border-radius:999px 999px 14px 14px;background:var(--gold);color:var(--violet);display:grid;place-items:center}
+.newb p{margin:4px 0 0;color:var(--muted)}
+@media(max-width:700px){.rsum{grid-template-columns:1fr}.big{justify-self:start}.bars,.rvn{grid-template-columns:1fr}}
+
+.map{margin-top:24px;border-radius:28px;overflow:hidden;aspect-ratio:16/8;background:var(--lilac);border:1px solid var(--line)}
+.map iframe{width:100%;height:100%;border:0;display:block}
+.near{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.near li{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:15px}
+.near svg{color:var(--brand-ink);flex:none;margin-top:2px}
+@media(max-width:600px){.map{aspect-ratio:4/3}}
+
+.host{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:28px;margin-top:24px;align-items:start}
+.hcard{background:var(--violet);color:#fff;border-radius:30px;padding:28px 24px 22px;text-align:center}
+.hav{width:96px;height:112px;border-radius:999px 999px 18px 18px;background:var(--gold);color:var(--violet);display:grid;place-items:center;margin:0 auto 16px}
+.hcard b{font:600 18px/1.25 var(--disp);display:block}
+.hcard small{display:block;color:#d2c6f5;margin-top:6px;font-size:14px}
+.hst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:20px;border-top:1px solid rgba(255,255,255,.14);padding-top:16px;gap:6px}
+.hst span{display:grid;justify-items:center;gap:4px;font-size:12.5px;color:#d2c6f5;font-weight:600}
+.hst svg{color:var(--gold)}
+.hinfo ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.hinfo li{display:flex;gap:12px;align-items:flex-start}
+.hinfo li svg{color:var(--brand-ink);flex:none;margin-top:2px}
+.hinfo .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.hinfo .safe{font-size:13.5px;color:var(--muted);margin:16px 0 0}
+@media(max-width:700px){.host{grid-template-columns:1fr}}
+
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.rule{border:1px solid var(--line);border-radius:24px;padding:22px}
+.rule h3{font:700 16px "DM Sans",sans-serif;display:flex;gap:10px;align-items:center;letter-spacing:0}
+.rule h3 svg{color:var(--brand-ink)}
+.rule ul{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px;font-size:15px;color:var(--muted)}
+@media(max-width:860px){.rules{grid-template-columns:1fr}}
+
+/* booking panel */
+.bk{position:sticky;top:96px;z-index:5}
+.bp{position:relative;background:var(--violet);color:#fff;border-radius:32px;padding:26px;box-shadow:var(--sh)}
+.bt{display:flex;justify-content:space-between;align-items:baseline;gap:8px 12px;flex-wrap:wrap}
+.bt p{margin:0;color:#d2c6f5}
+.bt b{font:600 30px var(--disp);color:#fff}
+.brt{display:inline-flex;gap:4px;align-items:center;font-weight:700;font-size:14px}
+.brt svg{color:var(--gold)}
+.bf{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}
+.bx{display:grid;text-align:left;gap:2px;min-height:62px;padding:10px 14px;border-radius:16px;border:1.5px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:#fff}
+.bx:hover,.bx[aria-expanded=true]{border-color:var(--gold)}
+.bx small{font-size:12px;font-weight:700;color:var(--gold)}
+.bx b{font-weight:700;font-size:15px}
+.bx.wide{grid-column:1/-1}
+.tw{border:0;padding:0;margin:20px 0 0;min-width:0}
+.tw legend{font-size:13px;font-weight:700;color:#d2c6f5;padding:0;margin-bottom:8px}
+.twb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.twb button{display:grid;justify-items:center;gap:4px;min-height:64px;padding:8px 4px;border-radius:14px;border:1.5px solid rgba(255,255,255,.16);background:none;color:#e3d9ff;font-weight:700;font-size:13px}
+.twb button:hover{border-color:rgba(255,255,255,.4)}
+.twb button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--violet)}
+.twm{font-size:14px;color:#d2c6f5}
+.twm:not(:empty){margin-top:14px}
+.twm p{margin:0;display:flex;gap:8px;align-items:flex-start}
+.twm p svg{flex:none;margin-top:2px;color:var(--gold)}
+.twm .fl{margin-bottom:10px}
+.twm .fl label small{color:#bfb1ea}
+.twm .fl input{min-height:46px;text-transform:uppercase}
+.twm .err{color:#ffb4b4}
+.res{width:100%;min-height:56px;font-size:17px;margin-top:20px}
+.nc{text-align:center;font-size:13.5px;color:#bfb1ea;margin:10px 0 0}
+.sum{margin-top:16px;border-top:1px solid rgba(255,255,255,.14);padding-top:16px;display:grid;gap:10px;font-size:15px}
+.sum div{display:flex;justify-content:space-between;gap:12px}
+.sum .dc{color:var(--gold);font-weight:700}
+.sum .tot{border-top:1px solid rgba(255,255,255,.14);padding-top:12px;font-weight:800;font-size:17px}
+.sum .pp{color:var(--gold);font-weight:700;font-size:14.5px}
+.sum p{margin:0;color:#d2c6f5;font-size:14px;text-align:center}
+.cpn{margin-top:14px;border-top:1px solid rgba(255,255,255,.14);padding-top:6px}
+.cpn summary{list-style:none;cursor:pointer;min-height:40px;display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:700;color:var(--gold)}
+.cpn summary::-webkit-details-marker{display:none}
+.cpn summary svg{transition:transform .2s}
+.cpn[open] summary svg{transform:rotate(180deg)}
+.cpr{display:flex;gap:8px;margin-top:6px}
+.cpr input{flex:1;min-height:46px;border-radius:12px;border:0;padding:0 12px;text-transform:uppercase;background:#fff;color:#1d1236;font-weight:700;width:100%}
+.cpr button{min-height:46px;padding:0 16px;border-radius:12px;border:0;background:var(--gold);color:var(--violet);font-weight:800}
+.cps{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cps button{border:1.5px dashed rgba(255,178,63,.7);background:none;color:var(--gold);border-radius:10px;font-weight:800;font-size:12.5px;padding:6px 10px;min-height:34px}
+.cpm{margin:8px 0 0;font-size:13.5px;font-weight:600;min-height:1em}
+.cpm.bad{color:#ffb4b4}.cpm.ok{color:#a7f3c0}
+.cpm button{border:0;background:none;color:#fff;text-decoration:underline;font-weight:700;padding:0 4px;min-height:32px}
+.bsafe{display:flex;gap:8px;align-items:center;justify-content:center;font-size:13.5px;color:var(--muted);margin:14px 0 0;font-weight:600;text-align:center}
+.bsafe svg{color:var(--brand-ink);flex:none}
+
+.mbar{display:none}
+@media(max-width:1000px){
+  .bk{position:static;max-width:560px}
+  .mbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 20px max(12px,env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);box-shadow:0 -10px 30px -16px rgba(36,16,79,.4)}
+  .mbar b{font-size:18px}
+  .mbar small{display:block;color:var(--muted);font-size:13px;font-weight:600}
+  body{padding-bottom:84px}
+  .toast{bottom:100px}
+}
+
+/* lightbox */
+dialog.lb{width:min(1180px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);background:#12082b;color:#fff;border-radius:28px;overflow:hidden}
+.lbh{display:flex;justify-content:space-between;align-items:center;padding:10px 10px 10px 22px;font-weight:700}
+.lbh .dx{color:#fff}
+.lbs{position:relative;padding:0 76px 18px}
+.lbs img{width:100%;height:min(66dvh,640px);object-fit:contain;border-radius:18px}
+.lbs .gn.p{left:14px}.lbs .gn.n{right:14px}
+.lbt{display:flex;gap:8px;justify-content:center;padding:0 16px 18px;overflow-x:auto}
+.lbt button{width:60px;height:70px;flex:none;border:0;padding:0;border-radius:999px 999px 10px 10px;overflow:hidden;opacity:.5;background:none}
+.lbt button[aria-current=true]{opacity:1;outline:2px solid var(--gold);outline-offset:2px}
+.lbt img{width:100%;height:100%;object-fit:cover}
+@media(max-width:640px){.lbs{padding:0 10px 14px}.lbs img{height:56dvh}.lbs .gn.p{left:18px}.lbs .gn.n{right:18px}}
+</style>
+</head>
+<body>
+<div class="pv">Broopi design preview · stays, prices, ratings and offers are sample content</div>
+
+<header class="top" id="top">
+  <div class="wrap bar">
+    <a class="logo" href="index.html" aria-label="Broopi home"><svg viewBox="0 0 36 40" aria-hidden="true"><path d="M2 38V18a16 16 0 0 1 32 0v20z" fill="#ffb23f"/><path d="m10.5 24 5 5 9-9.5" fill="none" stroke="#24104f" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>broopi</span></a>
+    <nav class="nav" aria-label="Main">
+      <div class="dd"><button class="nl" id="staysBtn" type="button" data-pop="staysMenu" aria-expanded="false" aria-controls="staysMenu"><span data-i="stays">Stays</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="menu" id="staysMenu" hidden></div></div>
+      <a class="nl" href="index.html#featured" data-cat="villa" data-i="villas">Villas</a>
+      <a class="nl" href="index.html#featured" data-cat="service" data-i="sa">Service apartments</a>
+      <a class="nl" href="index.html#featured" data-cat="holiday" data-i="hh">Holiday homes</a>
+      <a class="nl" href="index.html#offers" data-i="offers">Offers</a>
+      <a class="nl" href="index.html#faq" data-i="support">Support</a>
+    </nav>
+    <div class="acts">
+      <a class="lyp" href="index.html#owners" data-i="list">List your property</a>
+      <div class="lang" role="group" aria-label="Language"><button type="button" class="lEn" aria-pressed="true">EN</button><button type="button" class="lKn" aria-pressed="false" lang="kn">ಕನ್ನಡ</button></div>
+      <button class="btn gold signin" id="signBtn" type="button" data-i="signin">Sign in</button>
+      <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+  <div class="drawer" id="drawer" hidden>
+    <a href="index.html#featured" data-cat="all">All stays</a><a href="index.html#featured" data-cat="apartment">Apartments</a><a href="index.html#featured" data-cat="service">Service apartments</a><a href="index.html#featured" data-cat="villa">Villas</a><a href="index.html#featured" data-cat="holiday">Holiday homes</a><a href="index.html#offers">Offers</a><a href="index.html#faq">Support</a><a href="index.html#owners">List your property</a>
+    <button class="btn gold signin" type="button">Sign in or sign up</button>
+  </div>
+</header>
+
+<main>
+<section class="ltop">
+  <div class="wrap">
+    <nav class="crumbs" id="crumbs" aria-label="Breadcrumb"></nav>
+    <div class="lhead" id="lhead"></div>
+    <div class="gal" id="photos">
+      <div class="stage" id="stage">
+        <img id="gImg" src="" alt="">
+        <button class="gn p" type="button" id="gPrev" aria-label="Previous photo"></button>
+        <button class="gn n" type="button" id="gNext" aria-label="Next photo"></button>
+        <div class="gbar"><span class="gc" id="gCount"></span><button class="gall" type="button" id="gAll"></button></div>
+      </div>
+      <div class="thumbs" id="thumbs"></div>
+    </div>
+    <nav class="jump" aria-label="On this page"><a href="#overview">Overview</a><a href="#sleep">Bedrooms</a><a href="#amen">Amenities</a><a href="#check">Broopi check</a><a href="#dates">Availability</a><a href="#reviews">Reviews</a><a href="#loc">Location</a><a href="#host">Host</a><a href="#rules">Things to know</a></nav>
+  </div>
+</section>
+
+<div class="wrap lgrid">
+  <div class="lmain">
+    <section id="overview">
+      <div class="facts" id="facts"></div>
+      <div class="hl" id="hl"></div>
+    </section>
+    <section class="about" id="about"><h2>About this stay</h2><div id="aboutTx"></div></section>
+    <section id="sleep"><h2>Where you'll sleep</h2><div class="beds" id="beds"></div></section>
+    <section id="amen"><h2>What this stay offers</h2><p class="sub">Every amenity below was confirmed during our inspection.</p><div class="amen" id="amenL"></div></section>
+    <section id="check"><h2>The Broopi check</h2><p class="sub">Before this stay could take bookings, our team checked the paperwork and visited in person.</p><div class="rep" id="rep"><div class="paper"><div class="ph2"><b>Inspection report</b><small id="repSub"></small></div><ul class="rows" id="rows"></ul></div></div></section>
+    <section id="dates"><h2>Availability</h2><p class="sub" id="datesSub">Pick your check-in and check-out dates. Struck-through dates are already booked.</p><div class="ical" id="iCal"></div><div class="lgd"><span><i class="k1"></i>Your dates</span><span><i class="k2"></i>Nights of your stay</span><span><i class="k3">14</i>Booked</span></div></section>
+    <section id="reviews"><h2>Ratings and reviews</h2><div id="revBox"></div></section>
+    <section id="loc"><h2>Where you'll be</h2><p class="sub" id="locSub"></p><div class="map" id="map"></div><ul class="near" id="near"></ul></section>
+    <section id="host"><h2>Meet your host</h2><div class="host" id="hostBox"></div></section>
+    <section id="rules"><h2>Things to know</h2><div class="rules" id="rulesL"></div></section>
+  </div>
+
+  <aside class="bk" id="book" aria-label="Book this stay">
+    <div class="bp">
+      <div class="bt"><p><b id="bPrice"></b> a night</p><span class="brt" id="bRate"></span></div>
+      <div class="bf">
+        <button class="bx" type="button" id="bIn" data-pop="bCal" aria-expanded="false"><small>Check-in</small><b>Add date</b></button>
+        <button class="bx" type="button" id="bOut" data-pop="bCal" aria-expanded="false"><small>Check-out</small><b>Add date</b></button>
+        <button class="bx wide" type="button" id="bG" data-pop="bGp" aria-expanded="false"><small>Guests</small><b>2 guests</b></button>
+      </div>
+      <div class="pop calp" id="bCal" role="dialog" aria-label="Choose dates" hidden></div>
+      <div class="pop gp" id="bGp" role="dialog" aria-label="Guests" hidden></div>
+      <fieldset class="tw"><legend>What's the trip?</legend><div class="twb" id="twb"></div></fieldset>
+      <div class="twm" id="twm"></div>
+      <button class="btn gold res" type="button" id="resBtn" data-i="reserve">Reserve</button>
+      <p class="nc" id="nc"></p>
+      <div class="sum" id="sum" aria-live="polite"></div>
+      <details class="cpn"><summary>Have a coupon code? <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="cpr"><input id="cpIn" aria-label="Coupon code" placeholder="Enter code" autocomplete="off"><button type="button" id="cpBtn">Apply</button></div>
+        <div class="cps" id="cps"></div><p class="cpm" id="cpm" aria-live="polite"></p>
+      </details>
+    </div>
+    <p class="bsafe" id="bsafe"></p>
+  </aside>
+</div>
+
+<section class="band lilac">
+  <div class="wrap">
+    <div class="sh"><div><h2>More verified stays</h2><p>Picked for the same kind of trip.</p></div><a class="link" href="index.html#featured">See all stays →</a></div>
+    <div class="rail" id="more" tabindex="0" aria-label="More verified stays"></div>
+    <p class="note">Sample stays, ratings and prices for this design preview.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgd">
+      <div>
+        <a class="logo" href="index.html" aria-label="Broopi home"><svg viewBox="0 0 36 40" aria-hidden="true"><path d="M2 38V18a16 16 0 0 1 32 0v20z" fill="#ffb23f"/><path d="m10.5 24 5 5 9-9.5" fill="none" stroke="#24104f" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>broopi</span></a>
+        <p class="lead">Verified stays across Bengaluru. Every listing is checked by our team before it goes live.</p>
+        <div class="lang" role="group" aria-label="Language"><button type="button" class="lEn" aria-pressed="true">English</button><button type="button" class="lKn" aria-pressed="false" lang="kn">ಕನ್ನಡ</button></div>
+        <div class="soc" id="soc"></div>
+      </div>
+      <div><h4>Stays</h4><ul><li><a href="index.html#featured" data-cat="all">All stays</a></li><li><a href="index.html#featured" data-cat="apartment">Apartments</a></li><li><a href="index.html#featured" data-cat="service">Service apartments</a></li><li><a href="index.html#featured" data-cat="villa">Villas</a></li><li><a href="index.html#featured" data-cat="holiday">Holiday homes</a></li></ul></div>
+      <div><h4>Areas</h4><ul><li><a href="index.html#areas">Koramangala</a></li><li><a href="index.html#areas">HSR Layout</a></li><li><a href="index.html#areas">Whitefield</a></li><li><a href="index.html#areas">Indiranagar</a></li></ul></div>
+      <div><h4>Broopi</h4><ul><li><a href="index.html#why">About us</a></li><li><a href="index.html#why">How verification works</a></li><li><a href="index.html#owners">List your property</a></li><li><a href="index.html#owners">Owner login</a></li></ul></div>
+      <div><h4>Help and policies</h4><ul><li><a href="index.html#faq">Help centre</a></li><li><a href="index.html#faq">Cancellations and refunds</a></li><li><a href="index.html#faq">Terms of use</a></li><li><a href="index.html#faq">Privacy policy</a></li><li><a href="index.html#faq">Grievance redressal</a></li></ul></div>
+    </div>
+    <div class="fb"><span>© 2026 Broopi. All rights reserved.</span><span>Design preview: stays, prices, offers and verification details are sample content.</span></div>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar"><div><b id="mbP"></b> a night<small id="mbD">Add dates for the total</small></div><button class="btn gold" type="button" id="mbBtn">Check dates</button></div>
+
+<dialog class="lb" id="lb" aria-labelledby="lbC"><div class="lbh"><span id="lbC"></span><button class="dx" type="button" id="lbX" aria-label="Close photos"></button></div><div class="lbs"><img id="lbImg" src="" alt=""><button class="gn p" type="button" id="lbP" aria-label="Previous photo"></button><button class="gn n" type="button" id="lbN" aria-label="Next photo"></button></div><div class="lbt" id="lbT"></div></dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="site.js"></script>
+<script>
+{
+const {$,$$,esc,inr,pic,ic,stamp,U,TL,CATS,AREAS,NEAR_DEFAULT,STAYS,GAL,AMEN,OFFERS,TRIPS,TRIP_TAG,toast,showP,hideP,toggleP,Cal,Guests,guestText,today,fmt,fmtL,nightsOf,card,beds}=B;
+B.initHeader();
+$$('a[data-cat]').forEach(a=>a.href=`index.html?cat=${a.dataset.cat}#featured`);
+
+const s=STAYS.find(x=>x.id===new URLSearchParams(location.search).get('s'))||STAYS[0];
+document.title=`${s.n} · Broopi`;
+const cat=CATS.find(c=>c.k===s.t), area=AREAS.find(a=>a.n===s.a), trips=s.trip.map(k=>TRIPS.find(t=>t.k===k));
+const photos=[s.img,...GAL[s.t].filter(x=>x!==s.img)];
+const sep=ic('right',14,2.4);
+
+/* header */
+$('#crumbs').innerHTML=`<a href="index.html">Home</a>${sep}<a href="index.html?cat=${s.t}#featured">${cat.n}</a>${sep}<a href="index.html#areas">${esc(s.a)}</a>${sep}<span aria-current="page">${esc(s.n)}</span>`;
+$('#lhead').innerHTML=`<div><p class="kind">${TL[s.t]} · ${esc(s.a)}, Bengaluru</p><h1>${esc(s.n)}</h1>
+ <div class="badges"><span class="bdg v">${ic('shield',16,2.2)}Broopi Verified</span>${s.c?`<span class="bdg r">${ic('star',15)}${s.r} · ${s.c} reviews</span>`:'<span class="bdg r">New on Broopi</span>'}${trips.map(t=>`<span class="bdg">${ic(t.ic,16,2.2)}${t.tag}</span>`).join('')}${s.inst?`<span class="bdg">${ic('bolt',16,2.2)}Instant booking</span>`:''}</div></div>
+ <div class="lacts"><button class="btn line" type="button" id="shareBtn">${ic('share',18,2.2)}Share</button><button class="btn line" type="button" data-w="${s.id}" aria-pressed="${B.wished(s.id)}" aria-label="Save to wishlist">${ic('heart',18,2.2)}Save</button></div>`;
+$('#shareBtn').addEventListener('click',async()=>{const url=location.href;
+  try{if(navigator.share){await navigator.share({title:s.n+' on Broopi',url});return}await navigator.clipboard.writeText(url);toast('Link copied. Send it to whoever is coming along.')}
+  catch(e){if(e&&e.name!=='AbortError')toast('Copy the link from your address bar to share it.')}});
+
+/* gallery + lightbox */
+let gi=0;
+$('#gPrev').innerHTML=$('#lbP').innerHTML=ic('left',22,2.4);$('#gNext').innerHTML=$('#lbN').innerHTML=ic('right',22,2.4);$('#lbX').innerHTML=ic('x',22,2.2);
+$('#gAll').innerHTML=`${ic('expand',18,2.2)}<span>View all ${photos.length} photos</span>`;
+$('#thumbs').innerHTML=photos.map((p,i)=>`<button type="button" data-ph="${i}" aria-label="Show photo ${i+1}">${pic(p,'')}</button>`).join('');
+$('#lbT').innerHTML=photos.map((p,i)=>`<button type="button" data-ph="${i}" aria-label="Show photo ${i+1}">${pic(p,'')}</button>`).join('');
+$('#photos').insertAdjacentHTML('beforeend',stamp());
+function show(i){gi=(i+photos.length)%photos.length;const alt=`${s.n}: photo ${gi+1} of ${photos.length}`;
+  $('#gImg').src=$('#lbImg').src=U(photos[gi]);$('#gImg').alt=$('#lbImg').alt=alt;
+  $('#gCount').textContent=$('#lbC').textContent=`${gi+1} / ${photos.length}`;
+  $$('#thumbs button,#lbT button').forEach(b=>b.setAttribute('aria-current',+b.dataset.ph===gi))}
+$('#gPrev').addEventListener('click',()=>show(gi-1));$('#gNext').addEventListener('click',()=>show(gi+1));
+$('#lbP').addEventListener('click',()=>show(gi-1));$('#lbN').addEventListener('click',()=>show(gi+1));
+$('#thumbs').addEventListener('click',e=>{const b=e.target.closest('[data-ph]');if(b)show(+b.dataset.ph)});
+$('#lbT').addEventListener('click',e=>{const b=e.target.closest('[data-ph]');if(b)show(+b.dataset.ph)});
+const lb=$('#lb');
+$('#gAll').addEventListener('click',()=>lb.showModal());$('#gImg').addEventListener('click',()=>lb.showModal());
+$('#lbX').addEventListener('click',()=>lb.close());lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(gi+1);if(e.key==='ArrowLeft')show(gi-1)});
+let sx=null;$('#stage').addEventListener('pointerdown',e=>sx=e.clientX);
+$('#stage').addEventListener('pointerup',e=>{if(sx===null)return;const d=e.clientX-sx;sx=null;if(Math.abs(d)>40)show(gi+(d<0?1:-1))});
+show(0);
+
+/* overview */
+$('#facts').innerHTML=[['users',s.g,'guests'],['bed',s.b||'Studio',s.b?`bedroom${s.b>1?'s':''}`:'one open room'],['home',s.ba,`bathroom${s.ba>1?'s':''}`],['key','2 PM','check-in from']].map(([i,b,l])=>`<div class="fact">${ic(i,24)}<b>${b}</b><small>${l}</small></div>`).join('');
+const H=[s.inst?['bolt','Instant confirmation','Book now and get your booking ID straight away.']:['clock','Owner confirms within 12 hours',"Send a request and you're only charged once the owner accepts."],
+ ['shield','Inspected in person','Owner documents checked and the home visited by our team on 12 Nov 2026.']];
+if(s.trip.includes('work'))H.push(['wifi','Work-ready','A proper desk, power backup and Wi-Fi speed checked during inspection. Add your GSTIN for a company invoice.']);
+if(s.trip.includes('couple'))H.push(['hearts','Couple-friendly','A private, self-contained home with no shared spaces. Each guest shows a valid ID at check-in.']);
+if(s.trip.includes('friends'))H.push(['users',`Room for ${s.g}`,'Space to cook, eat and hang out together. The booking panel splits the total per person.']);
+$('#hl').innerHTML=H.map(([i,h,p])=>`<div class="hli"><i>${ic(i,24)}</i><div><h3>${h}</h3><p>${p}</p></div></div>`).join('');
+const MORE={apartment:'The home is cleaned and checked before every stay, with fresh linen and towels. Building security and lifts are shared with residents.',service:'Housekeeping visits daily between 10 AM and 4 PM. Linen is changed every three days, or sooner if you ask.',villa:'The caretaker can arrange a cook or a barbecue for an extra charge, paid to them directly.',holiday:'The caretaker lives nearby and can help with groceries, firewood and directions.'};
+$('#aboutTx').innerHTML=`<p>${esc(s.d)}</p><p>${MORE[s.t]}</p><div class="cnote">${ic('doc',20,2)}<span>Exact address and check-in instructions are shared in your booking voucher after you book.</span></div>`;
+
+/* bedrooms */
+const BI=['1505693416388-ac5ce068fe85','1582719478250-c89cae4dc85b','1615874959474-d609969a20ed','1631049307264-da0ec9d70304','1618773928121-c32242e63f39'];
+const rooms=s.b?Array.from({length:s.b},(_,i)=>({n:`Bedroom ${i+1}`,d:i===0?'1 king bed':i%2?'1 queen bed':'2 single beds',img:BI[i%BI.length]})):[{n:'Studio',d:'1 queen bed and a sofa corner',img:'1586023492125-27b2c045efd7'}];
+if(s.b&&s.b*2<s.g)rooms.push({n:'Living room',d:'1 sofa bed',img:'1560448204-e02f11c3d0e2'});
+$('#beds').innerHTML=rooms.map((r,i)=>`<div class="bedc">${pic(r.img,r.n)}<b>${r.n}</b><small>${r.d}${s.b&&s.ba>=s.b&&r.n.startsWith('Bed')?' · attached bathroom':''}</small></div>`).join('');
+
+/* amenities */
+const am=JSON.parse(JSON.stringify(AMEN[s.t]));
+if(s.trip.includes('work')&&!am.Work)am.Work=['Work desk and chair','Wi-Fi speed checked on site'];
+if(/pool/i.test(s.d)&&!Object.values(am).flat().some(x=>/pool/i.test(x)))(am.Outdoor||(am.Outdoor=[])).unshift('Pool');
+const aic=x=>/wi-?fi/i.test(x)?'wifi':/pool/i.test(x)?'pool':/desk|workspace/i.test(x)?'desk':/cctv|security|caretaker|fire|first-aid/i.test(x)?'shield':'check';
+$('#amenL').innerHTML=Object.entries(am).map(([g,l])=>`<div><h3>${g}</h3><ul>${l.map(x=>`<li>${ic(aic(x),20,1.9)}${esc(x)}</li>`).join('')}</ul></div>`).join('');
+const amCount=Object.values(am).flat().length;
+
+/* broopi check */
+$('#repSub').textContent=`${s.n} · ${s.a} · sample record`;
+$('#rows').innerHTML=[['Owner identity','Checked'],['Right to list','Confirmed'],['Property documents','Reviewed'],['Site inspection','12 Nov 2026'],['Amenities confirmed',`${amCount} of ${amCount}`],['Guest capacity',`${s.g} guests`],['Safety basics','Checked'],['Listing photos','Approved']].map(([a,b])=>`<li><i>${ic('check',15,3)}</i>${a}<span>${b}</span></li>`).join('');
+$('#rep').insertAdjacentHTML('beforeend',stamp());
+
+/* reviews */
+if(s.c){const f=d=>Math.min(5,Math.max(1,s.r+d)).toFixed(1);
+  $('#revBox').innerHTML=`<div class="rsum"><div class="big"><b>${s.r}</b><small>${s.c} verified reviews</small></div><div class="bars">${[['Cleanliness',0],['Accuracy',0],['Check-in',.1],['Communication',0],['Location',-.1],['Value',-.2]].map(([n,d])=>`<div class="br"><span>${n}</span><span>${f(d)}</span><i style="--w:${f(d)/5*100}%"></i></div>`).join('')}</div></div>
+  <div class="rvn"><div><b>Only real stays</b>Reviews come from guests with a completed Broopi booking.</div><div><b>Moderated</b>Reported reviews are checked by our team.</div><div><b>Owners can reply</b>But they can never edit or remove a review.</div></div><p class="note">Sample ratings. Guest review text appears here in the live site.</p>`}
+else $('#revBox').innerHTML=`<div class="newb"><i>${ic('star',30)}</i><div><b>New on Broopi</b><p>No reviews yet. This stay passed the Broopi check on 12 Nov 2026, and reviews from verified guests will appear here after their stays.</p></div></div>`;
+
+/* location */
+$('#locSub').textContent=`${s.a}, Bengaluru. The map shows the general area; the exact address is shared after booking.`;
+$('#map').innerHTML=`<iframe title="Map of ${esc(s.a)}, Bengaluru" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=${encodeURIComponent(s.a+', Bengaluru, Karnataka')}&z=13&output=embed"></iframe>`;
+$('#near').innerHTML=(area?area.near:NEAR_DEFAULT).map(x=>`<li>${ic('pin',18,2)}${esc(x)}</li>`).join('');
+
+/* host */
+$('#hostBox').innerHTML=`<div class="hcard"><div class="hav">${ic('user',40,1.8)}</div><b>Hosted by a verified owner</b><small>Onboarded by the Broopi team</small>
+ <div class="hst"><span>${ic('id',20)}ID checked</span><span>${ic('doc',20)}Documents</span><span>${ic('chat',20)}Replies fast</span></div></div>
+ <div class="hinfo"><ul><li>${ic('check',20,2.4)}<span>Owner identity and right to list this home checked by Broopi.</span></li><li>${ic('chat',20)}<span>Usually replies within an hour (sample). Message before you book to ask anything.</span></li><li>${ic('user',20)}<span>${s.t==='villa'||s.t==='holiday'?'A caretaker meets you at check-in and is on call during your stay.':'Self check-in with a code, plus the owner on call during your stay.'}</span></li></ul>
+ <div class="row"><button class="btn" type="button" id="msgBtn">${ic('chat',18,2.2)}Message host</button><button class="btn line" type="button" id="supBtn">Contact Broopi support</button></div>
+ <p class="safe">To keep your booking protected, always pay and message through Broopi.</p></div>`;
+$('#msgBtn').addEventListener('click',()=>B.requireSignIn(()=>toast('Chat with your host opens here in the live site. Messages stay inside Broopi.')));
+$('#supBtn').addEventListener('click',()=>toast('Support chat opens here in the live site.'));
+
+/* rules */
+const party=s.t==='villa'||s.t==='holiday'?'Small get-togethers with the owner\'s OK. Quiet hours 10 PM to 7 AM.':'No parties. Quiet hours after 10 PM.';
+$('#rulesL').innerHTML=[
+ ['clock','House rules',['Check-in after 2 PM','Checkout before 11 AM',`Up to ${s.g} guests`,'No smoking indoors',party]],
+ ['id','Check-in and ID',['Valid government ID for every adult guest',s.trip.includes('couple')?'Couple-friendly: couples welcome with valid ID':'Guest names must match the booking','Pets only with the owner\'s approval','Security deposit: none for this stay']],
+ ['doc','Cancellation',['Full refund up to 7 days before check-in','50% refund until 48 hours before check-in','No refund within 48 hours of check-in','Sample policy for this preview']]
+].map(([i,h,l])=>`<div class="rule"><h3>${ic(i,20,2)}${h}</h3><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+
+/* booking */
+const st={ci:null,co:null,ad:Math.min(2,s.g),ch:0};
+const blocked=new Set([4,5,6,13,14,22,23,24,25,38,39].map(o=>new Date(today.getFullYear(),today.getMonth(),today.getDate()+o).getTime()));
+const CLEAN={apartment:500,service:0,villa:2000,holiday:1200};
+let coupon=null, tw=null;
+$('#bPrice').textContent=$('#mbP').textContent=inr(s.p);
+$('#bRate').innerHTML=s.c?`${ic('star',15)}${s.r} · ${s.c} reviews`:'New on Broopi';
+$('#nc').textContent=s.inst?"You won't be charged yet":"You won't be charged until the owner accepts";
+$('#bsafe').innerHTML=`${ic('shield',18,2.2)}Broopi Verified · Pay by UPI, card or netbanking`;
+const months=()=>innerWidth>=720?2:1;
+const ical=Cal($('#iCal'),st,{months,blocked,onChange:()=>{bcal.draw();upd()}});
+const bcal=Cal($('#bCal'),st,{months,blocked,onChange:done=>{ical.draw();upd();if(done)setTimeout(()=>{hideP();$('#bG').focus()},260)}});
+ical.draw();
+function openCal(a){bcal.show(st.ci);showP($('#bCal'),a)}
+['#bIn','#bOut'].forEach(k=>$(k).addEventListener('click',e=>{$('#bCal').hidden?openCal(e.currentTarget):hideP()}));
+Guests($('#bGp'),st,s.g,upd);
+$('#bG').addEventListener('click',e=>toggleP($('#bGp'),e.currentTarget));
+
+const TWL={work:'Work trip',couple:'Couple',friends:'Friends'};
+$('#twb').innerHTML=TRIPS.map(t=>`<button type="button" data-tw="${t.k}" aria-pressed="false">${ic(t.ic,20,2)}${TWL[t.k]}</button>`).join('');
+$('#twb').addEventListener('click',e=>{const b=e.target.closest('[data-tw]');if(!b)return;tw=tw===b.dataset.tw?null:b.dataset.tw;
+  $$('#twb button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.tw===tw));
+  $('#twm').innerHTML=tw==='work'?`<div class="fl"><label for="gst">Company GSTIN <small>(optional)</small></label><input id="gst" maxlength="15" placeholder="e.g. 29ABCDE1234F1Z5" autocomplete="off" spellcheck="false"><span class="err" id="gstErr"></span></div><p>${ic('receipt',16,2)}We'll email a GST invoice in your company's name after checkout.</p>`
+   :tw==='couple'?`<p>${ic('hearts',16,2)}Couple-friendly stay. Each guest shows a valid government ID at check-in.</p>`
+   :tw==='friends'?`<p>${ic('users',16,2)}We'll show the price per person below. Up to ${s.g} guests can stay.</p>`:'';
+  upd()});
+
+function checkCode(code){const o=OFFERS.find(x=>x.code===code);if(!o)return "That code isn't valid.";const n=nightsOf(st);if(!n)return 'Add your dates first.';
+  if(n<o.min)return `${o.code} needs at least ${o.min} nights.`;
+  if(o.code==='WEEKEND15'){if(s.t!=='villa'&&s.t!=='holiday')return 'WEEKEND15 is for villas and holiday homes.';let ok=false;for(let t=st.ci.getTime();t<st.co.getTime();t+=864e5){const d=new Date(t).getDay();if(d===5||d===6)ok=true}if(!ok)return 'WEEKEND15 needs a Friday or Saturday night.'}
+  if(o.code==='STAY7'&&s.t!=='service')return 'STAY7 is for service apartments.';return ''}
+const fits=OFFERS.filter(o=>o.code==='FIRSTSTAY'||(o.code==='WEEKEND15'&&(s.t==='villa'||s.t==='holiday'))||(o.code==='STAY7'&&s.t==='service'));
+$('#cps').innerHTML=fits.map(o=>`<button type="button" data-cp="${o.code}">${o.code} · ${o.v}</button>`).join('');
+function apply(code){const m=checkCode(code),cm=$('#cpm');if(m){cm.className='cpm bad';cm.textContent=m;return}
+  coupon=OFFERS.find(x=>x.code===code);$('#cpIn').value=code;upd()}
+$('#cpBtn').addEventListener('click',()=>apply($('#cpIn').value.trim().toUpperCase()));
+$('#cpIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();apply(e.target.value.trim().toUpperCase())}});
+$('#cps').addEventListener('click',e=>{const b=e.target.closest('[data-cp]');if(b)apply(b.dataset.cp)});
+$('#cpm').addEventListener('click',e=>{if(e.target.closest('[data-rm]')){coupon=null;$('#cpIn').value='';$('#cpm').textContent='';upd()}});
+
+function calc(){const n=nightsOf(st);if(!n)return null;const base=n*s.p,clean=CLEAN[s.t],disc=coupon?Math.min(Math.round(base*coupon.pct/100),coupon.cap):0;
+  const taxable=base+clean-disc,rate=s.p<=7500?5:18,gst=Math.round(taxable*rate/100);return {n,base,clean,disc,rate,gst,total:taxable+gst}}
+function upd(){
+  $('#bIn b').textContent=st.ci?fmtL(st.ci):'Add date';$('#bOut b').textContent=st.co?fmtL(st.co):'Add date';$('#bG b').textContent=guestText(st);
+  if(coupon){const m=checkCode(coupon.code);if(m){coupon=null;$('#cpm').className='cpm bad';$('#cpm').textContent='Coupon removed: '+m}}
+  if(coupon){$('#cpm').className='cpm ok';$('#cpm').innerHTML=`${coupon.code} applied.<button type="button" data-rm="1">Remove</button>`}
+  const c=calc(),g=st.ad+st.ch;
+  $('#sum').innerHTML=!c?'<p>Add your dates to see the full price, including fees and GST.</p>':
+   `<div><span>${inr(s.p)} × ${c.n} night${c.n>1?'s':''}</span><span>${inr(c.base)}</span></div>${c.clean?`<div><span>Cleaning fee</span><span>${inr(c.clean)}</span></div>`:''}${c.disc?`<div class="dc"><span>${coupon.code} discount</span><span>−${inr(c.disc)}</span></div>`:''}<div><span>GST (${c.rate}%)</span><span>${inr(c.gst)}</span></div><div class="tot"><span>Total</span><span>${inr(c.total)}</span></div>${tw==='friends'&&g>1?`<div class="pp"><span>Split between ${g}</span><span>${inr(c.total/g)} each</span></div>`:''}`;
+  $('#mbD').textContent=c?`${fmt(st.ci)} to ${fmt(st.co)} · ${inr(c.total)} total`:'Add dates for the total';
+  $('#mbBtn').textContent=c?'Reserve':'Check dates';
+  const nn=nightsOf(st);$('#datesSub').textContent=nn?`${nn} night${nn>1?'s':''} in ${s.a}: ${fmtL(st.ci)} to ${fmtL(st.co)}.`:'Pick your check-in and check-out dates. Struck-through dates are already booked.';
+}
+$('#resBtn').addEventListener('click',()=>{
+  if(!st.ci||!st.co){toast('Pick your check-in and check-out dates first.');openCal($('#bIn'));return}
+  if(tw==='work'){const gEl=$('#gst'),v=gEl.value.trim().toUpperCase();gEl.value=v;
+    if(v&&!/^\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(v)){$('#gstErr').textContent='Enter a valid 15-character GSTIN, or leave it empty.';gEl.focus();return}$('#gstErr').textContent=''}
+  const c=calc();
+  B.requireSignIn(()=>toast(`${s.inst?'Ready to pay':'Request ready'}: ${fmt(st.ci)} to ${fmt(st.co)}, ${guestText(st)}, ${inr(c.total)}. The live site continues to secure payment here.`))});
+$('#mbBtn').addEventListener('click',()=>{const c=calc();$('#book').scrollIntoView({block:'start'});if(!c)openCal($('#bIn'))});
+upd();
+
+/* more stays */
+const score=x=>x.trip.filter(k=>s.trip.includes(k)).length*2+(x.t===s.t?1:0);
+$('#more').innerHTML=STAYS.filter(x=>x.id!==s.id).sort((a,b)=>score(b)-score(a)).map(card).join('');
+}
+</script>
+</body>
+</html>
