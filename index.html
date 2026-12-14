@@ -3,487 +3,529 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Broopi homepage design</title>
-<meta name="claude:search" content="A homepage design for Broopi, a verified-stay booking marketplace in Bengaluru. Visitors fill in a sentence-style search, browse stay types in arch-shaped frames, neighbourhoods, a rail of featured verified stays, the Broopi inspection check, offers as tickets, an owner enquiry form and FAQs. Deep violet and marigold with a Broopi Verified seal.">
-<!-- Photos: Unsplash licence. Hero video: Mixkit free licence. Stored in img/ and video/. -->
+<title>Broopi · Your Stay Buddy</title>
+<meta name="claude:search" content="Homepage design for Broopi, a verified-stay booking site in Bengaluru. Purple and white. A hills banner with the line 'Your next stay starts with a hello', a search bar with where, check-in, check-out and who's joining, category chips, rails of stay cards, popular areas, why Broopi, offers, how it works, an owner enquiry form, guest reviews and FAQs.">
+<!-- Photos: Unsplash licence, stored in img/. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 <style>
 /* hero */
-.hero{background:var(--violet);color:#fff;overflow:hidden}
-.hw{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,72px);align-items:center;padding-block:clamp(36px,5vw,72px) clamp(56px,7vw,96px)}
-.kick{display:inline-flex;align-items:center;gap:8px;margin:0;font-weight:700;font-size:14.5px;color:var(--gold)}
-.hero h1{font-size:clamp(34px,4.4vw,54px);line-height:1.05;margin:14px 0 0}
-.sayw{position:relative;margin-top:30px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:28px;padding:clamp(20px,2.6vw,32px)}
-.say{margin:0;font-size:clamp(19px,2vw,26px);line-height:2.05;color:#cfc2f6;font-weight:500}
-.slot{display:inline-flex;align-items:center;gap:6px;color:#fff;font-weight:700;background:rgba(255,255,255,.1);border:0;border-bottom:3px solid var(--gold);border-radius:12px 12px 4px 4px;padding:0 12px;margin:0 2px;line-height:1.55;font-size:inherit}
-.slot:hover,.slot[aria-expanded=true]{background:rgba(255,178,63,.22)}
-.slot.empty{color:var(--gold)}
-.slot svg{opacity:.75;flex:none}
-.hact{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:22px}
-.hact .btn{min-height:56px;padding:0 28px;font-size:16px}
-.hint{font-size:14px;color:#bfb1ea;display:flex;flex-wrap:wrap;align-items:center;gap:0 10px}
-.hint button{background:none;border:0;color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:40px;padding:0}
-.trust{list-style:none;display:flex;flex-wrap:wrap;gap:10px 26px;padding:0;margin:26px 0 0;font-size:14.5px;color:#d2c6f5;font-weight:600}
-.trust li{display:flex;gap:8px;align-items:center}
-.trust svg{color:var(--gold)}
-.col{position:relative;height:clamp(420px,46vw,600px)}
-.arch{position:absolute;overflow:hidden;border-radius:999px 999px 28px 28px;background:#3a1f78}
-.arch img,.arch video{width:100%;height:100%;object-fit:cover}
-.a1{left:17%;top:0;width:50%;height:84%}
-.a2{right:0;top:13%;width:29%;height:47%}
-.a3{left:0;bottom:0;width:29%;height:41%}
-.blob{position:absolute;right:6%;bottom:0;width:26%;height:30%;border-radius:28px;background:#5b21b6}
-.col .stamp{position:absolute;right:2%;bottom:6%;width:clamp(112px,11vw,160px);height:auto}
-.vctl{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(20,8,48,.45);color:#fff;display:grid;place-items:center}
-@media(max-width:960px){.hw{grid-template-columns:1fr}.col{height:400px;width:100%;max-width:560px;margin-inline:auto}}
-@media(max-width:520px){.col{height:310px}.say{font-size:19px}}
+.hero{position:relative;background:linear-gradient(180deg,#f6e4ff 0%,#fbe6f4 38%,#efe2ff 100%);border-bottom:1px solid var(--line)}
+.scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hin{position:relative;text-align:center;padding-top:clamp(34px,4.4vw,58px);padding-bottom:clamp(40px,5vw,64px)}
+.hero h1{font-size:clamp(30px,3.9vw,52px);font-weight:800;color:#1e1446;letter-spacing:-.035em;line-height:1.1}
+.hello{font-family:"Caveat",cursive;font-weight:700;color:var(--brand);font-size:1.4em;letter-spacing:0;display:inline-block;position:relative;transform:rotate(-4deg);line-height:.8;padding:0 .08em}
+.hello svg{position:absolute;left:0;bottom:-.16em;width:100%;height:.3em}
+.hsub{margin:14px auto 0;font-size:clamp(15px,1.35vw,18px);color:#2f2752;font-weight:500;max-width:60ch}
+.search{position:relative;z-index:30;margin:30px auto 0;max-width:1000px;background:#fff;border-radius:999px;box-shadow:0 26px 50px -22px rgba(60,20,140,.5),0 2px 8px rgba(60,20,140,.08);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr) auto;align-items:center;padding:8px;text-align:left}
+.f{position:relative;display:flex;align-items:center;gap:12px;padding:0 18px;border-radius:999px;border:0;background:none;text-align:left;min-height:64px;width:100%}
+.f+.f::before{content:"";position:absolute;left:0;top:24%;bottom:24%;width:1px;background:var(--line);transition:opacity .2s}
+.f svg{color:var(--brand);flex:none}
+.f>span{display:block;overflow:hidden}
+.f b{display:block;font-size:14.5px;font-weight:700;color:#1e1446;white-space:nowrap}
+.f .v{display:block;font-size:14.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.f .v.set{color:var(--ink);font-weight:600}
+.f:hover{background:var(--tint)}
+.f.on{background:var(--tint2)}
+.f.on::before,.f.on+.f::before,.f:hover::before,.f:hover+.f::before{opacity:0}
+.go{height:60px;padding:0 26px;border-radius:999px;border:0;background:var(--grad);color:#fff;font-weight:700;font-size:16px;display:inline-flex;gap:10px;align-items:center;white-space:nowrap;box-shadow:0 10px 22px -10px rgba(106,31,209,.8)}
+.go:hover{filter:brightness(1.08)}
+@media(max-width:900px){.search{border-radius:26px;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px}
+ .f{border:1px solid var(--line);border-radius:16px;min-height:60px;padding:0 14px}.f+.f::before{display:none}#fWhere,#fWho{grid-column:1/-1}.go{grid-column:1/-1;justify-content:center;height:54px}}
 
-/* trips */
-.hsub{margin:14px 0 0;font-size:clamp(16px,1.5vw,19px);color:#d2c6f5;max-width:46ch}
-.trips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.trip{position:relative;display:flex;flex-direction:column;border-radius:32px;padding:26px 26px 24px;background:var(--lilac);overflow:hidden;border:0;text-align:left;color:inherit;transition:transform .25s,box-shadow .25s}
-.trip:hover{transform:translateY(-4px);box-shadow:var(--sh)}
-.trip:nth-child(2){background:var(--violet);color:#fff}
-.trip:nth-child(3){background:var(--gold);color:var(--violet)}
-.trip .ti{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
-.trip .ti i{width:52px;height:60px;border-radius:999px 999px 12px 12px;background:var(--card);color:var(--brand-ink);display:grid;place-items:center;flex:none}
-.trip:nth-child(2) .ti i{background:var(--gold);color:var(--violet)}
-.trip:nth-child(3) .ti i{background:var(--violet);color:var(--gold)}
-.trip img{width:46%;aspect-ratio:3/4;object-fit:cover;border-radius:999px 999px 18px 18px;transform:rotate(4deg);margin:-6px -4px 0 0}
-.trip h3{font-size:clamp(20px,2vw,26px);margin-top:18px}
-.trip>p{margin:8px 0 0;font-size:15px;opacity:.85}
-.trip ul{list-style:none;padding:0;margin:16px 0 20px;display:grid;gap:8px;font-weight:600;font-size:14.5px}
-.trip li{display:flex;gap:8px;align-items:center}
-.trip li svg{flex:none}
-.trip .go{margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-weight:800}
-.trip:hover .go{text-decoration:underline;text-underline-offset:4px}
-@media(max-width:980px){.trips{grid-template-columns:1fr}.trip{display:grid;grid-template-columns:minmax(0,1fr) 150px;column-gap:20px}.trip>*{grid-column:1}.trip .ti{display:contents}.trip .ti i{grid-row:1}.trip img{grid-column:2;grid-row:1/6;width:100%;margin:0;align-self:center}}
-@media(max-width:520px){.trip{grid-template-columns:minmax(0,1fr) 96px;padding:22px 20px}}
+/* where popover */
+.wpop{width:min(980px,calc(100vw - 32px));display:grid;grid-template-columns:290px minmax(0,1fr);padding:22px;text-align:left}
+.wl{padding-right:20px;border-right:1px solid var(--line)}
+.ws{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line2);border-radius:999px;padding:0 16px;height:50px;color:var(--brand)}
+.ws:focus-within{border-color:var(--brand);box-shadow:0 0 0 4px rgba(106,31,209,.12)}
+.ws input{border:0;outline:0;flex:1;font-size:15px;background:none;color:var(--ink)}
+.wm{display:grid;gap:4px;margin-top:14px}
+.wm button{display:flex;gap:14px;align-items:center;padding:11px 12px;border-radius:16px;border:0;background:none;text-align:left;color:var(--ink2)}
+.wm button svg{flex:none}
+.wm button b{display:block;font-size:15.5px}
+.wm button small{display:block;color:var(--muted);font-size:13px}
+.wm button .ch2{margin-left:auto;color:var(--brand)}
+.wm button:hover{background:var(--tint)}
+.wm button[aria-selected=true]{background:var(--tint2)}
+.wm button[aria-selected=true] b,.wm button[aria-selected=true] svg{color:var(--brand)}
+.wr{padding-left:24px;min-height:300px}
+.wrh{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.wrh>div{display:flex;gap:12px;align-items:center}
+.wrh>div>svg{color:var(--brand);flex:none}
+.wrh h4{font-size:19px;color:#1e1446}
+.wrh p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.uml{display:inline-flex;gap:8px;align-items:center;height:42px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line2);background:#fff;color:var(--brand);font-weight:700;font-size:14px;white-space:nowrap}
+.uml:hover{background:var(--tint)}
+.ag{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.ab{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:16px;background:#faf7ff;border:0;text-align:left;width:100%;color:var(--ink2)}
+.ab:hover{background:var(--tint2)}
+.ab>svg:first-child{color:var(--brand);flex:none}
+.ab b{display:block;font-size:15.5px;color:#1e1446}
+.ab small{display:block;color:var(--muted);font-size:13px}
+.ab>svg:last-child{margin-left:auto;color:var(--ink2);flex:none}
+.ab img{width:44px;height:44px;border-radius:12px;object-fit:cover;flex:none}
+.wsub{display:flex;align-items:center;gap:10px;margin:20px 0 0;padding-top:18px;border-top:1px solid var(--line);font-size:17px;font-weight:800;color:#1e1446}
+.wsub svg{color:var(--brand)}
+.et{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:14px}
+.et.big{grid-template-columns:repeat(3,minmax(0,1fr))}
+.etb{display:grid;justify-items:center;gap:8px;padding:16px 6px;border-radius:16px;background:#faf7ff;border:0;font-weight:600;font-size:14px;color:var(--ink2)}
+.etb svg{color:var(--brand)}
+.etb:hover{background:var(--tint2)}
+.wempty{color:var(--muted);padding:30px 0;text-align:center}
+@media(max-width:860px){.wpop{grid-template-columns:1fr;padding:16px}.wl{border:0;padding:0}.wr{padding:16px 0 0;min-height:0}.wm{display:flex;overflow-x:auto;scrollbar-width:none}.wm button{flex:none;border:1px solid var(--line)}.wm small,.wm .ch2{display:none}.et{grid-template-columns:repeat(3,minmax(0,1fr))}.ag{grid-template-columns:1fr}.wrh{flex-wrap:wrap}}
 
-/* stay types */
-.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
-.type{display:block}
-.type .ph{aspect-ratio:3/4;border-radius:999px 999px 26px 26px;overflow:hidden;background:var(--lilac)}
-.type img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.type:hover img{transform:scale(1.05)}
-.type h3{font-size:clamp(16px,1.6vw,20px);margin-top:18px;display:flex;justify-content:space-between;gap:10px;align-items:center}
-.type h3 span{width:40px;height:40px;border-radius:12px;background:var(--lilac);display:grid;place-items:center;flex:none;color:var(--brand-ink);transition:background .2s,color .2s}
-.type:hover h3 span{background:var(--gold);color:var(--violet)}
-.type p{margin:6px 0 0;color:var(--muted);font-size:15px}
-@media(max-width:900px){.types{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* calendar popover */
+.cpop{width:min(1000px,calc(100vw - 32px));display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:26px;padding:22px 24px;text-align:left}
+.ctabs{display:flex;justify-content:center;gap:4px;background:#f7f3ff;border-radius:18px;padding:4px;width:max-content;max-width:100%;margin:0 auto 18px;overflow-x:auto}
+.ctabs button{display:inline-flex;gap:8px;align-items:center;height:46px;padding:0 20px;border-radius:14px;border:1.5px solid transparent;background:none;font-weight:600;color:var(--ink2);white-space:nowrap}
+.ctabs button svg{color:var(--brand)}
+.ctabs button[aria-selected=true]{background:#fff;border-color:var(--line2);color:var(--brand);font-weight:700}
+.copt h5{font-size:16px;margin:4px 0 12px;color:#1e1446}
+.chips2{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chips2 button{min-height:42px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:14.5px}
+.chips2 button:hover{border-color:var(--line2)}
+.chips2 button[aria-pressed=true]{background:var(--tint2);border-color:var(--brand);color:var(--brand)}
+.mgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.mgrid button{display:grid;justify-items:center;gap:6px;padding:16px 6px;border-radius:16px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:14px}
+.mgrid button small{font-weight:500;color:var(--muted);font-size:12px}
+.mgrid button svg{color:var(--brand)}
+.mgrid button[aria-pressed=true]{border-color:var(--brand);background:var(--tint2);color:var(--brand)}
+.ys{border-left:1px solid var(--line);padding-left:24px;display:flex;flex-direction:column}
+.ysb{background:#faf7ff;border-radius:18px;padding:16px}
+.ysb h5{display:flex;gap:10px;align-items:center;font-size:17px;margin:0 0 6px;color:var(--brand)}
+.yr{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:10px}
+.yr svg{color:var(--brand);flex:none}
+.yr small{display:block;font-weight:700;font-size:13px;color:#1e1446}
+.yr span span{display:block;font-size:14.5px;color:var(--muted)}
+.yr.d{background:none;border:0;padding:10px 4px 0}
+.ys .btn{margin-top:18px;width:100%;min-height:52px;border-radius:999px}
+.ys .clr{margin:8px auto 0}
+@media(max-width:820px){.cpop{grid-template-columns:1fr;padding:16px}.ys{border:0;padding:0}.mgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.gpop{width:min(440px,calc(100vw - 32px));padding:20px 22px 22px;text-align:left}
 
-/* neighbourhoods */
-.hoods{border-top:2px solid var(--ink)}
-.hood{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto auto;gap:6px 32px;align-items:center;padding:20px 0;border:0;border-bottom:1px solid var(--line);width:100%;background:none;text-align:left;color:inherit}
-.hood h3{font-size:clamp(24px,3.4vw,44px);transition:color .2s}
-.hood:hover h3{color:var(--brand-ink)}
-.hood p{margin:0;color:var(--muted)}
-.hood .fr{font-weight:700;white-space:nowrap;display:inline-flex;gap:8px;align-items:center}
-.hood img{width:128px;height:96px;object-fit:cover;border-radius:999px 999px 16px 16px}
-@media(max-width:760px){.hood{grid-template-columns:minmax(0,1fr) 88px;gap:4px 16px}.hood h3,.hood p,.hood .fr{grid-column:1}.hood img{grid-column:2;grid-row:1/4;width:88px;height:108px}}
+/* categories + stays */
+.stays{padding-block:22px 64px}
+.cats{display:flex;gap:10px;align-items:center;margin-bottom:34px}
+.cscroll{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;flex:1;padding:4px 2px}
+.cscroll::-webkit-scrollbar{display:none}
+.cat{flex:1 0 auto;display:grid;justify-items:center;align-content:center;gap:6px;min-width:96px;min-height:72px;padding:10px 12px;border-radius:16px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:13.5px;color:var(--ink2);white-space:nowrap;box-shadow:0 4px 12px -8px rgba(60,20,140,.25)}
+.cat svg{color:var(--brand)}
+.cat:hover{border-color:var(--line2)}
+.cat[aria-pressed=true]{background:var(--tint2);border-color:var(--line2);color:var(--brand)}
+.cnav{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;box-shadow:var(--sh);display:grid;place-items:center;color:var(--ink2)}
+.cnav[hidden]{display:none}
+.rsec+.rsec{margin-top:44px}
+.va{font-weight:700;color:var(--brand);font-size:15px;white-space:nowrap;background:none;border:0;padding:0;min-height:40px}
+.va:hover{text-decoration:underline}
+.ghd{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.ghd p{margin:4px 0 0;color:var(--muted)}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:28px 18px}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0}
 
-/* featured */
-.fbar{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
-.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
-.chip{flex:none;min-height:44px;padding:0 18px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:6px}
-.chip:hover{border-color:var(--ink)}
-.chip[aria-pressed=true]{background:var(--violet);border-color:var(--violet);color:#fff}
-.chip.area{background:var(--gold);border-color:var(--gold);color:var(--violet)}
-.arrows{display:flex;gap:8px}
-.empty{color:var(--muted);padding:40px 8px}
+/* areas */
+.ar{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px}
+.city{position:relative;border-radius:26px;overflow:hidden;min-height:380px;color:#fff;display:flex;align-items:flex-end;padding:28px;isolation:isolate;background:var(--deep)}
+.city img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.city::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,10,70,0) 30%,rgba(30,10,70,.82));z-index:-1}
+.city h3{font-size:clamp(26px,3vw,34px);font-weight:800}
+.city p{margin:8px 0 0;color:#ece6ff;max-width:36ch}
+.agrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.area{background:#fff;border:1px solid var(--line);border-radius:24px;padding:16px;display:flex;gap:16px;align-items:center;transition:box-shadow .25s,transform .25s;text-align:left;width:100%}
+.area:hover{box-shadow:var(--sh);transform:translateY(-2px)}
+.area img{width:clamp(80px,9vw,112px);aspect-ratio:1;border-radius:18px;object-fit:cover;flex:none}
+.area h3{font-size:19px;font-weight:800}
+.area p{margin:4px 0 8px;color:var(--muted);font-size:14px;line-height:1.45}
+.area span{font-weight:700;color:var(--brand);font-size:14px}
+@media(max-width:940px){.ar{grid-template-columns:1fr}.city{min-height:260px}}
+@media(max-width:600px){.agrid{grid-template-columns:1fr}}
 
-/* the Broopi check */
-.chk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:center}
-.chk>div>p{color:var(--muted);font-size:17px;margin:14px 0 0;max-width:52ch}
-.pts{display:grid;margin-top:26px}
-.pt{display:grid;grid-template-columns:52px minmax(0,1fr);gap:18px;padding:16px 0;border-bottom:1px solid var(--line);align-items:center}
-.pt i{width:52px;height:60px;border-radius:999px 999px 12px 12px;background:var(--lilac);display:grid;place-items:center;color:var(--brand-ink)}
-.pt h3{font:700 17px/1.3 "DM Sans",sans-serif;letter-spacing:0}
-.pt p{margin:3px 0 0;color:var(--muted);font-size:15px}
-.rep{position:relative;background:var(--lilac);border-radius:36px;padding:clamp(28px,4vw,48px)}
-.paper{background:var(--card);border-radius:22px;box-shadow:var(--sh);padding:26px 26px 22px}
-.ph2{padding-bottom:16px;border-bottom:1.5px dashed var(--line)}
-.ph2 b{font:600 18px var(--disp)}
-.ph2 small{display:block;color:var(--muted);font-size:13.5px;margin-top:4px}
-.rows{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:13px}
-.rows li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center;font-size:15px;font-weight:600}
-.rows i{width:28px;height:28px;border-radius:50%;background:#15803d;color:#fff;display:grid;place-items:center}
-.rows span{color:var(--muted);font-weight:500;font-size:13.5px;text-align:right}
-.sig{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
-.rep .stamp{position:absolute;right:-14px;top:-34px;width:132px}
-@media(max-width:940px){.chk{grid-template-columns:1fr}.rep .stamp{right:8px}}
+/* why */
+.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,88px);align-items:center}
+.why>div>p{color:var(--muted);margin:14px 0 0;max-width:52ch}
+.pts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 26px;margin-top:36px}
+.pt i{width:52px;height:52px;border-radius:16px;background:var(--tint2);display:grid;place-items:center;color:var(--brand);margin-bottom:14px}
+.pt h3{font-size:17px;font-weight:800}
+.pt p{margin:6px 0 0;color:var(--muted);font-size:15px}
+.vis{position:relative}
+.vis img{border-radius:30px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.vcard{position:absolute;left:-36px;bottom:36px;width:min(330px,86%);background:#fff;border-radius:22px;box-shadow:var(--sh-lg);padding:20px 22px;border:1px solid var(--line)}
+.vh{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.vh i{width:36px;height:36px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center}
+.vcard ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:9px;font-size:14px;font-weight:600}
+.vcard li{display:flex;gap:10px;align-items:center}
+.vcard li svg{color:var(--green);flex:none}
+.vcard small{display:block;margin-top:12px;color:var(--muted);font-size:13px}
+@media(max-width:940px){.why{grid-template-columns:1fr}.vis{max-width:560px}.vcard{left:16px}}
+@media(max-width:560px){.pts{grid-template-columns:1fr}}
 
 /* offers */
-.offers{background:var(--gold);color:var(--violet)}
-.offers .sh p,.offers .note{color:#4a2c7a}
-.tks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px}
-.tk{--s:146px;position:relative;display:grid;grid-template-columns:minmax(0,1fr) var(--s);background:var(--violet);color:#fff;border-radius:24px;min-height:210px}
-.tk::before,.tk::after{content:"";position:absolute;right:calc(var(--s) - 13px);width:26px;height:26px;border-radius:50%;background:var(--gold)}
+.offers{background:linear-gradient(135deg,#3b0f86,#24095a);color:#fff}
+.offers h2{color:#fff}
+.offers .sh p{color:#d8cbff}
+.tks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:24px}
+.tk{--s:144px;position:relative;display:grid;grid-template-columns:minmax(0,1fr) var(--s);background:#fff;color:var(--ink);border-radius:22px;min-height:208px}
+.tk::before,.tk::after{content:"";position:absolute;right:calc(var(--s) - 13px);width:26px;height:26px;border-radius:50%;background:#2f0c6f}
 .tk::before{top:-13px}.tk::after{bottom:-13px}
-.tm{padding:24px 22px}
-.tm b{display:block;font:600 32px/1 var(--disp);color:var(--gold)}
-.tm h3{font:700 17px/1.3 "DM Sans",sans-serif;margin:14px 0 6px;letter-spacing:0}
-.tm p{margin:0;color:#d2c6f5;font-size:14px}
-.tm small{display:block;margin-top:14px;color:#b3a5e3;font-size:13px}
-.stub{border-left:2px dashed rgba(255,255,255,.25);display:grid;align-content:center;justify-items:center;gap:12px;padding:16px 10px;text-align:center}
-.stub small{font-size:13px;color:#cfc2f6;font-weight:600}
-.code{font-weight:800;font-size:13px;letter-spacing:.02em;white-space:nowrap;color:var(--gold);border:1.5px dashed var(--gold);border-radius:10px;padding:8px 9px}
-.cp{min-height:40px;border-radius:10px;border:0;background:var(--gold);color:var(--violet);font-weight:800;font-size:13px;padding:0 14px}
-@media(max-width:420px){.tk{--s:126px}.tm{padding:20px 16px}.tm b{font-size:26px}}
+.tm{padding:24px 22px 20px}
+.tm b{display:block;font-size:36px;font-weight:800;color:var(--brand);letter-spacing:-.03em;line-height:1}
+.tm h3{font-size:17px;font-weight:800;margin:12px 0 6px}
+.tm p{margin:0;color:var(--muted);font-size:14px}
+.tm small{display:block;margin-top:14px;color:#6b6680;font-size:13px}
+.stub{border-left:2px dashed #ddd5f2;display:grid;align-content:center;justify-items:center;gap:12px;padding:16px 10px;text-align:center}
+.stub small{font-size:13px;color:#6b6680;font-weight:600}
+.code{font-weight:800;font-size:13px;letter-spacing:.02em;white-space:nowrap;background:var(--tint2);color:var(--brand);border:1.5px dashed var(--brand-2);border-radius:10px;padding:8px 9px}
+.cp{min-height:40px;border-radius:999px;border:0;background:var(--grad);color:#fff;font-weight:700;font-size:13px;padding:0 16px}
+.offers .note{color:#cbbdf5}
+@media(max-width:420px){.tk{--s:126px}.tm{padding:20px 16px}.tm b{font-size:30px}}
 
-/* how it works */
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
-.step{background:var(--card);border-radius:24px;padding:24px 20px;border:1px solid var(--line);position:relative}
-.step i{width:52px;height:60px;border-radius:999px 999px 12px 12px;background:var(--violet);color:var(--gold);display:grid;place-items:center;margin-bottom:18px}
-.step h3{font:700 17px/1.3 "DM Sans",sans-serif;letter-spacing:0}
-.step p{margin:6px 0 0;color:var(--muted);font-size:14.5px}
-.step:not(:last-child)::after{content:"";position:absolute;right:-14px;top:50px;width:9px;height:9px;border-top:2.5px solid var(--brand-ink);border-right:2.5px solid var(--brand-ink);transform:rotate(45deg)}
-@media(max-width:1000px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.step::after{display:none}}
-@media(max-width:560px){.steps{grid-template-columns:1fr}}
+/* how */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;position:relative;list-style:none;padding:0;margin:8px 0 0}
+.steps::before{content:"";position:absolute;top:33px;left:10%;right:10%;height:2px;background:repeating-linear-gradient(90deg,var(--line2) 0 10px,transparent 10px 16px)}
+.step{text-align:center;position:relative}
+.step i{width:66px;height:66px;border-radius:50%;background:#fff;border:2px solid var(--brand);color:var(--brand);display:grid;place-items:center;margin:0 auto 16px;position:relative}
+.step:last-child i{background:var(--grad);border-color:transparent;color:#fff}
+.step h3{font-size:17px;font-weight:800}
+.step p{margin:6px auto 0;color:var(--muted);font-size:14.5px;max-width:24ch}
+@media(max-width:900px){.steps{grid-template-columns:1fr;gap:0}.steps::before{left:32px;right:auto;top:34px;bottom:60px;width:2px;height:auto;background:repeating-linear-gradient(180deg,var(--line2) 0 10px,transparent 10px 16px)}.step{display:grid;grid-template-columns:66px minmax(0,1fr);gap:18px;text-align:left;padding-bottom:26px;align-items:start}.step i{margin:0}.step div{padding-top:10px}.step p{margin-left:0;max-width:none}}
 
 /* owners */
-.own{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,5vw,80px);align-items:center}
-.own>div>p{color:#d2c6f5;font-size:17px;margin:16px 0 0;max-width:50ch}
-.ol{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:14px}
-.ol li{display:flex;gap:12px;align-items:center;font-weight:600}
-.ol i{width:32px;height:32px;border-radius:50%;background:var(--gold);color:var(--violet);display:grid;place-items:center;flex:none}
-.oimg{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:34px;max-width:440px}
-.oimg img{aspect-ratio:3/4;object-fit:cover;width:100%;border-radius:999px 999px 22px 22px}
-.oimg img:last-child{margin-top:36px}
-.form{background:var(--card);color:var(--ink);border-radius:32px;padding:clamp(22px,3vw,40px)}
-.form h3{font-size:24px}
-.form>form>p{margin:8px 0 22px;color:var(--muted);font-size:15px}
-.fr2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
-.agree{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted);margin:4px 0 20px}
-.agree input{width:20px;height:20px;margin-top:2px;accent-color:var(--brand);flex:none}
+.own{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
+.own>div>p{color:var(--muted);margin:14px 0 0;max-width:54ch}
+.ol{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px}
+.ol li{display:flex;gap:12px;align-items:flex-start;font-weight:600}
+.ol li i{width:30px;height:30px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;flex:none;margin-top:-2px}
+.own .shot{border-radius:26px;aspect-ratio:16/10;object-fit:cover;width:100%;margin-top:32px}
+.form{background:#fff;border:1px solid var(--line);border-radius:30px;padding:clamp(22px,3vw,38px);box-shadow:var(--sh)}
+.form h3{font-size:24px;font-weight:800}
+.form form>p{margin:8px 0 22px;color:var(--muted);font-size:15px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted);margin:4px 0 20px}
+.chk input{width:20px;height:20px;margin-top:2px;accent-color:var(--brand);flex:none}
 .form .btn{width:100%;min-height:54px;font-size:16px}
+.pfx{display:flex;align-items:stretch}
+.pfx span{display:grid;place-items:center;padding:0 12px;border:1.5px solid var(--line);border-right:0;border-radius:14px 0 0 14px;font-weight:700;background:var(--tint)}
+.pfx input{border-radius:0 14px 14px 0}
 .ok{text-align:center;padding:30px 6px}
-.ok i{width:72px;height:84px;border-radius:999px 999px 16px 16px;background:var(--gold);color:var(--violet);display:grid;place-items:center;margin:0 auto 18px}
+.ok i{width:72px;height:72px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;margin:0 auto 18px}
 .ok p{color:var(--muted)}
 @media(max-width:940px){.own{grid-template-columns:1fr}}
-@media(max-width:520px){.fr2{grid-template-columns:1fr}}
 
 /* reviews */
-.revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.rv{border-radius:26px;padding:28px;background:var(--lilac)}
-.rv i{width:52px;height:60px;border-radius:999px 999px 12px 12px;background:var(--card);display:grid;place-items:center;color:var(--brand-ink);margin-bottom:18px}
-.rv h3{font:700 18px/1.3 "DM Sans",sans-serif;letter-spacing:0}
-.rv p{margin:6px 0 0;color:var(--muted)}
-@media(max-width:860px){.revs{grid-template-columns:1fr}}
+.revs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:20px}
+.rv{border:1px solid var(--line);border-radius:22px;padding:22px;background:#fff;box-shadow:0 6px 18px -14px rgba(60,20,140,.4)}
+.who{display:flex;gap:12px;align-items:center}
+.rav{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:var(--brand);background:var(--tint2);flex:none}
+.who b{display:block;font-size:15.5px}
+.who small{color:var(--muted);font-size:13px}
+.stars{display:flex;align-items:center;gap:2px;color:var(--brand);margin-top:14px;font-size:13.5px}
+.stars span{color:var(--muted);margin-left:6px}
+.rv p{margin:8px 0 0;color:#3b3355;font-size:15px}
+.rules{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.rules span{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:#fff}
+.rules svg{color:var(--brand)}
 
 /* faq */
-.fq{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,5vw,80px)}
-.fq>div>p{color:var(--muted);margin:14px 0 24px}
-.help{background:var(--violet);color:#fff;border-radius:26px;padding:24px}
-.help b{display:block;font:600 17px var(--disp)}
-.help p{margin:8px 0 16px;color:#d2c6f5;font-size:14.5px}
-.fg h3{font:700 13px "DM Sans",sans-serif;color:var(--brand-ink);margin:28px 0 4px;letter-spacing:0}
-.fg h3:first-child{margin-top:0}
+.fq{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,5vw,72px)}
+.fq>div>p{color:var(--muted);margin:12px 0 24px}
+.fqt{display:grid;gap:6px;align-content:start}
+.fqt button{text-align:left;min-height:50px;padding:0 18px;border-radius:16px;border:0;background:none;font-weight:700;font-size:15px}
+.fqt button:hover{background:#fff}
+.fqt button[aria-selected=true]{background:#fff;box-shadow:var(--sh);color:var(--brand)}
+.help{margin-top:22px;background:var(--grad);color:#fff;border-radius:22px;padding:22px}
+.help b{display:block;font-size:17px}
+.help p{margin:6px 0 14px;color:#ece3ff;font-size:14px}
+.help .btn{background:#fff;color:var(--brand);min-height:44px}
 details{border-bottom:1px solid var(--line)}
-summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;font-weight:700;font-size:17px}
+details:first-child{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;font-weight:700;font-size:17px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font:600 22px/1 var(--disp);color:var(--brand-ink);transition:transform .25s;flex:none}
-details[open] summary::after{transform:rotate(45deg)}
-details p{margin:0 0 20px;color:var(--muted);max-width:66ch}
-@media(max-width:900px){.fq{grid-template-columns:1fr}}
+summary::after{content:"";width:12px;height:12px;flex:none;border-right:2.5px solid var(--brand);border-bottom:2.5px solid var(--brand);transform:rotate(45deg) translate(-3px,-3px);transition:transform .25s}
+details[open] summary::after{transform:rotate(225deg)}
+details p{margin:0 0 22px;color:var(--muted);max-width:66ch}
+@media(max-width:900px){.fq{grid-template-columns:1fr}.fq>div{min-width:0}.fqt{display:flex;overflow-x:auto;scrollbar-width:none}.fqt button{flex:none;border:1px solid var(--line)}.help{display:none}}
 </style>
 </head>
 <body>
-<div class="pv">Broopi design preview · listings, prices and offers are sample content</div>
-
-<header class="top" id="top">
-  <div class="wrap bar">
-    <a class="logo" href="index.html" aria-label="Broopi home"><svg viewBox="0 0 36 40" aria-hidden="true"><path d="M2 38V18a16 16 0 0 1 32 0v20z" fill="#ffb23f"/><path d="m10.5 24 5 5 9-9.5" fill="none" stroke="#24104f" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>broopi</span></a>
-    <nav class="nav" aria-label="Main">
-      <div class="dd"><button class="nl" id="staysBtn" type="button" data-pop="staysMenu" aria-expanded="false" aria-controls="staysMenu"><span data-i="stays">Stays</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="menu" id="staysMenu" hidden></div></div>
-      <a class="nl" href="index.html#featured" data-cat="villa" data-i="villas">Villas</a>
-      <a class="nl" href="index.html#featured" data-cat="service" data-i="sa">Service apartments</a>
-      <a class="nl" href="index.html#featured" data-cat="holiday" data-i="hh">Holiday homes</a>
-      <a class="nl" href="index.html#offers" data-i="offers">Offers</a>
-      <a class="nl" href="index.html#faq" data-i="support">Support</a>
-    </nav>
-    <div class="acts">
-      <a class="lyp" href="index.html#owners" data-i="list">List your property</a>
-      <div class="lang" role="group" aria-label="Language"><button type="button" class="lEn" aria-pressed="true">EN</button><button type="button" class="lKn" aria-pressed="false" lang="kn">ಕನ್ನಡ</button></div>
-      <button class="btn gold signin" id="signBtn" type="button" data-i="signin">Sign in</button>
-      <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    </div>
-  </div>
-  <div class="drawer" id="drawer" hidden>
-    <a href="index.html#featured" data-cat="all">All stays</a><a href="index.html#featured" data-cat="apartment">Apartments</a><a href="index.html#featured" data-cat="service">Service apartments</a><a href="index.html#featured" data-cat="villa">Villas</a><a href="index.html#featured" data-cat="holiday">Holiday homes</a><a href="index.html#offers">Offers</a><a href="index.html#faq">Support</a><a href="index.html#owners">List your property</a>
-    <button class="btn gold signin" type="button">Sign in or sign up</button>
-  </div>
-</header>
+<div class="pv">Broopi design preview · stays, prices, reviews and offers are sample content</div>
+<header class="top" id="top"></header>
 
 <main>
-<section class="hero">
-  <div class="wrap hw">
-    <div>
-      <p class="kick"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span data-i="pill">Every stay inspected in person</span></p>
-      <h1 data-i="h1">Verified homes to stay in Bengaluru</h1>
-      <p class="hsub" data-i="hsub">For work trips, couple getaways and weekends with your friends. Every home checked by our team.</p>
-      <div class="sayw" id="sayw">
-        <p class="say">I'd like <button type="button" class="slot" id="slType" data-pop="pType" aria-expanded="false" aria-label="Stay type">any stay</button> in <button type="button" class="slot" id="slWhere" data-pop="pWhere" aria-expanded="false" aria-label="Where">Bengaluru</button>, from <button type="button" class="slot empty" id="slDates" data-pop="pCal" aria-expanded="false" aria-label="Dates">add dates</button> for <button type="button" class="slot" id="slGuests" data-pop="pGuests" aria-expanded="false" aria-label="Guests">2 guests</button>.</p>
-        <div class="hact">
-          <button class="btn gold" type="button" id="goBtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span data-i="go">Show stays</span></button>
-          <span class="hint">Popular: <button type="button" data-area="Koramangala">Koramangala</button><button type="button" data-area="Whitefield">Whitefield</button><button type="button" data-area="Indiranagar">Indiranagar</button></span>
-        </div>
-        <div class="pop list" id="pType" role="listbox" aria-label="Stay type" hidden></div>
-        <div class="pop list" id="pWhere" role="dialog" aria-label="Where" hidden><div class="pin"><input id="whereIn" type="text" placeholder="Search a locality or stay" aria-label="Search a locality or stay" autocomplete="off"></div><div id="whereList"></div></div>
-        <div class="pop calp" id="pCal" role="dialog" aria-label="Choose dates" hidden></div>
-        <div class="pop gp" id="pGuests" role="dialog" aria-label="Guests" hidden></div>
+<section class="hero" id="hero">
+  <svg class="scene" id="scene" viewBox="0 0 1440 440" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  <div class="wrap hin">
+    <h1><span data-i="h1a">Your next stay starts with a</span> <span class="hello">hello.<svg viewBox="0 0 120 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14C30 6 70 4 116 9" fill="none" stroke="#6a1fd1" stroke-width="5" stroke-linecap="round"/></svg></span></h1>
+    <p class="hsub" data-i="hsub">Discover amazing homes, villas and stays. We've got your next getaway covered.</p>
+    <form class="search" id="search" autocomplete="off">
+      <button type="button" class="f" id="fWhere" data-pop="pWhere" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span><b data-i="where">Where are you going?</b><span class="v" id="vWhere">Search destinations</span></span></button>
+      <button type="button" class="f" id="fIn" data-pop="pCal" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg><span><b data-i="cin">Check-in</b><span class="v" id="vIn">Add dates</span></span></button>
+      <button type="button" class="f" id="fOut" data-pop="pCal" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg><span><b data-i="cout">Check-out</b><span class="v" id="vOut">Add dates</span></span></button>
+      <button type="button" class="f" id="fWho" data-pop="pWho" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5.5 6.5-5.5s5.5 2 6.5 5.5"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c1.8.8 3 2.6 3.5 5.2"/></svg><span><b data-i="who">Who's joining?</b><span class="v" id="vWho">Add guests</span></span></button>
+      <button class="go" type="submit"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span data-i="find">Find My Stay</span></button>
+
+      <div class="pop wpop" id="pWhere" role="dialog" aria-label="Where are you going?" hidden>
+        <div class="wl"><label class="ws"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="wq" placeholder="Search for an area, locality or landmark" aria-label="Search for an area, locality or landmark"></label><div class="wm" id="wm" role="tablist" aria-label="Browse"></div></div>
+        <div class="wr" id="wr"></div>
       </div>
-      <ul class="trust">
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Owner documents checked</li>
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Inspected in person</li>
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Pay by UPI, card or netbanking</li>
-      </ul>
-    </div>
-    <div class="col" id="col">
-      <div class="arch a1"><video id="hvid" autoplay muted loop playsinline preload="metadata" poster="img/hero.jpg" aria-hidden="true"><source src="video/hero.mp4" type="video/mp4"></video><button class="vctl" id="vctl" type="button" aria-label="Pause video"></button></div>
-      <div class="arch a2"><img src="img/1502672260266-1c1ef2d93688.jpg" alt="Plant-filled apartment living room"></div>
-      <div class="arch a3"><img src="img/1631049307264-da0ec9d70304.jpg" alt="Serviced suite bedroom"></div>
-      <div class="blob"></div>
-    </div>
+      <div class="pop cpop" id="pCal" role="dialog" aria-label="Travel dates" data-align="center" hidden>
+        <div>
+          <div class="ctabs" role="tablist" id="ctabs"></div>
+          <div class="copt" id="cLong" hidden><h5>How many months?</h5><div class="chips2" id="lChips"></div><h5>Pick your move-in date</h5></div>
+          <div id="cDates"></div>
+          <div class="copt" id="cFlex" hidden><h5>How long would you like to stay?</h5><div class="chips2" id="fLen"></div><h5>When do you want to go?</h5><div class="mgrid" id="fMon"></div></div>
+        </div>
+        <aside class="ys"><div class="ysb"><h5><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Your Stay</h5><div id="ysBody"></div></div>
+          <button class="btn" type="button" id="applyD">Apply Dates</button><button class="link clr" type="button" id="clearD">Clear Dates</button></aside>
+      </div>
+      <div class="pop gpop" id="pWho" role="dialog" aria-label="Who's joining?" data-align="right" hidden></div>
+    </form>
   </div>
 </section>
 
-<section class="band" id="trips">
+<section class="stays" id="stays">
   <div class="wrap">
-    <div class="sh"><div><h2>What's the trip?</h2><p>Tell us who's travelling and we'll show the stays that fit.</p></div></div>
-    <div class="trips" id="tripGrid"></div>
-  </div>
-</section>
-
-<section class="band lilac" id="types">
-  <div class="wrap">
-    <div class="sh"><div><h2>Pick your kind of stay</h2><p>From a studio for a work trip to a villa for the whole family.</p></div><a class="link" href="#featured" data-cat="all">See all stays →</a></div>
-    <div class="types" id="typeGrid"></div>
-  </div>
-</section>
-
-<section class="band" id="areas">
-  <div class="wrap">
-    <div class="sh"><div><h2>Neighbourhoods we know</h2><p>We're launching area by area, so every stay nearby has been inspected by our local team.</p></div></div>
-    <div class="hoods" id="hoods"></div>
-  </div>
-</section>
-
-<section class="band lilac" id="featured">
-  <div class="wrap">
-    <div class="sh"><div><h2>Featured verified stays</h2><p>Every stay here has passed document checks and an in-person inspection.</p></div></div>
-    <div class="fbar"><div class="chips" id="chips" role="group" aria-label="Filter stays"></div><div class="arrows"><button class="rb" type="button" id="rPrev" aria-label="Previous stays"></button><button class="rb" type="button" id="rNext" aria-label="More stays"></button></div></div>
-    <div class="rail" id="rail" tabindex="0" aria-label="Featured stays"></div>
+    <div class="cats"><button class="cnav" type="button" id="cPrev" aria-label="Previous categories" hidden></button><div class="cscroll" id="cats" role="group" aria-label="Stay categories"></div><button class="cnav" type="button" id="cNext" aria-label="More categories"></button></div>
+    <div id="rails"></div>
     <p class="note">Sample stays, ratings and prices for this design preview.</p>
   </div>
 </section>
 
+<section class="band tinted" id="areas">
+  <div class="wrap">
+    <div class="sh"><div><h2 class="h2xl">Popular Bengaluru areas</h2><p>We're launching area by area, so every listing nearby has been inspected by our local team.</p></div></div>
+    <div class="ar">
+      <div class="city"><img src="img/1687158267365-3584c7966bc4.jpg" alt="Bengaluru skyline with high-rise towers under a cloudy sky" loading="lazy"><div><h3>Bengaluru</h3><p>Stays close to tech parks, cafés, lakes and the city's best-known neighbourhoods.</p></div></div>
+      <div class="agrid" id="areaGrid"></div>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="why">
-  <div class="wrap chk">
-    <div>
-      <h2>Why book with Broopi</h2>
-      <p>No listing goes live until our team has checked it. You get an honest page, a clear price and real help.</p>
-      <div class="pts" id="pts"></div>
-    </div>
-    <div class="rep" id="rep">
-      <div class="paper">
-        <div class="ph2"><b>Inspection report</b><small>Courtyard 2BHK · Koramangala · sample record</small></div>
-        <ul class="rows" id="rows"></ul>
-        <p class="sig">Inspected in person by the Broopi verification team</p>
-      </div>
-    </div>
+  <div class="wrap why">
+    <div><h2 class="h2xl">Why book with Broopi</h2><p>We list only homes our team has checked, so what you see on the page is what you find at the door.</p><div class="pts" id="pts"></div></div>
+    <div class="vis"><img src="img/1560448204-e02f11c3d0e2.jpg" alt="Bright living room with sofas and large windows" loading="lazy">
+      <div class="vcard"><div class="vh"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i>BROOPI Verified</div><ul id="vlist"></ul><small>Sample verification record</small></div></div>
   </div>
 </section>
 
 <section class="band offers" id="offers">
   <div class="wrap">
-    <div class="sh"><div><h2>Offers and deals</h2><p>Apply a code at checkout. Each offer shows who it's for and its terms.</p></div></div>
+    <div class="sh"><div><h2 class="h2xl">Offers and deals</h2><p>Apply a code at checkout. Each offer shows who it's for and its terms.</p></div></div>
     <div class="tks" id="tks"></div>
     <p class="note">Sample offers for this design preview.</p>
   </div>
 </section>
 
-<section class="band lilac" id="how">
+<section class="band" id="how">
   <div class="wrap">
-    <div class="sh"><div><h2>How it works</h2><p>From search to check-in in five simple steps.</p></div></div>
+    <div class="sh"><div><h2 class="h2xl">How it works</h2><p>From search to check-in in five simple steps.</p></div></div>
     <ol class="steps" id="steps"></ol>
   </div>
 </section>
 
-<section class="band deep" id="owners">
+<section class="band tinted" id="owners">
   <div class="wrap own">
     <div>
-      <h2>Own a home in Bengaluru? List it with Broopi.</h2>
+      <h2 class="h2xl">Own a home in Bengaluru? List it with Broopi.</h2>
       <p>Send us a few details. Our onboarding team takes care of the rest: documents, a site visit, photos and your listing. Once you're live, you manage prices, availability and bookings from your owner dashboard.</p>
       <ul class="ol" id="ol"></ul>
-      <div class="oimg"><img src="img/1512917774080-9991f1c4c750.jpg" alt="White villa with a private pool" loading="lazy"><img src="img/1560448204-e02f11c3d0e2.jpg" alt="Bright living room with large windows" loading="lazy"></div>
+      <img class="shot" src="img/1512917774080-9991f1c4c750.jpg" alt="White modern villa with a private pool and palm trees" loading="lazy">
     </div>
     <div class="form">
       <form id="ownForm" novalidate>
         <h3>Property enquiry</h3>
         <p>Takes about a minute. Our team will contact you to plan onboarding.</p>
-        <div class="fr2">
+        <div class="fr">
           <div class="fl"><label for="oName">Full name</label><input id="oName" autocomplete="name"><span class="err" id="eName"></span></div>
           <div class="fl"><label for="oPhone">Mobile number</label><div class="pfx"><span>+91</span><input id="oPhone" inputmode="numeric" maxlength="10" autocomplete="tel-national"></div><span class="err" id="ePhone"></span></div>
         </div>
         <div class="fl"><label for="oEmail">Email <small>(optional)</small></label><input id="oEmail" type="email" autocomplete="email"></div>
-        <div class="fr2">
+        <div class="fr">
           <div class="fl"><label for="oArea">Property locality</label><input id="oArea" list="locs" placeholder="e.g. Koramangala"><datalist id="locs"></datalist><span class="err" id="eArea"></span></div>
-          <div class="fl"><label for="oType">Property type</label><select id="oType"><option value="">Select</option><option>Apartment</option><option>Service apartment</option><option>Villa</option><option>Holiday home</option></select><span class="err" id="eType"></span></div>
+          <div class="fl"><label for="oType">Property type</label><select id="oType"><option value="">Select</option><option>Apartment</option><option>Service apartment</option><option>Villa</option><option>Holiday home or cottage</option><option>Farm stay</option></select><span class="err" id="eType"></span></div>
         </div>
         <div class="fl"><label for="oCount">How many properties?</label><select id="oCount"><option>1</option><option>2 to 5</option><option>6 or more</option></select></div>
         <div class="fl"><label for="oMsg">Anything else? <small>(optional)</small></label><textarea id="oMsg" placeholder="Bedrooms, furnishing, when it's available…"></textarea></div>
-        <label class="agree"><input type="checkbox" id="oOk"><span>I agree that Broopi can contact me about listing my property.</span></label>
+        <label class="chk"><input type="checkbox" id="oOk"><span>I agree that Broopi can contact me about listing my property.</span></label>
         <button class="btn" type="submit">Send enquiry</button>
       </form>
-      <div class="ok" id="ownOk" hidden>
-        <i><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i>
-        <h3 id="okT">Thanks!</h3>
-        <p id="okP">Our onboarding team will contact you soon.</p>
-        <button class="link" type="button" id="okAgain">Send another enquiry</button>
-      </div>
+      <div class="ok" id="ownOk" hidden><i><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><h3 id="okT">Thanks!</h3><p id="okP">Our onboarding team will contact you soon.</p><button class="link" type="button" id="okAgain">Send another enquiry</button></div>
     </div>
   </div>
 </section>
 
 <section class="band" id="reviews">
   <div class="wrap">
-    <div class="sh"><div><h2>Reviews you can trust</h2><p>Guest reviews appear on each stay once the first bookings are complete.</p></div></div>
+    <div class="sh"><div><h2 class="h2xl">What guests say</h2><p>Only guests with a completed Broopi booking can leave a review.</p></div></div>
     <div class="revs" id="revs"></div>
+    <div class="rules" id="rrules"></div>
+    <p class="note">Sample reviews for this design preview.</p>
   </div>
 </section>
 
-<section class="band lilac" id="faq">
+<section class="band tinted" id="faq">
   <div class="wrap fq">
-    <div>
-      <h2>Questions, answered</h2>
-      <p>Booking, paying and staying with Broopi.</p>
-      <div class="help"><b>Still need help?</b><p>Our support team can help with bookings, payments and anything about your stay.</p><button class="btn gold" type="button" id="helpBtn">Contact support</button></div>
-    </div>
-    <div class="fg" id="faqList"></div>
+    <div><h2 class="h2xl">Questions, answered</h2><p>Booking, paying and staying with Broopi.</p><div class="fqt" role="tablist" id="fqt"></div>
+      <div class="help"><b>Still need help?</b><p>Our support team can help with bookings, payments and anything about your stay.</p><button class="btn" type="button" id="helpBtn">Contact support</button></div></div>
+    <div id="faqList"></div>
   </div>
 </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <div class="fgd">
-      <div>
-        <a class="logo" href="index.html" aria-label="Broopi home"><svg viewBox="0 0 36 40" aria-hidden="true"><path d="M2 38V18a16 16 0 0 1 32 0v20z" fill="#ffb23f"/><path d="m10.5 24 5 5 9-9.5" fill="none" stroke="#24104f" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>broopi</span></a>
-        <p class="lead">Verified stays across Bengaluru. Every listing is checked by our team before it goes live.</p>
-        <div class="lang" role="group" aria-label="Language"><button type="button" class="lEn" aria-pressed="true">English</button><button type="button" class="lKn" aria-pressed="false" lang="kn">ಕನ್ನಡ</button></div>
-        <div class="soc" id="soc"></div>
-      </div>
-      <div><h4>Stays</h4><ul><li><a href="index.html#featured" data-cat="all">All stays</a></li><li><a href="index.html#featured" data-cat="apartment">Apartments</a></li><li><a href="index.html#featured" data-cat="service">Service apartments</a></li><li><a href="index.html#featured" data-cat="villa">Villas</a></li><li><a href="index.html#featured" data-cat="holiday">Holiday homes</a></li></ul></div>
-      <div><h4>Areas</h4><ul><li><a href="index.html#areas">Koramangala</a></li><li><a href="index.html#areas">HSR Layout</a></li><li><a href="index.html#areas">Whitefield</a></li><li><a href="index.html#areas">Indiranagar</a></li></ul></div>
-      <div><h4>Broopi</h4><ul><li><a href="index.html#why">About us</a></li><li><a href="index.html#why">How verification works</a></li><li><a href="index.html#owners">List your property</a></li><li><a href="index.html#owners">Owner login</a></li></ul></div>
-      <div><h4>Help and policies</h4><ul><li><a href="index.html#faq">Help centre</a></li><li><a href="index.html#faq">Cancellations and refunds</a></li><li><a href="index.html#faq">Terms of use</a></li><li><a href="index.html#faq">Privacy policy</a></li><li><a href="index.html#faq">Grievance redressal</a></li></ul></div>
-    </div>
-    <div class="fb"><span>© 2026 Broopi. All rights reserved.</span><span>Design preview: stays, prices, offers and verification details are sample content.</span></div>
-  </div>
-</footer>
-
+<footer id="foot"></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="site.js"></script>
 <script>
 {
-const {$,$$,esc,inr,pic,ic,stamp,TL,CATS,AREAS,TRIPS,STAYS,LOCS,OFFERS,toast,showP,hideP,toggleP,Cal,Guests,guestText,fmt,iso,card}=B;
+const {$,$$,esc,inr,pic,ic,CATS,TYPES,NEAR,TRENDING,GETAWAYS,AREAS,LOCS,NORTH,STAYS,OFFERS,toast,showP,hideP,toggleP,Cal,Guests,guestText,guestN,today,addMonths,iso,fmt,fmtL,range,nightsOf,card,title}=B;
 B.initHeader();
-const qp=new URLSearchParams(location.search);
-let filter={type:qp.get('cat')||'all',area:null,trip:qp.get('trip')||null};
 
-/* hero collage */
-$('#col').insertAdjacentHTML('beforeend',stamp());
-const vid=$('#hvid'),vb=$('#vctl');
-const vIcon=()=>{vb.innerHTML=ic(vid.paused?'play':'pause',20,2.2);vb.setAttribute('aria-label',vid.paused?'Play video':'Pause video')};
-vb.addEventListener('click',()=>vid.paused?vid.play():vid.pause());vid.addEventListener('play',vIcon);vid.addEventListener('pause',vIcon);
-if(matchMedia('(prefers-reduced-motion: reduce)').matches) vid.pause(); vIcon();
+/* hero scene */
+{const tree=(x,y,h,c)=>`<path d="M${x} ${y-h}L${x-h*.26} ${y-h*.42}H${x-h*.14}L${x-h*.36} ${y-h*.06}H${x+h*.36}L${x+h*.14} ${y-h*.42}H${x+h*.26}Z" fill="${c}"/><rect x="${x-h*.04}" y="${y-h*.07}" width="${h*.08}" height="${h*.12}" fill="${c}"/>`;
+ let t='';[[40,330,110],[92,318,86],[1330,336,104],[1386,320,124],[1262,352,70],[1428,352,64],[8,350,70]].forEach(a=>t+=tree(...a,'#4a3384'));
+ [[190,288,44],[226,282,36],[1198,316,40]].forEach(a=>t+=tree(...a,'#6a4fb0'));
+ $('#scene').innerHTML=`<defs><radialGradient id="sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff7e6"/><stop offset="1" stop-color="#fff7e6" stop-opacity="0"/></radialGradient></defs>
+ <circle cx="1080" cy="250" r="190" fill="url(#sun)"/><circle cx="1080" cy="262" r="38" fill="#ffe7c2" opacity=".9"/>
+ <path d="M0 260C180 196 330 214 480 238S800 176 980 214 1300 196 1440 226V440H0Z" fill="#ead9fb"/>
+ <path d="M0 312C150 262 300 280 430 300S700 250 880 290 1200 262 1440 296V440H0Z" fill="#d9c2f5"/>
+ <path d="M0 360C200 322 380 342 560 356S900 326 1100 350 1350 332 1440 346V440H0Z" fill="#c4a8ee"/>
+ <path d="M0 316C110 300 230 316 320 352S400 420 430 440H0Z" fill="#8466c9"/><path d="M1440 318C1350 310 1260 336 1190 374S1120 424 1104 440H1440Z" fill="#8466c9"/>
+ <g transform="translate(150 300)"><path d="M-46 -6 0 -44 46 -6Z" fill="#5b3a8c"/><rect x="-38" y="-8" width="76" height="40" fill="#7a5a3a"/><rect x="-26" y="2" width="14" height="12" rx="2" fill="#ffcf6b"/><rect x="10" y="2" width="14" height="12" rx="2" fill="#ffcf6b"/><rect x="-6" y="10" width="12" height="22" fill="#4a2f1c"/><rect x="24" y="-38" width="8" height="18" fill="#5b3a8c"/></g>
+ ${t}<path d="M560 120q8-7 16 0q8-7 16 0M610 96q6-5 12 0q6-5 12 0M880 140q7-6 14 0q7-6 14 0" fill="none" stroke="#9a7fd0" stroke-width="2.5" stroke-linecap="round"/>`}
 
-/* sentence search */
-const st={ci:null,co:null,ad:2,ch:0}; let type='all', where='Bengaluru';
-const ART={all:'any stay',apartment:'an apartment',service:'a service apartment',villa:'a villa',holiday:'a holiday home'};
-const caret=ic('down',16,2.4);
-function slots(){
-  $('#slType').innerHTML=esc(ART[type])+caret; $('#slWhere').innerHTML=esc(where)+caret; $('#slGuests').innerHTML=esc(guestText(st))+caret;
-  const d=$('#slDates'); d.innerHTML=(st.ci&&st.co?`${fmt(st.ci)} to ${fmt(st.co)}`:st.ci?`${fmt(st.ci)} to …`:'add dates')+caret; d.classList.toggle('empty',!(st.ci&&st.co));
+/* search state */
+const st={ci:null,co:null,ad:2,ch:0,inf:0,pets:false}; let where='', touchedG=false, mode='dates', flex={len:'weekend',mon:new Set()}, longM=1;
+const caretIfSet=(el,txt,set)=>{el.textContent=txt;el.classList.toggle('set',set)};
+function fields(){
+  caretIfSet($('#vWhere'),where||'Search destinations',!!where);
+  if(mode==='flex'&&flex.mon.size){caretIfSet($('#vIn'),{weekend:'A weekend',week:'A week',month:'A month'}[flex.len],true);caretIfSet($('#vOut'),[...flex.mon].map(m=>MS[m]).join(', '),true)}
+  else{caretIfSet($('#vIn'),st.ci?fmt(st.ci):'Add dates',!!st.ci);caretIfSet($('#vOut'),st.co?fmt(st.co):'Add dates',!!st.co)}
+  caretIfSet($('#vWho'),touchedG?guestText(st):'Add guests',touchedG);
 }
-$('#pType').innerHTML=[['all','Any stay','Every verified stay',null],...CATS.map(c=>[c.k,c.n,c.d,c.img])].map(([k,n,d,img])=>`<button type="button" class="opt" role="option" data-type="${k}"><span class="oi">${img?pic(img,''):ic('home')}</span><span><b>${n}</b><small>${d}</small></span></button>`).join('');
-$('#pType').addEventListener('click',e=>{const o=e.target.closest('[data-type]');if(!o)return;type=o.dataset.type;slots();hideP()});
-$('#slType').addEventListener('click',e=>toggleP($('#pType'),e.currentTarget));
-function drawWhere(){
-  const q=$('#whereIn').value.trim().toLowerCase();
-  const locs=LOCS.filter(l=>!q||l.toLowerCase().includes(q)).slice(0,q?6:7).map(l=>({t:l,s:l==='Bengaluru'?'All verified stays in the city':'Locality in Bengaluru'}));
-  const ss=q?STAYS.filter(s=>s.n.toLowerCase().includes(q)).map(s=>({t:s.n,s:TL[s.t]+' · '+s.a,id:s.id,img:s.img})):[];
-  const all=[...locs,...ss];
-  $('#whereList').innerHTML=all.length?`<p class="lh">${q?'Suggestions':'Popular in Bengaluru'}</p>`+all.map(o=>`<button type="button" class="opt" ${o.id?`data-stay="${o.id}"`:`data-loc="${esc(o.t)}"`}><span class="oi">${o.img?pic(o.img,''):ic('pin')}</span><span><b>${esc(o.t)}</b><small>${esc(o.s)}</small></span></button>`).join(''):'<p class="lh">No matches yet. Try a locality like Koramangala.</p>';
+const MS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+/* where popover */
+const WT=[['near','send','Nearby','Stays close to your location'],['type','house','Stay Type','Choose your preferred stay'],['recent','clock','Recent Searches',''],['trend','trend','Trending Areas',''],['week','cal','Weekend Getaways','']];
+let wt='near';
+$('#wm').innerHTML=WT.map(([k,i,t,s])=>`<button type="button" role="tab" data-wt="${k}" aria-selected="${k===wt}">${ic(i,22,1.9)}<span><b>${t}</b>${s?`<small>${s}</small>`:''}</span>${k==='type'?`<span class="ch2">${ic('right',18,2.4)}</span>`:''}</button>`).join('');
+const areaBtn=(n,s,i)=>`<button type="button" class="ab" data-loc="${esc(n)}">${ic(i,24,1.8)}<span><b>${esc(n)}</b><small>${esc(s)}</small></span>${ic('right',18,2.2)}</button>`;
+const typeTiles=(big)=>`<div class="et${big?' big':''}">${TYPES.map(t=>`<button type="button" class="etb" data-type="${t.k}">${ic(t.i,30,1.7)}${t.n}</button>`).join('')}</div>`;
+function recent(){try{return JSON.parse(localStorage.getItem('broopi-recent')||'[]')}catch(_){return []}}
+function drawWr(){
+  const q=$('#wq').value.trim().toLowerCase(),wr=$('#wr');
+  if(q){const locs=LOCS.filter(l=>l.toLowerCase().includes(q)).slice(0,6),ss=STAYS.filter(s=>(s.n+' '+s.a+' '+s.kind).toLowerCase().includes(q)).slice(0,4);
+    wr.innerHTML=`<div class="wrh"><div>${ic('search',24,2)}<div><h4>Results for “${esc($('#wq').value.trim())}”</h4><p>Localities and verified stays</p></div></div></div>`+
+     (locs.length||ss.length?`<div class="ag">${locs.map(l=>areaBtn(l,l==='Bengaluru'?'All verified stays in the city':'Locality in Bengaluru','pin')).join('')}${ss.map(s=>`<a class="ab" href="listing.html?s=${s.id}">${pic(s.img,'')}<span><b>${esc(s.n)}</b><small>${esc(title(s))}</small></span>${ic('right',18,2.2)}</a>`).join('')}</div>`:'<p class="wempty">No matches yet. Try a locality like Koramangala or Hebbal.</p>');return}
+  const head=(i,h,p,btn='')=>`<div class="wrh"><div>${ic(i,26,2)}<div><h4>${h}</h4><p>${p}</p></div></div>${btn}</div>`;
+  if(wt==='near')wr.innerHTML=head('target','Nearby Areas in Bangalore','Find stays in and around your location',`<button type="button" class="uml" id="uml">${ic('pin',18,2.2)}Use My Location</button>`)+`<div class="ag">${NEAR.map(([n,s,i])=>areaBtn(n,s,i)).join('')}</div><p class="wsub">${ic('bed',24,1.9)}Explore by Stay Type</p>${typeTiles()}`;
+  if(wt==='type')wr.innerHTML=head('house','Choose your stay type','Every type is inspected by the Broopi team')+typeTiles(true);
+  if(wt==='trend')wr.innerHTML=head('trend','Trending Areas','Most searched in Bengaluru this week')+`<div class="ag">${TRENDING.map(([n,s])=>areaBtn(n,s,'trend')).join('')}</div>`;
+  if(wt==='week')wr.innerHTML=head('cal','Weekend Getaways','Short drives from the city')+`<div class="ag">${GETAWAYS.map(([n,s])=>areaBtn(n,s,'mountain')).join('')}</div>`;
+  if(wt==='recent'){const r=recent();wr.innerHTML=head('clock','Recent Searches','Pick up where you left off')+(r.length?`<div class="ag">${r.map(x=>areaBtn(x.w,x.d,'clock')).join('')}</div>`:'<p class="wempty">Your recent searches will show here.</p>')}
 }
-$('#slWhere').addEventListener('click',e=>{toggleP($('#pWhere'),e.currentTarget);if(!$('#pWhere').hidden){$('#whereIn').value='';drawWhere();$('#whereIn').focus()}});
-$('#whereIn').addEventListener('input',drawWhere);
-$('#whereIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#whereList .opt')?.click()}});
-$('#whereList').addEventListener('click',e=>{const o=e.target.closest('.opt');if(!o)return;if(o.dataset.stay){location.href='listing.html?s='+o.dataset.stay;return}where=o.dataset.loc;slots();hideP();openDates()});
-const cal=Cal($('#pCal'),st,{months:()=>innerWidth>=720?2:1,onChange:done=>{slots();if(done)setTimeout(()=>{hideP();$('#slGuests').focus()},260)}});
-function openDates(){cal.show(st.ci);showP($('#pCal'),$('#slDates'))}
-$('#slDates').addEventListener('click',()=>$('#pCal').hidden?openDates():hideP());
-Guests($('#pGuests'),st,0,slots);
-$('#slGuests').addEventListener('click',e=>toggleP($('#pGuests'),e.currentTarget));
-$$('.hint [data-area]').forEach(b=>b.addEventListener('click',()=>{where=b.dataset.area;slots();openDates()}));
-$('#goBtn').addEventListener('click',()=>{
-  hideP(); if(st.ci&&!st.co){toast('Choose a check-out date to see exact prices.');openDates();return}
-  const q=new URLSearchParams();if(type!=='all')q.set('type',type);if(st.ci){q.set('checkin',iso(st.ci));q.set('checkout',iso(st.co))}q.set('guests',st.ad+st.ch);
-  const path='/stays/bengaluru'+(where!=='Bengaluru'?'/'+B.slug(where):'');
+$('#fWhere').addEventListener('click',e=>{toggleP($('#pWhere'),$('#search'));if(!$('#pWhere').hidden){drawWr();setTimeout(()=>$('#wq').focus(),30)}});
+$('#wq').addEventListener('input',drawWr);
+$('#wq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#wr .ab')?.click()}});
+$('#wm').addEventListener('click',e=>{const b=e.target.closest('[data-wt]');if(!b)return;wt=b.dataset.wt;$('#wq').value='';$$('#wm button').forEach(x=>x.setAttribute('aria-selected',x===b));drawWr()});
+$('#wr').addEventListener('click',e=>{
+  const l=e.target.closest('[data-loc]');if(l){where=l.dataset.loc;fields();hideP();setTimeout(openCal);return}
+  const t=e.target.closest('[data-type]');if(t){where=where||'Bengaluru';filter={cat:t.dataset.type,area:null,view:null};fields();drawStays();hideP();setTimeout(openCal);return}
+  if(e.target.closest('#uml')){if(!navigator.geolocation){toast('Location is not available on this device.');return}
+    toast('Finding stays near you…');navigator.geolocation.getCurrentPosition(()=>{where='Near me';fields();hideP();toast('Showing areas close to your location.')},()=>toast('Allow location access to see stays near you.'),{timeout:8000})}});
+
+/* calendar popover */
+const CT=[['dates','cal','Select Dates'],['flex','calspark','Flexible Dates'],['long','calweek','Long Stay']];
+$('#ctabs').innerHTML=CT.map(([k,i,t])=>`<button type="button" role="tab" data-ct="${k}" aria-selected="${k===mode}">${ic(i,20,1.9)}${t}</button>`).join('');
+$('#lChips').innerHTML=[1,2,3,6].map(m=>`<button type="button" data-lm="${m}" aria-pressed="${m===longM}">${m} month${m>1?'s':''}</button>`).join('');
+$('#fLen').innerHTML=[['weekend','Weekend'],['week','A week'],['month','A month']].map(([k,t])=>`<button type="button" data-fl="${k}" aria-pressed="${k===flex.len}">${t}</button>`).join('');
+$('#fMon').innerHTML=Array.from({length:6},(_,i)=>{const d=addMonths(new Date(today.getFullYear(),today.getMonth(),1),i);return `<button type="button" data-fm="${d.getMonth()}" aria-pressed="false">${ic('cal',26,1.7)}${MS[d.getMonth()]}<small>${d.getFullYear()}</small></button>`}).join('');
+const cal=Cal($('#cDates'),st,{months:()=>innerWidth>=820?2:1,long:()=>mode==='long'?longM:0,onChange:()=>{ys();fields();drawStays()}});
+function ys(){
+  const r=(i,l,v)=>`<div class="yr">${ic(i,22,1.9)}<span><small>${l}</small><span>${v}</span></span></div>`,n=nightsOf(st);
+  $('#ysBody').innerHTML=mode==='flex'?r('calspark','Stay length',{weekend:'A weekend',week:'A week',month:'A month'}[flex.len])+r('cal','Months',flex.mon.size?[...flex.mon].map(m=>MS[m]).join(', '):'Pick one or more')
+   :r('cal','Check-in',st.ci?fmtL(st.ci):'Add date')+r('cal','Check-out',st.co?fmtL(st.co):'Add date')+`<div class="yr d">${ic('moon',22,1.9)}<span><small>Duration</small><span>${n?(mode==='long'?`${longM} month${longM>1?'s':''} · `:'')+`${n} night${n>1?'s':''}`:'Not set yet'}</span></span></div>`}
+function setMode(m){mode=m;$$('#ctabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.ct===m));$('#cFlex').hidden=m!=='flex';$('#cDates').hidden=m==='flex';$('#cLong').hidden=m!=='long';
+  if(m==='long'&&st.ci){st.co=addMonths(st.ci,longM)}cal.draw();ys();fields()}
+$('#ctabs').addEventListener('click',e=>{const b=e.target.closest('[data-ct]');if(b)setMode(b.dataset.ct)});
+$('#lChips').addEventListener('click',e=>{const b=e.target.closest('[data-lm]');if(!b)return;longM=+b.dataset.lm;$$('#lChips button').forEach(x=>x.setAttribute('aria-pressed',x===b));if(st.ci)st.co=addMonths(st.ci,longM);cal.draw();ys();fields();drawStays()});
+$('#fLen').addEventListener('click',e=>{const b=e.target.closest('[data-fl]');if(!b)return;flex.len=b.dataset.fl;$$('#fLen button').forEach(x=>x.setAttribute('aria-pressed',x===b));ys();fields()});
+$('#fMon').addEventListener('click',e=>{const b=e.target.closest('[data-fm]');if(!b)return;const m=+b.dataset.fm;flex.mon.has(m)?flex.mon.delete(m):flex.mon.add(m);b.setAttribute('aria-pressed',flex.mon.has(m));ys();fields()});
+function openCal(a){cal.show(st.ci);ys();showP($('#pCal'),$('#search'))}
+['#fIn','#fOut'].forEach(k=>$(k).addEventListener('click',()=>$('#pCal').hidden?openCal():hideP()));
+$('#applyD').addEventListener('click',()=>{if(mode!=='flex'&&st.ci&&!st.co){toast('Pick a check-out date, or clear the dates.');return}if(mode==='flex'&&!flex.mon.size){toast('Pick at least one month for flexible dates.');return}hideP();fields();drawStays();setTimeout(()=>showP($('#pWho'),$('#fWho')))});
+$('#clearD').addEventListener('click',()=>{st.ci=st.co=null;flex.mon.clear();$$('#fMon button').forEach(b=>b.setAttribute('aria-pressed','false'));cal.draw();ys();fields();drawStays()});
+
+/* guests popover */
+Guests($('#pWho'),st,0,()=>{touchedG=true;fields()},()=>{touchedG=true;fields();hideP()});
+$('#fWho').addEventListener('click',e=>toggleP($('#pWho'),e.currentTarget));
+
+/* find */
+$('#search').addEventListener('submit',e=>{e.preventDefault();hideP();
+  if(mode!=='flex'&&st.ci&&!st.co){toast('Choose a check-out date to see exact prices.');openCal();return}
+  const w=where&&where!=='Near me'?where:'Bengaluru',q=new URLSearchParams();
+  if(mode==='flex'&&flex.mon.size){q.set('flexible',flex.len);q.set('months',[...flex.mon].map(m=>MS[m].toLowerCase()).join(','))}else if(st.ci){q.set('checkin',iso(st.ci));q.set('checkout',iso(st.co))}
+  q.set('adults',st.ad);if(st.ch)q.set('children',st.ch);if(st.inf)q.set('infants',st.inf);if(st.pets)q.set('pets',1);
+  const path='/stays/'+(w==='Bengaluru'?'bengaluru':'bengaluru/'+w.toLowerCase().replace(/[^a-z0-9]+/g,'-'));
+  try{const r=recent().filter(x=>x.w!==w);r.unshift({w,d:(st.ci&&st.co?range(st):'Any dates')+' · '+guestText(st)});localStorage.setItem('broopi-recent',JSON.stringify(r.slice(0,6)))}catch(_){}
   toast('Search results open at this shareable link:',`${path}?${q}`);
-  filter={type,area:STAYS.some(s=>s.a===where)?where:null,trip:null};drawRail();$('#featured').scrollIntoView();
+  filter={cat:filter.cat,area:STAYS.some(s=>s.a===w)?w:null,view:null};drawStays();$('#stays').scrollIntoView();
 });
-slots();
+fields();
 
-/* trips */
-$('#tripGrid').innerHTML=TRIPS.map(t=>`<a class="trip" href="#featured" data-trip="${t.k}"><div class="ti"><i>${ic(t.ic,26)}</i>${pic(t.img,t.alt)}</div><h3>${t.n}</h3><p>${t.d}</p><ul>${t.pts.map(x=>`<li>${ic('check',16,2.8)}${x}</li>`).join('')}</ul><span class="go">See ${t.tag.toLowerCase()} stays ${ic('right',18,2.4)}</span></a>`).join('');
-$('#tripGrid').addEventListener('click',e=>{const b=e.target.closest('[data-trip]');if(!b)return;e.preventDefault();filter={type:'all',area:null,trip:b.dataset.trip};drawRail();$('#featured').scrollIntoView()});
-
-/* stay types */
-$('#typeGrid').innerHTML=CATS.map(c=>`<a class="type" href="#featured" data-cat="${c.k}"><div class="ph">${pic(c.img,c.alt)}</div><h3>${c.n}<span>${ic('right',18,2.4)}</span></h3><p>${c.d}</p></a>`).join('');
-
-/* neighbourhoods */
-$('#hoods').innerHTML=AREAS.map(a=>`<button type="button" class="hood" data-hood="${a.n}"><h3>${a.n}</h3><p>${a.d}</p><span class="fr">From ${inr(a.p)} a night ${ic('right',18,2.4)}</span>${pic(a.img,'Sample stay in '+a.n)}</button>`).join('');
-$('#hoods').addEventListener('click',e=>{const h=e.target.closest('[data-hood]');if(!h)return;filter={type:'all',area:h.dataset.hood,trip:null};drawRail();$('#featured').scrollIntoView()});
-
-/* featured rail */
-function drawRail(){
-  const ch=[['all','All stays'],...CATS.map(c=>[c.k,c.n])];
-  const tr=TRIPS.find(t=>t.k===filter.trip);
-  $('#chips').innerHTML=(tr?`<button type="button" class="chip area" data-clear="trip" aria-label="Clear trip filter">${esc(tr.tag)} ${ic('x',16,2.4)}</button>`:'')+(filter.area?`<button type="button" class="chip area" data-clear="area" aria-label="Clear area filter">${esc(filter.area)} ${ic('x',16,2.4)}</button>`:'')+ch.map(([k,n])=>`<button type="button" class="chip" data-f="${k}" aria-pressed="${filter.type===k}">${n}</button>`).join('');
-  const list=STAYS.filter(s=>(filter.type==='all'||s.t===filter.type)&&(!filter.area||s.a===filter.area)&&(!filter.trip||s.trip.includes(filter.trip)));
-  $('#rail').innerHTML=list.length?list.map(card).join(''):'<p class="empty">No sample stays match this filter yet. Try another stay type or area.</p>';
-  $('#rail').scrollLeft=0;
+/* categories + rails */
+let filter={cat:'all',area:null,view:null};
+$('#cats').innerHTML=CATS.map(c=>`<button type="button" class="cat" data-c="${c.k}" aria-pressed="${c.k==='all'}">${ic(c.i,26,1.7)}${c.n}</button>`).join('');
+$('#cPrev').innerHTML=ic('left',20,2.2);$('#cNext').innerHTML=ic('right',20,2.2);
+const cs=$('#cats'),cArrows=()=>{$('#cPrev').hidden=cs.scrollLeft<8;$('#cNext').hidden=cs.scrollLeft+cs.clientWidth>=cs.scrollWidth-8};
+cs.addEventListener('scroll',cArrows,{passive:true});addEventListener('resize',cArrows);
+$('#cPrev').addEventListener('click',()=>cs.scrollBy({left:-cs.clientWidth*.7,behavior:'smooth'}));$('#cNext').addEventListener('click',()=>cs.scrollBy({left:cs.clientWidth*.7,behavior:'smooth'}));
+cs.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;filter={cat:b.dataset.c,area:null,view:null};drawStays()});
+const RAILS=[
+ {id:'north',t:'Stay near Yelahanka',f:s=>NORTH.includes(s.a)},
+ {id:'work',t:'Work-ready stays for business trips',f:s=>s.tags.includes('work')},
+ {id:'week',t:'Weekend getaways with friends',f:s=>['villa','holiday','farm'].includes(s.t)},
+ {id:'couple',t:'Couple stays',f:s=>s.tags.includes('couple')},
+ {id:'budget',t:'Budget stays under ₹3,000',f:s=>s.p<3000}];
+function drawStays(){
+  const n=nightsOf(st),box=$('#rails');
+  $$('#cats [data-c]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===filter.cat&&!filter.area&&!filter.view));
+  if(filter.cat==='all'&&!filter.area&&!filter.view){
+    box.innerHTML=RAILS.map(r=>`<div class="rsec"><div class="rh"><h2><button type="button" data-view="${r.id}">${r.t}<i>${ic('arrow',18,2.4)}</i></button></h2><button type="button" class="va" data-view="${r.id}">View All</button></div>
+     <div class="rw"><button class="rnav p" type="button" aria-label="Previous stays" hidden>${ic('left',20,2.4)}</button><div class="rail">${STAYS.filter(r.f).map(s=>card(s,n)).join('')}</div><button class="rnav n" type="button" aria-label="More stays">${ic('right',20,2.4)}</button></div></div>`).join('');
+    $$('.rw',box).forEach(w=>{const r=$('.rail',w),p=$('.p',w),x=$('.n',w),u=()=>{p.hidden=r.scrollLeft<8;x.hidden=r.scrollLeft+r.clientWidth>=r.scrollWidth-8};
+      r.addEventListener('scroll',u,{passive:true});p.addEventListener('click',()=>r.scrollBy({left:-r.clientWidth*.8,behavior:'smooth'}));x.addEventListener('click',()=>r.scrollBy({left:r.clientWidth*.8,behavior:'smooth'}));requestAnimationFrame(u)});
+    return}
+  const rail=RAILS.find(r=>r.id===filter.view),cat=CATS.find(c=>c.k===filter.cat),typ=B.TYPES.find(t=>t.k===filter.cat);
+  const list=STAYS.filter(s=>rail?rail.f(s):filter.area?s.a===filter.area:s.tags.includes(filter.cat));
+  const h=rail?rail.t:filter.area?`Stays in ${filter.area}`:`${(cat||typ).n} in Bengaluru`;
+  box.innerHTML=`<div class="ghd"><div><h2>${esc(h)}</h2><p>${list.length} verified stay${list.length!==1?'s':''}${n?` · prices for ${n} night${n>1?'s':''}`:''}</p></div><button type="button" class="btn ghost" data-clear="1">${ic('x',16,2.4)}Show all stays</button></div>
+   <div class="sgrid">${list.length?list.map(s=>card(s,n)).join(''):'<p class="empty">No sample stays match this yet. Try another category.</p>'}</div>`;
 }
-$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.clear)filter[b.dataset.clear]=null;else filter.type=b.dataset.f;drawRail()});
-$('#rPrev').innerHTML=ic('left',20,2.2);$('#rNext').innerHTML=ic('right',20,2.2);
-const rail=$('#rail'),step=d=>rail.scrollBy({left:d*rail.clientWidth*.8,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
-$('#rPrev').addEventListener('click',()=>step(-1));$('#rNext').addEventListener('click',()=>step(1));
-rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
-document.addEventListener('click',e=>{const a=e.target.closest('a[data-cat]');if(!a)return;filter={type:a.dataset.cat,area:null,trip:null};drawRail();hideP()});
-drawRail();
-if(qp.get('cat')||qp.get('trip'))setTimeout(()=>$('#featured').scrollIntoView(),60);
+$('#rails').addEventListener('click',e=>{const v=e.target.closest('[data-view]');if(v){filter={cat:'all',area:null,view:v.dataset.view};drawStays();$('#stays').scrollIntoView();return}
+  if(e.target.closest('[data-clear]')){filter={cat:'all',area:null,view:null};drawStays()}});
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-cat]');if(!a)return;filter={cat:a.dataset.cat,area:null,view:null};drawStays();hideP()});
+const qp=new URLSearchParams(location.search);if(qp.get('cat'))filter.cat=qp.get('cat');
+drawStays();cArrows();if(qp.get('cat'))setTimeout(()=>$('#stays').scrollIntoView(),60);
 
-/* why + report */
-$('#pts').innerHTML=[['shield','Verified in person','Owner documents checked and every home inspected before it can be booked.'],['camera','Honest listings','Approved photos and amenities confirmed during the visit.'],['card','Clear, secure payments','See the full price first, then pay by UPI, card or netbanking.'],['chat','Help when you need it','Message your host or Broopi support from your booking.']].map(([i,h,p])=>`<div class="pt"><i>${ic(i,24)}</i><div><h3>${h}</h3><p>${p}</p></div></div>`).join('');
-$('#rows').innerHTML=[['Owner identity and authority','Checked'],['Property documents','Reviewed'],['Site inspection','12 Nov 2026'],['Amenities confirmed','14 of 14'],['Guest capacity','4 guests'],['Listing photos','Approved']].map(([a,b])=>`<li><i>${ic('check',16,3)}</i>${a}<span>${b}</span></li>`).join('');
-$('#rep').insertAdjacentHTML('beforeend',stamp());
+/* areas */
+$('#areaGrid').innerHTML=AREAS.map(a=>`<button type="button" class="area" data-area="${a.n}">${pic(a.img,'Sample stay in '+a.n)}<div><h3>${a.n}</h3><p>${a.d}</p><span>From ${inr(a.p)} a night →</span></div></button>`).join('');
+$('#areaGrid').addEventListener('click',e=>{const b=e.target.closest('[data-area]');if(!b)return;filter={cat:'all',area:b.dataset.area,view:null};drawStays();$('#stays').scrollIntoView()});
+
+/* why */
+$('#pts').innerHTML=[['shield','Verified in person','Our team checks owner documents and inspects every home before it can be booked.'],['photo','Honest listings','Approved photos and amenities confirmed during the visit, so there are no surprises.'],['card','Secure payments','Pay by UPI, card or netbanking through a secure gateway. See the full price before you pay.'],['chat','Help when you need it','Message your host or Broopi Support from your booking, before and during your stay.']].map(([i,h,p])=>`<div class="pt"><i>${ic(i,24)}</i><h3>${h}</h3><p>${p}</p></div>`).join('');
+$('#vlist').innerHTML=['Owner identity and authority checked','Property documents reviewed','Site inspected on 12 Nov 2026','14 amenities confirmed in person','Photos match the property'].map(x=>`<li>${ic('check',16,2.8)}${x}</li>`).join('');
 
 /* offers */
 $('#tks').innerHTML=OFFERS.map(o=>`<div class="tk"><div class="tm"><b>${o.v}</b><h3>${o.h}</h3><p>${o.p}</p><small>${o.till} · Terms apply</small></div><div class="stub"><small>Use code</small><span class="code">${o.code}</span><button class="cp" type="button" data-code="${o.code}">Copy code</button></div></div>`).join('');
 $('#tks').addEventListener('click',e=>{const b=e.target.closest('[data-code]');if(!b)return;const c=b.dataset.code;
   (navigator.clipboard?.writeText(c)||Promise.reject()).then(()=>toast(`Code ${c} copied. Apply it at checkout.`),()=>toast(`Your code is ${c}. Apply it at checkout.`));b.textContent='Copied';setTimeout(()=>b.textContent='Copy code',1800)});
 
-/* how it works */
-$('#steps').innerHTML=[['search','Search','Pick a locality, your dates and the number of guests.'],['compare','Compare','Check verified photos, amenities, house rules and the full price.'],['book','Book','Pay securely by UPI, card or netbanking.'],['mail','Get confirmation','Your booking ID and voucher arrive by email and SMS.'],['chat','Stay in touch','Message your host or our support team from your booking.']].map(([i,h,p])=>`<li class="step"><i>${ic(i,24)}</i><h3>${h}</h3><p>${p}</p></li>`).join('');
+/* how */
+$('#steps').innerHTML=[['search','Search','Pick a locality, your dates and who is joining.'],['grid','Compare','Check verified photos, amenities, house rules and the full price.'],['card','Book','Pay securely by UPI, card or netbanking.'],['mail','Get confirmation','Your booking ID and voucher arrive by email and SMS.'],['chat','Stay in touch','Message your host or our support team from your booking.']].map(([i,h,p])=>`<li class="step"><i>${ic(i,26)}</i><div><h3>${h}</h3><p>${p}</p></div></li>`).join('');
 
 /* owners */
-$('#ol').innerHTML=['Onboarding handled by the Broopi team','Broopi Verified seal after inspection','Owner dashboard for prices, calendar and bookings','Clear booking statements and payouts'].map(x=>`<li><i>${ic('check',16,2.8)}</i>${x}</li>`).join('');
+$('#ol').innerHTML=['Onboarding handled by the Broopi team','BROOPI Verified badge after inspection','Owner dashboard for prices, calendar and bookings','Clear booking statements and payouts'].map(x=>`<li><i>${ic('check',16,2.8)}</i>${x}</li>`).join('');
 $('#locs').innerHTML=LOCS.slice(1).map(l=>`<option value="${l}">`).join('');
 const own=$('#ownForm');
 $('#oPhone').addEventListener('input',e=>e.target.value=e.target.value.replace(/\D/g,''));
@@ -493,25 +535,31 @@ own.addEventListener('submit',e=>{e.preventDefault();
   Object.entries(errs).forEach(([k,m])=>{$('#'+k).textContent=m;$('#'+k).closest('.fl').classList.toggle('bad',!!m)});
   if(Object.values(errs).some(Boolean)){own.querySelector('.bad input,.bad select')?.focus();return}
   if(!$('#oOk').checked){toast('Please tick the box so our team can contact you.');return}
-  $('#okT').textContent=`Thanks, ${v.name.split(' ')[0]}!`;
-  $('#okP').textContent=`Our onboarding team will contact you on +91 ${v.phone} about your ${v.type.toLowerCase()} in ${v.area}.`;
+  $('#okT').textContent=`Thanks, ${v.name.split(' ')[0]}!`;$('#okP').textContent=`Our onboarding team will contact you on +91 ${v.phone} about your ${v.type.toLowerCase()} in ${v.area}.`;
   own.hidden=true;$('#ownOk').hidden=false});
 $('#okAgain').addEventListener('click',()=>{own.reset();own.hidden=false;$('#ownOk').hidden=true});
 
 /* reviews */
-$('#revs').innerHTML=[['check','Only after a real stay','Only guests with a completed Broopi booking can leave a review.'],['shield','Moderated by Broopi','Reported reviews are checked by our team, with a full record kept.'],['chat','Owners can reply','Owners can respond to a review, but they can never edit or remove it.']].map(([i,h,p])=>`<div class="rv"><i>${ic(i,24)}</i><h3>${h}</h3><p>${p}</p></div>`).join('');
+const RV=[['Sneha','Stayed in Koramangala · Nov 2026',5,'Exactly like the photos. Spotless flat, fast Wi-Fi and a proper desk, so my work week was easy. Check-in took two minutes.'],
+ ['Rohan','Stayed in Devanahalli · Oct 2026',5,'Weekend with friends at the vineyard villa. The pool and lawn were perfect, and the caretaker helped with a barbecue.'],
+ ['Fathima','Stayed in Hennur · Oct 2026',5,'Quiet, private guest suite. As a couple we felt very comfortable, and the host replied within minutes.'],
+ ['Vikram','Stayed in Whitefield · Sep 2026',4,'Great base near ITPL for a two-week project. The GST invoice came straight to my email for office claims.']];
+$('#revs').innerHTML=RV.map(([n,w,s,t])=>`<div class="rv"><div class="who"><span class="rav">${n[0]}</span><span><b>${n}</b><small>${w}</small></span></div><div class="stars" aria-label="${s} out of 5 stars">${Array.from({length:5},(_,i)=>`<span style="margin:0;color:${i<s?'var(--brand)':'#d9d2ea'}">${ic('star',15)}</span>`).join('')}</div><p>${t}</p></div>`).join('');
+$('#rrules').innerHTML=[['check','Only after a real stay'],['shield','Moderated by Broopi'],['chat','Owners can reply, never edit']].map(([i,t])=>`<span>${ic(i,16,2.4)}${t}</span>`).join('');
 
 /* faq */
-const FAQ=[
- ['Booking','Do I need an account to book?','You can browse without signing in. To book, sign in with your mobile number or email. We send a one-time code, so there is no password to remember.'],
- ['Booking','Is my booking confirmed instantly?','Some stays confirm instantly. Others need the owner to confirm within a set time. The stay page tells you which applies before you pay.'],
- ['Payments','How can I pay?','UPI, debit and credit cards, and netbanking through a secure payment gateway. Broopi never stores your card details.'],
- ['Payments','Is the price I see the final price?','Checkout shows the nightly price, number of nights, fees, taxes and any discount before you pay. The price you confirm is locked to your booking.'],
- ['Cancellations','Can I cancel my booking?','Yes. Each stay shows its cancellation policy before you book, and your refund is worked out from that policy and the time you cancel.'],
- ['Verification','What does Broopi Verified mean?',"Our team has checked the owner's identity and right to list the home, reviewed property documents and inspected it in person. Photos and amenities are confirmed during that visit."],
- ['Owners','How do I list my property?','Send an enquiry using the form on this page. Our onboarding team will contact you, collect documents and schedule a site visit.']];
-let last='';$('#faqList').innerHTML=FAQ.map(([c,q,a],i)=>{const h=c!==last?`<h3>${c}</h3>`:'';last=c;return h+`<details${i===0?' open':''}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`}).join('');
-$('#helpBtn').addEventListener('click',()=>toast('Support chat opens here in the live site.'));
+const FAQ={Booking:[['Do I need an account to book?','You can browse without logging in. To book, log in with your mobile number or email. We send a one-time code, so there is no password to remember.'],['Is my booking confirmed instantly?','Stays marked Instant Book confirm straight away. Others need the host to accept within 24 hours, and you are not charged until they do.']],
+ Payments:[['How can I pay?','UPI, debit and credit cards, and netbanking through a secure payment gateway. Broopi never stores your card details.'],['Is the price I see the final price?','Checkout shows the nightly price, number of nights, fees, taxes and any discount before you pay. The price you confirm is locked to your booking.'],['Can I get a GST invoice for work trips?','Yes. Add your company GSTIN at checkout and the invoice is emailed in your company name.']],
+ Cancellations:[['Can I cancel my booking?','Yes. Each stay shows its cancellation policy before you book, and your refund is worked out from that policy and the time you cancel.']],
+ Verification:[['What does BROOPI Verified mean?',"Our team has checked the owner's identity and right to list the home, reviewed property documents and inspected it in person. Photos and amenities are confirmed during that visit."]],
+ Owners:[['How do I list my property?','Send an enquiry using the form on this page. Our onboarding team will contact you, collect documents and schedule a site visit.']]};
+let fk='Booking';
+function drawFaq(){$('#fqt').innerHTML=Object.keys(FAQ).map(k=>`<button type="button" role="tab" aria-selected="${k===fk}" data-fk="${k}">${k}</button>`).join('');
+  $('#faqList').innerHTML=FAQ[fk].map(([q,a],i)=>`<details${i===0?' open':''}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}
+$('#fqt').addEventListener('click',e=>{const b=e.target.closest('[data-fk]');if(b){fk=b.dataset.fk;drawFaq()}});drawFaq();
+$('#helpBtn').addEventListener('click',()=>toast('Broopi Support chat opens here in the live site.'));
+
+B.applyLang();
 }
 </script>
 </body>

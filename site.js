@@ -3,229 +3,360 @@
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
-const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const U=id=>`img/${id}.jpg`;
 const pic=(id,alt,extra='')=>`<img src="${U(id)}" alt="${esc(alt)}" loading="lazy" decoding="async"${extra}>`;
 const P={
- pin:'<path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',
  home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/>',
- shield:'<path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
- check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',
- doc:'<path d="M14 3H6v18h12V7l-4-4z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
- user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
- eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
- camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
- list:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/>',
- card:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18M7 15h4"/>',
- chat:'<path d="M4 5h16v11H9l-5 4V5z"/><path d="M8 10h8M8 13h5"/>',
- search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
- compare:'<rect x="3" y="4" width="7" height="16" rx="2"/><rect x="14" y="4" width="7" height="16" rx="2"/>',
- book:'<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15.5 2 2 4-4"/>',
- mail:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/>',
- star:'<path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8L12 3z" fill="currentColor" stroke="none"/>',
+ house:'<path d="M4 11 12 4l8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/>',
+ villa:'<path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9.5 21v-4a2.5 2.5 0 0 1 5 0v4"/><path d="M8.5 11.5h.01M15.5 11.5h.01"/>',
+ balloon:'<path d="M12 3a6 6 0 0 0-6 6c0 4 6 9 6 9s6-5 6-9a6 6 0 0 0-6-6z"/><path d="M10.5 18h3l-.5 3h-2z"/>',
+ tag:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',minus:'<path d="M5 12h14"/>',
  heart:'<path d="M12 20s-7.5-4.6-9-9.3C2 7.4 4.3 4.5 7.4 4.5c1.9 0 3.6 1 4.6 2.6 1-1.6 2.7-2.6 4.6-2.6 3.1 0 5.4 2.9 4.4 6.2C19.5 15.4 12 20 12 20z"/>',
- share:'<path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v8h14v-8"/>',
- wifi:'<path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/>',
- bed:'<path d="M3 18V6M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/>',
- pool:'<path d="M2 19c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><path d="M8 15V6a2 2 0 0 1 4 0M14 15V6a2 2 0 0 1 4 0M8 9.5h6M8 12.5h6"/>',
+ bell:'<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
+ menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
  users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5.5 6.5-5.5s5.5 2 6.5 5.5"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c1.8.8 3 2.6 3.5 5.2"/>',
- bag:'<rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
- hearts:'<path d="M9.5 17.5S3.5 14 2.5 10.2C1.8 7.6 3.6 5.5 6 5.5c1.4 0 2.6.7 3.3 1.8"/><path d="M15 20s-5-3-6-6.3c-.7-2.2.9-4.2 3-4.2 1.3 0 2.4.7 3 1.7.6-1 1.7-1.7 3-1.7 2.1 0 3.7 2 3 4.2C20 17 15 20 15 20z"/>',
- key:'<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M14 9l2 2"/>',
- receipt:'<path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
- bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
- desk:'<path d="M3 10h18M5 10v10M19 10v10M5 15h6"/><rect x="8" y="3" width="8" height="7" rx="1"/>',
- left:'<path d="m15 6-6 6 6 6"/>',right:'<path d="m9 6 6 6-6 6"/>',down:'<path d="m6 9 6 6 6-6"/>',
- x:'<path d="M6 6l12 12M18 6 6 18"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
- expand:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
- clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
- nosmoke:'<path d="M3 14h13v4H3zM19 14v4M21 14v4M4 4l16 16"/>',
- paw:'<circle cx="7" cy="9" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="17" cy="9" r="2"/><path d="M8 18c0-3 2-5 4-5s4 2 4 5-2 2-4 2-4 1-4-2z"/>',
+ smile:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14a4 4 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/>',
+ baby:'<circle cx="12" cy="13" r="8"/><path d="M12 5c0-1.5 1-2.2 2.2-2"/><path d="M9 12h.01M15 12h.01M9.5 16a3.5 3.5 0 0 0 5 0"/>',
+ paw:'<circle cx="6.5" cy="10" r="2"/><circle cx="10" cy="5.5" r="2"/><circle cx="14" cy="5.5" r="2"/><circle cx="17.5" cy="10" r="2"/><path d="M8 18c0-3 2-5.5 4-5.5s4 2.5 4 5.5-2 2.2-4 2.2-4 .8-4-2.2z"/>',
+ down:'<path d="m6 9 6 6 6-6"/>',up:'<path d="m6 15 6-6 6 6"/>',left:'<path d="m15 6-6 6 6 6"/>',right:'<path d="m9 6 6 6-6 6"/>',arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',back:'<path d="M19 12H5M11 6l-6 6 6 6"/>',
+ x:'<path d="M6 6l12 12M18 6 6 18"/>',
+ search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+ pin:'<path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+ cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+ calplus:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/>',
+ calspark:'<rect x="3" y="5" width="15" height="16" rx="3"/><path d="M3 10h15M7 3v4M14 3v4"/><path d="M20 3v4M18 5h4"/>',
+ calweek:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M7 14h10M7 17.5h6"/>',
  moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',
- id:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="12" r="2.5"/><path d="M14 10h4M14 14h4"/>',
- party:'<path d="M4 20 9 7l8 8z"/><path d="M14 4v2M19 9h2M17 5l-1 1"/>',
- play:'<path d="M8 5.5v13l11-6.5z" fill="currentColor"/>',pause:'<path d="M9 6v12M15 6v12"/>',
+ send:'<path d="M21 3 3 10.5l7.5 3L14 21z"/><path d="m10.5 13.5 4-4"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ trend:'<path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+ target:'<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
+ building:'<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h.01M15 7h.01M9 11h.01M15 11h.01M9 15h.01M15 15h.01M10 21v-3h4v3"/>',
+ trees:'<path d="M7 21v-5M17 21v-4"/><path d="M7 16a4 4 0 0 1-3-6.5A4 4 0 0 1 7 3a4 4 0 0 1 3 6.5A4 4 0 0 1 7 16z"/><path d="M17 17a3.5 3.5 0 0 1-3-5.5A3.5 3.5 0 0 1 17 7a3.5 3.5 0 0 1 3 4.5A3.5 3.5 0 0 1 17 17z"/>',
+ mountain:'<path d="m3 20 6.5-11 4 6.5L16 12l5 8z"/><circle cx="17" cy="6" r="2"/>',
+ leaf:'<path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19 14 10"/>',
+ palm:'<path d="M12 21v-9"/><path d="M12 12c-1-4-5-5-8-4 3 0 5 2 5 2M12 12c1-4 5-5 8-4-3 0-5 2-5 2M12 12c-2-3-2-6 0-8 2 2 2 5 0 8"/><path d="M7 21h10"/>',
+ cabin:'<path d="M3 11 12 4l9 7"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-5h4v5"/><path d="M16 6.5V3.5h2v4.5"/>',
+ pool:'<path d="M2 19c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><path d="M8 15V6a2 2 0 0 1 4 0M14 15V6a2 2 0 0 1 4 0M8 9.5h6M8 12.5h6"/>',
+ bag:'<rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
+ wallet:'<path d="M4 7h15a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a1 1 0 0 1-1-1V7z"/><path d="M4 7l11-3v3"/><path d="M16 13.5h2"/>',
+ tent:'<path d="M12 4 3 20h18z"/><path d="M9.5 20 12 15l2.5 5"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+ gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/>',
+ help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01"/>',
+ gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8c-2-4-6-4-6-1.5S10 8 12 8zM12 8c2-4 6-4 6-1.5S14 8 12 8z"/>',
+ logout:'<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 8l-4 4 4 4M6 12h10"/>',
+ chat:'<path d="M4 5h16v11H9l-5 4V5z"/><path d="M8 10h8M8 13h5"/>',
+ shield:'<path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
+ shieldo:'<path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3z"/>',
+ star:'<path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8L12 3z" fill="currentColor" stroke="none"/>',
+ staro:'<path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8L12 3z"/>',
+ check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+ share:'<path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v8h14v-8"/>',
+ grid:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>',
+ photo:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 8"/>',
+ bed:'<path d="M3 19V6M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-8v6"/><circle cx="6.5" cy="11.5" r="2"/>',
+ bath:'<path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M6 12V6a2 2 0 0 1 4 0M7 19l-1 2M17 19l1 2"/>',
+ door:'<path d="M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17M3 21h18"/><path d="M14 12h.01"/>',
+ key:'<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M14 9l2 2"/>',
+ bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+ flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+ pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',
+ award:'<circle cx="12" cy="9" r="6"/><path d="m9 14.5-1.5 6.5L12 19l4.5 2-1.5-6.5"/>',
+ snow:'<path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7"/><path d="m9 4 3 2 3-2M9 20l3-2 3 2"/>',
+ car:'<path d="M5 17h14v-5l-2-5H7l-2 5z"/><path d="M5 12h14"/><circle cx="8" cy="17" r="1.8"/><circle cx="16" cy="17" r="1.8"/>',
+ tv:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/>',
+ washer:'<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="13" r="4.5"/><path d="M8 6.5h.01M11 6.5h.01"/>',
+ fridge:'<rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M6 10h12M9 6v1.5M9 13v3"/>',
+ camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+ kitchen:'<path d="M7 21h10v-7H7z"/><path d="M7 14a4 4 0 0 1-1-7.8A4 4 0 0 1 12 4a4 4 0 0 1 6 2.2A4 4 0 0 1 17 14"/>',
+ wifi:'<path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/>',
+ desk:'<path d="M3 10h18M5 10v10M19 10v10M5 15h6"/><rect x="8" y="3" width="8" height="7" rx="1"/>',
+ sparkle:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',
+ gym:'<path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/>',
+ grill:'<path d="M4 10h16a8 8 0 0 1-16 0z"/><path d="M8 17.5 6 21M16 17.5 18 21M9 6.5c0-1 1-1.2 1-2.5M13 6.5c0-1 1-1.2 1-2.5"/>',
+ fire:'<path d="M12 21a6 6 0 0 0 6-6c0-4-3-6-4-9-1 2-2 3-3 3 0-2-1-4-1-4C7 8 6 11 6 15a6 6 0 0 0 6 6z"/>',
+ aid:'<rect x="3" y="6" width="18" height="14" rx="2.5"/><path d="M9 6V4h6v2M12 10v6M9 13h6"/>',
+ dryer:'<path d="M14 9a5 5 0 1 0-5 5h5z"/><circle cx="9" cy="9" r="1.5"/><path d="M14 9h6v3h-6M11 14l-1 7h3l1-7"/>',
+ water:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+ lift:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="m9 9 3-3 3 3M9 15l3 3 3-3"/>',
+ nosmoke:'<path d="M3 14h13v4H3zM19 14v4M21 14v4M4 4l16 16"/>',
+ ban:'<circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/>',
+ doc:'<path d="M14 3H6v18h12V7l-4-4z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
+ card:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18M7 15h4"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/>',
+ phone:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>',
+ timer:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/>',
+ trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9.5 17h5"/>',
+ chatq:'<path d="M4 5h16v11H9l-5 4V5z"/>',
+ expand:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
  ig:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/>',
  fb:'<path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/>',
  li:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/>',
  yt:'<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.5 5 2.5-5 2.5z"/>'
 };
-const ic=(n,s=22,w=1.9)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`;
-let sid=0;
-const stamp=(cls='stamp')=>{const id='sp'+(++sid);return `<svg class="${cls}" viewBox="0 0 200 200" role="img" aria-label="Broopi Verified seal"><defs><path id="${id}" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs><circle cx="100" cy="100" r="99" fill="#ffb23f"/><circle cx="100" cy="100" r="99" fill="none" stroke="#24104f" stroke-width="3" stroke-dasharray="2 6" opacity=".35"/><circle cx="100" cy="100" r="54" fill="#24104f"/><g class="ring"><text font-family="Unbounded, sans-serif" font-size="15" font-weight="600" fill="#24104f"><textPath href="#${id}" textLength="458" lengthAdjust="spacing">BROOPI VERIFIED · INSPECTED IN PERSON · </textPath></text></g><path d="m78 101 15 15 30-32" fill="none" stroke="#ffb23f" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>`};
+const ic=(n,s=22,w=1.9)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]||''}</svg>`;
+const LOGO=`<svg viewBox="0 0 44 44" aria-hidden="true"><defs><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9b4dff"/><stop offset="1" stop-color="#5b16c4"/></linearGradient></defs><path d="M22 3.5 4.5 17.2c-.6.5-1 1.2-1 2V37a3.5 3.5 0 0 0 3.5 3.5h30a3.5 3.5 0 0 0 3.5-3.5V19.2c0-.8-.4-1.5-1-2z" fill="url(#lgB)"/><path d="M22 13 12 21v11.5a1.5 1.5 0 0 0 1.5 1.5h17a1.5 1.5 0 0 0 1.5-1.5V21z" fill="#fff"/><path d="M18.5 25.5h5.2a3 3 0 0 1 0 6h-5.2zm0-5h4.6a2.5 2.5 0 0 1 0 5" fill="none" stroke="#6a1fd1" stroke-width="2.4" stroke-linejoin="round"/></svg>`;
+const logo=(tag=true)=>`<a class="logo" href="index.html" aria-label="Broopi, your stay buddy, home">${LOGO}<span><b>BROOPI<sup>®</sup></b>${tag?'<small>Your Stay Buddy</small>':''}</span></a>`;
 
 /* ---------- sample data ---------- */
-const TL={apartment:'Apartment',service:'Service apartment',villa:'Villa',holiday:'Holiday home'};
 const CATS=[
- {k:'apartment',n:'Apartments',d:'Furnished homes for city stays',img:'1600607687939-ce8a6c25118c',alt:'Modern apartment living room'},
- {k:'service',n:'Service apartments',d:'Hotel-style service, room to live',img:'1582719478250-c89cae4dc85b',alt:'Serviced bedroom with wooden floors'},
- {k:'villa',n:'Villas',d:'Private pools and gardens for groups',img:'1580587771525-78b9dba3b914',alt:'Modern villa with a pool'},
- {k:'holiday',n:'Holiday homes',d:'Weekend getaways at the city edge',img:'1566073771259-6a8506099945',alt:'Wooden holiday home beside a pool'}];
+ {k:'all',n:'All Stays',i:'home'},{k:'views',n:'Amazing Views',i:'mountain'},{k:'farm',n:'Farm Stays',i:'leaf'},{k:'villa',n:'Villas',i:'villa'},
+ {k:'resort',n:'Resorts',i:'palm'},{k:'cottage',n:'Cottages',i:'cabin'},{k:'pool',n:'Pool Stays',i:'pool'},{k:'family',n:'Family Stays',i:'users'},
+ {k:'couple',n:'Couple Stays',i:'heart'},{k:'work',n:'Work Trips',i:'bag'},{k:'budget',n:'Budget Stays',i:'wallet'},{k:'unique',n:'Unique Stays',i:'tent'}];
+const TYPES=[{k:'homes',n:'Homes',i:'house'},{k:'villa',n:'Villas',i:'palm'},{k:'apt',n:'Apartments',i:'building'},{k:'homestay',n:'Homestays',i:'home'},{k:'resort',n:'Resorts',i:'building'},{k:'cottage',n:'Cottages',i:'mountain'}];
+const NEAR=[['Yelahanka','2.4 km away','building'],['Jakkur','3.1 km away','house'],['Hebbal','5.8 km away','trees'],['Thanisandra','5.9 km away','building'],['Manyata Tech Park','7.1 km away','building'],['RT Nagar','6.8 km away','pin'],['Hennur','7.6 km away','house'],['Kogilu','8.3 km away','building']];
+const TRENDING=[['Koramangala','Cafés, start-ups and nightlife'],['Indiranagar','100 Feet Road food and shopping'],['Whitefield','Near ITPL and the tech parks'],['HSR Layout','Quiet sectors near Outer Ring Road']];
+const GETAWAYS=[['Nandi Hills','Sunrise drives, 1 hour away'],['Devanahalli','Vineyards and resort villas'],['Kanakapura Road','Riverside cottages and pools'],['Kogilu','Farm stays and orchards']];
 const AREAS=[
  {n:'Koramangala',d:'Cafés, start-up offices and late-night food',p:2800,img:'1484154218962-a197022b5858',near:['Cafés and restaurants on 80 Feet Road','Start-up offices and co-working spaces','Short ride to HSR Layout and Indiranagar']},
  {n:'HSR Layout',d:'Quiet sectors close to Outer Ring Road',p:2600,img:'1505693416388-ac5ce068fe85',near:['Outer Ring Road tech parks','Neighbourhood parks and lakes','Short ride to Koramangala']},
  {n:'Whitefield',d:'Near ITPL and the eastern tech parks',p:3200,img:'1522708323590-d24dbb6b0267',near:['ITPL and nearby tech parks','Malls and hospitals in the area','Metro connections to the city']},
  {n:'Indiranagar',d:'100 Feet Road food, shopping and nightlife',p:2900,img:'1615874959474-d609969a20ed',near:['Restaurants and shops on 100 Feet Road','Metro station nearby','Short ride to MG Road']}];
-const NEAR_DEFAULT=['Easy road access from the city','Shops and restaurants nearby','Exact directions shared after booking'];
-const TRIPS=[
- {k:'work',n:'Work trips',tag:'Work-ready',ic:'bag',img:'1586023492125-27b2c045efd7',alt:'Bright studio with a work chair',d:'Fast Wi-Fi, a real desk and power backup, a short ride from the tech parks. Add your GSTIN for a company invoice.',pts:['Wi-Fi checked on site','GST invoice for your company','Near ORR, ITPL and Koramangala']},
- {k:'couple',n:'Couple getaways',tag:'Couple-friendly',ic:'hearts',img:'1615874959474-d609969a20ed',alt:'Warm boho bedroom',d:'Private homes with no shared spaces: quiet suites, pool villas and hill views. Check in together with valid ID.',pts:['Private, self-contained stays','Couple-friendly check-in','Pool villas and hill views']},
- {k:'friends',n:'Weekends with friends',tag:'Group-friendly',ic:'users',img:'1512917774080-9991f1c4c750',alt:'White villa with a private pool',d:'Big villas and holiday homes with pools, lawns and kitchens. See the price per person before you book.',pts:['Room for 6 to 10 guests','Pools, lawns and barbecues','Price per person shown']}];
-const TRIP_TAG=Object.fromEntries(TRIPS.map(t=>[t.k,t.tag]));
+const LOCS=['Bengaluru','Koramangala','HSR Layout','Whitefield','Indiranagar','Yelahanka','Jakkur','Hebbal','Thanisandra','Manyata Tech Park','RT Nagar','Hennur','Kogilu','Devanahalli','Kanakapura Road','Electronic City','Marathahalli','JP Nagar','Jayanagar'];
+const NORTH=['Yelahanka','Jakkur','Hebbal','Hennur','Kogilu','Thanisandra','Devanahalli'];
+const S=(id,kind,t,n,a,g,b,ba,p,r,c,img,tags,x={})=>({id,kind,t,n,a,g,b,ba,p,r,c,img,tags,...x});
 const STAYS=[
- {id:'courtyard-2bhk-koramangala',trip:['work','couple'],n:'Courtyard 2BHK near Sony World',a:'Koramangala',t:'apartment',g:4,b:2,ba:2,p:3800,r:4.9,c:27,inst:true,img:'1502672260266-1c1ef2d93688',
-  d:'A bright two-bedroom apartment on a quiet lane, with a plant-filled living room, a full kitchen and a work desk by the window. Cafés, gyms and the Sony World junction are a short walk away.'},
- {id:'lakeview-suite-hsr',trip:['work','couple'],n:'Lakeview serviced suite',a:'HSR Layout',t:'service',g:2,b:1,ba:1,p:2900,r:4.8,c:41,inst:true,img:'1631049307264-da0ec9d70304',
-  d:'A calm one-bedroom suite with daily housekeeping, fresh linen and a kitchenette. Made for work trips and longer stays close to Outer Ring Road.'},
- {id:'palm-court-villa-whitefield',trip:['friends','couple'],n:'Palm Court pool villa',a:'Whitefield',t:'villa',g:8,b:4,ba:4,p:14500,r:4.9,c:12,inst:false,img:'1613490493576-7fde63acd811',
-  d:'A four-bedroom villa with a private pool, a shaded deck and a large living space for families and groups. A caretaker lives on site and helps with check-in.'},
- {id:'studio-loft-indiranagar',trip:['work','couple'],n:'Studio loft off 100 Feet Road',a:'Indiranagar',t:'apartment',g:2,b:0,ba:1,p:2600,r:0,c:0,inst:true,img:'1586023492125-27b2c045efd7',
-  d:'A compact studio with a sofa corner, a kitchenette and a proper bed, a short walk from the restaurants and shops of 100 Feet Road.'},
- {id:'teakwood-holiday-home',trip:['friends'],n:'Teakwood holiday home',a:'Kanakapura Road',t:'holiday',g:6,b:3,ba:3,p:8900,r:4.7,c:9,inst:false,img:'1600585154340-be6161a56a0c',
-  d:'A three-bedroom weekend home with a garden, a barbecue corner and big windows onto the trees. An easy drive out of the city for a slower weekend.'},
- {id:'tech-park-1bhk-whitefield',trip:['work'],n:'Tech park serviced 1BHK',a:'Whitefield',t:'service',g:3,b:1,ba:1,p:3200,r:4.8,c:33,inst:true,img:'1618773928121-c32242e63f39',
-  d:'A serviced one-bedroom with housekeeping, power backup and fast Wi-Fi, a short ride from the Whitefield tech parks.'},
- {id:'lakeside-garden-villa',trip:['friends'],n:'Lakeside garden villa',a:'Yelahanka',t:'villa',g:10,b:5,ba:5,p:16800,r:0,c:0,inst:false,img:'1600596542815-ffad4c1539a9',
-  d:'A five-bedroom villa with a pool, a wide lawn and a caretaker, on the north side of the city towards the airport.'},
- {id:'nandi-hills-weekend-home',trip:['couple','friends'],n:'Nandi Hills weekend home',a:'Devanahalli',t:'holiday',g:6,b:3,ba:2,p:9500,r:4.9,c:16,inst:false,img:'1564013799919-ab600027ffc6',
-  d:'A three-bedroom home with a pool and hill views, close to the Nandi Hills road for sunrise drives and quiet evenings.'}];
-const GAL={apartment:['1600607687939-ce8a6c25118c','1484154218962-a197022b5858','1505693416388-ac5ce068fe85','1522708323590-d24dbb6b0267'],
- service:['1582719478250-c89cae4dc85b','1560448204-e02f11c3d0e2','1484154218962-a197022b5858','1505693416388-ac5ce068fe85'],
- villa:['1580587771525-78b9dba3b914','1560448204-e02f11c3d0e2','1505693416388-ac5ce068fe85','1600607687939-ce8a6c25118c'],
- holiday:['1566073771259-6a8506099945','1615874959474-d609969a20ed','1484154218962-a197022b5858','1560448204-e02f11c3d0e2']};
+ S('courtyard-2bhk-koramangala','Flat','apartment','Courtyard 2BHK near Sony World','Koramangala',4,2,2,3800,4.92,27,'1502672260266-1c1ef2d93688',['homes','apt','work','couple','family'],{fav:1,sh:1,inst:1,self:1,view:'Garden view',d:'A bright two-bedroom flat on a quiet lane, with a plant-filled living room, a full kitchen and a work desk by the window. Cafés, gyms and the Sony World junction are a short walk away.'}),
+ S('lakeview-suite-hsr','Service apartment','service','Lakeview serviced suite','HSR Layout',2,1,1,2900,4.85,41,'1631049307264-da0ec9d70304',['homes','apt','work','couple'],{sh:1,inst:1,view:'Lake view',d:'A calm one-bedroom suite with daily housekeeping, fresh linen and a kitchenette. Made for work trips and longer stays close to Outer Ring Road.'}),
+ S('palm-court-villa-whitefield','Villa','villa','Palm Court pool villa','Whitefield',8,4,4,14500,4.9,12,'1613490493576-7fde63acd811',['villa','pool','family','views'],{fav:1,view:'Pool view',d:'A four-bedroom villa with a private pool, a shaded deck and a large living space for families and groups. A caretaker lives on site and helps with check-in.'}),
+ S('studio-loft-indiranagar','Studio','apartment','Studio loft off 100 Feet Road','Indiranagar',2,0,1,2600,0,0,'1586023492125-27b2c045efd7',['homes','apt','work','couple','budget','unique'],{inst:1,self:1,view:'City view',d:'A compact studio with a sofa corner, a kitchenette and a proper bed, a short walk from the restaurants and shops of 100 Feet Road.'}),
+ S('teakwood-holiday-home','Cottage','holiday','Teakwood holiday home','Kanakapura Road',6,3,3,8900,4.7,9,'1600585154340-be6161a56a0c',['cottage','family','views'],{view:'Forest view',d:'A three-bedroom weekend home with a garden, a barbecue corner and big windows onto the trees. An easy drive out of the city for a slower weekend.'}),
+ S('tech-park-1bhk-whitefield','Service apartment','service','Tech park serviced 1BHK','Whitefield',3,1,1,3200,4.8,33,'1618773928121-c32242e63f39',['homes','apt','work','budget'],{inst:1,self:1,view:'City view',d:'A serviced one-bedroom with housekeeping, power backup and fast Wi-Fi, a short ride from the Whitefield tech parks.'}),
+ S('lakeside-garden-villa','Villa','villa','Lakeside garden villa','Yelahanka',10,5,5,16800,0,0,'1600596542815-ffad4c1539a9',['villa','pool','family'],{view:'Garden view',d:'A five-bedroom villa with a pool, a wide lawn and a caretaker, on the north side of the city towards the airport.'}),
+ S('nandi-hills-weekend-home','Holiday home','holiday','Nandi Hills weekend home','Devanahalli',6,3,2,9500,4.9,16,'1564013799919-ab600027ffc6',['views','pool','couple','family','cottage'],{fav:1,sh:1,view:'Hill view',d:'A three-bedroom home with a pool and hill views, close to the Nandi Hills road for sunrise drives and quiet evenings.'}),
+ S('airport-side-1bhk-yelahanka','Flat','apartment','Airport-side 1BHK with balcony','Yelahanka',3,1,1,2400,4.78,58,'1522708323590-d24dbb6b0267',['homes','apt','budget','work'],{inst:1,self:1,view:'City view',d:'A tidy one-bedroom flat with a balcony and a work table, 25 minutes from the airport. Handy for early flights and short work trips.'}),
+ S('hebbal-lake-view-2bhk','Flat','apartment','Hebbal lake-view 2BHK','Hebbal',4,2,2,3600,4.88,22,'1600607687939-ce8a6c25118c',['homes','apt','views','family','work'],{sh:1,inst:1,view:'Lake view',d:'A modern two-bedroom flat looking over Hebbal Lake, with a full kitchen and quick access to the airport road and Manyata Tech Park.'}),
+ S('garden-room-jakkur','Room','room','Private room with garden view','Jakkur',2,1,1,1600,4.81,64,'1615874959474-d609969a20ed',['homes','homestay','budget','couple'],{self:1,view:'Garden view',d:'A warm private room with an attached bathroom in a family home, looking onto a small garden. Breakfast can be arranged with the host.'}),
+ S('garden-guest-suite-hennur','Guest suite','room','Garden guest suite','Hennur',2,1,1,2100,4.86,35,'1582719478250-c89cae4dc85b',['homes','homestay','couple','budget'],{fav:1,sh:1,inst:1,view:'Garden view',d:'A self-contained guest suite with its own entrance, wooden floors and a kitchenette, in a quiet lane off Hennur Main Road.'}),
+ S('mango-orchard-farm-kogilu','Farm stay','farm','Mango orchard farm stay','Kogilu',8,3,3,7800,4.75,11,'1566073771259-6a8506099945',['farm','family','views','unique'],{view:'Orchard view',d:'A three-bedroom farmhouse in a mango orchard with a pool, open lawns and a bonfire area. Great for family weekends and get-togethers.'}),
+ S('bright-studio-thanisandra','Flat','apartment','Bright studio near Manyata Tech Park','Thanisandra',2,0,1,2200,4.8,90,'1560448204-e02f11c3d0e2',['homes','apt','work','budget'],{inst:1,self:1,view:'City view',d:'A sunny studio with big windows, a work desk and a kitchenette, ten minutes from Manyata Tech Park.'}),
+ S('vineyard-resort-villa-devanahalli','Resort villa','villa','Vineyard resort villa','Devanahalli',6,3,3,12500,4.93,19,'1580587771525-78b9dba3b914',['resort','pool','couple','villa'],{fav:1,sh:1,view:'Vineyard view',d:'A three-bedroom villa in a vineyard resort with a private plunge pool, resort dining and spa access on request.'}),
+ S('riverside-pool-cottage-kanakapura','Cottage','holiday','Riverside pool cottage','Kanakapura Road',4,2,2,6800,4.7,14,'1512917774080-9991f1c4c750',['cottage','pool','couple','resort'],{view:'River view',d:'A two-bedroom cottage with a pool, a riverside walk and a quiet sit-out, an easy drive from south Bengaluru.'})];
+const GAL={apartment:['1600607687939-ce8a6c25118c','1484154218962-a197022b5858','1505693416388-ac5ce068fe85','1522708323590-d24dbb6b0267','1560448204-e02f11c3d0e2','1502672260266-1c1ef2d93688'],
+ service:['1582719478250-c89cae4dc85b','1560448204-e02f11c3d0e2','1484154218962-a197022b5858','1505693416388-ac5ce068fe85','1618773928121-c32242e63f39','1631049307264-da0ec9d70304'],
+ villa:['1600596542815-ffad4c1539a9','1560448204-e02f11c3d0e2','1505693416388-ac5ce068fe85','1600607687939-ce8a6c25118c','1484154218962-a197022b5858','1613490493576-7fde63acd811'],
+ holiday:['1566073771259-6a8506099945','1615874959474-d609969a20ed','1484154218962-a197022b5858','1560448204-e02f11c3d0e2','1505693416388-ac5ce068fe85','1600585154340-be6161a56a0c'],
+ farm:['1600585154340-be6161a56a0c','1484154218962-a197022b5858','1615874959474-d609969a20ed','1505693416388-ac5ce068fe85','1560448204-e02f11c3d0e2','1566073771259-6a8506099945'],
+ room:['1505693416388-ac5ce068fe85','1484154218962-a197022b5858','1631049307264-da0ec9d70304','1560448204-e02f11c3d0e2','1582719478250-c89cae4dc85b','1615874959474-d609969a20ed']};
+const AM_IC={'Wi-Fi':'wifi','Air conditioning':'snow','Free parking':'car','Kitchen':'kitchen','Kitchenette':'kitchen','Pool':'pool','TV':'tv','Washing machine':'washer','Refrigerator':'fridge','Dedicated workspace':'desk','Power backup':'bolt','Caretaker':'user','Exterior security cameras':'camera','Hot water':'water','Lift':'lift','Daily housekeeping':'sparkle','Gym':'gym','Garden':'trees','Barbecue grill':'grill','Pets allowed':'paw','Hair dryer':'dryer','First-aid kit':'aid','Fire extinguisher':'fire','24-hour security':'shield','Smoke alarm':'fire','Bonfire area':'fire'};
 const AMEN={
- apartment:{Essentials:['Wi-Fi','Air conditioning in bedrooms','Washing machine','Power backup'],Kitchen:['Full kitchen','Refrigerator','Microwave','Water purifier'],Work:['Dedicated workspace','Desk chair'],Safety:['CCTV at building entrance','Fire extinguisher','First-aid kit']},
- service:{Essentials:['Wi-Fi','Air conditioning','Daily housekeeping','Power backup'],Kitchen:['Kitchenette','Refrigerator','Microwave'],Building:['Lift','Gym','24-hour security'],Safety:['Fire extinguisher','First-aid kit']},
- villa:{Outdoor:['Private pool','Garden and deck','Parking for 3 cars'],Essentials:['Wi-Fi','Air conditioning','Power backup','Washing machine'],Kitchen:['Full kitchen','Dining for 10'],Safety:['Caretaker on site','CCTV at gate','Fire extinguisher']},
- holiday:{Outdoor:['Garden','Barbecue area','Parking'],Essentials:['Wi-Fi','Power backup','Hot water'],Kitchen:['Full kitchen','Refrigerator'],Safety:['Caretaker on call','Fire extinguisher','First-aid kit']}};
-const LOCS=['Bengaluru','Koramangala','HSR Layout','Whitefield','Indiranagar','Jayanagar','JP Nagar','Electronic City','Hebbal','Marathahalli','Yelahanka','Devanahalli','Kanakapura Road'];
+ apartment:{has:['Wi-Fi','Air conditioning','Kitchen','Washing machine','TV','Dedicated workspace','Power backup','Refrigerator','Lift','Free parking','Hot water','Smoke alarm','First-aid kit','Fire extinguisher'],not:['Pool','Hair dryer','Pets allowed']},
+ service:{has:['Wi-Fi','Air conditioning','Daily housekeeping','TV','Kitchenette','Gym','Lift','Power backup','Refrigerator','Dedicated workspace','24-hour security','Fire extinguisher'],not:['Pool','Free parking','Pets allowed']},
+ villa:{has:['Pool','Wi-Fi','Air conditioning','Free parking','Kitchen','TV','Garden','Barbecue grill','Caretaker','Washing machine','Power backup','Exterior security cameras','Fire extinguisher','First-aid kit'],not:['Lift','Dedicated workspace','Daily housekeeping']},
+ holiday:{has:['Garden','Wi-Fi','Free parking','Kitchen','Barbecue grill','Caretaker','Hot water','Power backup','Pets allowed','Air conditioning','Fire extinguisher','First-aid kit'],not:['TV','Lift','Daily housekeeping']},
+ farm:{has:['Garden','Pool','Free parking','Kitchen','Caretaker','Wi-Fi','Bonfire area','Barbecue grill','Pets allowed','Power backup','First-aid kit'],not:['Air conditioning','TV','Lift']},
+ room:{has:['Wi-Fi','Air conditioning','TV','Hot water','Refrigerator','Dedicated workspace','Power backup','Smoke alarm','First-aid kit'],not:['Kitchen','Free parking','Pool']}};
+const HOSTS=['Ananya','Rahul','Meera','Karthik','Divya','Suresh','Priya','Arjun'];
 const OFFERS=[
  {code:'FIRSTSTAY',v:'10% off',h:'Your first Broopi stay',p:'New customers. Up to ₹1,000 off, minimum 2 nights.',till:'Valid till 31 Jan 2027',pct:10,cap:1000,min:2},
- {code:'WEEKEND15',v:'15% off',h:'Weekend villa escapes',p:'Friday to Sunday stays at villas and holiday homes.',till:'Valid till 28 Feb 2027',pct:15,cap:3000,min:2},
- {code:'STAY7',v:'20% off',h:'Long stays for work',p:'Service apartments booked for 7 nights or more.',till:'Valid till 31 Mar 2027',pct:20,cap:6000,min:7}];
-const KN={stays:'ವಾಸ್ತವ್ಯಗಳು',villas:'ವಿಲ್ಲಾಗಳು',sa:'ಸರ್ವೀಸ್ ಅಪಾರ್ಟ್‌ಮೆಂಟ್‌ಗಳು',hh:'ಹಾಲಿಡೇ ಹೋಮ್‌ಗಳು',offers:'ಆಫರ್‌ಗಳು',support:'ಸಹಾಯ',list:'ನಿಮ್ಮ ಆಸ್ತಿಯನ್ನು ಸೇರಿಸಿ',signin:'ಸೈನ್ ಇನ್',pill:'ಪ್ರತಿ ವಾಸ್ತವ್ಯವನ್ನು ಖುದ್ದಾಗಿ ಪರಿಶೀಲಿಸಲಾಗಿದೆ',h1:'ಬೆಂಗಳೂರಿನಲ್ಲಿ ಪರಿಶೀಲಿತ ವಾಸ್ತವ್ಯಗಳು',hsub:'ಕೆಲಸದ ಪ್ರವಾಸ, ದಂಪತಿಗಳ ವಿಹಾರ ಮತ್ತು ಸ್ನೇಹಿತರೊಂದಿಗೆ ವಾರಾಂತ್ಯಕ್ಕೆ. ಪ್ರತಿ ಮನೆಯನ್ನು ನಮ್ಮ ತಂಡ ಪರಿಶೀಲಿಸಿದೆ.',go:'ವಾಸ್ತವ್ಯಗಳನ್ನು ತೋರಿಸಿ',reserve:'ಕಾಯ್ದಿರಿಸಿ'};
+ {code:'WEEKEND15',v:'15% off',h:'Weekend villa escapes',p:'Friday to Sunday stays at villas, cottages and farm stays.',till:'Valid till 28 Feb 2027',pct:15,cap:3000,min:2},
+ {code:'STAY7',v:'20% off',h:'Long stays for work',p:'Homes and service apartments booked for 7 nights or more.',till:'Valid till 31 Mar 2027',pct:20,cap:6000,min:7}];
+const KN={allstays:'ಎಲ್ಲಾ ವಾಸ್ತವ್ಯಗಳು',homes:'ಮನೆಗಳು',villas:'ವಿಲ್ಲಾಗಳು',exp:'ಅನುಭವಗಳು',offers:'ಆಫರ್‌ಗಳು',list:'ನಿಮ್ಮ ಆಸ್ತಿಯನ್ನು ಸೇರಿಸಿ',
+ h1a:'ನಿಮ್ಮ ಮುಂದಿನ ವಾಸ್ತವ್ಯ ಆರಂಭವಾಗುವುದು ಒಂದು',hsub:'ಅದ್ಭುತ ಮನೆಗಳು, ವಿಲ್ಲಾಗಳು ಮತ್ತು ವಾಸ್ತವ್ಯಗಳನ್ನು ಅನ್ವೇಷಿಸಿ. ನಿಮ್ಮ ಮುಂದಿನ ಪ್ರವಾಸಕ್ಕೆ ನಾವಿದ್ದೇವೆ.',
+ where:'ಎಲ್ಲಿಗೆ ಹೋಗುತ್ತಿದ್ದೀರಿ?',cin:'ಚೆಕ್-ಇನ್',cout:'ಚೆಕ್-ಔಟ್',who:'ಯಾರು ಬರುತ್ತಿದ್ದಾರೆ?',find:'ನನ್ನ ವಾಸ್ತವ್ಯ ಹುಡುಕಿ',book:'ಈಗ ಬುಕ್ ಮಾಡಿ'};
 
 /* ---------- toast ---------- */
 let tT;
-function toast(msg,code){const t=$('#toast');t.textContent=msg;if(code){const c=document.createElement('code');c.textContent=code;t.append(document.createElement('br'),c)}t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),4500)}
+function toast(msg,code){const t=$('#toast');t.textContent=msg;if(code){const c=document.createElement('code');c.textContent=code;t.append(document.createElement('br'),c)}t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),4600)}
 
 /* ---------- popovers ---------- */
 let openP=null,skip=false;
 function place(p,a){const par=p.offsetParent||document.body,pr=par.getBoundingClientRect(),ar=a.getBoundingClientRect(),w=p.offsetWidth;
- let x=Math.max(16,Math.min(ar.left,innerWidth-16-w)); p.style.left=(x-pr.left)+'px'; p.style.top=(ar.bottom-pr.top+10)+'px'}
-function showP(p,a){if(openP&&openP!==p) hideP(); skip=true; setTimeout(()=>skip=false); p.hidden=false; openP=p; p._a=a; if(a) place(p,a); $$(`[data-pop="${p.id}"]`).forEach(b=>b.setAttribute('aria-expanded','true'))}
-function hideP(){if(!openP) return; openP.hidden=true; $$(`[data-pop="${openP.id}"]`).forEach(b=>b.setAttribute('aria-expanded','false')); openP=null}
+ const al=p.dataset.align==='right'?ar.right-w:p.dataset.align==='center'?ar.left+ar.width/2-w/2:ar.left;
+ const x=Math.max(16,Math.min(al,innerWidth-16-w)); p.style.left=(x-pr.left)+'px'; p.style.top=(ar.bottom-pr.top+12)+'px'}
+function showP(p,a){if(openP&&openP!==p) hideP(); skip=true; setTimeout(()=>skip=false); p.hidden=false; openP=p; p._a=a; if(a) place(p,a);
+ $$(`[data-pop="${p.id}"]`).forEach(b=>{b.setAttribute('aria-expanded','true');b.classList.add('on')}); p.dispatchEvent(new Event('popopen'))}
+function hideP(){if(!openP) return; const p=openP; p.hidden=true; $$(`[data-pop="${p.id}"]`).forEach(b=>{b.setAttribute('aria-expanded','false');b.classList.remove('on')}); openP=null; p.dispatchEvent(new Event('popclose'))}
 function toggleP(p,a){openP===p?hideP():showP(p,a)}
 document.addEventListener('click',e=>{if(skip||!openP||!e.target.isConnected) return; if(openP.contains(e.target)||e.target.closest('[data-pop]')) return; hideP()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&openP){const a=openP._a; hideP(); a?.focus()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&openP){const a=openP._a; hideP(); a?.focus?.()}});
 addEventListener('resize',()=>{if(openP&&openP._a) place(openP,openP._a)});
 
-/* ---------- calendar ---------- */
+/* ---------- dates ---------- */
 const pad=n=>String(n).padStart(2,'0'), iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const today=new Date(); today.setHours(0,0,0,0);
+const addDays=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const addMonths=(d,n)=>new Date(d.getFullYear(),d.getMonth()+n,d.getDate());
 const fmt=d=>d.toLocaleDateString('en-IN',{day:'numeric',month:'short'});
-const fmtL=d=>d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});
+const fmtL=d=>d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
 const nightsOf=st=>st.ci&&st.co?Math.round((st.co-st.ci)/864e5):0;
+const range=st=>{if(!st.ci||!st.co)return '';const a=st.ci,b=st.co;return a.getMonth()===b.getMonth()?`${a.getDate()} – ${b.getDate()} ${b.toLocaleDateString('en-IN',{month:'short'})}`:`${fmt(a)} – ${fmt(b)}`};
 const MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
 function Cal(el,st,o={}){
-  const first=new Date(today.getFullYear(),today.getMonth(),1);
-  let view=new Date(first); const bk=o.blocked||new Set();
-  el.innerHTML=`<div class="ch"><button type="button" class="rb" data-nav="-1" aria-label="Previous month">${ic('left',18,2.2)}</button><b class="ct"></b><button type="button" class="rb" data-nav="1" aria-label="Next month">${ic('right',18,2.2)}</button></div><div class="cb"></div><div class="cf"><span class="cn"></span><button type="button" class="cc">Clear dates</button></div>`;
+  const first=new Date(today.getFullYear(),today.getMonth(),1); let view=new Date(first); const bk=o.blocked||new Set();
+  el.classList.add('calw');
+  el.innerHTML=`<button type="button" class="cn p" data-nav="-1" aria-label="Previous month">${ic('left',18,2.4)}</button><button type="button" class="cn n" data-nav="1" aria-label="Next month">${ic('right',18,2.4)}</button><div class="cb"></div>`;
+  const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
   function month(y,m){
-    const off=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();let h='<span></span>'.repeat(off);
-    for(let d=1;d<=n;d++){const dt=new Date(y,m,d),t=dt.getTime(),past=dt<today,b=bk.has(t);
-      const c=[(st.ci&&t===st.ci.getTime())||(st.co&&t===st.co.getTime())?'sel':'',st.ci&&st.co&&t>st.ci.getTime()&&t<st.co.getTime()?'in':'',t===today.getTime()?'td':'',b?'bk':''].join(' ');
-      h+=`<button type="button" class="${c}" data-t="${t}" ${past||b?'disabled':''} aria-label="${dt.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'})}${b?', booked':''}">${d}</button>`}
-    return `<div class="mo"><h4>${MN[m]} ${y}</h4><div class="wd"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div><div class="days">${h}</div></div>`}
+    const off=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate();let h='<span></span>'.repeat(off);
+    for(let d=1;d<=n;d++){const dt=new Date(y,m,d),t=dt.getTime(),past=dt<today,b=bk.has(t),ci=st.ci&&t===st.ci.getTime(),co=st.co&&t===st.co.getTime();
+      const c=[ci||co?'sel':'',ci&&st.co?'s0':'',co?'s1':'',st.ci&&st.co&&t>st.ci.getTime()&&t<st.co.getTime()?'in':'',t===today.getTime()?'td':'',b?'bk':''].join(' ');
+      h+=`<button type="button" class="${c}" data-t="${t}" ${past||b?'disabled':''} aria-label="${dt.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'})}${b?', booked':''}"><span>${d}</span></button>`}
+    return `<div class="mo"><h4>${MN[m]} ${y}</h4><div class="wd">${WD.map(w=>`<span>${w}</span>`).join('')}</div><div class="days">${h}</div></div>`}
   function draw(){
     const n=o.months?o.months():2;let h='';for(let i=0;i<n;i++){const v=new Date(view.getFullYear(),view.getMonth()+i,1);h+=month(v.getFullYear(),v.getMonth())}
-    $('.cb',el).innerHTML=h; $('[data-nav="-1"]',el).disabled=view<=first;
-    $('.ct',el).textContent=st.ci&&!st.co?'Select check-out date':'Select check-in date';
-    const nn=nightsOf(st); $('.cn',el).textContent=nn?`${nn} night${nn>1?'s':''} · ${fmt(st.ci)} to ${fmt(st.co)}`:st.ci?'Now choose your check-out date':'Add dates for exact prices';
-  }
-  function blockedBetween(a,b){for(let t=a.getTime()+864e5;t<b.getTime();t+=864e5) if(bk.has(t)) return true; return bk.has(a.getTime())}
+    $('.cb',el).innerHTML=h; $('[data-nav="-1"]',el).disabled=view<=first; o.onDraw?.()}
+  function blockedBetween(a,b){for(let t=a.getTime();t<b.getTime();t+=864e5) if(bk.has(t)) return true; return false}
   el.addEventListener('click',e=>{
     const nv=e.target.closest('[data-nav]'); if(nv){view=new Date(view.getFullYear(),view.getMonth()+ +nv.dataset.nav,1);draw();return}
-    if(e.target.closest('.cc')){st.ci=st.co=null;draw();o.onChange?.();return}
     const b=e.target.closest('button[data-t]'); if(!b||b.disabled) return; const d=new Date(+b.dataset.t);
-    if(!st.ci||st.co||d<=st.ci){st.ci=d;st.co=null}
+    const lm=o.long?o.long():0;
+    if(lm){const co=addMonths(d,lm);if(blockedBetween(d,co)){toast('Some nights in that stay are already booked. Try another move-in date.');return}st.ci=d;st.co=co}
+    else if(!st.ci||st.co||d<=st.ci){st.ci=d;st.co=null}
     else if(blockedBetween(st.ci,d)){toast('Some nights in that range are already booked. Please pick other dates.');st.ci=d;st.co=null}
     else st.co=d;
     draw(); o.onChange?.(!!st.co);
   });
-  const mq=matchMedia('(min-width:720px)'); mq.addEventListener('change',()=>draw());
   return {draw,show(d){if(d) view=new Date(d.getFullYear(),d.getMonth(),1); draw()}};
 }
 
 /* ---------- guests ---------- */
-function Guests(el,st,max,onChange){
-  el.innerHTML=`<div class="gr"><div><b>Adults</b><small>Age 13 or above</small></div><div class="st"><button type="button" class="rb" data-g="ad:-1" aria-label="Fewer adults">&minus;</button><output></output><button type="button" class="rb" data-g="ad:1" aria-label="More adults">+</button></div></div>
-  <div class="gr"><div><b>Children</b><small>Age 2 to 12</small></div><div class="st"><button type="button" class="rb" data-g="ch:-1" aria-label="Fewer children">&minus;</button><output></output><button type="button" class="rb" data-g="ch:1" aria-label="More children">+</button></div></div>
-  <p>${max?`This stay allows up to ${max} guests.`:'Each stay shows its maximum guests. We check it again before you pay.'}</p>`;
-  const out=$$('output',el);
-  function draw(){out[0].textContent=st.ad;out[1].textContent=st.ch;const tot=st.ad+st.ch,cap=max||16;
-    $('[data-g="ad:-1"]',el).disabled=st.ad<=1;$('[data-g="ch:-1"]',el).disabled=st.ch<=0;$('[data-g="ad:1"]',el).disabled=tot>=cap;$('[data-g="ch:1"]',el).disabled=tot>=cap}
-  el.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b||b.disabled)return;const[k,v]=b.dataset.g.split(':');st[k]+=+v;draw();onChange?.()});
+const guestN=st=>st.ad+st.ch;
+const guestText=st=>{const n=guestN(st);let t=`${n} guest${n>1?'s':''}`;if(st.inf)t+=`, ${st.inf} infant${st.inf>1?'s':''}`;if(st.pets)t+=', pet';return t};
+function Guests(el,st,max,onChange,onDone){
+  const row=(k,i,t,s)=>`<div class="gr" data-row="${k}"><i>${ic(i,24,1.8)}</i><span><b>${t}</b><small>${s}</small></span><div class="st"><button type="button" class="sm" data-g="${k}:-1" aria-label="Fewer ${t.toLowerCase()}">${ic('minus',16,2.6)}</button><output>0</output><button type="button" class="sp" data-g="${k}:1" aria-label="More ${t.toLowerCase()}">${ic('plus',16,2.6)}</button></div></div>`;
+  el.innerHTML=`<div class="gh"><div class="gill" aria-hidden="true"><span>${ic('user',24,2)}</span><span>${ic('smile',24,2)}</span><span>${ic('paw',20,2)}</span></div><div><b>Who's joining the stay?</b><small>Add your travel squad</small></div></div>
+  ${row('ad','users','Adults','Ages 13 or above')}${row('ch','smile','Children','Ages 2 – 12')}${row('inf','baby','Infants','Under 2')}
+  <label class="gr pet"><i>${ic('paw',24,1.8)}</i><span><b>Pets</b><small>Bringing your furry friend?</small></span><input type="checkbox" class="sw" aria-label="Bringing a pet"></label>
+  ${max?`<p class="gmax">This stay allows up to ${max} guests. Infants don't count.</p>`:''}
+  <button type="button" class="btn gdone">${ic('check',18,2.8)}<span></span></button>`;
+  const sw=$('.sw',el); sw.checked=!!st.pets;
+  function draw(){const tot=guestN(st),cap=max||16;
+    $$('[data-row]',el).forEach(r=>{const k=r.dataset.row;$('output',r).textContent=st[k];
+      $('[data-g$=":-1"]',r).disabled=k==='ad'?st.ad<=1:st[k]<=0;$('[data-g$=":1"]',r).disabled=k==='inf'?st.inf>=5:tot>=cap});
+    $('.gdone span',el).textContent=`Done (${tot} Guest${tot>1?'s':''})`}
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b&&!b.disabled){const[k,v]=b.dataset.g.split(':');st[k]+=+v;draw();onChange?.()}
+    if(e.target.closest('.gdone'))onDone?.()});
+  sw.addEventListener('change',()=>{st.pets=sw.checked;onChange?.()});
   draw(); return {draw};
 }
-const guestText=st=>{const n=st.ad+st.ch;return `${n} guest${n>1?'s':''}`};
 
 /* ---------- wishlist + cards ---------- */
 let W=new Set(); try{W=new Set(JSON.parse(localStorage.getItem('broopi-wish')||'[]'))}catch(_){}
 const beds=s=>s.b?`${s.b} bedroom${s.b>1?'s':''}`:'Studio';
-function card(s){return `<article class="sc"><a class="ph" href="listing.html?s=${s.id}" tabindex="-1" aria-hidden="true">${pic(s.img,'')}</a><span class="seal" title="Broopi Verified: documents checked and inspected in person">${ic('check',18,3)}</span><button class="heart" type="button" data-w="${s.id}" aria-pressed="${W.has(s.id)}" aria-label="Save ${esc(s.n)} to wishlist">${ic('heart',21,2)}</button>
- <div class="sb"><p class="kind">${TL[s.t]} · ${esc(s.a)}</p><h3><a href="listing.html?s=${s.id}">${esc(s.n)}</a></h3><p class="meta">${s.g} guests · ${beds(s)} · ${s.ba} bath${s.ba>1?'s':''}</p><p class="tags">${s.trip.map(k=>`<span>${TRIP_TAG[k]}</span>`).join('')}</p>
- <div class="pr"><span><b>${inr(s.p)}</b> a night</span>${s.c?`<em>${ic('star',14)}${s.r}</em>`:'<em class="new">New</em>'}</div></div></article>`}
+const title=s=>`${s.kind} in ${s.a}`;
+const rnum=s=>String(+s.r.toFixed(2));
+const rating=s=>s.c?`${ic('star',14)}<b>${rnum(s)}</b> (${s.c} reviews)`:`${ic('star',14)}<b>New</b>`;
+function card(s,n=0){return `<article class="card"><a class="cph" href="listing.html?s=${s.id}" tabindex="-1" aria-hidden="true">${pic(s.img,'')}</a>${s.fav?`<span class="fav">${ic('heart',13,2.4)}Guest Favourite</span>`:''}<button class="hrt" type="button" data-w="${s.id}" aria-pressed="${W.has(s.id)}" aria-label="Save ${esc(s.n)} to wishlist">${ic('heart',24,2)}</button>
+ <h3><a href="listing.html?s=${s.id}">${esc(title(s))}</a><span class="vf" title="Broopi Verified">${ic('shield',15,2.2)}</span></h3><p class="cn2">${esc(s.n)}</p>
+ <p class="crt">${rating(s)}${n?` <span>·</span> ${n} night${n>1?'s':''}`:''}</p><p class="cpr"><b>${inr(n?s.p*n:s.p)}</b> ${n?'total':'night'}</p></article>`}
+const wishCb=[];
+function setWish(id,on){on?W.add(id):W.delete(id);$$(`[data-w="${id}"]`).forEach(b=>b.setAttribute('aria-pressed',W.has(id)));try{localStorage.setItem('broopi-wish',JSON.stringify([...W]))}catch(_){}wishCb.forEach(f=>f())}
 document.addEventListener('click',e=>{const h=e.target.closest('[data-w]');if(!h)return;e.preventDefault();const id=h.dataset.w,s=STAYS.find(x=>x.id===id);
-  if(W.has(id)){W.delete(id);toast('Removed from your wishlist')}else{W.add(id);toast(`Saved ${s?s.n:'this stay'} to your wishlist`)}
-  $$(`[data-w="${id}"]`).forEach(b=>b.setAttribute('aria-pressed',W.has(id)));try{localStorage.setItem('broopi-wish',JSON.stringify([...W]))}catch(_){}});
+  if(W.has(id)){setWish(id,false);toast('Removed from your wishlist')}else{setWish(id,true);toast(`Saved ${s?s.n:'this stay'} to your wishlist`)}});
 
-/* ---------- header, drawer, language, sign in ---------- */
-let signed=false, afterSign=null;
-function initHeader(){
-  const menu=$('#staysMenu');
-  menu.innerHTML=`<a href="index.html#featured" data-cat="all"><span class="mi">${ic('home')}</span><span>All stays<small>Every verified stay in Bengaluru</small></span></a>`+CATS.map(c=>`<a href="index.html#featured" data-cat="${c.k}">${pic(c.img,'')}<span>${c.n}<small>${c.d}</small></span></a>`).join('');
-  $('#staysBtn').addEventListener('click',()=>toggleP(menu));
-  const top=$('#top'),burger=$('#burger'),drawer=$('#drawer');
-  addEventListener('scroll',()=>top.classList.toggle('sc',scrollY>8),{passive:true});
-  const closeDrawer=()=>{drawer.hidden=true;burger.setAttribute('aria-expanded','false')};
-  burger.addEventListener('click',()=>{const o=drawer.hidden;drawer.style.top=top.getBoundingClientRect().bottom+'px';drawer.hidden=!o;burger.setAttribute('aria-expanded',String(o))});
-  drawer.addEventListener('click',e=>{if(e.target.closest('a,button')) closeDrawer()});
-  $('#soc').innerHTML=[['ig','Instagram'],['fb','Facebook'],['li','LinkedIn'],['yt','YouTube']].map(([k,n])=>`<a href="#" aria-label="Broopi on ${n}">${ic(k,20)}</a>`).join('');
-  /* language */
-  const EN={};$$('[data-i]').forEach(el=>{if(!(el.dataset.i in EN))EN[el.dataset.i]=el.textContent});
-  const setLang=l=>{$$('[data-i]').forEach(el=>{const k=el.dataset.i;el.textContent=(l==='kn'&&KN[k])||EN[k]});document.documentElement.lang=l;
-    $$('.lEn').forEach(b=>b.setAttribute('aria-pressed',l!=='kn'));$$('.lKn').forEach(b=>b.setAttribute('aria-pressed',l==='kn'));try{localStorage.setItem('broopi-lang',l)}catch(_){}};
-  $$('.lEn').forEach(b=>b.addEventListener('click',()=>setLang('en')));$$('.lKn').forEach(b=>b.addEventListener('click',()=>setLang('kn')));
-  try{if(localStorage.getItem('broopi-lang')==='kn')setLang('kn')}catch(_){}
-  /* sign in dialog */
-  document.body.insertAdjacentHTML('beforeend',`<dialog id="signDlg" aria-labelledby="sdT"><div class="dh"><b id="sdT">Sign in or sign up</b><button class="dx" type="button" id="sdX" aria-label="Close">${ic('x',20,2.2)}</button></div><div class="db">
-  <form id="s1"><h3>Welcome to Broopi</h3><p>We'll send you a one-time code. No password needed.</p><div class="seg" role="tablist"><button type="button" role="tab" aria-selected="true" id="sm">Mobile</button><button type="button" role="tab" aria-selected="false" id="se">Email</button></div>
-  <div class="fl" id="sMob"><label for="sPhone">Mobile number</label><div class="pfx"><span>+91</span><input id="sPhone" inputmode="numeric" maxlength="10" autocomplete="tel-national"></div></div>
-  <div class="fl" id="sMail" hidden><label for="sEmail">Email address</label><input id="sEmail" type="email" autocomplete="email"></div><p class="err" id="sErr"></p><button class="btn" type="submit">Send code</button></form>
-  <form id="s2" hidden><h3>Enter your code</h3><p id="s2p">We sent a 6-digit code.</p><div class="otp" id="otp">${Array.from({length:6},(_,i)=>`<input inputmode="numeric" maxlength="1" aria-label="Digit ${i+1}" autocomplete="${i?'off':'one-time-code'}">`).join('')}</div>
-  <button class="btn" type="submit">Verify and continue</button><div class="rs"><span>Demo: any 6 digits work</span><button type="button" id="resend" disabled>Resend in 30s</button></div></form></div></dialog>`);
-  const dlg=$('#signDlg');let mode='m',rT;const digits=$$('#otp input');
-  const open=()=>{$('#s1').hidden=false;$('#s2').hidden=true;$('#sErr').textContent='';dlg.showModal()};
-  $$('.signin').forEach(b=>b.addEventListener('click',()=>{afterSign=null;open()}));
-  $('#sdX').addEventListener('click',()=>dlg.close());dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
-  const setMode=m=>{mode=m;$('#sm').setAttribute('aria-selected',m==='m');$('#se').setAttribute('aria-selected',m==='e');$('#sMob').hidden=m!=='m';$('#sMail').hidden=m!=='e';$('#sErr').textContent=''};
-  $('#sm').addEventListener('click',()=>setMode('m'));$('#se').addEventListener('click',()=>setMode('e'));
-  $('#sPhone').addEventListener('input',e=>e.target.value=e.target.value.replace(/\D/g,''));
-  digits.forEach((d,i)=>{d.addEventListener('input',()=>{d.value=d.value.replace(/\D/g,'').slice(-1);if(d.value&&digits[i+1])digits[i+1].focus()});d.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!d.value&&digits[i-1])digits[i-1].focus()})});
-  $('#otp').addEventListener('paste',e=>{const t=(e.clipboardData.getData('text')||'').replace(/\D/g,'').slice(0,6);if(!t)return;e.preventDefault();digits.forEach((d,i)=>d.value=t[i]||'');digits[Math.min(t.length,5)].focus()});
+/* ---------- user ---------- */
+let user=null; try{user=JSON.parse(localStorage.getItem('broopi-user')||'null')}catch(_){}
+const saveUser=u=>{user=u;try{u?localStorage.setItem('broopi-user',JSON.stringify(u)):localStorage.removeItem('broopi-user')}catch(_){}};
+let afterSign=null;
+
+/* ---------- header ---------- */
+const NAV=[['allstays','All Stays','home','index.html#stays','all'],['homes','Homes','house','index.html#stays','homes'],['villas','Villas','villa','index.html#stays','villa'],['exp','Experiences','balloon','#','exp'],['offers','Offers','tag','index.html#offers','']];
+function headerHTML(o){
+  const mid=o.mini?`<a class="mini" href="index.html" aria-label="Change your search"><span>${ic('house',18,2)}<span id="mW">${esc(o.mini.where)}</span></span><span id="mD">${esc(o.mini.when)}</span><span id="mG">${esc(o.mini.who)}</span><i>${ic('search',18,2.6)}</i></a>`
+   :`<nav class="nav" aria-label="Main">${NAV.map(([k,t,i,h,c],j)=>`<a class="nl" href="${h}" ${c&&c!=='exp'?`data-cat="${c}"`:''} ${j===0?'aria-current="page"':''}>${ic(i,20,1.9)}<span data-i="${k}">${t}</span></a>`).join('')}</nav>`;
+  return `<div class="wrap bar">${logo(!o.mini)}${mid}
+   <div class="acts"><a class="lyp" href="index.html#owners">${ic('plus',18,2.4)}<span data-i="list">List Your Property</span></a>
+    <button class="ib" type="button" id="wishBtn" data-pop="wishPop" aria-label="Wishlist" aria-expanded="false">${ic('heart',23,1.9)}<span class="cnt" id="wishCnt" hidden></span></button>
+    <button class="ib" type="button" id="bellBtn" data-pop="bellPop" aria-label="Notifications" aria-expanded="false">${ic('bell',23,1.9)}<span class="dot"></span></button>
+    <button class="me" type="button" id="meBtn" data-pop="mePop" aria-label="Account menu" aria-expanded="false">${ic('menu',20,2.2)}<span class="av" id="meAv"></span></button></div></div>
+   <div class="pop mpop" id="mePop" data-align="right" hidden></div><div class="pop npop" id="bellPop" data-align="right" hidden></div><div class="pop npop" id="wishPop" data-align="right" hidden></div>`}
+function drawMe(){
+  const av=$('#meAv'); av.className='av'+(user?'':' anon'); av.innerHTML=user?esc(user.first[0].toUpperCase()):ic('user',20,2);
+  const L=(i,t,a,b='')=>`<button type="button" class="mi" data-act="${a}">${ic(i,21,1.8)}<span>${t}</span>${b?`<span class="b">${b}</span>`:''}</button>`;
+  const lang=`<div class="mlang"><span>${ic('globe',21,1.8)}Language</span><div class="lang" role="group" aria-label="Language"><button type="button" class="lEn" aria-pressed="true">EN</button><button type="button" class="lKn" aria-pressed="false" lang="kn">ಕನ್ನಡ</button></div></div>`;
+  const lcard=`<div class="mcard"><b>List your property on BROOPI</b><p>It's easy to start hosting and earn extra income.</p><a class="btn" href="index.html#owners">List Your Property ${ic('arrow',16,2.4)}</a><svg class="hs" viewBox="0 0 120 90" aria-hidden="true"><ellipse cx="62" cy="80" rx="54" ry="8" fill="#e4d6ff"/><path d="M28 44 62 16l34 28v34H28z" fill="#fff"/><path d="M22 47 62 13l40 34" fill="none" stroke="#6a1fd1" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><rect x="54" y="56" width="16" height="22" rx="2" fill="#6a1fd1"/><rect x="36" y="50" width="11" height="10" rx="1.5" fill="#f5c34b"/><rect x="77" y="50" width="11" height="10" rx="1.5" fill="#f5c34b"/><circle cx="16" cy="74" r="9" fill="#5b16c4"/><circle cx="104" cy="72" r="11" fill="#5b16c4"/></svg></div>`;
+  $('#mePop').innerHTML=user?
+   `<div class="mhi"><span class="av">${esc(user.first[0].toUpperCase())}</span><span><b>Hi, ${esc(user.first)}</b><small>Broopi Verified guest</small></span></div>`+L('heart','Wishlists','wish')+L('bag','Trips','trips','1')+L('chat','Messages','msgs','2')+L('user','Profile','profile')+'<div class="msep"></div>'+L('bell','Notifications','notes','2')+L('gear','Account Settings','settings')+lang+L('help','Help Centre','help')+'<div class="msep"></div>'+lcard+'<div class="msep"></div>'+L('users','Refer a Host','refer')+L('gift','Refer a Friend','refer')+'<div class="msep"></div>'+L('logout','Log Out','logout')
+   :L('user','<b>Log in or sign up</b>','login')+L('heart','Wishlists','wish')+L('help','Help Centre','help')+'<div class="msep"></div>'+lang+'<div class="msep"></div>'+lcard+L('gift','Refer a Friend','refer');
+  applyLang();
+}
+function drawBell(){
+  $('#bellPop').innerHTML=`<div class="nh"><b>Notifications</b><small>Updates about your bookings, stays and reviews</small></div>`+(user?
+   [['tag','Weekend villa escapes are back: use WEEKEND15 for 15% off.','Today'],['shield','Your account is verified. You can book instantly on Instant Book stays.','Yesterday']].map(([i,t,d],k)=>`<div class="ni${k?'':' un'}"><i>${ic(i,20)}</i><div><p>${t}</p><small>${ic('cal',14)}${d}</small></div></div>`).join('')
+   :`<div class="nempty"><i>${ic('bell',26)}</i><p>Log in to see booking updates, messages and offers.</p><button class="btn" type="button" data-act="login">Log in or sign up</button></div>`)}
+function drawWish(){
+  const l=STAYS.filter(s=>W.has(s.id)),c=$('#wishCnt'); c.hidden=!l.length; c.textContent=l.length;
+  $('#wishPop').innerHTML=`<div class="nh"><b>Wishlist</b><small>Your favourite stays, all in one place</small></div>`+(l.length?l.map(s=>`<a class="wi" href="listing.html?s=${s.id}">${pic(s.img,'')}<span><b>${esc(title(s))}</b><small>${esc(s.n)} · ${inr(s.p)} night</small></span></a>`).join('')
+   :`<div class="nempty"><i>${ic('heart',26)}</i><p>Tap the heart on any stay to save it here.</p></div>`)}
+const EN={};let lang='en';
+function applyLang(){$$('[data-i]').forEach(el=>{const k=el.dataset.i;if(!(k in EN))EN[k]=el.textContent;el.textContent=(lang==='kn'&&KN[k])||EN[k]});document.documentElement.lang=lang==='kn'?'kn':'en';
+  $$('.lEn').forEach(b=>b.setAttribute('aria-pressed',lang!=='kn'));$$('.lKn').forEach(b=>b.setAttribute('aria-pressed',lang==='kn'))}
+document.addEventListener('click',e=>{const k=e.target.closest('.lEn')?'en':e.target.closest('.lKn')?'kn':'';if(!k)return;lang=k;applyLang();try{localStorage.setItem('broopi-lang',lang)}catch(_){}});
+try{if(localStorage.getItem('broopi-lang')==='kn')lang='kn'}catch(_){}
+
+function initHeader(o={}){
+  $('#top').innerHTML=headerHTML(o);
+  const top=$('#top'); addEventListener('scroll',()=>top.classList.toggle('sc',scrollY>4),{passive:true});
+  drawMe();drawBell();drawWish();wishCb.push(drawWish);
+  $('#meBtn').addEventListener('click',e=>toggleP($('#mePop'),e.currentTarget));
+  $('#bellBtn').addEventListener('click',e=>toggleP($('#bellPop'),e.currentTarget));
+  $('#wishBtn').addEventListener('click',e=>toggleP($('#wishPop'),e.currentTarget));
+  document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;const k=a.dataset.act;hideP();
+    if(k==='login')openAuth();else if(k==='logout'){saveUser(null);drawMe();drawBell();toast('You have logged out.')}
+    else if(k==='wish')setTimeout(()=>showP($('#wishPop'),$('#wishBtn')));
+    else if(k==='notes')setTimeout(()=>showP($('#bellPop'),$('#bellBtn')));
+    else toast({trips:'Your trips and booking history open here in the live site.',msgs:'Your chats with hosts and Broopi Support open here.',profile:'Your profile page opens here in the live site.',settings:'Account settings open here in the live site.',help:'The Help Centre opens here in the live site.',refer:'Referral rewards open here in the live site.'}[k]||'Coming soon.')});
+  $$('a.nl[href="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toast('City tours and experiences are coming soon to Broopi.')}));
+  if($('#foot'))$('#foot').innerHTML=footerHTML();
+  authInit();
+}
+function footerHTML(){return `<div class="wrap"><div class="fgd"><div>${logo()}<p class="lead">Verified stays across Bengaluru. Every listing is checked by our team before it goes live.</p>
+  <div class="lang" role="group" aria-label="Language"><button type="button" class="lEn" aria-pressed="true">English</button><button type="button" class="lKn" aria-pressed="false" lang="kn">ಕನ್ನಡ</button></div>
+  <div class="soc">${[['ig','Instagram'],['fb','Facebook'],['li','LinkedIn'],['yt','YouTube']].map(([k,n])=>`<a href="#" aria-label="Broopi on ${n}">${ic(k,20)}</a>`).join('')}</div></div>
+  <div><h4>Stays</h4><ul><li><a href="index.html#stays" data-cat="all">All stays</a></li><li><a href="index.html#stays" data-cat="homes">Homes and flats</a></li><li><a href="index.html#stays" data-cat="villa">Villas</a></li><li><a href="index.html#stays" data-cat="cottage">Cottages</a></li><li><a href="index.html#stays" data-cat="farm">Farm stays</a></li></ul></div>
+  <div><h4>Areas</h4><ul><li><a href="index.html#areas">Koramangala</a></li><li><a href="index.html#areas">HSR Layout</a></li><li><a href="index.html#areas">Whitefield</a></li><li><a href="index.html#areas">Indiranagar</a></li><li><a href="index.html#areas">Yelahanka</a></li></ul></div>
+  <div><h4>Broopi</h4><ul><li><a href="index.html#why">About us</a></li><li><a href="index.html#why">How verification works</a></li><li><a href="index.html#owners">List your property</a></li><li><a href="index.html#owners">Owner login</a></li></ul></div>
+  <div><h4>Help and policies</h4><ul><li><a href="index.html#faq">Help centre</a></li><li><a href="index.html#faq">Cancellations and refunds</a></li><li><a href="index.html#faq">Terms of use</a></li><li><a href="index.html#faq">Privacy policy</a></li><li><a href="index.html#faq">Grievance redressal</a></li></ul></div></div>
+  <div class="fb"><span>© 2026 Broopi. All rights reserved.</span><span>Design preview: stays, prices, reviews and offers are sample content.</span></div></div>`}
+
+/* ---------- log in / sign up ---------- */
+const G_LOGO='<svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+const A_LOGO='<svg width="20" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.3.8 1.4 0 2.3-1.2 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.8-1.1-2.8-4.1zM13.9 5.1c.7-.9 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg>';
+let authDlg;
+function openAuth(){authStep(1);authDlg.showModal();setTimeout(()=>$('#aId').focus(),50)}
+function authStep(n){$$('.ast',authDlg).forEach((s,i)=>s.hidden=i!==n-1);$('#aBack').hidden=n===1}
+function authInit(){
+  document.body.insertAdjacentHTML('beforeend',`<dialog class="auth" id="authDlg" aria-label="Log in or sign up"><div class="ahd"><button class="dx" type="button" id="aBack" aria-label="Back" hidden>${ic('back',20,2.2)}</button><button class="dx" type="button" id="aX" aria-label="Close">${ic('x',20,2.2)}</button></div>
+  <form class="ast" id="a1" novalidate><div class="alogo">${LOGO}<b>BROOPI</b></div><h3>Log in or Sign up</h3><p>Book stays, manage homes and more.</p>
+   <label class="inp">${ic('mail',20,1.8)}<input id="aId" placeholder="Phone number or email" autocomplete="username" aria-label="Phone number or email"></label><p class="err" id="aErr"></p>
+   <button class="btn wide" type="submit">Continue ${ic('arrow',18,2.4)}</button><div class="or"><span>or continue with</span></div>
+   <div class="soc2"><button type="button" data-sso="Google">${G_LOGO}Google</button><button type="button" data-sso="Apple">${A_LOGO}Apple</button></div>
+   <svg class="aill" viewBox="0 0 220 60" aria-hidden="true"><path d="M0 52h220" stroke="#e4d6ff" stroke-width="3"/><path d="M120 50V28l22-16 22 16v22z" fill="#efe6ff"/><path d="M116 30l26-19 26 19" fill="none" stroke="#8b3dff" stroke-width="4" stroke-linejoin="round"/><rect x="136" y="36" width="12" height="14" fill="#8b3dff"/><path d="M60 50c0-12 6-20 6-20s6 8 6 20M190 50c0-10 5-16 5-16s5 6 5 16" fill="#c9b2f7"/></svg></form>
+  <form class="ast" id="a2" novalidate hidden><div class="alogo">${LOGO}<b>BROOPI</b></div><h3>Enter your code</h3><p id="a2p">We sent a 6-digit code.</p>
+   <div class="otp" id="otp">${Array.from({length:6},(_,i)=>`<input inputmode="numeric" maxlength="1" aria-label="Digit ${i+1}" autocomplete="${i?'off':'one-time-code'}">`).join('')}</div>
+   <button class="btn wide" type="submit">Verify and continue</button><div class="rs"><span>Demo: any 6 digits work</span><button type="button" id="resend" disabled>Resend in 30s</button></div></form>
+  <form class="ast" id="a3" novalidate hidden><div class="alogo">${LOGO}<b>BROOPI</b></div><h3>Let's create your <span>account</span></h3><p>Just a few details to get started</p>
+   <div class="fr"><div class="fl"><label for="aF">First name <em>*</em></label><input id="aF" autocomplete="given-name" placeholder="Enter first name"></div><div class="fl"><label for="aL">Last name <em>*</em></label><input id="aL" autocomplete="family-name" placeholder="Enter last name"></div></div>
+   <div class="fl"><label for="aD">Date of birth <em>*</em></label><input id="aD" type="date"></div>
+   <div class="fl"><label for="aE">Email <em>*</em></label><input id="aE" type="email" autocomplete="email" placeholder="Enter your email"><small>We'll email you confirmations and receipts.</small></div>
+   <label class="upd"><i>${ic('tag',20)}</i><span><b>Get updates and offers</b><small>Deals, new stays and product updates from Broopi.</small></span><input type="checkbox" class="sw" checked></label>
+   <label class="agr"><input type="checkbox" id="aOk"><span>I agree to Broopi's Terms of Service, Payments Terms, Non-discrimination Policy and Privacy Policy.</span></label><p class="err" id="a3Err"></p>
+   <button class="btn wide" type="submit">Agree and continue ${ic('arrow',18,2.4)}</button></form></dialog>`);
+  authDlg=$('#authDlg');let contact='',rT;const digits=$$('#otp input');
+  $('#aX').addEventListener('click',()=>authDlg.close());authDlg.addEventListener('click',e=>{if(e.target===authDlg)authDlg.close()});
+  $('#aBack').addEventListener('click',()=>authStep(1));
   const timer=()=>{let s=30;const b=$('#resend');b.disabled=true;clearInterval(rT);b.textContent=`Resend in ${s}s`;rT=setInterval(()=>{s--;if(s<=0){clearInterval(rT);b.disabled=false;b.textContent='Resend code'}else b.textContent=`Resend in ${s}s`},1000)};
   $('#resend').addEventListener('click',()=>{toast('A new code is on its way.');timer()});
-  $('#s1').addEventListener('submit',e=>{e.preventDefault();const ph=$('#sPhone').value.trim(),em=$('#sEmail').value.trim();
-    if(mode==='m'&&!/^[6-9]\d{9}$/.test(ph)){$('#sErr').textContent='Enter a valid 10-digit mobile number.';return}
-    if(mode==='e'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){$('#sErr').textContent='Enter a valid email address.';return}
-    $('#s2p').textContent=mode==='m'?`We sent a 6-digit code to +91 ${ph.slice(0,2)}••••••${ph.slice(-2)}.`:`We sent a 6-digit code to ${em}.`;
-    $('#s1').hidden=true;$('#s2').hidden=false;digits.forEach(d=>d.value='');digits[0].focus();timer()});
-  $('#s2').addEventListener('submit',e=>{e.preventDefault();if(digits.some(d=>!d.value)){toast('Enter all 6 digits of the code.');return}
-    clearInterval(rT);dlg.close();signed=true;$$('.signin').forEach(b=>{b.textContent='My account';b.removeAttribute('data-i')});
-    if(afterSign){const f=afterSign;afterSign=null;f()}else toast('You are signed in. Welcome to Broopi!')});
-  B.requireSignIn=cb=>{if(signed){cb();return}afterSign=cb;open()};
+  $('#a1').addEventListener('submit',e=>{e.preventDefault();const v=$('#aId').value.trim(),ph=v.replace(/[\s-]/g,'').replace(/^\+?91/,'');
+    if(/^[6-9]\d{9}$/.test(ph))contact='+91 '+ph.slice(0,2)+'••••••'+ph.slice(-2);else if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))contact=v;else{$('#aErr').textContent='Enter a 10-digit mobile number or a valid email.';return}
+    $('#aErr').textContent='';$('#a2p').textContent=`We sent a 6-digit code to ${contact}.`;authStep(2);digits.forEach(d=>d.value='');digits[0].focus();timer()});
+  digits.forEach((d,i)=>{d.addEventListener('input',()=>{d.value=d.value.replace(/\D/g,'').slice(-1);if(d.value&&digits[i+1])digits[i+1].focus()});d.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!d.value&&digits[i-1])digits[i-1].focus()})});
+  $('#otp').addEventListener('paste',e=>{const t=(e.clipboardData.getData('text')||'').replace(/\D/g,'').slice(0,6);if(!t)return;e.preventDefault();digits.forEach((d,i)=>d.value=t[i]||'');digits[Math.min(t.length,5)].focus()});
+  $('#a2').addEventListener('submit',e=>{e.preventDefault();if(digits.some(d=>!d.value)){toast('Enter all 6 digits of the code.');return}clearInterval(rT);if(contact.includes('@'))$('#aE').value=contact;authStep(3);$('#aF').focus()});
+  $('#a3').addEventListener('submit',e=>{e.preventDefault();const f=$('#aF').value.trim(),l=$('#aL').value.trim(),d=$('#aD').value,m=$('#aE').value.trim();
+    const er=!f||!l?'Please enter your first and last name.':!d?'Please add your date of birth.':(new Date(d)>addMonths(today,-216))?'You must be 18 or older to book.':!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)?'Enter a valid email address.':!$('#aOk').checked?'Please agree to the terms to continue.':'';
+    $('#a3Err').textContent=er;if(er)return;done({first:f,last:l})});
+  $$('[data-sso]').forEach(b=>b.addEventListener('click',()=>{toast(`${b.dataset.sso} sign-in connects in the live site. Signed you in for this preview.`);done({first:'Guest',last:''})}));
+  function done(u){saveUser(u);authDlg.close();drawMe();drawBell();if(afterSign){const f=afterSign;afterSign=null;f()}else toast(`Welcome to Broopi, ${u.first}!`)}
+  B.requireSignIn=cb=>{if(user){cb();return}afterSign=cb;openAuth()};
 }
 
-window.B={$,$$,esc,inr,slug,U,pic,ic,stamp,TL,CATS,AREAS,TRIPS,TRIP_TAG,NEAR_DEFAULT,STAYS,GAL,AMEN,LOCS,OFFERS,toast,showP,hideP,toggleP,place,Cal,Guests,guestText,today,iso,fmt,fmtL,nightsOf,card,beds,initHeader,wished:id=>W.has(id)};
+window.B={$,$$,esc,inr,U,pic,ic,logo,LOGO,CATS,TYPES,NEAR,TRENDING,GETAWAYS,AREAS,LOCS,NORTH,STAYS,GAL,AMEN,AM_IC,HOSTS,OFFERS,
+ toast,showP,hideP,toggleP,place,Cal,Guests,guestText,guestN,today,addDays,addMonths,iso,fmt,fmtL,range,nightsOf,card,title,rating,rnum,beds,initHeader,applyLang,
+ wished:id=>W.has(id),user:()=>user,openAuth};
 }
