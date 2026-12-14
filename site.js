@@ -100,7 +100,7 @@ const P={
 };
 const ic=(n,s=22,w=1.9)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]||''}</svg>`;
 const LOGO=`<img class="lgi" src="img/logo-icon.svg" alt="" width="44" height="44">`;
-const logo=(v='')=>`<a class="logo" href="index.html" aria-label="Broopi home"><img src="img/logo${v==='white'?'-white':''}.svg" alt="Broopi" width="2969" height="548"></a>`;
+const logo=(v='')=>`<a class="logo" href="index.html" aria-label="Broopi home"><img src="img/logo-text${v==='white'?'-white':''}.svg" alt="Broopi" width="2323" height="442"></a>`;
 
 /* ---------- sample data ---------- */
 const CATS=[
@@ -322,15 +322,15 @@ function openAuth(){authStep(1);authDlg.showModal();setTimeout(()=>$('#aId').foc
 function authStep(n){$$('.ast',authDlg).forEach((s,i)=>s.hidden=i!==n-1);$('#aBack').hidden=n===1}
 function authInit(){
   document.body.insertAdjacentHTML('beforeend',`<dialog class="auth" id="authDlg" aria-label="Log in or sign up"><div class="ahd"><button class="dx" type="button" id="aBack" aria-label="Back" hidden>${ic('back',20,2.2)}</button><button class="dx" type="button" id="aX" aria-label="Close">${ic('x',20,2.2)}</button></div>
-  <form class="ast" id="a1" novalidate><div class="alogo"><img src="img/logo.svg" alt="Broopi" width="2969" height="548"></div><h3>Log in or Sign up</h3><p>Book stays, manage homes and more.</p>
+  <form class="ast" id="a1" novalidate><div class="alogo"><img src="img/logo-icon.svg" alt="Broopi" width="56" height="56"></div><h3>Log in or Sign up</h3><p>Book stays, manage homes and more.</p>
    <label class="inp">${ic('mail',20,1.8)}<input id="aId" placeholder="Phone number or email" autocomplete="username" aria-label="Phone number or email"></label><p class="err" id="aErr"></p>
    <button class="btn wide" type="submit">Continue ${ic('arrow',18,2.4)}</button><div class="or"><span>or continue with</span></div>
    <div class="soc2"><button type="button" data-sso="Google">${G_LOGO}Google</button><button type="button" data-sso="Apple">${A_LOGO}Apple</button></div>
    <svg class="aill" viewBox="0 0 220 60" aria-hidden="true"><path d="M0 52h220" stroke="#f1d6fb" stroke-width="3"/><path d="M120 50V28l22-16 22 16v22z" fill="#f6e6fd"/><path d="M116 30l26-19 26 19" fill="none" stroke="#b213ec" stroke-width="4" stroke-linejoin="round"/><rect x="136" y="36" width="12" height="14" fill="#b213ec"/><path d="M60 50c0-12 6-20 6-20s6 8 6 20M190 50c0-10 5-16 5-16s5 6 5 16" fill="#e2b3f3"/></svg></form>
-  <form class="ast" id="a2" novalidate hidden><div class="alogo"><img src="img/logo.svg" alt="Broopi" width="2969" height="548"></div><h3>Enter your code</h3><p id="a2p">We sent a 6-digit code.</p>
+  <form class="ast" id="a2" novalidate hidden><div class="alogo"><img src="img/logo-icon.svg" alt="Broopi" width="56" height="56"></div><h3>Enter your code</h3><p id="a2p">We sent a 6-digit code.</p>
    <div class="otp" id="otp">${Array.from({length:6},(_,i)=>`<input inputmode="numeric" maxlength="1" aria-label="Digit ${i+1}" autocomplete="${i?'off':'one-time-code'}">`).join('')}</div>
    <button class="btn wide" type="submit">Verify and continue</button><div class="rs"><span>Demo: any 6 digits work</span><button type="button" id="resend" disabled>Resend in 30s</button></div></form>
-  <form class="ast" id="a3" novalidate hidden><div class="alogo"><img src="img/logo.svg" alt="Broopi" width="2969" height="548"></div><h3>Let's create your <span>account</span></h3><p>Just a few details to get started</p>
+  <form class="ast" id="a3" novalidate hidden><div class="alogo"><img src="img/logo-icon.svg" alt="Broopi" width="56" height="56"></div><h3>Let's create your <span>account</span></h3><p>Just a few details to get started</p>
    <div class="fr"><div class="fl"><label for="aF">First name <em>*</em></label><input id="aF" autocomplete="given-name" placeholder="Enter first name"></div><div class="fl"><label for="aL">Last name <em>*</em></label><input id="aL" autocomplete="family-name" placeholder="Enter last name"></div></div>
    <div class="fl"><label for="aD">Date of birth <em>*</em></label><input id="aD" type="date"></div>
    <div class="fl"><label for="aE">Email <em>*</em></label><input id="aE" type="email" autocomplete="email" placeholder="Enter your email"><small>We'll email you confirmations and receipts.</small></div>

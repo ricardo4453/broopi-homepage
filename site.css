@@ -35,7 +35,7 @@ h2{font-size:clamp(22px,2.2vw,27px);font-weight:800;color:#1e1446}
 .top.sc{box-shadow:0 10px 26px -20px rgba(40,10,100,.5)}
 .bar{display:flex;align-items:center;gap:20px;height:80px}
 .logo{display:flex;align-items:center;flex:none}
-.logo img{height:36px;width:auto;display:block}
+.logo img{height:30px;width:auto;display:block}
 .nav{display:flex;gap:4px;margin-inline:auto}
 .nl{display:inline-flex;align-items:center;gap:8px;height:50px;padding:0 16px;border-radius:14px;font-weight:600;font-size:15px;color:var(--ink2);white-space:nowrap}
 .nl svg{color:var(--brand)}
@@ -63,7 +63,7 @@ h2{font-size:clamp(22px,2.2vw,27px);font-weight:800;color:#1e1446}
 @media(max-width:1200px){.nav{display:none}.acts{margin-left:auto}}
 @media(max-width:980px){.mini>span:nth-child(2),.mini>span:nth-child(3){display:none}}
 @media(max-width:760px){.lyp{display:none}.bar{height:68px;gap:10px}.mini{display:none}}
-@media(max-width:480px){#bellBtn{display:none}.logo img{height:28px}.wrap{padding-left:16px;padding-right:16px}}
+@media(max-width:480px){#bellBtn{display:none}.logo img{height:24px}.wrap{padding-left:16px;padding-right:16px}}
 
 /* popovers */
 .pop{position:absolute;z-index:60;background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:var(--sh-lg)}
@@ -197,7 +197,7 @@ dialog::backdrop{background:rgba(30,15,60,.55);backdrop-filter:blur(2px)}
 .ahd .dx:last-child{margin-left:auto}
 .ast{padding:0 34px 30px;text-align:center}
 .alogo{display:inline-flex;margin-bottom:16px}
-.alogo img{height:30px;width:auto}
+.alogo img{height:56px;width:56px;border-radius:12px}
 .ast h3{font-size:26px;font-weight:800;color:#1e1446}
 .ast h3 span{color:var(--brand);background:linear-gradient(transparent 72%,#f1d6fb 72%)}
 .ast>p{color:var(--muted);margin:6px 0 22px;font-size:15px}
@@ -243,7 +243,7 @@ dialog::backdrop{background:rgba(30,15,60,.55);backdrop-filter:blur(2px)}
 .toast code{color:#d8c2ff;overflow-wrap:anywhere;font-weight:500}
 
 /* footer */
-footer .logo img{height:40px}
+footer .logo img{height:34px}
 footer{background:#170b33;color:#d6cfee;padding-block:68px 28px}
 .fgd{display:grid;grid-template-columns:minmax(0,1.7fr) repeat(4,minmax(0,1fr));gap:36px 28px}
 footer .lead{margin:16px 0 20px;font-size:15px;max-width:34ch;color:#bdb4da}
