@@ -22,6 +22,9 @@ const P={
  paw:'<circle cx="6.5" cy="10" r="2"/><circle cx="10" cy="5.5" r="2"/><circle cx="14" cy="5.5" r="2"/><circle cx="17.5" cy="10" r="2"/><path d="M8 18c0-3 2-5.5 4-5.5s4 2.5 4 5.5-2 2.2-4 2.2-4 .8-4-2.2z"/>',
  down:'<path d="m6 9 6 6 6-6"/>',up:'<path d="m6 15 6-6 6 6"/>',left:'<path d="m15 6-6 6 6 6"/>',right:'<path d="m9 6 6 6-6 6"/>',arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',back:'<path d="M19 12H5M11 6l-6 6 6 6"/>',
  x:'<path d="M6 6l12 12M18 6 6 18"/>',
+ sliders:'<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',
+ map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>',
+ list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
  search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
  pin:'<path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',
  cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
@@ -99,7 +102,7 @@ const P={
  yt:'<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.5 5 2.5-5 2.5z"/>'
 };
 const ic=(n,s=22,w=1.9)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]||''}</svg>`;
-const logo=(v='')=>`<a class="logo" href="index.html" aria-label="Broopi home"><img src="img/logo-text${v==='white'?'-white':''}.svg?v=14" alt="Broopi" width="2323" height="442"></a>`;
+const logo=(v='')=>`<a class="logo" href="index.html" aria-label="Broopi home"><img src="img/logo-text${v==='white'?'-white':''}.svg?v=15" alt="Broopi" width="2323" height="442"></a>`;
 
 /* ---------- sample data ---------- */
 const CATS=[
@@ -265,7 +268,7 @@ function headerHTML(o){
     <button class="ib" type="button" id="bellBtn" data-pop="bellPop" aria-label="Notifications" aria-expanded="false">${ic('bell',23,1.9)}<span class="dot"></span></button>
     <button class="me" type="button" id="meBtn" data-pop="mePop" aria-label="Account menu" aria-expanded="false"><span class="av" id="meAv"></span>${ic('down',16,2.6)}</button></div></div>
    <div class="pop mpop" id="mePop" data-align="right" hidden></div><div class="pop npop" id="bellPop" data-align="right" hidden></div><div class="pop npop" id="wishPop" data-align="right" hidden></div>`}
-function tabsHTML(){const here=/(^|\/)(index\.html)?$/.test(location.pathname);
+function tabsHTML(){const here=/(^|\/)((index|search)\.html)?$/.test(location.pathname);
   const T=(i,t,attrs,extra='')=>`<button type="button" class="tab" ${attrs}>${ic(i,24,1.9)}${extra}<span>${t}</span></button>`;
   return `<nav class="tabs" id="tabs" aria-label="Quick links"><a class="tab" href="index.html"${here?' aria-current="page"':''}>${ic('search',24,2)}<span>Explore</span></a>`
    +T('heart','Wishlists','id="tWish" data-pop="wishPop" aria-label="Wishlists"','<span class="cnt" id="tWishCnt" hidden></span>')
@@ -299,10 +302,10 @@ try{if(localStorage.getItem('broopi-lang')==='kn')lang='kn'}catch(_){}
 function initHeader(o={}){
   $('#top').innerHTML=headerHTML(o);
   const hp=document.createElement('div');hp.id='hpops';$$('#top > .pop').forEach(p=>hp.appendChild(p));document.body.appendChild(hp);
-  if(!o.mini){document.body.insertAdjacentHTML('beforeend',tabsHTML());document.body.classList.add('has-tabs');
+  if(!o.noTabs){document.body.insertAdjacentHTML('beforeend',tabsHTML());document.body.classList.add('has-tabs');
     $('#tWish').addEventListener('click',e=>toggleP($('#wishPop'),e.currentTarget));
     $('#tMe').addEventListener('click',e=>toggleP($('#mePop'),e.currentTarget));
-    $('#tabs a.tab[aria-current]')?.addEventListener('click',e=>{e.preventDefault();hideP();scrollTo({top:0,behavior:'smooth'})});
+    if(!/search\.html$/.test(location.pathname))$('#tabs a.tab[aria-current]')?.addEventListener('click',e=>{e.preventDefault();hideP();scrollTo({top:0,behavior:'smooth'})});
     $$('#tabs [data-tab]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.tab;hideP();window.B.requireSignIn(()=>toast(k==='trips'?'Your trips and booking history open here in the live site.':'Your chats with hosts and Broopi Support open here.'))}))}
   const top=$('#top'); addEventListener('scroll',()=>top.classList.toggle('sc',scrollY>4),{passive:true});
   drawMe();drawBell();drawWish();wishCb.push(drawWish);

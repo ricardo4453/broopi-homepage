@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=14">
+<link rel="stylesheet" href="site.css?v=15">
 <style>
 /* hero */
 .hero{position:relative;background:linear-gradient(180deg,#f6e4ff 0%,#fbe6f4 38%,#f7e2fd 100%);border-bottom:1px solid var(--line)}
@@ -382,7 +382,7 @@ details p{margin:0 0 22px;color:var(--muted);max-width:66ch}
 <footer id="foot"></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="site.js?v=14"></script>
+<script src="site.js?v=15"></script>
 <script>
 {
 const {$,$$,esc,inr,pic,ic,CATS,TYPES,NEAR,TRENDING,GETAWAYS,AREAS,LOCS,NORTH,STAYS,OFFERS,toast,showP,hideP,toggleP,Cal,Guests,guestText,guestN,today,addMonths,iso,fmt,fmtL,range,nightsOf,card,title}=B;
@@ -487,14 +487,11 @@ $('#fWho').addEventListener('click',e=>toggleP($('#pWho'),e.currentTarget));
 /* find */
 $('#search').addEventListener('submit',e=>{e.preventDefault();hideP();
   if(mode!=='flex'&&st.ci&&!st.co){toast('Choose a check-out date to see exact prices.');openCal();return}
-  const w=where&&where!=='Near me'?where:'Bengaluru',q=new URLSearchParams();
+  const w=where&&where!=='Near me'?where:'Bengaluru',q=new URLSearchParams();q.set('where',w);
   if(mode==='flex'&&flex.mon.size){q.set('flexible',flex.len);q.set('months',[...flex.mon].map(m=>MS[m].toLowerCase()).join(','))}else if(st.ci){q.set('checkin',iso(st.ci));q.set('checkout',iso(st.co))}
   q.set('adults',st.ad);if(st.ch)q.set('children',st.ch);if(st.inf)q.set('infants',st.inf);if(st.pets)q.set('pets',1);
-  const path='/stays/'+(w==='Bengaluru'?'bengaluru':'bengaluru/'+w.toLowerCase().replace(/[^a-z0-9]+/g,'-'));
   try{const r=recent().filter(x=>x.w!==w);r.unshift({w,d:(st.ci&&st.co?range(st):'Any dates')+' · '+guestText(st),ci:st.ci&&st.co?st.ci.getTime():0,co:st.ci&&st.co?st.co.getTime():0,ad:st.ad,ch:st.ch,inf:st.inf,pets:st.pets});localStorage.setItem('broopi-recent',JSON.stringify(r.slice(0,6)))}catch(_){}
-  drawWb();
-  toast('Search results open at this shareable link:',`${path}?${q}`);
-  filter={cat:filter.cat,area:STAYS.some(s=>s.a===w)?w:null,view:null};drawStays();$('#stays').scrollIntoView();
+  location.href='search.html?'+q;
 });
 fields();
 
@@ -563,7 +560,7 @@ drawWb();
 
 /* areas */
 $('#areaGrid').innerHTML=AREAS.map(a=>`<button type="button" class="area" data-area="${a.n}">${pic(a.img,'Sample stay in '+a.n)}<div><h3>${a.n}</h3><p>${a.d}</p><span>From ${inr(a.p)} a night →</span></div></button>`).join('');
-$('#areaGrid').addEventListener('click',e=>{const b=e.target.closest('[data-area]');if(!b)return;filter={cat:'all',area:b.dataset.area,view:null};drawStays();$('#stays').scrollIntoView()});
+$('#areaGrid').addEventListener('click',e=>{const b=e.target.closest('[data-area]');if(!b)return;const q=new URLSearchParams({where:b.dataset.area});if(st.ci&&st.co){q.set('checkin',iso(st.ci));q.set('checkout',iso(st.co))}q.set('adults',st.ad);location.href='search.html?'+q});
 
 /* why */
 $('#pts').innerHTML=[['shield','Verified in person','Our team checks owner documents and inspects every home before it can be booked.'],['photo','Honest listings','Approved photos and amenities confirmed during the visit, so there are no surprises.'],['card','Secure payments','Pay by UPI, card or netbanking through a secure gateway. See the full price before you pay.'],['chat','Help when you need it','Message your host or Broopi Support from your booking, before and during your stay.']].map(([i,h,p])=>`<div class="pt"><i>${ic(i,24)}</i><h3>${h}</h3><p>${p}</p></div>`).join('');

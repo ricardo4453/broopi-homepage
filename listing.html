@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=14">
+<link rel="stylesheet" href="site.css?v=15">
 <style>
 .lw{max-width:1240px}
 .crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13.5px;color:var(--muted);padding-top:22px}
@@ -333,14 +333,14 @@ dialog.rtb{width:min(1080px,calc(100vw - 24px));max-width:none;max-height:calc(1
 <dialog class="rtb" id="rtb" aria-labelledby="rtbT"></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="site.js?v=14"></script>
+<script src="site.js?v=15"></script>
 <script>
 {
 const {$,$$,esc,inr,pic,ic,U,AREAS,STAYS,GAL,AMEN,AM_IC,HOSTS,OFFERS,toast,showP,hideP,toggleP,Cal,Guests,guestText,guestN,today,addDays,fmt,fmtL,range,nightsOf,card,title,rnum,beds}=B;
 const idx=Math.max(0,STAYS.findIndex(x=>x.id===new URLSearchParams(location.search).get('s'))),s=STAYS[idx];
 try{const vw=JSON.parse(localStorage.getItem('broopi-viewed')||'[]').filter(x=>x!==s.id);vw.unshift(s.id);localStorage.setItem('broopi-viewed',JSON.stringify(vw.slice(0,12)))}catch(_){}
 const st={ci:null,co:null,ad:Math.min(2,s.g),ch:0,inf:0,pets:false};
-B.initHeader({mini:{where:s.a,when:'Add dates',who:guestText(st)}});
+B.initHeader({noTabs:true,mini:{where:s.a,when:'Add dates',who:guestText(st)}});
 document.title=`${s.n} · ${s.a} · Broopi`;
 const host={n:HOSTS[idx%HOSTS.length],sh:!!s.sh,rv:s.c+9+idx*3,r:s.c?Math.min(5,s.r+.06).toFixed(1):'5.0',mo:6+idx%7,rate:s.sh?'100%':'98%'};
 const area=AREAS.find(a=>a.n===s.a);
