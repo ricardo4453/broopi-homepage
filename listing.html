@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=10">
+<link rel="stylesheet" href="site.css?v=11">
 <style>
 .lw{max-width:1240px}
 .crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13.5px;color:var(--muted);padding-top:22px}
@@ -276,7 +276,7 @@ dialog.rtb{width:min(1080px,calc(100vw - 24px));max-width:none;max-height:calc(1
 </style>
 </head>
 <body>
-<div class="pv">Broopi design preview · stays, prices, reviews and offers are sample content</div>
+<div class="pv">Broopi design preview<span class="pvl"> · stays, prices, reviews and offers are</span><span class="pvs"> ·</span> sample content</div>
 <header class="top" id="top"></header>
 
 <main>
@@ -333,11 +333,12 @@ dialog.rtb{width:min(1080px,calc(100vw - 24px));max-width:none;max-height:calc(1
 <dialog class="rtb" id="rtb" aria-labelledby="rtbT"></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="site.js?v=10"></script>
+<script src="site.js?v=11"></script>
 <script>
 {
 const {$,$$,esc,inr,pic,ic,U,AREAS,STAYS,GAL,AMEN,AM_IC,HOSTS,OFFERS,toast,showP,hideP,toggleP,Cal,Guests,guestText,guestN,today,addDays,fmt,fmtL,range,nightsOf,card,title,rnum,beds}=B;
 const idx=Math.max(0,STAYS.findIndex(x=>x.id===new URLSearchParams(location.search).get('s'))),s=STAYS[idx];
+try{const vw=JSON.parse(localStorage.getItem('broopi-viewed')||'[]').filter(x=>x!==s.id);vw.unshift(s.id);localStorage.setItem('broopi-viewed',JSON.stringify(vw.slice(0,12)))}catch(_){}
 const st={ci:null,co:null,ad:Math.min(2,s.g),ch:0,inf:0,pets:false};
 B.initHeader({mini:{where:s.a,when:'Add dates',who:guestText(st)}});
 document.title=`${s.n} · ${s.a} · Broopi`;

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>List your property · Broopi</title>
+<meta name="claude:search" content="Broopi owner page: why list with Broopi, how onboarding works, and a property enquiry form for owners in Bengaluru.">
+<!-- Photos: Unsplash licence, stored in img/. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=11">
+<style>
+.crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13.5px;color:var(--muted);padding-top:22px}
+.crumbs a:hover{color:var(--ink);text-decoration:underline}
+.crumbs span[aria-current]{color:var(--ink);font-weight:600}
+#owners{padding-top:0}#owners .crumbs{padding:20px 0 26px}
+.lyp[aria-current]{background:var(--tint2);border-color:var(--brand)}
+#owners h1{font-weight:800;color:#1e1446;letter-spacing:-.02em;line-height:1.15}
+/* owners */
+.own{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
+.own>div>p{color:var(--muted);margin:14px 0 0;max-width:54ch}
+.ol{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px}
+.ol li{display:flex;gap:12px;align-items:flex-start;font-weight:600}
+.ol li i{width:30px;height:30px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;flex:none;margin-top:-2px}
+.own .shot{border-radius:26px;aspect-ratio:16/10;object-fit:cover;width:100%;margin-top:32px}
+.form{background:#fff;border:1px solid var(--line);border-radius:30px;padding:clamp(22px,3vw,38px);box-shadow:var(--sh)}
+.form h3{font-size:24px;font-weight:800}
+.form form>p{margin:8px 0 22px;color:var(--muted);font-size:15px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted);margin:4px 0 20px}
+.chk input{width:20px;height:20px;margin-top:2px;accent-color:var(--brand);flex:none}
+.form .btn{width:100%;min-height:54px;font-size:16px}
+.pfx{display:flex;align-items:stretch}
+.pfx span{display:grid;place-items:center;padding:0 12px;border:1.5px solid var(--line);border-right:0;border-radius:14px 0 0 14px;font-weight:700;background:var(--tint)}
+.pfx input{border-radius:0 14px 14px 0}
+.ok{text-align:center;padding:30px 6px}
+.ok i{width:72px;height:72px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;margin:0 auto 18px}
+.ok p{color:var(--muted)}
+@media(max-width:940px){.own{grid-template-columns:1fr}}
+
+
+/* onboarding steps */
+.osteps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:s}
+.osteps li{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 6px 18px -14px rgba(80,18,150,.4)}
+.osteps i{width:48px;height:48px;border-radius:14px;background:var(--tint2);color:var(--brand);display:grid;place-items:center;margin-bottom:14px}
+.osteps b{display:block;font-size:17px;color:#1e1446}
+.osteps b::before{counter-increment:s;content:counter(s) ". ";color:var(--brand)}
+.osteps p{margin:6px 0 0;color:var(--muted);font-size:14.5px}
+@media(max-width:900px){.osteps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.osteps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="pv">Broopi design preview<span class="pvl"> · stays, prices, reviews and offers are</span><span class="pvs"> ·</span> sample content</div>
+<header class="top" id="top"></header>
+
+<main>
+<section class="band tinted" id="owners">
+  <div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">›</span><span aria-current="page">List your property</span></nav></div>
+  <div class="wrap own">
+    <div>
+      <h1 class="h2xl">Own a home in Bengaluru? List it with Broopi.</h1>
+      <p>Send us a few details. Our onboarding team takes care of the rest: documents, a site visit, photos and your listing. Once you're live, you manage prices, availability and bookings from your owner dashboard.</p>
+      <ul class="ol" id="ol"></ul>
+      <img class="shot" src="img/1512917774080-9991f1c4c750.jpg" alt="White modern villa with a private pool and palm trees">
+    </div>
+    <div class="form">
+      <form id="ownForm" novalidate>
+        <h3>Property enquiry</h3>
+        <p>Takes about a minute. Our team will contact you to plan onboarding.</p>
+        <div class="fr">
+          <div class="fl"><label for="oName">Full name</label><input id="oName" autocomplete="name"><span class="err" id="eName"></span></div>
+          <div class="fl"><label for="oPhone">Mobile number</label><div class="pfx"><span>+91</span><input id="oPhone" inputmode="numeric" maxlength="10" autocomplete="tel-national"></div><span class="err" id="ePhone"></span></div>
+        </div>
+        <div class="fl"><label for="oEmail">Email <small>(optional)</small></label><input id="oEmail" type="email" autocomplete="email"></div>
+        <div class="fr">
+          <div class="fl"><label for="oArea">Property locality</label><input id="oArea" list="locs" placeholder="e.g. Koramangala"><datalist id="locs"></datalist><span class="err" id="eArea"></span></div>
+          <div class="fl"><label for="oType">Property type</label><select id="oType"><option value="">Select</option><option>Apartment</option><option>Service apartment</option><option>Villa</option><option>Holiday home or cottage</option><option>Farm stay</option></select><span class="err" id="eType"></span></div>
+        </div>
+        <div class="fl"><label for="oCount">How many properties?</label><select id="oCount"><option>1</option><option>2 to 5</option><option>6 or more</option></select></div>
+        <div class="fl"><label for="oMsg">Anything else? <small>(optional)</small></label><textarea id="oMsg" placeholder="Bedrooms, furnishing, when it's available…"></textarea></div>
+        <label class="chk"><input type="checkbox" id="oOk"><span>I agree that Broopi can contact me about listing my property.</span></label>
+        <button class="btn" type="submit">Send enquiry</button>
+      </form>
+      <div class="ok" id="ownOk" hidden><i><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><h3 id="okT">Thanks!</h3><p id="okP">Our onboarding team will contact you soon.</p><button class="link" type="button" id="okAgain">Send another enquiry</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="steps">
+  <div class="wrap">
+    <div class="sh"><div><h2 class="h2xl">How onboarding works</h2><p>From your enquiry to your first booking, our team is with you at every step.</p></div></div>
+    <ol class="osteps" id="osteps"></ol>
+  </div>
+</section>
+</main>
+
+<footer id="foot"></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="site.js?v=11"></script>
+<script>
+{
+const {$,$$,ic,LOCS,toast}=B;
+B.initHeader();
+$('.lyp')?.setAttribute('aria-current','page');
+/* owners */
+$('#ol').innerHTML=['Onboarding handled by the Broopi team','BROOPI Verified badge after inspection','Owner dashboard for prices, calendar and bookings','Clear booking statements and payouts'].map(x=>`<li><i>${ic('check',16,2.8)}</i>${x}</li>`).join('');
+$('#locs').innerHTML=LOCS.slice(1).map(l=>`<option value="${l}">`).join('');
+const own=$('#ownForm');
+$('#oPhone').addEventListener('input',e=>e.target.value=e.target.value.replace(/\D/g,''));
+own.addEventListener('submit',e=>{e.preventDefault();
+  const v={name:$('#oName').value.trim(),phone:$('#oPhone').value.trim(),area:$('#oArea').value.trim(),type:$('#oType').value};
+  const errs={eName:v.name.length<2?'Please enter your name.':'',ePhone:/^[6-9]\d{9}$/.test(v.phone)?'':'Enter a 10-digit mobile number.',eArea:v.area?'':'Tell us where the property is.',eType:v.type?'':'Choose a property type.'};
+  Object.entries(errs).forEach(([k,m])=>{$('#'+k).textContent=m;$('#'+k).closest('.fl').classList.toggle('bad',!!m)});
+  if(Object.values(errs).some(Boolean)){own.querySelector('.bad input,.bad select')?.focus();return}
+  if(!$('#oOk').checked){toast('Please tick the box so our team can contact you.');return}
+  $('#okT').textContent=`Thanks, ${v.name.split(' ')[0]}!`;$('#okP').textContent=`Our onboarding team will contact you on +91 ${v.phone} about your ${v.type.toLowerCase()} in ${v.area}.`;
+  own.hidden=true;$('#ownOk').hidden=false});
+$('#okAgain').addEventListener('click',()=>{own.reset();own.hidden=false;$('#ownOk').hidden=true});
+
+$('#osteps').innerHTML=[['mail','Send an enquiry','Share a few details about your property. It takes about a minute.'],['shield','Documents and site visit','We check ownership documents and inspect the property in person.'],['photo','Photos and listing','We confirm amenities, take photos and set up your listing with you.'],['cal','Go live','Manage prices, your calendar and bookings from the owner dashboard.']].map(([i,h,p])=>`<li><i>${ic(i,24,2)}</i><b>${h}</b><p>${p}</p></li>`).join('');
+B.applyLang();
+}
+</script>
+</body>
+</html>
