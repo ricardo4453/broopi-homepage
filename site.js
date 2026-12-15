@@ -99,7 +99,7 @@ const P={
  yt:'<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.5 5 2.5-5 2.5z"/>'
 };
 const ic=(n,s=22,w=1.9)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]||''}</svg>`;
-const logo=(v='')=>`<a class="logo" href="index.html" aria-label="Broopi home"><img src="img/logo-text${v==='white'?'-white':''}.svg?v=8" alt="Broopi" width="2323" height="442"></a>`;
+const logo=(v='')=>`<a class="logo" href="index.html" aria-label="Broopi home"><img src="img/logo-text${v==='white'?'-white':''}.svg?v=10" alt="Broopi" width="2323" height="442"></a>`;
 
 /* ---------- sample data ---------- */
 const CATS=[
@@ -168,6 +168,7 @@ function place(p,a){const par=p.offsetParent||document.body,pr=par.getBoundingCl
  const al=p.dataset.align==='right'?ar.right-w:p.dataset.align==='center'?ar.left+ar.width/2-w/2:ar.left;
  const x=Math.max(16,Math.min(al,innerWidth-16-w)); p.style.left=(x-pr.left)+'px'; p.style.top=(ar.bottom-pr.top+12)+'px'}
 function showP(p,a){if(openP&&openP!==p) hideP(); skip=true; setTimeout(()=>skip=false); p.hidden=false; openP=p; p._a=a; if(a) place(p,a);
+ {const r=p.getBoundingClientRect(),over=r.bottom-innerHeight+16;if(getComputedStyle(p).position!=='fixed'&&over>0)scrollBy({top:Math.min(over,r.top-90),behavior:'smooth'})}
  $$(`[data-pop="${p.id}"]`).forEach(b=>{b.setAttribute('aria-expanded','true');b.classList.add('on')}); p.dispatchEvent(new Event('popopen'))}
 function hideP(){if(!openP) return; const p=openP; p.hidden=true; $$(`[data-pop="${p.id}"]`).forEach(b=>{b.setAttribute('aria-expanded','false');b.classList.remove('on')}); openP=null; p.dispatchEvent(new Event('popclose'))}
 function toggleP(p,a){openP===p?hideP():showP(p,a)}
@@ -262,7 +263,7 @@ function headerHTML(o){
    <div class="acts"><a class="lyp" href="index.html#owners">${ic('plus',18,2.4)}<span data-i="list">List Your Property</span></a>
     <button class="ib" type="button" id="wishBtn" data-pop="wishPop" aria-label="Wishlist" aria-expanded="false">${ic('heart',23,1.9)}<span class="cnt" id="wishCnt" hidden></span></button>
     <button class="ib" type="button" id="bellBtn" data-pop="bellPop" aria-label="Notifications" aria-expanded="false">${ic('bell',23,1.9)}<span class="dot"></span></button>
-    <button class="me" type="button" id="meBtn" data-pop="mePop" aria-label="Account menu" aria-expanded="false">${ic('menu',20,2.2)}<span class="av" id="meAv"></span></button></div></div>
+    <button class="me" type="button" id="meBtn" data-pop="mePop" aria-label="Account menu" aria-expanded="false"><span class="av" id="meAv"></span>${ic('down',16,2.6)}</button></div></div>
    <div class="pop mpop" id="mePop" data-align="right" hidden></div><div class="pop npop" id="bellPop" data-align="right" hidden></div><div class="pop npop" id="wishPop" data-align="right" hidden></div>`}
 function drawMe(){
   const av=$('#meAv'); av.className='av'+(user?'':' anon'); av.innerHTML=user?esc(user.first[0].toUpperCase()):ic('user',20,2);
