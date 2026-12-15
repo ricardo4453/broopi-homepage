@@ -125,7 +125,7 @@
 .wb{padding-top:34px}
 .wbh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
 .wbh .link{font-size:14px;color:var(--muted);font-weight:600}
-.wbh .link:hover{color:var(--brand)}
+.wbh .link:hover{color:var(--brand)}.wbh .link[hidden]{display:none}
 .wbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
 .cs{display:flex;align-items:center;gap:16px;padding:12px 16px 12px 12px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(135deg,#fff 0%,#fcf5ff 100%);text-align:left;width:100%;box-shadow:0 6px 18px -12px rgba(80,18,150,.35);transition:border-color .2s,box-shadow .2s}
 .cs:hover{border-color:var(--line2);box-shadow:var(--sh)}
@@ -139,7 +139,7 @@
 .cs>svg{flex:none;color:var(--brand)}
 .wbv{margin-top:30px}
 .wbs[hidden]+.wbv{margin-top:0}
-@media(max-width:640px){.wbs{display:flex;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px 8px;scroll-snap-type:x mandatory}.wbs::-webkit-scrollbar{display:none}.cs{flex:0 0 86%;scroll-snap-align:start}}
+@media(max-width:640px){.wbs{display:flex;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px 8px;scroll-snap-type:x mandatory;scroll-padding-inline:16px}.wbs::-webkit-scrollbar{display:none}.cs{flex:0 0 86%;scroll-snap-align:start}}
 
 /* categories + stays */
 .stays{padding-block:22px 64px}
@@ -498,19 +498,22 @@ drawStays();cArrows();if(qp.get('cat'))setTimeout(()=>$('#stays').scrollIntoView
 
 /* welcome back: continue a search, recently viewed */
 function viewed(){try{return JSON.parse(localStorage.getItem('broopi-viewed')||'[]')}catch(_){return []}}
+let wbList=[];
+function suggested(){const ci=new Date(today);do ci.setDate(ci.getDate()+1);while(ci.getDay()!==5);const co=new Date(ci);co.setDate(co.getDate()+2);
+  const d=range({ci,co})+' · 2 guests';return ['Whitefield','Koramangala','Indiranagar'].filter(n=>AREAS.some(a=>a.n===n)).map(w=>({w,d,ci:ci.getTime(),co:co.getTime(),ad:2,ch:0,inf:0,pets:false,sug:1}))}
 function drawWb(){
-  const r=recent().slice(0,4),v=viewed().map(id=>STAYS.find(s=>s.id===id)).filter(Boolean).slice(0,12),wb=$('#wb');
-  wb.hidden=!r.length&&!v.length;if(wb.hidden)return;
-  const u=B.user();$('#wbT').textContent=u?`Welcome back, ${u.first}`:'Welcome back';
+  const own=recent().slice(0,4),v=viewed().map(id=>STAYS.find(s=>s.id===id)).filter(Boolean).slice(0,12),first=!own.length&&!v.length,r=own.length?own:suggested();
+  wbList=r;$('#wb').hidden=false;$('#wbClr').hidden=first;
+  const u=B.user();$('#wbT').textContent=first?(u?`Welcome to Broopi, ${u.first}`:'Welcome to Broopi'):u?`Welcome back, ${u.first}`:'Welcome back';
   $('#wbS').hidden=!r.length;
   $('#wbS').innerHTML=r.map((x,i)=>{const im=(AREAS.find(a=>a.n===x.w)||STAYS.find(s=>s.a===x.w)||v[0]||STAYS[i%STAYS.length]).img;
-    return `<button type="button" class="cs" data-rs="${i}"><span class="th">${pic(im,'')}<i>${ic('search',13,2.8)}</i></span><span><small>Continue your search</small><b>${esc(x.w)}</b><em>${esc(x.d)}</em></span>${ic('arrow',18,2.4)}</button>`}).join('');
+    return `<button type="button" class="cs" data-rs="${i}"><span class="th">${pic(im,'')}<i>${ic('search',13,2.8)}</i></span><span><small>${x.sug?'Popular now':'Continue your search'}</small><b>${esc(x.w)}</b><em>${esc(x.d)}</em></span>${ic('arrow',18,2.4)}</button>`}).join('');
   const n=nightsOf(st);
   $('#wbV').innerHTML=v.length?`<div class="rh"><h2>Recently viewed</h2></div><div class="rw"><button class="rnav p" type="button" aria-label="Previous stays" hidden>${ic('left',20,2.4)}</button><div class="rail">${v.map(s=>card(s,n)).join('')}</div><button class="rnav n" type="button" aria-label="More stays">${ic('right',20,2.4)}</button></div>`:'';
   const w=$('#wbV .rw');if(w){const rl=$('.rail',w),p=$('.p',w),x=$('.n',w),up=()=>{p.hidden=rl.scrollLeft<8;x.hidden=rl.scrollLeft+rl.clientWidth>=rl.scrollWidth-8};
     rl.addEventListener('scroll',up,{passive:true});p.addEventListener('click',()=>rl.scrollBy({left:-rl.clientWidth*.8,behavior:'smooth'}));x.addEventListener('click',()=>rl.scrollBy({left:rl.clientWidth*.8,behavior:'smooth'}));requestAnimationFrame(up)}
 }
-$('#wbS').addEventListener('click',e=>{const b=e.target.closest('[data-rs]');if(!b)return;const x=recent()[+b.dataset.rs];if(!x)return;
+$('#wbS').addEventListener('click',e=>{const b=e.target.closest('[data-rs]');if(!b)return;const x=wbList[+b.dataset.rs];if(!x)return;
   where=x.w;mode='dates';
   if(x.ci&&x.co&&x.ci>=today.getTime()){st.ci=new Date(x.ci);st.co=new Date(x.co)}else{st.ci=null;st.co=null}
   st.ad=x.ad||2;st.ch=x.ch||0;st.inf=x.inf||0;st.pets=!!x.pets;touchedG=true;
