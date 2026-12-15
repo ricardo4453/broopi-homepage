@@ -99,7 +99,7 @@ const P={
  yt:'<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.5 5 2.5-5 2.5z"/>'
 };
 const ic=(n,s=22,w=1.9)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]||''}</svg>`;
-const logo=(v='')=>`<a class="logo" href="index.html" aria-label="Broopi home"><img src="img/logo-text${v==='white'?'-white':''}.svg?v=11" alt="Broopi" width="2323" height="442"></a>`;
+const logo=(v='')=>`<a class="logo" href="index.html" aria-label="Broopi home"><img src="img/logo-text${v==='white'?'-white':''}.svg?v=12" alt="Broopi" width="2323" height="442"></a>`;
 
 /* ---------- sample data ---------- */
 const CATS=[
@@ -265,6 +265,13 @@ function headerHTML(o){
     <button class="ib" type="button" id="bellBtn" data-pop="bellPop" aria-label="Notifications" aria-expanded="false">${ic('bell',23,1.9)}<span class="dot"></span></button>
     <button class="me" type="button" id="meBtn" data-pop="mePop" aria-label="Account menu" aria-expanded="false"><span class="av" id="meAv"></span>${ic('down',16,2.6)}</button></div></div>
    <div class="pop mpop" id="mePop" data-align="right" hidden></div><div class="pop npop" id="bellPop" data-align="right" hidden></div><div class="pop npop" id="wishPop" data-align="right" hidden></div>`}
+function tabsHTML(){const here=/(^|\/)(index\.html)?$/.test(location.pathname);
+  const T=(i,t,attrs,extra='')=>`<button type="button" class="tab" ${attrs}>${ic(i,24,1.9)}${extra}<span>${t}</span></button>`;
+  return `<nav class="tabs" id="tabs" aria-label="Quick links"><a class="tab" href="index.html"${here?' aria-current="page"':''}>${ic('search',24,2)}<span>Explore</span></a>`
+   +T('heart','Wishlists','id="tWish" data-pop="wishPop" aria-label="Wishlists"','<span class="cnt" id="tWishCnt" hidden></span>')
+   +T('bag','Trips','data-tab="trips"')+T('chat','Messages','data-tab="msgs"')
+   +`<button type="button" class="tab" id="tMe" data-pop="mePop" aria-label="Account menu"><span class="tav" id="tAv"></span><span id="tMeL">Log in</span></button></nav>`}
+function drawTabs(){const a=$('#tAv');if(!a)return;a.className='tav'+(user?' av':'');a.innerHTML=user?esc(user.first[0].toUpperCase()):ic('user',24,1.9);$('#tMeL').textContent=user?'Profile':'Log in'}
 function drawMe(){
   const av=$('#meAv'); av.className='av'+(user?'':' anon'); av.innerHTML=user?esc(user.first[0].toUpperCase()):ic('user',20,2);
   const L=(i,t,a,b='')=>`<button type="button" class="mi" data-act="${a}">${ic(i,21,1.8)}<span>${t}</span>${b?`<span class="b">${b}</span>`:''}</button>`;
@@ -273,14 +280,14 @@ function drawMe(){
   $('#mePop').innerHTML=user?
    `<div class="mhi"><span class="av">${esc(user.first[0].toUpperCase())}</span><span><b>Hi, ${esc(user.first)}</b><small>Broopi Verified guest</small></span></div>`+L('heart','Wishlists','wish')+L('bag','Trips','trips','1')+L('chat','Messages','msgs','2')+L('user','Profile','profile')+'<div class="msep"></div>'+L('bell','Notifications','notes','2')+L('gear','Account Settings','settings')+lang+L('help','Help Centre','help')+'<div class="msep"></div>'+lcard+'<div class="msep"></div>'+L('users','Refer a Host','refer')+L('gift','Refer a Friend','refer')+'<div class="msep"></div>'+L('logout','Log Out','logout')
    :L('user','<b>Log in or sign up</b>','login')+L('heart','Wishlists','wish')+L('help','Help Centre','help')+'<div class="msep"></div>'+lang+'<div class="msep"></div>'+lcard+L('gift','Refer a Friend','refer');
-  applyLang();
+  drawTabs();applyLang();
 }
 function drawBell(){
   $('#bellPop').innerHTML=`<div class="nh"><b>Notifications</b><small>Updates about your bookings, stays and reviews</small></div>`+(user?
    [['tag','Weekend villa escapes are back: use WEEKEND15 for 15% off.','Today'],['shield','Your account is verified. You can book instantly on Instant Book stays.','Yesterday']].map(([i,t,d],k)=>`<div class="ni${k?'':' un'}"><i>${ic(i,20)}</i><div><p>${t}</p><small>${ic('cal',14)}${d}</small></div></div>`).join('')
    :`<div class="nempty"><i>${ic('bell',26)}</i><p>Log in to see booking updates, messages and offers.</p><button class="btn" type="button" data-act="login">Log in or sign up</button></div>`)}
 function drawWish(){
-  const l=STAYS.filter(s=>W.has(s.id)),c=$('#wishCnt'); c.hidden=!l.length; c.textContent=l.length;
+  const l=STAYS.filter(s=>W.has(s.id)),c=$('#wishCnt'); c.hidden=!l.length; c.textContent=l.length; const tc=$('#tWishCnt'); if(tc){tc.hidden=!l.length;tc.textContent=l.length}
   $('#wishPop').innerHTML=`<div class="nh"><b>Wishlist</b><small>Your favourite stays, all in one place</small></div>`+(l.length?l.map(s=>`<a class="wi" href="listing.html?s=${s.id}">${pic(s.img,'')}<span><b>${esc(title(s))}</b><small>${esc(s.n)} · ${inr(s.p)} night</small></span></a>`).join('')
    :`<div class="nempty"><i>${ic('heart',26)}</i><p>Tap the heart on any stay to save it here.</p></div>`)}
 const EN={};let lang='en';
@@ -291,6 +298,12 @@ try{if(localStorage.getItem('broopi-lang')==='kn')lang='kn'}catch(_){}
 
 function initHeader(o={}){
   $('#top').innerHTML=headerHTML(o);
+  const hp=document.createElement('div');hp.id='hpops';$$('#top > .pop').forEach(p=>hp.appendChild(p));document.body.appendChild(hp);
+  if(!o.mini){document.body.insertAdjacentHTML('beforeend',tabsHTML());document.body.classList.add('has-tabs');
+    $('#tWish').addEventListener('click',e=>toggleP($('#wishPop'),e.currentTarget));
+    $('#tMe').addEventListener('click',e=>toggleP($('#mePop'),e.currentTarget));
+    $('#tabs a.tab[aria-current]')?.addEventListener('click',e=>{e.preventDefault();hideP();scrollTo({top:0,behavior:'smooth'})});
+    $$('#tabs [data-tab]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.tab;hideP();window.B.requireSignIn(()=>toast(k==='trips'?'Your trips and booking history open here in the live site.':'Your chats with hosts and Broopi Support open here.'))}))}
   const top=$('#top'); addEventListener('scroll',()=>top.classList.toggle('sc',scrollY>4),{passive:true});
   drawMe();drawBell();drawWish();wishCb.push(drawWish);
   $('#meBtn').addEventListener('click',e=>toggleP($('#mePop'),e.currentTarget));

@@ -72,6 +72,7 @@ h2{font-size:clamp(22px,2.2vw,27px);font-weight:800;color:#1e1446}
 /* popovers */
 .pop{position:absolute;z-index:60;background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:var(--sh-lg)}
 .pop[hidden]{display:none}
+#hpops{position:fixed;top:0;left:0;right:0;height:0;z-index:300}
 .mpop{width:310px;padding:8px;max-height:calc(100dvh - 100px);overflow:auto}
 .mi{display:flex;align-items:center;gap:14px;width:100%;min-height:46px;padding:0 14px;border-radius:12px;border:0;background:none;text-align:left;font-weight:500;font-size:15px;color:var(--ink2)}
 .mi:hover{background:var(--tint)}
@@ -266,3 +267,26 @@ footer .lang button{color:#bdb4da}
 .fb{border-top:1px solid #2c2545;margin-top:52px;padding-top:24px;display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;font-size:14px;color:#a79fc6}
 @media(max-width:980px){.fgd{grid-template-columns:repeat(2,minmax(0,1fr))}.fgd>div:first-child{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*:not(.rt),*::before,*::after{transition:none!important;animation:none!important}}
+
+/* phones: bottom tab bar, logo-only header, header menus as bottom sheets */
+.tabs{display:none}
+@media(max-width:760px){
+ .tabs{position:fixed;left:0;right:0;bottom:0;z-index:80;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border-top:1px solid var(--line);padding:4px 4px max(6px,env(safe-area-inset-bottom));box-shadow:0 -10px 28px -20px rgba(80,18,150,.55)}
+ .tab{position:relative;display:grid;justify-items:center;align-content:center;gap:3px;min-height:56px;padding:4px 0;border:0;background:none;color:#6e6789;font-size:11.5px;font-weight:600;line-height:1.1}
+ .tab>svg,.tab .tav{width:26px;height:26px}
+ .tab .tav{display:grid;place-items:center;border-radius:50%}
+ .tab .tav.av{background:var(--grad);color:#fff;font-size:12.5px;font-weight:800}
+ .tab[aria-current=page],.tab.on{color:var(--brand)}
+ .tab[aria-current=page]::before,.tab.on::before{content:"";position:absolute;top:-4px;left:50%;width:30px;margin-left:-15px;height:3px;border-radius:0 0 4px 4px;background:var(--grad)}
+ .tab .cnt{top:2px;right:calc(50% - 24px)}
+ body.has-tabs{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+ body.has-tabs .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+ body.has-tabs .acts{display:none}
+ body.has-tabs .bar{justify-content:center}
+ body.has-tabs .logo img{height:28px}
+ #hpops .pop{position:fixed!important;left:0!important;right:0;top:auto!important;bottom:0;width:auto!important;max-height:84dvh;overflow-y:auto;overscroll-behavior:contain;border-radius:24px 24px 0 0;border-bottom:0;padding:10px 12px max(16px,env(safe-area-inset-bottom));animation:sheetUp .22s ease-out}
+ #hpops .pop::before{content:"";display:block;width:44px;height:5px;border-radius:5px;background:#e6d4f1;margin:2px auto 10px}
+ body:has(#hpops .pop:not([hidden]))::after{content:"";position:fixed;inset:0;background:rgba(20,8,46,.5);z-index:290}
+ html:has(#hpops .pop:not([hidden])){overflow:hidden}
+}
+@keyframes sheetUp{from{transform:translateY(40px);opacity:.5}}
