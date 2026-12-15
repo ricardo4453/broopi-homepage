@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=8">
+<link rel="stylesheet" href="site.css?v=9">
 <style>
 .lw{max-width:1240px}
 .crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13.5px;color:var(--muted);padding-top:22px}
@@ -55,10 +55,6 @@
 .about p{margin:12px 0 0;max-width:70ch;color:#3b3355}
 .about .more{display:none}
 .about.open .more{display:block}
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:10px;margin-top:16px}
-.tile{display:grid;justify-items:center;align-content:center;gap:6px;min-height:84px;padding:10px 6px;border-radius:16px;border:1px solid var(--line);background:#fff;font-size:12.5px;font-weight:600;text-align:center;color:#2a2340;line-height:1.25}
-.tile svg{color:var(--brand)}
-.tile.more{background:var(--tint2);color:var(--brand);border-color:var(--tint2);font-size:14px;font-weight:700;cursor:pointer}
 .beds{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-top:16px}
 .bedc{border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .bedc img{aspect-ratio:1.5;object-fit:cover;width:100%}
@@ -110,7 +106,7 @@
 .rc .who{display:flex;gap:12px;align-items:center}
 .rc .who>span:first-child{width:44px;height:44px;border-radius:50%;background:var(--tint2);color:var(--brand);display:grid;place-items:center;font-weight:800;flex:none}
 .rc .who small{display:block;color:var(--muted);font-size:13px}
-.rc .gfv{margin-left:auto;display:inline-flex;gap:6px;align-items:center;background:var(--tint2);color:var(--brand);font-weight:700;font-size:12.5px;padding:5px 10px;border-radius:999px}
+.rc .gfv{margin-left:auto;flex:none;white-space:nowrap;display:inline-flex;gap:6px;align-items:center;background:var(--tint2);color:var(--brand);font-weight:700;font-size:12.5px;padding:5px 10px;border-radius:999px}
 .rc .rs5{display:flex;align-items:center;gap:1px;color:var(--brand);margin-top:12px;font-size:13.5px}
 .rc .rs5 span{color:var(--muted);margin-left:8px}
 .rc p{margin:8px 0 0;color:#3b3355;font-size:15px}
@@ -207,7 +203,7 @@
 .mbar{display:none}
 @media(max-width:1020px){.bside{position:static;max-width:560px}
  .mbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 20px max(12px,env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -10px 30px -16px rgba(80,18,150,.4)}
- .mbar b{font-size:17px}.mbar small{display:block;color:var(--muted);font-size:13px;font-weight:600}body{padding-bottom:84px}.toast{bottom:100px}}
+ .mbar b{font-size:17px}.mbar small{display:block;color:var(--muted);font-size:13px;font-weight:600}body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}.mbar>div{min-width:0}.mbar .btn{flex:none;white-space:nowrap}.toast{bottom:100px}}
 .morest{padding-block:56px 72px}
 .va{font-weight:700;color:var(--brand);font-size:15px;white-space:nowrap}
 .va:hover{text-decoration:underline}
@@ -224,7 +220,8 @@ dialog.lb{width:min(1180px,calc(100vw - 24px));max-width:none;max-height:calc(10
 .lbs img{width:100%;height:min(66dvh,640px);object-fit:contain;border-radius:16px}
 .gn{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:var(--ink);display:grid;place-items:center}
 .gn.p{left:14px}.gn.n{right:14px}
-.lbt{display:flex;gap:8px;justify-content:center;padding:0 16px 18px;overflow-x:auto}
+.lbt{display:flex;gap:8px;padding:4px 16px 18px;overflow-x:auto;scrollbar-width:none}
+.lbt button:first-child{margin-left:auto}.lbt button:last-child{margin-right:auto}
 .lbt button{width:72px;height:54px;flex:none;border:0;padding:0;border-radius:10px;overflow:hidden;opacity:.5;background:none}
 .lbt button[aria-current=true]{opacity:1;outline:2px solid #e2b3f3;outline-offset:2px}
 .lbt img{width:100%;height:100%;object-fit:cover}
@@ -287,7 +284,6 @@ dialog.rtb{width:min(1080px,calc(100vw - 24px));max-width:none;max-height:calc(1
     <div class="lmain">
       <section><div class="facts" id="facts"></div></section>
       <section class="about" id="about"></section>
-      <section id="offersT"><h2>What this place offers</h2><div class="tiles" id="tiles"></div></section>
       <section id="sleep"><h2>Where you'll sleep</h2><div class="beds" id="beds"></div></section>
       <section class="amen" id="amen"></section>
       <section id="dates"><h2 id="dT">Select your dates</h2><p class="sub" id="dS">Add your travel dates for exact pricing</p><div class="ical"><div id="iCal"></div><div class="icf"><span>Struck-through dates are already booked</span><button class="link" type="button" id="iClr">Clear dates</button></div></div></section>
@@ -332,7 +328,7 @@ dialog.rtb{width:min(1080px,calc(100vw - 24px));max-width:none;max-height:calc(1
 <dialog class="rtb" id="rtb" aria-labelledby="rtbT"></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="site.js?v=8"></script>
+<script src="site.js?v=9"></script>
 <script>
 {
 const {$,$$,esc,inr,pic,ic,U,AREAS,STAYS,GAL,AMEN,AM_IC,HOSTS,OFFERS,toast,showP,hideP,toggleP,Cal,Guests,guestText,guestN,today,addDays,fmt,fmtL,range,nightsOf,card,title,rnum,beds}=B;
@@ -361,7 +357,7 @@ $('#gal').innerHTML=photos.slice(0,5).map((p,i)=>`<button type="button" class="g
 let gi=0;const lb=$('#lb');
 $('#lbP').innerHTML=ic('left',22,2.4);$('#lbN').innerHTML=ic('right',22,2.4);$('#lbX').innerHTML=ic('x',22,2.2);
 $('#lbT').innerHTML=photos.map((p,i)=>`<button type="button" data-lt="${i}" aria-label="Show photo ${i+1}">${pic(p,'')}</button>`).join('');
-function show(i){gi=(i+photos.length)%photos.length;$('#lbImg').src=U(photos[gi]);$('#lbImg').alt=`${s.n}: photo ${gi+1} of ${photos.length}`;$('#lbC').textContent=`${gi+1} / ${photos.length}`;$$('#lbT button').forEach((b,j)=>b.setAttribute('aria-current',j===gi))}
+function show(i){gi=(i+photos.length)%photos.length;$('#lbImg').src=U(photos[gi]);$('#lbImg').alt=`${s.n}: photo ${gi+1} of ${photos.length}`;$('#lbC').textContent=`${gi+1} / ${photos.length}`;$$('#lbT button').forEach((b,j)=>{b.setAttribute('aria-current',j===gi);if(j===gi)b.scrollIntoView({block:'nearest',inline:'center'})})}
 $('#gal').addEventListener('click',e=>{const b=e.target.closest('[data-ph]');if(!b)return;show(+b.dataset.ph);lb.showModal()});
 $('#lbP').addEventListener('click',()=>show(gi-1));$('#lbN').addEventListener('click',()=>show(gi+1));
 $('#lbT').addEventListener('click',e=>{const b=e.target.closest('[data-lt]');if(b)show(+b.dataset.lt)});
@@ -377,12 +373,10 @@ $('#about').innerHTML=`<h2>About this place</h2><p>${esc(s.d)} Ideal for ${s.tag
 $('#aMore').addEventListener('click',e=>{const o=$('#about').classList.toggle('open');e.currentTarget.innerHTML=(o?'Show less ':'Show more ')+ic(o?'up':'down',16,2.4)});
 
 /* amenities */
-$('#tiles').innerHTML=am.has.slice(0,6).map(a=>`<div class="tile">${ic(AM_IC[a]||'check',26,1.7)}${esc(a)}</div>`).join('')+(am.has.length>6?`<button type="button" class="tile more" id="tMore">+${am.has.length-6} more</button>`:'');
 $('#amen').innerHTML=`<h2>Amenities</h2><p class="sub">What this place offers</p><ul class="al">${am.has.map((a,i)=>`<li class="${i>=10?'x':''}">${ic(AM_IC[a]||'check',28,1.6)}${esc(a)}</li>`).join('')}</ul>
  <h3>Not included</h3><p>These aren't available at this place</p><ul class="al no">${am.not.map(a=>`<li>${ic(AM_IC[a]||'ban',28,1.6)}${esc(a)}</li>`).join('')}</ul>
  ${am.has.length>10?`<button class="showall" type="button" id="amAll">Show all ${am.has.length} amenities ${ic('down',18,2.4)}</button>`:''}`;
 const amAll=$('#amAll');amAll&&amAll.addEventListener('click',()=>{const o=$('#amen').classList.toggle('open');amAll.innerHTML=(o?'Show fewer amenities ':`Show all ${am.has.length} amenities `)+ic('down',18,2.4)});
-$('#tMore')?.addEventListener('click',()=>{if(!$('#amen').classList.contains('open'))amAll?.click();$('#amen').scrollIntoView()});
 
 /* bedrooms */
 const BI=['1505693416388-ac5ce068fe85','1582719478250-c89cae4dc85b','1615874959474-d609969a20ed','1631049307264-da0ec9d70304','1618773928121-c32242e63f39'];
