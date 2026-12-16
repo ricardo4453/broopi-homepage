@@ -41,7 +41,7 @@ const nameOf=n=>A.role==='mkt'?`${first(n)} ${String(n).split(' ')[1]?.[0]||''}.
 const phoneOf=n=>{const h=String(hash(n));let p=`9${h.padEnd(9,'7').slice(0,4)} ${h.padEnd(9,'3').slice(4,9)}`;if(n===ME&&u.phone){const d=u.phone.replace(/\D/g,'').slice(-10);p=`${d.slice(0,5)} ${d.slice(5)}`}return pii()?`+91 ${p}`:`+91 ${p.slice(0,2)}••• •••${p.slice(-2)}`};
 const mailOf=n=>{const m=n===ME&&u.email?u.email:`${first(n).toLowerCase()}.${(String(n).split(' ')[1]||'guest').toLowerCase()}@gmail.com`;return pii()?m:m.replace(/^(.).*?@/,'$1•••@')};
 const log=(what,ent='')=>{A.audit.unshift({what,ent,at:Date.now(),by:`${first(ME)} (${ROLES[A.role]})`});A.audit=A.audit.slice(0,80);saveA()};
-const deny=(m='this action')=>toast(`${ROLES[A.role]} can't do ${m}. Switch role in the sidebar to try it.`);
+const deny=(m='this action')=>toast(`${ROLES[A.role]} can't do ${m}. Switch the preview role from your account menu (top right).`);
 
 /* ---------- owners + properties ---------- */
 const OWNERS=[['OWN-1001',ME],['OWN-1002','Rahul Verma'],['OWN-1003','Meera Pillai'],['OWN-1004','Karthik Gowda'],['OWN-1005','Divya Shenoy'],['OWN-1006','Suresh Hegde'],['OWN-1007','Priya Bhat'],['OWN-1008','Arjun Nair'],['OWN-1009','Ananya Iyer']];
@@ -143,7 +143,7 @@ function subs(){const base=[
   {id:'ONB-2612-027',owner:'Nandini Rao',prop:'Coffee estate cottage',area:'Kanakapura Road',cat:'Cottage',stage:'Inspection completed',at:Date.now()-9*864e5,insp:wd(D(-1))+', 3 PM',ins:'Prakash (Verification)',docs:['ok','ok','ok','ok','na'],chk:[1,1,1,1,1,1,0,1]},
   {id:'ONB-2611-019',owner:'Vinod Kamath',prop:'Rooftop 1BHK, Malleshwaram',area:'Malleshwaram',cat:'Flat',stage:'Changes required',at:Date.now()-16*864e5,insp:wd(D(-6)),ins:'Lavanya (Verification)',docs:['ok','ok','ok','ok','ok'],chk:[1,1,1,0,1,1,0,1],note:'Add a fire extinguisher and fix the bathroom geyser, then send new photos.'},
   {id:'ONB-2611-012',owner:'Ananya Iyer',prop:'Mango orchard farm stay',area:'Kogilu',cat:'Farm stay',stage:'Approved',at:Date.now()-40*864e5,ins:'Lavanya (Verification)',docs:['ok','ok','ok','ok','na'],chk:[1,1,1,1,1,1,1,1]}];
-  return base.map(s=>{const o=A.onb[s.id]||{};return {...s,...o,docs:o.docs||s.docs,chk:o.chk||s.chk||Array(8).fill(null)}})}
+  return base.concat((A.onbx||[]).map(x=>({...x}))).map(s=>{const o=A.onb[s.id]||{};return {...s,...o,docs:o.docs||s.docs,chk:o.chk||s.chk||Array(8).fill(null)}})}
 const DOCST={ok:['g','Verified'],rev:['b','To review'],miss:['r','Missing'],exp:['a','Expired'],na:['n','Not needed']};
 
 /* threads (shared store with guest + owner messages) */
@@ -163,36 +163,85 @@ function offers(){const base=OFFERS.map((o,i)=>({code:o.code,name:o.h,type:'%',v
   return base.concat(A.offers).map(o=>{const st=A.ofst[o.code]||o.st,R=BK.filter(b=>b.offer===o.code&&b.st!=='Cancelled'&&b.st!=='Declined');
     return {...o,st:o.to<iso(today)?'Expired':o.from>iso(today)&&st==='Active'?'Scheduled':st,red:R.length,cost:R.reduce((a,b)=>a+b.m.disc,0),gbv:R.reduce((a,b)=>a+b.m.guest,0)}})}
 
-/* ---------- shell ---------- */
-const NAVBADGE={};
+/* ---------- shell (layout follows the client's design PDF, page 27) ---------- */
+const NAV2=[['dash','#dash','home','Dashboard'],
+ ['Properties',[['props','#props','building','All Properties','np'],['onb','#onb','users','Onboarding','nonb'],['onb','#onb/ver','shield','Verification','nver'],['avail','#avail','cal','Availability Calendar'],['props','#props/amen','tag','Amenities & Tags']]],
+ ['Bookings',[['bookings','#bookings','calchk','All Bookings'],['bookings','#bookings/req','timer','Pending Requests','nreq'],['bookings','#bookings/up','check','Confirmed'],['bookings','#bookings/stay','home','In-Stay'],['bookings','#bookings/done','award','Completed'],['bookings','#bookings/cx','x','Cancelled']]],
+ ['Operations',[['customers','#customers','users','Customers','ncu'],['owners','#owners','key','Property Owners','now'],['txns','#txns','card','Invoices & Transactions'],['payouts','#payouts','wallet','Payouts to Owners','npay'],['offers','#offers','gift','Offers & Discounts'],['offers','#offers/camp','send','Campaigns']]],
+ ['Support',[['tickets','#tickets','ticket','Tickets','ntk'],['messages','#messages','chat','Messages','nmsg'],['tickets','#tickets/disp','flag','Disputes','ndsp']]],
+ ['Reports & Analytics',[['reports','#reports','bars','Reports'],['reports','#reports/dl','doc','Download Data']]],
+ ['settings','#settings','gear','Settings']];
+const NAVALIAS={invoices:'#txns'};
+let UMS=null,curR='dash',PEND=null;
 function shell(){
-  $('#side').innerHTML=`<div class="sbr">${B.logo('white')}<span class="stag">Admin</span></div>
-   <div class="rsel"><label for="rs">Viewing as (preview)</label><select id="rs">${Object.entries(ROLES).map(([k,n])=>`<option value="${k}" ${A.role===k?'selected':''}>${n}</option>`).join('')}</select><p class="rnote" id="rn"></p></div>
-   <nav class="onav" id="onav"></nav>
-   <div class="suser"><span class="ua">${esc(u.first[0].toUpperCase())}</span><span><b>${esc(ME)}</b><small id="sr"></small></span><button type="button" id="oOut" aria-label="Log out">${ic('logout',20,1.9)}</button></div>`;
-  $('#mb').innerHTML=ic('menu',22,2);$('#gv').innerHTML=`${ic('search',17,2.2)}<span>Guest site</span>`;
+  $('#side').innerHTML=`<div class="sbr2">${B.logo('white')}<span>Admin Dashboard</span></div><nav class="onav nav2" id="onav" aria-label="Admin navigation"></nav>`;
+  $('#mb').innerHTML=ic('menu',22,2);$('#gsIc').innerHTML=ic('search',17,2.2);$('#ohelp').innerHTML=ic('help',21,1.9);
+  UMS=B.dashMenu($('#uw'),{name:ME,role:ROLES[A.role],extra:`<div class="rsel2"><label for="rs">Viewing as (preview)</label><select id="rs">${Object.entries(ROLES).map(([k,n])=>`<option value="${k}" ${A.role===k?'selected':''}>${n}</option>`).join('')}</select><p class="rnote" id="rn"></p></div><hr>`,
+    items:[['index.html','search','Guest site'],['#settings','gear','Settings']],onOut:()=>{B.logOut();location.href='login.html?next=admin.html'}});
   $('#rs').addEventListener('change',e=>{A.role=e.target.value;saveA();nav();route();toast(`Now viewing as ${ROLES[A.role]}.`)});
-  $('#oOut').addEventListener('click',()=>{B.logOut();location.href='login.html?next=admin.html'});
+  B.dashPop($('#ob'),$('#bpop'),()=>{const L=alerts();return `<div class="bph"><b>Alerts & tasks</b><small>${L.length} open</small></div>${alertHTML(L)}`});
+  $('#ohelp').addEventListener('click',help);gsearch();
   $('#mb').addEventListener('click',()=>side(true));$('#scrim').addEventListener('click',()=>side(false));
-  $('#side').addEventListener('click',e=>{const a=e.target.closest('a[data-k]');if(!a)return;if(!can(a.dataset.k)){e.preventDefault();deny(`open ${a.textContent.trim()}`)}side(false)});
-  $('#ob').addEventListener('click',()=>{location.hash='#dash';setTimeout(()=>$('#alerts')?.scrollIntoView({behavior:'smooth',block:'center'}),80)});
-  addEventListener('hashchange',route);addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#drw').hidden)closeD()});nav()}
+  $('#side').addEventListener('click',e=>{const g=e.target.closest('[data-g]');if(g){A.navc[g.dataset.g]=!A.navc[g.dataset.g];saveA();nav();counts();markActive(curR);return}
+    const a=e.target.closest('a[data-k]');if(!a)return;if(!can(a.dataset.k)){e.preventDefault();deny(`open ${a.textContent.trim()}`)}side(false)});
+  addEventListener('hashchange',route);
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#drw').hidden)closeD();if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&!od.open){e.preventDefault();$('#gsi').focus()}});
+  matchMedia('(max-width:1280px)').addEventListener('change',()=>{if(curR==='dash')route()});nav()}
 const side=o=>{$('#side').classList.toggle('open',o);$('#scrim').classList.toggle('open',o)};
 const RNOTE={super:'Full access, approvals and settings.',ops:'Properties, onboarding, bookings and escalations.',ver:'Assigned inspections only. Cannot publish.',fin:'Money: transactions, invoices, payouts. Cannot verify properties.',sup:'Tickets and chats. Contact details masked, no money edits.',mkt:'Offers and reports only. No identity or payment data.'};
-function nav(){let g='';$('#onav').innerHTML=MODS.map(([k,i,t,gr])=>{const h=gr!==g?`<div class="grp">${gr}</div>`:'';g=gr;const ok=can(k);
-   return `${h}<a href="#${k}" data-k="${k}" class="${ok?'':'lockd'}">${ic(ok?i:'key',20,1.9)}<span>${t}</span><span class="nb" id="nb-${k}" hidden></span></a>`}).join('');
-  $('#rn').textContent=RNOTE[A.role];$('#sr').textContent=ROLES[A.role];$('#rb').innerHTML=`${ic('shield',14,2.4)}${ROLES[A.role]}`}
-function counts(){build();const T=tickets(),S2=subs();
-  const n={bookings:BK.filter(b=>b.st==='Request').length,tickets:T.filter(t=>t.open).length,onb:S2.filter(s=>!['Approved','Rejected'].includes(s.stage)).length,props:approvals().length,payouts:batches().filter(b=>b.st==='Awaiting approval').length,messages:threads().filter(t=>t.flag).length};
-  Object.entries(n).forEach(([k,v])=>{const e=$('#nb-'+k);if(e){e.textContent=v;e.hidden=!v}});
+function nav(){if(!A.navc)A.navc={};
+  const item=([k,h,i,t,nb])=>{const ok=can(k);return `<a href="${h}" data-k="${k}" class="${ok?'':'lockd'}">${ic(ok?i:'key',19,1.9)}<span>${t}</span>${nb?`<span class="nb" id="${nb}" hidden></span>`:''}</a>`};
+  $('#onav').innerHTML=NAV2.map(x=>Array.isArray(x[1])?`<div class="ngrp${A.navc[x[0]]?' shut':''}"><button type="button" class="grp2" aria-expanded="${!A.navc[x[0]]}" data-g="${esc(x[0])}">${x[0]}${ic('down',15,2.4)}</button><div class="gi2">${x[1].map(item).join('')}</div></div>`:item(x)).join('');
+  UMS&&UMS.role(ROLES[A.role]);const rn=$('#rn');if(rn)rn.textContent=RNOTE[A.role]}
+function markActive(r){const h=location.hash||'#dash',L=$$('.onav a');let hit=L.find(a=>a.getAttribute('href')===h)||L.find(a=>a.getAttribute('href')===(NAVALIAS[r]||'#'+r));
+  L.forEach(a=>{if(a===hit)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});return hit}
+function counts(){build();const T=tickets(),S2=subs(),set=(id,v,c)=>{const e=$('#'+id);if(e){e.textContent=v;e.hidden=!v;e.classList.toggle('c',!!c)}};
+  set('np',STAYS.length,1);set('nonb',S2.filter(s=>!['Approved','Rejected'].includes(s.stage)).length,1);set('nver',S2.filter(s=>['Documents pending','Inspection scheduled','Inspection completed'].includes(s.stage)).length);
+  set('nreq',BK.filter(b=>b.st==='Request').length);set('ncu',new Set(BK.map(b=>b.g)).size,1);set('now',OWNERS.length,1);set('npay',batches().filter(b=>b.st==='Awaiting approval').length);
+  set('ntk',T.filter(t=>t.open).length);set('nmsg',threads().filter(t=>t.flag).length);set('ndsp',T.filter(t=>t.dispute&&t.open).length);
   const al=alerts().length;$('#ob').innerHTML=ic('bell',21,1.9)+(al?`<i>${al}</i>`:'')}
 const VIEWS={};
 const fresh=()=>{const o=$('#ov'),n=o.cloneNode(false);o.replaceWith(n);return n};
-function route(){const k=(location.hash.slice(1)||'dash').split('/')[0],r=VIEWS[k]?k:'dash';
-  $$('.onav a').forEach(a=>{if(a.dataset.k===r)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  const t=MODS.find(m=>m[0]===r)[2];$('#oT').textContent=t;document.title=`${t} · Broopi admin`;counts();closeD();
-  if(!can(r)){fresh().innerHTML=`<div class="lockv"><i>${ic('key',30,2)}</i><h2>${ROLES[A.role]} can't open ${t}</h2><p>${RNOTE[A.role]} In the live system this page is hidden and the server refuses the data. Switch role in the sidebar to preview it.</p></div>`;return}
-  VIEWS[r]();scrollTo(0,0)}
+function route(){const k=(location.hash.slice(1)||'dash').split('/')[0],r=VIEWS[k]?k:'dash';curR=r;
+  counts();const hit=markActive(r),t=hit&&hit.getAttribute('href')!==NAVALIAS[r]?hit.querySelector('span').textContent:MODS.find(m=>m[0]===r)[2];
+  if(r==='dash'){$('#oT').innerHTML=`Welcome, ${esc(first(ME))} 👋`;$('#oS').textContent='Manage properties, bookings, owners, payments and operations across Bengaluru.';$('#oS').hidden=false}
+  else{$('#oT').textContent=t;$('#oS').hidden=true}
+  $('#tctl').innerHTML=r==='txns'||r==='invoices'?`<div class="stabs sm" role="group" aria-label="Finance records"><a href="#txns" class="${r==='txns'?'on':''}">Transactions</a><a href="#invoices" class="${r==='invoices'?'on':''}">Invoices</a></div>`:'';
+  document.title=`${t} · Broopi admin`;closeD();
+  if(!can(r)){fresh().innerHTML=`<div class="lockv"><i>${ic('key',30,2)}</i><h2>${ROLES[A.role]} can't open ${t}</h2><p>${RNOTE[A.role]} In the live system this page is hidden and the server refuses the data. Switch the preview role from your account menu, top right.</p></div>`;return}
+  VIEWS[r]();scrollTo(0,0);
+  if(PEND){const x=PEND;PEND=null;setTimeout(x,80)}}
+function help(){dlg('Help',`<div class="hlp"><p><kbd>/</kbd><span>Search bookings, properties, customers, owners and tickets</span></p><p><kbd>Esc</kbd><span>Close a panel or pop-up</span></p><p>${ic('shield',18,2)}<span>Switch the preview role from your account menu (top right). Each role only sees its own modules, as in the live system.</span></p><p>${ic('ticket',18,2)}<span>Something broken? Raise a ticket with the category “Technical issue”.</span></p></div>`,()=>true,'Got it')}
+function gsearch(){const inp=$('#gsi'),box=$('#gsr');let R=[];
+  const run=()=>{const q=inp.value.trim().toLowerCase();if(q.length<2){box.hidden=true;return}R=[];
+    if(can('bookings'))BK.filter(b=>(b.id+' '+b.g).toLowerCase().includes(q)).slice(0,4).forEach(b=>R.push(['Bookings','calchk',b.id,`${nameOf(b.g)} · ${b.s.n}`,()=>openBk(b.id)]));
+    if(can('props'))STAYS.filter(x=>(x.n+' '+x.a).toLowerCase().includes(q)).slice(0,4).forEach(x=>R.push(['Properties','building',x.n,`${x.a} · ${propStatus(x.id)}`,()=>openProp(x.id)]));
+    if(can('customers'))[...new Set(BK.map(b=>b.g))].filter(n=>n.toLowerCase().includes(q)).slice(0,3).forEach(n=>R.push(['Customers','user',nameOf(n),`${BK.filter(b=>b.g===n).length} booking(s)`,()=>{location.hash='#customers'}]));
+    if(can('owners'))OWNERS.filter(([id,n])=>(id+' '+n).toLowerCase().includes(q)).slice(0,3).forEach(([id,n])=>R.push(['Owners','key',nameOf(n),id,()=>{location.hash='#owners'}]));
+    if(can('tickets'))tickets().filter(t=>(t.id+' '+t.sub+' '+t.who).toLowerCase().includes(q)).slice(0,3).forEach(t=>R.push(['Tickets','ticket',t.id,t.sub,()=>openTk(t.id)]));
+    let g='';box.innerHTML=R.length?R.map(([gr,i,t,s2],k)=>{const h=gr!==g?`<div class="gsh">${gr}</div>`:'';g=gr;return `${h}<button type="button" data-i="${k}">${ic(i,16,2)}<span><b>${esc(t)}</b><small>${esc(s2)}</small></span></button>`}).join(''):`<p class="empty2">No matches for “${esc(inp.value.trim())}”.</p>`;box.hidden=false};
+  inp.addEventListener('input',run);inp.addEventListener('focus',run);
+  box.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;const f=R[+b.dataset.i][4];box.hidden=true;inp.value='';inp.blur();f()});
+  document.addEventListener('click',e=>{if(!$('#gs').contains(e.target))box.hidden=true});
+  inp.addEventListener('keydown',e=>{if(e.key==='Escape'){box.hidden=true;inp.blur()}if(e.key==='Enter'){e.preventDefault();box.querySelector('[data-i]')?.click()}})}
+/* confirm or decline a pending request on the owner's behalf; it lands in the owner's dashboard too */
+function actBk(id,ok){const b=BK.find(x=>x.id===id);if(!b||b.st!=='Request')return;if(!can('bookings','e'))return deny('confirm or decline bookings for owners');
+  const done=r=>{const O=OWN();
+    if(b.own)B.saveTrip(id,ok?{status:'Confirmed'}:{status:'Cancelled',cancelAt:new Date().toISOString(),refundPct:100,reason:'Declined by host: '+r});
+    else if(b.o[0]==='OWN-1001'){O.bk[id]=ok?{status:'Confirmed',by:'Broopi',at:Date.now()}:{status:'Declined',reason:r,by:'Broopi',at:Date.now()};(O.audit=O.audit||[]).unshift({what:`Broopi ${ok?'confirmed':'declined'} booking ${id} for you${r?`: ${r}`:''}`,at:Date.now(),by:`${first(ME)} (Broopi)`});put('broopi-owner',O)}
+    else A.bk[id]=Object.assign(A.bk[id]||{},ok?{base:'Confirmed'}:{base:'Declined',reason:r,by:'Broopi'});
+    log(`${ok?'Confirmed':'Declined'} ${id} for owner ${b.o[1]}${r?': '+r:''}`,id);saveA();closeD();route();toast(ok?`${id} confirmed. The guest and owner are notified.`:`${id} declined. The guest is not charged.`)};
+  if(ok)done('');else reasonDlg('Decline this request for the owner?',`${esc(nameOf(b.g))} · ${esc(b.s.n)} · ${sd(b.ci)} – ${sd(b.co)}. The owner and the guest see your reason. The guest is not charged.`,done,'Decline request','dng')}
+/* new property submission (quick actions "Add Property" / "Onboard Owner"); every property still goes through verification */
+const AREAS2=[...new Set(STAYS.map(x=>x.a))].sort();
+function newSub(title){if(!can('onb','e'))return deny('add submissions');
+  dlg(title,`<p>Creates a new submission in the onboarding pipeline. Nothing is published until documents and the site visit pass.</p><div class="two2">
+   <label class="fl"><span class="lb">Owner name</span><span class="inp"><input id="sn" maxlength="60" autocomplete="off"></span></label><label class="fl"><span class="lb">Owner mobile</span><span class="inp"><input id="sm" inputmode="tel" maxlength="14" placeholder="98765 43210"></span></label>
+   <label class="fl"><span class="lb">Property name</span><span class="inp"><input id="sp" maxlength="60" placeholder="2BHK near Indiranagar metro"></span></label><label class="fl"><span class="lb">Locality</span><span class="inp"><select id="sa">${AREAS2.map(x=>`<option>${x}</option>`).join('')}<option>Other</option></select></span></label>
+   <label class="fl"><span class="lb">Category</span><span class="inp"><select id="sc"><option>Flat</option><option>Service apartment</option><option>Villa</option><option>Holiday home</option><option>Room</option></select></span></label></div>`,()=>{
+    const n=$('#sn').value.trim(),m=$('#sm').value.replace(/\D/g,''),pn=$('#sp').value.trim();if(n.length<3)return "Add the owner's full name.";if(!/^[6-9]\d{9}$/.test(m.slice(-10)))return 'Add a valid 10-digit Indian mobile number.';if(pn.length<4)return 'Add a property name.';
+    const id=`ONB-${iso(today).slice(2,4)}${iso(today).slice(5,7)}-${String(50+(A.onbx||[]).length).padStart(3,'0')}`;(A.onbx=A.onbx||[]).push({id,owner:n,prop:pn,area:$('#sa').value,cat:$('#sc').value,stage:'New submission',at:Date.now(),ins:'',docs:['miss','miss','miss','miss','miss']});
+    log(`Created submission ${id}: ${pn} (${n})`,id);saveA();if(location.hash==='#onb')route();else location.hash='#onb';toast(`${id} added. Ask the owner to upload documents.`)},'Create submission')}
 
 /* ---------- shared UI ---------- */
 const MAX=40;
@@ -253,46 +302,127 @@ function alerts(){const L=[],T=tickets(),S2=subs(),O=OWN();
 const alertHTML=L=>`<div class="alr">${L.map(a=>`<a href="${a.go}" class="${a.c||''}"><i>${ic(a.i,18,2)}</i><span>${a.t}</span><small>${a.s}</small></a>`).join('')}</div>`;
 
 /* ================= VIEWS ================= */
-let RNG=30,AREA='',CAT='',CHM='gbv';
-VIEWS.dash=()=>{const inF=b=>(!AREA||b.s.a===AREA)&&(!CAT||b.s.t===CAT),rng2=(a,z)=>BK.filter(b=>inF(b)&&b.created>=Date.now()-a*864e5&&b.created<Date.now()-z*864e5);
-  const cur=rng2(RNG,0),prev=rng2(RNG*2,RNG),ok=L=>L.filter(live),sum=(L,k)=>ok(L).reduce((a,b)=>a+b.m[k],0);
-  const delta=(a,b)=>{if(!b)return '';const p=Math.round((a-b)/b*100);return `<span class="dl2 ${p>=0?'up':'dn2'}">${p>=0?'▲':'▼'} ${Math.abs(p)}% vs previous ${RNG} days</span>`};
-  const props=STAYS.filter(s=>(!AREA||s.a===AREA)&&(!CAT||s.t===CAT)),pub=props.filter(s=>propStatus(s.id)==='Published').length,S2=subs();
-  const PB=batches(),due=PB.filter(b=>['Awaiting approval','Draft','Approved'].includes(b.st)).reduce((a,b)=>a+b.total,0);
-  const rp=BK.filter(b=>inF(b)&&b.st==='Cancelled').map(txn).filter(t=>t.refPending);
-  const custs=new Set(BK.map(b=>b.g)).size;
-  const K=[['building','Total properties',props.length,`${STAYS.length} in Bengaluru`],['check','Published listings',pub,`${props.length-pub} paused or in review`],['shield','Verification pending',S2.filter(s=>!['Approved','Rejected'].includes(s.stage)).length,'In onboarding pipeline'],
-    ['bag','Bookings',ok(cur).length,delta(ok(cur).length,ok(prev).length)],['timer','Pending confirmations',BK.filter(b=>inF(b)&&b.st==='Request').length,'Owners have 24 h'],
-    ['trend','Gross booking value',kfmt(sum(cur,'guest')),delta(sum(cur,'guest'),sum(prev,'guest'))],['wallet','Broopi commission',kfmt(sum(cur,'com')),delta(sum(cur,'com'),sum(prev,'com'))],
-    ['card','Payouts due',kfmt(due),'Next batch Tuesday'],['x','Refunds pending',rp.length,rp.length?inr(rp.reduce((a,t)=>a+t.refAmt,0))+' at gateway':'None'],['users','Customers · owners',`${custs} · ${OWNERS.length}`,'With at least one booking']];
-  const areas=[...new Set(STAYS.map(s=>s.a))].sort(),cats=[...new Set(STAYS.map(s=>s.t))];
-  fresh().innerHTML=`<div class="flt"><span class="seg" role="group" aria-label="Date range">${[7,30,90].map(r=>`<button type="button" data-r="${r}" aria-pressed="${RNG===r}">${r} days</button>`).join('')}</span>
-    <select class="fsel" id="fa" aria-label="Area"><option value="">All areas</option>${areas.map(a=>`<option ${a===AREA?'selected':''}>${a}</option>`).join('')}</select>
-    <select class="fsel" id="fc" aria-label="Category"><option value="">All categories</option>${cats.map(c=>`<option value="${c}" ${c===CAT?'selected':''}>${{apartment:'Homes & flats',service:'Service apartments',villa:'Villas',holiday:'Holiday homes & cottages',farm:'Farm stays',room:'Rooms'}[c]}</option>`).join('')}</select>
-    <span class="grow"></span><span class="fhint fupd" style="margin:0">Bengaluru · updated ${tm(Date.now())}</span></div>
-   <div class="kpis k10">${K.map(([i,l,v,s])=>`<div class="kpi"><span class="ki">${ic(i,20,2)}</span><b>${v}</b><span>${l}</span>${String(s).startsWith('<span')?s:`<small>${s}</small>`}</div>`).join('')}</div>
-   <div class="g2"><div class="stack">
-     <section class="pnl"><div class="ph2">${ic('trend',20,2)}<span id="cht"></span><span class="grow"></span><span class="seg" id="chm"><button type="button" data-m="gbv" aria-pressed="${CHM==='gbv'}">Value</button><button type="button" data-m="n" aria-pressed="${CHM==='n'}">Count</button></span></div><div class="ech" id="ch1"></div><p class="fhint">Last 12 weeks by booking date · confirmed bookings only (pending requests and cancellations excluded).</p></section>
-     <div class="g2 g2h" style="grid-template-columns:1fr 1fr"><section class="pnl"><div class="ph2">${ic('bag',20,2)}Booking status mix</div>${(()=>{const L=cur,tot=L.length||1,keys=['Confirmed','Completed','In stay','Request','Cancelled','Declined','Expired','No-show'];return barlist(keys.map(k=>[BST[k][1],L.filter(b=>b.st===k).length]).filter(r=>r[1]).map(([l,v])=>[l,v,`${v} <small>· ${Math.round(v/tot*100)}%</small>`]))})()}</section>
-      <section class="pnl"><div class="ph2">${ic('search',20,2)}Conversion (sample)</div><div class="fun">${[['Searches',48210],['Stay page views',21890],['Checkout started',2140],['Paid bookings',ok(cur).length*9||1]].map(([l,v],i,a)=>`<div><span>${l}</span><i><b style="width:${Math.max(2,v/a[0][1]*100)}%"></b></i><em><b>${v.toLocaleString('en-IN')}</b>${i?` · ${(v/a[i-1][1]*100).toFixed(1)}%`:''}</em></div>`).join('')}</div><p class="fhint">Analytics events arrive with the full build; numbers here are illustrative.</p></section></div>
-     <section class="pnl"><div class="ph2">${ic('pin',20,2)}Supply by area<span class="grow"></span></div>${table(['Area','#Leads','#Submitted','#Verified','#Published','#Bookings'],areas.filter(a=>!AREA||a===AREA).map(a=>{const P=STAYS.filter(s=>s.a===a),h=hash(a);const pubn=P.filter(s=>propStatus(s.id)==='Published').length;return {c:[`<b>${a}</b>`,P.length*3+h%7,P.length+h%3,P.filter(s=>propStatus(s.id)!=='In verification').length,pubn,BK.filter(b=>b.s.a===a&&live(b)).length]}}),'','cmp')}</section></div>
-    <div class="stack"><section class="pnl" id="alerts"><div class="ph2">${ic('bell',20,2)}Operational alerts</div>${alertHTML(alerts())}</section>
-     <section class="pnl"><div class="ph2">${ic('clock',20,2)}Recent activity</div><div class="act">${activity().slice(0,9).map(a=>`<div><i>${ic(a.i,16,2)}</i><span><b>${esc(a.who)}</b> ${a.t}</span><small>${ago(a.at)}</small></div>`).join('')}</div></section></div></div>`;
-  const draw=()=>{const wk=[...Array(12)].map((_,i)=>D(-7*(11-i)-6)),L=BK.filter(b=>inF(b)&&live(b)&&b.st!=='Request');
-    const vals=wk.map(w=>L.filter(b=>b.created>=w.getTime()&&b.created<addDays(w,7).getTime()).reduce((a,b)=>a+(CHM==='gbv'?b.m.guest:1),0));
-    $('#cht').textContent=CHM==='gbv'?'Gross booking value per week':'Bookings per week';
-    bars($('#ch1'),wk.map(w=>sd(w)),vals,CHM==='gbv'?kfmt:v=>String(v),i=>`Week of ${sd(wk[i])}<b>${CHM==='gbv'?inr(vals[i]):vals[i]+' bookings'}</b>`)};
-  draw();
-  $('#chm').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;CHM=b.dataset.m;$$('#chm button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
-  $('.flt .seg').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b){RNG=+b.dataset.r;VIEWS.dash()}});
-  $('#fa').addEventListener('change',e=>{AREA=e.target.value;VIEWS.dash()});$('#fc').addEventListener('change',e=>{CAT=e.target.value;VIEWS.dash()})};
+let RNG='m',AREA='',CHM='n',BT2='all';
+const RNGS={m:'This month',7:'Last 7 days',30:'Last 30 days',90:'Last 90 days'};
+const span=k=>{if(k==='m')return [new Date(today.getFullYear(),today.getMonth(),1),addDays(today,1)];return [D(-(+k)+1),addDays(today,1)]};
+const spanTxt=k=>{const [a,z]=span(k),e=addDays(z,-1);return a.getMonth()===e.getMonth()?`${a.getDate()} – ${e.getDate()} ${e.toLocaleDateString('en-IN',{month:'short'})}`:`${sd(a)} – ${sd(e)}`};
+const CATN={service:'Service Apartment',villa:'Villa',apartment:'Apartment',holiday:'Holiday Home',farm:'Farm Stay',room:'Room'};
+const AREA_LL={'Koramangala':[12.9352,77.6245],'HSR Layout':[12.9116,77.6474],'Whitefield':[12.9698,77.75],'Indiranagar':[12.9784,77.6408],'Kanakapura Road':[12.8452,77.539],'Yelahanka':[13.1007,77.5963],'Devanahalli':[13.2437,77.7172],'Hebbal':[13.0358,77.597],'Jakkur':[13.0785,77.608],'Hennur':[13.045,77.6386],'Kogilu':[13.106,77.618],'Thanisandra':[13.056,77.634],'Manyata Tech Park':[13.0473,77.62],'RT Nagar':[13.0213,77.5946]};
+let LFP=null;const leaflet=()=>LFP||(LFP=new Promise((ok,no)=>{if(window.L)return ok(window.L);const c=document.createElement('link');c.rel='stylesheet';c.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(c);const sc=document.createElement('script');sc.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';sc.onload=()=>ok(window.L);sc.onerror=no;document.head.appendChild(sc)}));
+VIEWS.dash=()=>{const [a,z]=span(RNG),len=z-a,inF=b=>!AREA||b.s.a===AREA;
+  const cur=BK.filter(b=>inF(b)&&b.created>=+a&&b.created<+z),prev=BK.filter(b=>inF(b)&&b.created>=+a-len&&b.created<+a),ok=L=>L.filter(live),sum=(L,k)=>ok(L).reduce((x,b)=>x+b.m[k],0),cu=L=>new Set(ok(L).map(b=>b.g)).size;
+  const dl=(x,y)=>{if(!y)return '<span class="dl3 nt">No earlier data</span>';const pc=Math.round((x-y)/y*100);return `<span class="dl3 ${pc>=0?'up':'dn'}">${pc>=0?'↑':'↓'} ${Math.abs(pc)}%<small>&nbsp;vs previous period</small></span>`};
+  const props=STAYS.filter(x=>!AREA||x.a===AREA),pub=props.filter(x=>propStatus(x.id)==='Published').length,rate=((A.comm||[]).find(c=>c.st==='Active')||{rate:15}).rate,S2=subs();
+  const K=[['building',props.length,'Total Properties',`<span class="dl3 nt">${AREA?esc(AREA):'Across Bengaluru'}</span>`,'#props','k1'],['check',pub,'Active Listings',`<span class="dl3 nt">${props.length-pub} paused or in review</span>`,'#props','k3'],
+    ['calchk',ok(cur).length,'Total Bookings',dl(ok(cur).length,ok(prev).length),'#bookings','k4'],['rupee',kfmt(sum(cur,'guest')),'Gross Booking Value',dl(sum(cur,'guest'),sum(prev,'guest')),'#txns','k2'],
+    ['wallet',kfmt(sum(cur,'com')),`Our Commission (${rate}%)`,dl(sum(cur,'com'),sum(prev,'com')),'#reports','k5'],['users',cu(cur),'Customers Who Booked',dl(cu(cur),cu(prev)),'#customers','k6']];
+  const ctl=`<label class="tsel">${ic('pin',16,2)}<b>${esc(AREA||'Bengaluru')}</b><select id="fa" aria-label="City and area"><option value="">Bengaluru</option>${AREAS2.map(x=>`<option ${x===AREA?'selected':''}>${x}</option>`).join('')}</select>${ic('down',14,2.4)}</label>
+   <label class="tsel">${ic('cal',16,2)}<b>${RNGS[RNG]} · ${spanTxt(RNG)}</b><select id="fr" aria-label="Date range">${Object.entries(RNGS).map(([k,l])=>`<option value="${k}" ${RNG===k?'selected':''}>${l} · ${spanTxt(k)}</option>`).join('')}</select>${ic('down',14,2.4)}</label>`;
+  const inHead=!matchMedia('(max-width:1280px)').matches;$('#tctl').innerHTML=inHead?ctl:'';
+  const QA=[['plus','Add Property','onb',()=>newSub('Add a property')],['users','Onboard Owner','onb',()=>newSub('Onboard a new owner')],['gift','Create Offer','offers',()=>{PEND=()=>$('#nof')?.click();location.hash='#offers'}],['cal','Block Dates','avail',()=>{location.hash='#avail'}],
+    ['calchk','Update Availability','avail',()=>{location.hash='#avail'}],['doc','Generate Invoice','invoices',()=>{location.hash='#invoices'}],['rupee','Record Transaction','txns',recTxn],['send','Send Notification','offers',()=>{PEND=()=>$('#ncp')?.click();location.hash='#offers/camp'}]];
+  const qok=m=>m==='invoices'||m==='avail'?can(m):can(m,'e');
+  const tabs=[['all','All',()=>true],['req','Pending',b=>b.st==='Request'],['up','Confirmed',b=>b.st==='Confirmed'],['stay','In-Stay',b=>b.st==='In stay'],['done','Completed',b=>b.st==='Completed'],['cx','Cancelled',b=>['Cancelled','Declined'].includes(b.st)]];
+  const pool=BK.filter(b=>inF(b)&&b.st!=='Expired');
+  const mon0=new Date(today.getFullYear(),today.getMonth(),1),mon=BK.filter(b=>inF(b)&&live(b)&&b.created>=+mon0);
+  const area=AREAS2.map(x=>[x,STAYS.filter(y=>y.a===x&&propStatus(y.id)!=='Archived').length]).sort((p,q)=>q[1]-p[1]);
+  const el=fresh();
+  el.innerHTML=`${inHead?'':`<div class="flt">${ctl}</div>`}
+   <div class="kp6">${K.map(([i,v,l,d,h,c])=>`<a class="kp ${c}" href="${h}"><span class="ki">${ic(i,22,2)}</span><b>${v}</b><span>${l}</span>${d}</a>`).join('')}</div>
+   <div class="ag3"><section class="pnl"><div class="ph3"><h2>Bookings Overview</h2><span class="grow"></span><span class="seg" id="chm" role="group" aria-label="Measure"><button type="button" data-m="n" aria-pressed="${CHM==='n'}">Bookings</button><button type="button" data-m="v" aria-pressed="${CHM==='v'}">Revenue</button></span></div><div class="lch" id="lch"></div><p class="fhint">${RNGS[RNG]} · by booking date · confirmed, in-stay and completed bookings.</p></section>
+    <section class="pnl"><div class="ph3"><h2>Bookings by Property Type</h2></div>${donut(ok(cur))}</section>
+    <section class="pnl"><div class="ph3"><h2>${ic('bolt',19,2)}Quick Actions</h2></div><div class="qa8">${QA.map(([i,t,m],k)=>`<button type="button" data-qa="${k}" class="${qok(m)?'':'lockd'}">${ic(i,20,2)}<span>${t}</span></button>`).join('')}</div></section></div>
+   <div class="ag2"><section class="pnl"><div class="ph3"><h2>Recent Bookings</h2><span class="grow"></span><a href="#bookings">View All Bookings${ic('arrow',14,2.4)}</a><div class="stabs sm rbt" role="group" aria-label="Booking status" id="rbt"></div></div><div id="rbb"></div></section>
+    <div class="stack"><section class="pnl"><div class="ph3"><h2>${ic('bell',18,2)}Alerts & Tasks</h2><span class="grow"></span><button type="button" class="lk3" id="alv">View All</button></div>${alertHTML(alerts().slice(0,4))}</section>
+     <section class="pnl"><div class="ph3"><h2>${ic('clock',18,2)}Recent Activity</h2><span class="grow"></span><a href="#settings/audit">View All</a></div><div class="act">${activity().slice(0,4).map(x=>`<div><i>${ic(x.i,16,2)}</i><span><b>${esc(x.who)}</b> ${x.t}</span><small>${ago(x.at)}</small></div>`).join('')}</div></section></div></div>
+   <div class="ag4"><section class="pnl"><div class="ph3"><h2>Property Onboarding & Verification</h2><span class="grow"></span><a href="#onb">View All</a></div><div class="onv">${[['doc','New Submissions','New submission'],['shield','Document Verification','Documents pending'],['cal','Site Visit Scheduled','Inspection scheduled'],['send','Ready to Publish','Inspection completed']].map(([i,l,st])=>`<a href="#onb${st==='New submission'?'':'/ver'}"><i>${ic(i,17,2)}</i><span>${l}</span><b>${S2.filter(x=>x.stage===st).length}</b></a>`).join('')}</div></section>
+    <section class="pnl"><div class="ph3"><h2>Properties by Area <small>(Bengaluru)</small></h2><span class="grow"></span><a href="#cov" id="vmap">View Map</a></div>${barlist(area.slice(0,5).map(([l,v])=>[l,v,String(v)]))}</section>
+    <section class="pnl" id="cov"><div class="ph3"><h2>Bengaluru Coverage</h2></div><div class="covm" id="covm" role="img" aria-label="Map of Bengaluru areas with Broopi properties"></div></section>
+    <section class="pnl"><div class="ph3"><h2>Revenue & Transactions <small>(This Month)</small></h2><span class="grow"></span><a href="#reports">View Report</a></div><div class="rvt">
+      <div class="g"><i>${ic('calchk',18,2)}</i><span><b>${inr(mon.reduce((x,b)=>x+b.m.guest,0))}</b><small>Total Booking Value</small></span></div>
+      <div class="p"><i>${ic('wallet',18,2)}</i><span><b>${inr(mon.reduce((x,b)=>x+b.m.com,0))}</b><small>Broopi Commission</small></span></div>
+      <div class="b"><i>${ic('building',18,2)}</i><span><b>${inr(mon.reduce((x,b)=>x+b.m.net,0))}</b><small>Payout to Owners</small></span></div></div></section></div>`;
+  const drawRB=()=>{const f=tabs.find(t=>t[0]===BT2),L=pool.filter(f[2]),show=(BT2==='req'?L.slice().sort((p,q)=>p.created-q.created):L).slice(0,6),eb=can('bookings','e');
+    $('#rbt').innerHTML=tabs.map(([k,l,fn])=>`<button type="button" data-rb="${k}" aria-pressed="${BT2===k}">${l} (${pool.filter(fn).length})</button>`).join('');
+    $('#rbb').innerHTML=show.length?`<div class="tw"><table class="tbl rsp obt rbk"><thead><tr><th>Booking ID</th><th>Property</th><th>Guest</th><th>Check-in – Check-out</th><th class="num">Amount</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+      ${show.map(b=>`<tr data-bk="${b.id}"><td data-l="Booking ID"><b class="mono">${b.id}</b><small>${ago(b.created)}</small></td><td data-l="Property" class="nol"><span class="pg">${pic(b.s.img,b.s.n)}<span><b>${esc(b.s.n)}</b><small>${esc(b.s.a)}</small></span></span></td>
+       <td data-l="Guest"><span class="gl">${ic('user',13,2.2)}<b>${esc(nameOf(b.g))}</b></span><small>${b.ad+b.ch} guest${b.ad+b.ch>1?'s':''}</small></td><td data-l="Check-in – Check-out"><span class="sdt"><span>${sd(b.ci)} – ${sd(b.co)}<small>${b.n} night${b.n>1?'s':''}</small></span></span></td>
+       <td data-l="Amount" class="num"><b>${inr(b.m.guest)}</b></td><td data-l="Status">${bchip(b)}</td>
+       <td class="nol act">${b.st==='Request'&&eb?`<button type="button" class="tbtn p" data-okb="${b.id}">${ic('check',14,2.8)}Confirm</button><button type="button" class="tbtn" data-nob="${b.id}">${ic('x',14,2.6)}Decline</button>`:b.st==='Completed'&&can('invoices')?`<button type="button" class="tbtn" data-ivb="${b.id}">${ic('doc',14,2.4)}Invoice</button>`:`<button type="button" class="tbtn" data-bk="${b.id}">View</button>`}</td></tr>`).join('')}</tbody></table></div>`:`<p class="empty2">No ${f[1].toLowerCase()} bookings${AREA?` in ${esc(AREA)}`:''}.</p>`};
+  drawRB();lineChart($('#lch'),pts(a,z,inF),CHM);covMap(area);
+  el.addEventListener('click',e=>{const t=e.target.closest('[data-rb]');if(t){BT2=t.dataset.rb;drawRB();return}
+    const okb=e.target.closest('[data-okb]'),nob=e.target.closest('[data-nob]'),ivb=e.target.closest('[data-ivb]');
+    if(okb||nob||ivb){e.preventDefault();e.stopPropagation();if(ivb)openInv(ivb.dataset.ivb);else actBk((okb||nob).dataset[okb?'okb':'nob'],!!okb);return}
+    const q=e.target.closest('[data-qa]');if(q){const x=QA[+q.dataset.qa];if(q.classList.contains('lockd'))return deny(x[1].toLowerCase());x[3]()}},true);
+  $('#alv').addEventListener('click',e=>{e.stopPropagation();$('#ob').click()});
+  $('#vmap').addEventListener('click',e=>{e.preventDefault();$('#cov').scrollIntoView({behavior:'smooth',block:'center'})});
+  $('#chm').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;CHM=b.dataset.m;$$('#chm button').forEach(x=>x.setAttribute('aria-pressed',x===b));lineChart($('#lch'),pts(a,z,inF),CHM)});
+  const hc=inHead?$('#tctl'):el;
+  $('#fa',hc).addEventListener('change',e=>{AREA=e.target.value;VIEWS.dash()});$('#fr',hc).addEventListener('change',e=>{RNG=e.target.value;VIEWS.dash()})};
+/* monotone cubic path (Fritsch–Carlson): smooth, never overshoots below zero or above a peak */
+function mono(Q){const n=Q.length;if(n<3)return Q.map((q,i)=>`${i?'L':'M'}${q[0].toFixed(1)} ${q[1].toFixed(1)}`).join(' ');
+  const d=[],m=[];for(let i=0;i<n-1;i++)d.push((Q[i+1][1]-Q[i][1])/(Q[i+1][0]-Q[i][0]));
+  m[0]=d[0];m[n-1]=d[n-2];for(let i=1;i<n-1;i++)m[i]=d[i-1]*d[i]<=0?0:(d[i-1]+d[i])/2;
+  for(let i=0;i<n-1;i++){if(!d[i]){m[i]=m[i+1]=0;continue}const a=m[i]/d[i],b=m[i+1]/d[i],h=a*a+b*b;if(h>9){const t=3/Math.sqrt(h);m[i]=t*a*d[i];m[i+1]=t*b*d[i]}}
+  let s=`M${Q[0][0].toFixed(1)} ${Q[0][1].toFixed(1)}`;for(let i=0;i<n-1;i++){const h=(Q[i+1][0]-Q[i][0])/3;s+=` C${(Q[i][0]+h).toFixed(1)} ${(Q[i][1]+m[i]*h).toFixed(1)} ${(Q[i+1][0]-h).toFixed(1)} ${(Q[i+1][1]-m[i+1]*h).toFixed(1)} ${Q[i+1][0].toFixed(1)} ${Q[i+1][1].toFixed(1)}`}return s}
+function pts(a,z,inF){const days=Math.round((z-a)/864e5),step=days>31?7:1,n=Math.ceil(days/step),out=[];
+  for(let i=0;i<n;i++){const s0=+a+i*step*864e5,e0=Math.min(+z,s0+step*864e5),L=BK.filter(b=>inF(b)&&live(b)&&b.st!=='Request'&&b.created>=s0&&b.created<e0);out.push({d:new Date(s0),n:L.length,v:L.reduce((x,b)=>x+b.m.guest,0),wk:step>1})}
+  return out}
+function lineChart(el,P,key){const W=Math.max(280,el.clientWidth||600),H=230,pl=52,pr=14,pt=14,pb=28,iw=W-pl-pr,ih=H-pt-pb,V=P.map(p=>p[key]),mx=Math.max(1,...V);
+  const mag=Math.pow(10,Math.floor(Math.log10(mx))),unit=[1,2,2.5,5,10].map(k=>k*mag).find(u=>Math.ceil(mx/u)<=4)||mag*10,top=Math.max(unit,Math.ceil(mx/unit)*unit),f=key==='v'?kfmt:v=>String(Math.round(v));
+  const x=i=>pl+(P.length<2?iw/2:iw*i/(P.length-1)),y=v=>pt+ih-v/top*ih,ln=mono(P.map((p,i)=>[x(i),y(p[key])])),ev=Math.max(1,Math.ceil(P.length/6));
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="${key==='v'?'Booking value':'Bookings'} over time"><defs><linearGradient id="lgA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b3dff" stop-opacity=".22"/><stop offset="1" stop-color="#8b3dff" stop-opacity="0"/></linearGradient></defs>
+   ${[...Array(Math.round(top/unit)+1)].map((_,k)=>{const v=k*unit;return `<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="${v?'#efe8f7':'#d9cfe6'}"/><text x="${pl-8}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="#6b6580">${f(v)}</text>`}).join('')}
+   ${P.map((p,i)=>i%ev===0?`<text x="${x(i)}" y="${H-8}" text-anchor="${i===0?'start':'middle'}" font-size="11" fill="#6b6580">${sd(p.d)}</text>`:'').join('')}
+   <path d="${ln} L${x(P.length-1)} ${y(0)} L${x(0)} ${y(0)} Z" fill="url(#lgA)"/><path d="${ln}" fill="none" stroke="#7a1fc9" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+   <line class="lx" x1="0" x2="0" y1="${pt}" y2="${pt+ih}" stroke="#b9a5d6" stroke-dasharray="3 3" visibility="hidden"/><circle class="ld" r="5" fill="#7a1fc9" stroke="#fff" stroke-width="2" visibility="hidden"/>
+   <rect x="${pl-6}" y="0" width="${iw+12}" height="${H}" fill="transparent" class="lh"/></svg><div class="ltip" hidden></div>`;
+  const sv=$('svg',el),tip=$('.ltip',el),lx=$('.lx',el),ld=$('.ld',el);
+  const show=ev2=>{const r=sv.getBoundingClientRect(),mx2=(ev2.clientX-r.left)*W/r.width,i=Math.max(0,Math.min(P.length-1,Math.round((mx2-pl)/(iw/Math.max(1,P.length-1))))),p=P[i];
+    lx.setAttribute('x1',x(i));lx.setAttribute('x2',x(i));lx.setAttribute('visibility','visible');ld.setAttribute('cx',x(i));ld.setAttribute('cy',y(p[key]));ld.setAttribute('visibility','visible');
+    tip.innerHTML=`${p.wk?'Week of ':''}${wd(p.d)}<b>${key==='v'?inr(p.v):p.n+' booking'+(p.n===1?'':'s')}</b>`;tip.hidden=false;const px=x(i)/W*r.width;tip.style.left=Math.min(r.width-150,Math.max(0,px-70))+'px';tip.style.top=Math.max(0,y(p[key])/H*r.height-58)+'px'};
+  sv.addEventListener('pointermove',show);sv.addEventListener('pointerleave',()=>{tip.hidden=true;lx.setAttribute('visibility','hidden');ld.setAttribute('visibility','hidden')})}
+function donut(L){const tot=L.length;if(!tot)return '<p class="empty2">No bookings in this period.</p>';
+  const by=Object.keys(CATN).map(k=>[CATN[k],L.filter(b=>b.s.t===k).length]).sort((p,q)=>q[1]-p[1]);let rows=by.slice(0,4);const rest=by.slice(4).reduce((x,r)=>x+r[1],0);rows.push(['Others',rest]);rows=rows.filter(r=>r[1]);
+  const C=['#4c1d95','#7c3aed','#a78bfa','#c4b5fd','#e2d8fb'],r=52,c=2*Math.PI*r;let acc=0;
+  const seg=rows.map(([l,v],i)=>{const ln=v/tot*c,o=`<circle r="${r}" cx="70" cy="70" fill="none" stroke="${C[i]}" stroke-width="24" stroke-dasharray="${Math.max(.5,ln-2).toFixed(2)} ${c.toFixed(2)}" stroke-dashoffset="${(-acc).toFixed(2)}" transform="rotate(-90 70 70)"><title>${l}: ${v} booking${v>1?'s':''} (${Math.round(v/tot*100)}%)</title></circle>`;acc+=ln;return o}).join('');
+  return `<div class="dnt"><svg viewBox="0 0 140 140" width="150" height="150" role="img" aria-label="Bookings by property type">${seg}<text x="70" y="69" text-anchor="middle" font-size="24" font-weight="800" fill="#1e1446">${tot}</text><text x="70" y="87" text-anchor="middle" font-size="11" fill="#6b6580">Bookings</text></svg>
+   <ul>${rows.map(([l,v],i)=>`<li><i style="background:${C[i]}"></i><span>${l}</span><b>${Math.round(v/tot*100)}%</b></li>`).join('')}</ul></div>`}
+function covMap(area){const el=$('#covm');if(!el)return;const pts2=area.filter(([x,n])=>n&&AREA_LL[x]);
+  const fallback=()=>{el.classList.add('off');el.innerHTML=`<div class="covl">${pts2.map(([x,n])=>`<span>${ic('pin',13,2.2)}${esc(x)} <b>(${n})</b></span>`).join('')}</div>`};
+  leaflet().then(L2=>{if(!document.body.contains(el))return;const m=L2.map(el,{zoomControl:false,scrollWheelZoom:false,doubleClickZoom:false,touchZoom:false,boxZoom:false,keyboard:false,attributionControl:true}).setView([13.0,77.63],10);
+    L2.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',{maxZoom:16,attribution:'&copy; Esri'}).addTo(m);
+    if(!pts2.length)return;m.invalidateSize();m.fitBounds(pts2.map(([x])=>AREA_LL[x]),{padding:[26,26],maxZoom:12,animate:false});
+    /* areas closer than 32px on screen share one bubble, so nothing overlaps */
+    let G=pts2.map(([x,n])=>({L:[[x,n]],n,ll:AREA_LL[x]}));
+    for(let k=0;k<20;k++){let hit=null;for(let i=0;i<G.length&&!hit;i++)for(let j=i+1;j<G.length;j++)if(m.latLngToContainerPoint(G[i].ll).distanceTo(m.latLngToContainerPoint(G[j].ll))<32){hit=[i,j];break}
+      if(!hit)break;const [i,j]=hit,a=G[i],b=G[j],L3=a.L.concat(b.L);G=G.filter((_,q)=>q!==i&&q!==j);G.push({L:L3,n:a.n+b.n,ll:[L3.reduce((t,[x])=>t+AREA_LL[x][0],0)/L3.length,L3.reduce((t,[x])=>t+AREA_LL[x][1],0)/L3.length]})}
+    G.forEach(g=>{const ll=g.ll,nm=g.L.map(([x,n])=>`${x} (${n})`);
+      L2.marker(ll,{icon:L2.divIcon({className:'cvp',html:`<b class="${g.L.length>1?'m':''}">${g.n}</b>`,iconSize:[26,26],iconAnchor:[13,13]}),keyboard:false,title:nm.join(', ')}).bindTooltip(nm.map(esc).join('<br>'),{direction:'top',offset:[0,-12]}).addTo(m)})}).catch(fallback)}
+function recTxn(){if(!can('txns','e'))return deny('record transactions');
+  dlg('Record a manual adjustment',`<p>For money that moved outside the gateway, such as a goodwill credit or a deduction agreed with an owner. Finance must approve it before it reaches a statement.</p><div class="two2">
+   <label class="fl"><span class="lb">Booking ID</span><span class="inp"><input id="tb" maxlength="14" placeholder="BRP-2612-0000"></span></label><label class="fl"><span class="lb">Type</span><span class="inp"><select id="tt"><option>Goodwill credit to guest</option><option>Deduction from owner payout</option><option>Bank charge</option></select></span></label>
+   <label class="fl"><span class="lb">Amount (₹)</span><span class="inp rupee"><input id="ta" inputmode="numeric" maxlength="7"></span></label></div><textarea class="ta" id="tz" placeholder="Reason (required, saved in the audit log)" maxlength="300"></textarea>`,()=>{
+    const id=$('#tb').value.trim().toUpperCase(),amt=+$('#ta').value.replace(/\D/g,''),why=$('#tz').value.trim(),b=BK.find(x=>x.id===id);
+    if(!b)return 'No booking with that ID.';if(!amt)return 'Add an amount.';if(amt>b.m.guest)return `Amount can't be more than the booking value (${inr(b.m.guest)}).`;if(why.length<5)return 'Add a reason.';
+    log(`Recorded ${$('#tt').value.toLowerCase()} of ${inr(amt)} on ${id}, awaiting finance approval: ${why}`,id);toast('Saved. It waits for finance approval before it reaches any statement.')},'Save adjustment')}
 function activity(){const L=A.audit.map(a=>({i:'pen',who:a.by,t:esc(a.what),at:a.at}));
   BK.slice(0,12).forEach(b=>L.push({i:'bag',who:nameOf(b.g),t:`${b.st==='Request'?'requested':b.st==='Cancelled'?'cancelled':'booked'} <span data-bk="${b.id}" style="color:var(--brand);font-weight:700;cursor:pointer">${b.id}</span> · ${esc(b.s.n)}`,at:b.st==='Cancelled'?cxTime(b):b.created}));
   tickets().forEach(t=>L.push({i:'help',who:t.who,t:`opened ticket ${t.id}: ${esc(t.sub)}`,at:t.at}));
   return L.sort((a,b)=>b.at-a.at)}
 
 /* ---------- properties ---------- */
-VIEWS.props=()=>{const sub=location.hash.split('/')[1];let tab=sub==='req'?'req':'all',Q='',FS='';
+VIEWS.amen=()=>{const el=fresh(),ed=can('props','e'),AM=B.AMEN,AI=B.AM_IC||{};A.amx=A.amx||[];
+  const all=[...new Set(Object.values(AM).flatMap(c=>c.has.concat(c.not)).concat(A.amx.map(x=>x.n)))].sort(),cats=Object.keys(CATN);
+  const TAGS=[['fav','Broopi Pick','Chosen by guests: top ratings and few cancellations'],['sh','Star Host','Owner replies fast and keeps every booking'],['inst','Instant booking','Guests book without waiting for the owner'],['self','Self check-in','Smart lock or key box, no meeting needed']];
+  el.innerHTML=`<div class="hi"><div><h2>Amenities & tags</h2><p>The amenity list owners pick from, and the badges shown on property cards. Changes apply to new listings and edits after review.</p></div>${ed?`<button type="button" class="btn" id="nam">${ic('plus',18,2.4)}Add amenity</button>`:''}</div>
+   <section class="pnl"><div class="ph3"><h2>Amenities</h2><small class="fhint">${all.length} in the list · ✓ = usually offered for that type</small></div><div class="tw"><table class="tbl amt"><thead><tr><th>Amenity</th>${cats.map(c=>`<th class="num">${CATN[c]}</th>`).join('')}<th class="num">Properties</th></tr></thead><tbody>
+    ${all.map(n=>{const x=A.amx.find(y=>y.n===n);return `<tr><td><span class="gl">${ic(AI[n]||'check',15,2)}<b>${esc(n)}</b>${x?' <span class="chip2 b">Added</span>':''}</span></td>${cats.map(c=>`<td class="num">${AM[c].has.includes(n)?'✓':'<span class="fhint">–</span>'}</td>`).join('')}<td class="num">${STAYS.filter(s=>(AM[s.t]||{has:[]}).has.includes(n)).length}</td></tr>`}).join('')}</tbody></table></div></section>
+   <section class="pnl" style="margin-top:18px"><div class="ph3"><h2>Tags & badges</h2></div><div class="rps">${TAGS.map(([k,l,d])=>`<div class="rp"><i>${ic(k==='fav'?'star':k==='sh'?'shield':k==='inst'?'bolt':'key',20,2)}</i><b>${l}</b><small>${d}</small><small><b>${STAYS.filter(s=>s[k]).length}</b> of ${STAYS.length} properties</small></div>`).join('')}</div></section>`;
+  $('#nam')?.addEventListener('click',()=>dlg('Add an amenity',`<label class="fl"><span class="lb">Amenity name</span><span class="inp"><input id="amn" maxlength="30" placeholder="EV charging"></span></label><p class="fhint" style="margin:12px 0 6px">Offered for</p><div class="ckg">${cats.map(c=>`<label><input type="checkbox" value="${c}"> ${CATN[c]}</label>`).join('')}</div>`,()=>{
+    const n=$('#amn').value.trim(),cs=$$('.ckg input:checked',od).map(x=>x.value);if(n.length<3)return 'Add an amenity name.';if(all.some(x=>x.toLowerCase()===n.toLowerCase()))return 'That amenity is already in the list.';if(!cs.length)return 'Pick at least one property type.';
+    A.amx.push({n,cats:cs});log(`Added amenity "${n}" for ${cs.map(c=>CATN[c]).join(', ')}`);VIEWS.amen();toast(`${n} added. Owners can pick it on their next listing edit.`)},'Add amenity'))};
+VIEWS.props=()=>{const sub=location.hash.split('/')[1];if(sub==='amen')return VIEWS.amen();let tab=sub==='req'?'req':'all',Q='',FS='';
   const el=fresh();
   const draw=()=>{const ap=approvals();
     el.innerHTML=`<div class="tb"><div class="stabs" role="group"><button type="button" data-t="all" aria-pressed="${tab==='all'}">All listings<b>${STAYS.length}</b></button><button type="button" data-t="req" aria-pressed="${tab==='req'}">Owner requests<b>${ap.length}</b></button></div><span class="grow"></span>
@@ -322,11 +452,12 @@ function openProp(id){const s=S(id),st=propStatus(id),o=ownerOf(id),L=BK.filter(
       A.prop[id]={st:ns,reason:r};log(`Status of ${s.n}: ${st} → ${ns} (${r})`,id);counts();VIEWS.props();openProp(id);toast(`${s.n} is now ${ns}.${up&&ns!=='Published'?` ${up} existing booking(s) are kept.`:''}`)},'Update status')})}
 
 /* ---------- onboarding ---------- */
-VIEWS.onb=()=>{const L=subs(),el=fresh();
-  el.innerHTML=`<div class="hi"><div><h2>Onboarding pipeline</h2><p>Every property is checked in person before it goes live. Verification executives recommend; operations approves and publishes.</p></div></div>
-   <div class="kb">${STAGES.map(st=>{const C2=L.filter(s=>s.stage===st);return `<section class="kcol"><h3>${st}<b>${C2.length}</b></h3>${C2.map(s=>{const miss=s.docs.filter(d=>d==='miss'||d==='exp').length,age=Math.round((Date.now()-s.at)/864e5);
+VIEWS.onb=()=>{const L=subs(),el=fresh(),ver=location.hash.split('/')[1]==='ver',SG=ver?STAGES.slice(1,5):STAGES;
+  el.innerHTML=`<div class="hi"><div><h2>${ver?'Verification queue':'Onboarding pipeline'}</h2><p>${ver?'Documents, site visits and fixes still open. A property can only be published after every document is verified and the site visit is passed.':'Every property is checked in person before it goes live. Verification executives recommend; operations approves and publishes.'}</p></div>${ver?'':`<button type="button" class="btn" id="nsub">${ic('plus',18,2.4)}New submission</button>`}</div>
+   <div class="kb${ver?' k4':''}">${SG.map(st=>{const C2=L.filter(s=>s.stage===st);return `<section class="kcol"><h3>${st}<b>${C2.length}</b></h3>${C2.map(s=>{const miss=s.docs.filter(d=>d==='miss'||d==='exp').length,age=Math.round((Date.now()-s.at)/864e5);
      return `<button type="button" class="kc" data-s="${s.id}"><b>${esc(s.prop)}</b><small>${esc(s.area)} · ${esc(s.cat)}${s.units?` · ${s.units} units`:''}</small><small>${esc(nameOf(s.owner))} · ${s.id}</small><span class="km">${miss?`<span class="r">${miss} doc${miss>1?'s':''} missing</span>`:''}${s.insp&&st==='Inspection scheduled'?`<span class="w">${esc(s.insp)}</span>`:''}${s.ins?`<span>${esc(s.ins.split(' ')[0])}</span>`:'<span class="w">Unassigned</span>'}<span>${age?age+' d':'today'}</span></span></button>`}).join('')||'<p class="fhint" style="text-align:center">Empty</p>'}</section>`}).join('')}</div>`;
-  el.addEventListener('click',e=>{const c=e.target.closest('[data-s]');if(c)openSub(c.dataset.s)})};
+  el.addEventListener('click',e=>{const c=e.target.closest('[data-s]');if(c)openSub(c.dataset.s)});
+  $('#nsub')?.addEventListener('click',()=>can('onb','e')?newSub('New property submission'):deny('onboarding'))};
 function openSub(id){const s=subs().find(x=>x.id===id),edit=can('onb','e'),pub=A.role==='super'||A.role==='ops',i=STAGES.indexOf(s.stage);
   const save=(patch,msg)=>{A.onb[id]={...(A.onb[id]||{}),stage:s.stage,docs:s.docs,chk:s.chk,ins:s.ins,insp:s.insp,...patch};saveA();log(msg,id);counts();VIEWS.onb();openSub(id)};
   const p=openD(`${esc(s.prop)}`,`<div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip2 b">${s.stage}</span><span class="chip2 n">${s.id}</span></div>
@@ -376,7 +507,7 @@ VIEWS.avail=()=>{const el=fresh(),O=OWN();
       toast(c.b&&c.t==='req'&&t!=='open'?'Saved. The pending request will be declined automatically when it expires.':'Override saved.')},'Save override')})};
 
 /* ---------- bookings ---------- */
-VIEWS.bookings=()=>{const sub=location.hash.split('/')[1];let F=sub==='req'?'req':'all',Q='',lim=MAX;
+VIEWS.bookings=()=>{const sub=location.hash.split('/')[1];let F=['req','up','stay','done','cx','ex'].includes(sub)?sub:'all',Q='',lim=MAX;
   const G2={all:()=>true,req:b=>b.st==='Request',up:b=>b.st==='Confirmed',stay:b=>b.st==='In stay',done:b=>b.st==='Completed',cx:b=>['Cancelled','Declined','Expired'].includes(b.st),ex:b=>b.st==='No-show'||b.id===DISPUTED||(b.st==='Request'&&b.created+18*36e5<Date.now())};
   const el=fresh();
   const draw=()=>{const L=BK.filter(G2[F]).filter(b=>!Q||(b.id+b.g+b.s.n+b.o[1]).toLowerCase().includes(Q));
@@ -399,7 +530,8 @@ function openBk(id){const b=BK.find(x=>x.id===id);if(!b)return;const t=txn(b),m=
    <div class="bx"><h3>${ic('user',17,2)}Guest & stay</h3><div class="kv3"><div><span>Lead guest</span><b>${esc(nameOf(b.g))}</b></div><div><span>Phone</span><b>${A.role==='mkt'?'Hidden':phoneOf(b.g)}</b></div><div><span>Email</span><b>${A.role==='mkt'?'Hidden':mailOf(b.g)}</b></div><div><span>Property</span><b>${esc(b.s.n)}</b></div><div><span>Owner</span><b>${esc(nameOf(b.o[1]))}</b></div><div><span>Dates</span><b>${wd(b.ci)} – ${wd(b.co)} · ${b.n} night${b.n>1?'s':''}</b></div><div><span>Guests</span><b>${b.ad} adult${b.ad>1?'s':''}${b.ch?` + ${b.ch} ${b.ch>1?'children':'child'}`:''}</b></div></div></div>
    ${A.role==='mkt'?'':`<div class="bx"><h3>${ic('wallet',17,2)}Price snapshot</h3><div class="kv3"><div><span>${b.n} × ${inr(b.s.p)}</span><b>${inr(q.base)}</b></div>${q.clean?`<div><span>Cleaning</span><b>${inr(q.clean)}</b></div>`:''}${q.disc?`<div><span>${esc(b.offer)} · funded by ${esc(fundOf(b.offer))}</span><b>−${inr(q.disc)}</b></div>`:''}<div><span>GST ${q.rate}%</span><b>${inr(q.gst)}</b></div><div class="tt"><span>Guest paid</span><b>${inr(m.guest)}</b></div><div><span>Commission 15% (rule v2)</span><b>${inr(m.com)}</b></div><div><span>Owner payable</span><b>${inr(m.net)}</b></div></div></div>`}
    <div class="bx"><h3>${ic('clock',17,2)}Timeline</h3><ol class="btl">${ev.sort((a,z)=>a[0]-z[0]).map(([at,tt,s2,c])=>`<li class="${c.trim()}"><i>${ic(c.includes('x')?'x':c==='w'?'clock':'check',12,2.8)}</i><span><b>${tt}</b><small>${esc(s2)} · ${dy(new Date(at))}, ${tm(at)}</small></span></li>`).join('')}</ol></div>`,
-   `${fin&&['Confirmed','In stay','Completed'].includes(b.st)?`<button type="button" class="btn ghost" data-inv>${ic('doc',16,2.2)}Invoice</button>`:''}${fin&&['Confirmed','Completed','In stay','Cancelled'].includes(b.st)&&!t.refPending?`<button type="button" class="btn ghost" data-rf>Refund</button>`:''}${ops&&['Request','Confirmed'].includes(b.st)?`<button type="button" class="btn dng" data-cx>Cancel booking</button>`:''}`);
+   `${fin&&['Confirmed','In stay','Completed'].includes(b.st)?`<button type="button" class="btn ghost" data-inv>${ic('doc',16,2.2)}Invoice</button>`:''}${fin&&['Confirmed','Completed','In stay','Cancelled'].includes(b.st)&&!t.refPending?`<button type="button" class="btn ghost" data-rf>Refund</button>`:''}${ops&&b.st==='Request'?`<button type="button" class="btn ghost" data-nob2>Decline</button><button type="button" class="btn" data-okb2>${ic('check',16,2.6)}Confirm for owner</button>`:''}${ops&&b.st==='Confirmed'?`<button type="button" class="btn dng" data-cx>Cancel booking</button>`:''}`);
+  $('[data-okb2]',p)?.addEventListener('click',()=>actBk(b.id,true));$('[data-nob2]',p)?.addEventListener('click',()=>actBk(b.id,false));
   $('[data-inv]',p)?.addEventListener('click',()=>openInv(b.id));
   $('[data-rf]',p)?.addEventListener('click',()=>{const mx=m.guest-t.refAmt;if(mx<=0)return toast('This booking is already fully refunded.');
     dlg('Issue a refund',`<p>${b.id} · paid ${inr(m.guest)} by ${b.pm}${t.refAmt?` · already refunded ${inr(t.refAmt)}`:''}.</p><label class="fl"><span class="lb">Amount (max ${inr(mx)})</span><span class="inp rupee"><input id="ra" inputmode="numeric" value="${mx}"></span></label><textarea class="ta" id="rz" placeholder="Reason (required, part of the credit note)" maxlength="300"></textarea><p class="fhint">Shown as “Refund pending” until the gateway confirms. A credit note is created automatically.</p>`,()=>{
@@ -459,7 +591,7 @@ VIEWS.messages=()=>{let F='all',cur=null;const el=fresh();
   if(innerWidth>960){const T=threads();if(T.length)open((T.find(t=>t.flag)||T[0]).id)}};
 
 /* ---------- tickets ---------- */
-VIEWS.tickets=()=>{let F='open';const el=fresh();
+VIEWS.tickets=()=>{let F=location.hash.split('/')[1]==='disp'?'disp':'open';const el=fresh();
   const draw=()=>{const T=tickets(),L=T.filter(t=>F==='all'||(F==='open'?t.open:F==='breach'?t.breach:F==='disp'?t.dispute:!t.open));
     el.innerHTML=`<div class="tb"><div class="stabs" role="group">${[['open','Open'],['breach','Past SLA'],['disp','Disputes'],['done','Resolved'],['all','All']].map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${F===k}">${l}<b>${T.filter(t=>k==='all'||(k==='open'?t.open:k==='breach'?t.breach:k==='disp'?t.dispute:!t.open)).length}</b></button>`).join('')}</div></div>
      <section class="pnl">${table(['Ticket','From','Category','Priority','SLA','Assignee','Status'],L.map(t=>({a:`data-t="${t.id}" style="cursor:pointer"`,c:[`<b>${esc(t.sub)}</b><small>${t.id} · ${ago(t.at)}</small>`,`${esc(nameOf(t.who))}<small>${t.src}</small>`,esc(t.cat),`<span class="chip2 ${t.pri==='Urgent'?'r':t.pri==='High'?'a':'n'}">${t.pri}</span>`,t.open?(t.breach?`<span class="chip2 r">Breached ${Math.round((Date.now()-t.due)/36e5)} h</span>`:`${Math.max(1,Math.round((t.due-Date.now())/36e5))} h left`):'—',t.as?esc(t.as):'<span class="chip2 a">Unassigned</span>',`<span class="chip2 ${TKS[t.st]||'n'}">${t.st}</span>`]})))}</section>`;
@@ -519,7 +651,7 @@ VIEWS.invoices=()=>{let Q='',F='all',lim=MAX;const el=fresh(),I=invList();
     $('#iq').addEventListener('input',e=>{Q=e.target.value.trim().toLowerCase();const p=e.target.selectionStart;draw();$('#iq').focus();$('#iq').setSelectionRange(p,p)})};
   draw();el.addEventListener('click',e=>{const r=e.target.closest('[data-i]');if(r){const [id,ty]=r.dataset.i.split('|');openInv(id,ty)}})};
 function openInv(id,type='Tax invoice'){const x=invList().find(v=>v.b.id===id&&v.type===type)||invList().find(v=>v.b.id===id);if(!x)return toast('No invoice for this booking yet.');const b=x.b,q=b.m.q,half=Math.round(q.gst/2),cn=x.type==='Credit note';
-  const p=openD(`${x.type} ${x.no}`,`<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:2px solid #1e1446;padding-bottom:12px"><div><img src="img/logo-text.svg?v=29" alt="Broopi" style="height:22px"><p class="fhint" style="margin:6px 0 0">Broopi Stays (sample legal entity) · Bengaluru, Karnataka<br>GSTIN 29AAAAA0000A1Z5 (sample)</p></div><div style="text-align:right"><b style="color:#1e1446;font-size:17px">${x.type}</b><p class="fhint" style="margin:4px 0 0">${x.no}<br>${dy(new Date(x.at))}</p></div></div>
+  const p=openD(`${x.type} ${x.no}`,`<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:2px solid #1e1446;padding-bottom:12px"><div><img src="img/logo-text.svg?v=30" alt="Broopi" style="height:22px"><p class="fhint" style="margin:6px 0 0">Broopi Stays (sample legal entity) · Bengaluru, Karnataka<br>GSTIN 29AAAAA0000A1Z5 (sample)</p></div><div style="text-align:right"><b style="color:#1e1446;font-size:17px">${x.type}</b><p class="fhint" style="margin:4px 0 0">${x.no}<br>${dy(new Date(x.at))}</p></div></div>
    <div class="kv3"><div><span>Billed to</span><b>${esc(nameOf(b.g))}</b></div><div><span>Booking</span><b>${b.id}</b></div><div><span>Stay</span><b>${esc(b.s.n)} · ${sd(b.ci)} – ${sd(b.co)}</b></div><div><span>Place of supply</span><b>Karnataka (29)</b></div>${cn?`<div><span>Against invoice</span><b>BRP/26-27/…${String(hash(b.id)).slice(-3)}</b></div>`:''}</div>
    <table class="ldg"><thead><tr><th>Description</th><th>SAC</th><th class="num">Amount</th></tr></thead><tbody>${cn?`<tr><td>${x.part?`Partial refund: ${esc(b.refWhy||'')}`:`Refund for cancellation (${b.refund??100}%)`}</td><td>996311</td><td class="num">−${inr(Math.abs(x.amt))}</td></tr>`:`<tr><td>Accommodation, ${b.n} × ${inr(b.s.p)}</td><td>996311</td><td class="num">${inr(q.base)}</td></tr>${q.clean?`<tr><td>Cleaning fee</td><td>996311</td><td class="num">${inr(q.clean)}</td></tr>`:''}${q.disc?`<tr><td>Discount ${esc(b.offer)}</td><td></td><td class="num">−${inr(q.disc)}</td></tr>`:''}<tr><td>Taxable value</td><td></td><td class="num">${inr(q.taxable)}</td></tr><tr><td>CGST ${q.rate/2}%</td><td></td><td class="num">${inr(half)}</td></tr><tr><td>SGST ${q.rate/2}%</td><td></td><td class="num">${inr(q.gst-half)}</td></tr>`}<tr><td><b>Total (INR)</b></td><td></td><td class="num"><b>${x.amt<0?'−':''}${inr(Math.abs(x.amt))}</b></td></tr></tbody></table>
    <p class="fhint">Paid by ${b.pm} · ${txn(b).pay} · Payment status: ${txn(b).st}. Sample document — final issuer and GST treatment to be confirmed by Broopi finance.</p>`,
@@ -539,7 +671,21 @@ VIEWS.payouts=()=>{const el=fresh(),PB=batches(),fin=can('payouts','e');
     const cv=e.target.closest('[data-csv]');if(cv){const b=PB[+cv.dataset.csv];csv(`${b.id}-bank-file.csv`,[['Beneficiary','Account','Amount','Narration']].concat(b.lines.map(l=>[l.o[1],bankOf(l.o[0],l.o[1]).bank+' XXXX'+bankOf(l.o[0],l.o[1]).last,l.amt,`Broopi payout ${b.id}`])))}})};
 
 /* ---------- offers ---------- */
-VIEWS.offers=()=>{const el=fresh(),L=offers(),ed=can('offers','e');
+VIEWS.camp=()=>{const el=fresh(),ed=can('offers','e');A.camp=A.camp||[];
+  const SEG={all:['All customers who opted in',0.62],past:['Guests with a completed stay',0.34],lapsed:['No booking in 6 months',0.21],biz:['Business travellers',0.18],owners:['Property owners',1]};
+  const reach=k=>k==='owners'?OWNERS.length:Math.round(new Set(BK.map(b=>b.g)).size*SEG[k][1])||1;
+  const CS=[{n:'Long weekend at farm stays near Bengaluru',seg:'past',ch:'Email',at:Date.now()-9*864e5,st:'Sent',sample:1},{n:'New: service apartments near Manyata',seg:'biz',ch:'WhatsApp',at:Date.now()+2*864e5,st:'Scheduled',sample:1}].concat(A.camp).sort((a,b)=>b.at-a.at);
+  el.innerHTML=`<div class="hi"><div><h2>Campaigns & notifications</h2><p>Messages go only to people who opted in to offers. WhatsApp and SMS use pre-approved templates; every send is logged.</p></div>${ed?`<button type="button" class="btn" id="ncp">${ic('send',18,2.2)}New campaign</button>`:''}</div>
+   <section class="pnl"><div class="tw"><table class="tbl rsp"><thead><tr><th>Campaign</th><th>Audience</th><th>Channel</th><th class="num">Reach</th><th>When</th><th>Status</th></tr></thead><tbody>
+    ${CS.map(c=>`<tr><td data-l="Campaign"><b>${esc(c.n)}</b>${c.sample?'<small>Sample</small>':c.msg?`<small>${esc(c.msg.slice(0,70))}${c.msg.length>70?'…':''}</small>`:''}</td><td data-l="Audience">${SEG[c.seg][0]}</td><td data-l="Channel">${c.ch}</td><td data-l="Reach" class="num">${reach(c.seg)}</td><td data-l="When">${wd(new Date(c.at))}</td><td data-l="Status"><span class="chip2 ${c.st==='Sent'?'g':'b'}">${c.st}</span></td></tr>`).join('')}</tbody></table></div></section>`;
+  $('#ncp')?.addEventListener('click',()=>dlg('New campaign',`<label class="fl"><span class="lb">Campaign name</span><span class="inp"><input id="cn" maxlength="50" placeholder="Monsoon weekend stays"></span></label><div class="two2">
+    <label class="fl"><span class="lb">Audience</span><span class="inp"><select id="cs">${Object.entries(SEG).map(([k,v])=>`<option value="${k}">${v[0]} (~${reach(k)})</option>`).join('')}</select></span></label><label class="fl"><span class="lb">Channel</span><span class="inp"><select id="cc"><option>Email</option><option>WhatsApp</option><option>SMS</option><option>In-app notification</option></select></span></label>
+    <label class="fl"><span class="lb">Send on</span><span class="inp"><input type="date" id="cd" value="${iso(D(1))}" min="${iso(today)}"></span></label><label class="fl"><span class="lb">Link to offer (optional)</span><span class="inp"><select id="co"><option value="">None</option>${offers().filter(o=>o.st==='Active').map(o=>`<option>${esc(o.code)}</option>`).join('')}</select></span></label></div>
+    <textarea class="ta" id="cm" maxlength="320" placeholder="Message (keep it short, no personal data)"></textarea><p class="fhint">Only people who opted in get this. Every message includes an unsubscribe link or STOP keyword.</p>`,()=>{
+    const n=$('#cn').value.trim(),m=$('#cm').value.trim(),d=$('#cd').value;if(n.length<3)return 'Add a campaign name.';if(m.length<10)return 'Write the message.';if(!d||d<iso(today))return 'Pick today or a later date.';
+    const now=d===iso(today),c={n,seg:$('#cs').value,ch:$('#cc').value,msg:m+($('#co').value?` · code ${$('#co').value}`:''),at:now?Date.now():new Date(d+'T10:00').getTime(),st:now?'Sent':'Scheduled'};
+    A.camp.push(c);log(`${now?'Sent':'Scheduled'} campaign "${n}" by ${c.ch} to ${SEG[c.seg][0].toLowerCase()}`);VIEWS.camp();toast(now?'Campaign queued. In the live app it goes out through the messaging provider.':'Campaign scheduled.')},'Save campaign'))};
+VIEWS.offers=()=>{if(location.hash.split('/')[1]==='camp')return VIEWS.camp();const el=fresh(),L=offers(),ed=can('offers','e');
   el.innerHTML=`<div class="hi"><div><h2>Offers & coupons</h2><p>Coupons are checked on the server at quote time and again at payment. Redemptions are reserved so a limit can't be overused.</p></div>${ed?`<button type="button" class="btn" id="nof">${ic('plus',18,2.4)}New offer</button>`:''}</div>
    <div class="ofs">${L.map(o=>`<article class="of"><div class="oc"><code>${esc(o.code)}</code><span class="chip2 ${o.st==='Active'?'g':o.st==='Paused'?'a':o.st==='Scheduled'?'b':'n'}">${o.st}</span></div><h3>${esc(o.name)}</h3><p>${o.type==='%'?`${o.val}% off, up to ${inr(o.cap)}`:`${inr(o.val)} off`} · min ${o.min} night${o.min>1?'s':''} · ${esc(o.elig)}</p><p>${sd(new Date(o.from+'T00:00'))} – ${sd(new Date(o.to+'T00:00'))} · funded by ${esc(o.fund)} · stacking: ${esc(o.stack)}</p>
     <div class="om"><div><b>${o.red}</b>Redeemed</div><div><b>${kfmt(o.cost)}</b>Discount cost</div><div><b>${kfmt(o.gbv)}</b>Bookings value</div></div>
@@ -568,9 +714,12 @@ VIEWS.reports=()=>{const el=fresh(),mk=A.role==='mkt',ar=[...new Set(STAYS.map(s
    ['users','Owner statements','Per-owner earnings and payouts',()=>[['Owner','Stays','Owner payout']].concat(OWNERS.map(([id,n])=>[n,BK.filter(b=>b.o[0]===id&&live(b)).length,BK.filter(b=>b.o[0]===id&&live(b)).reduce((a,b)=>a+b.m.net,0)]))],
    ['gift','Offer performance','Redemptions, discount cost and bookings value',()=>[['Code','Redeemed','Discount cost','Bookings value']].concat(offers().map(o=>[o.code,o.red,o.cost,o.gbv]))]].filter(r=>!mk||['Bookings','Occupancy by area','Category performance','Offer performance'].includes(r[1]));
   el.innerHTML=`<div class="g2"><section class="pnl"><div class="ph2">${ic('cal',20,2)}Occupancy by area · last 30 days</div>${barlist(ar.map(a=>[a,occ(a),occ(a)+'%']).sort((a,b)=>b[1]-a[1]))}</section>
-    <section class="pnl"><div class="ph2">${ic('building',20,2)}Bookings by category</div>${barlist([...new Set(STAYS.map(s=>s.t))].map(c=>[{apartment:'Homes & flats',service:'Service apartments',villa:'Villas',holiday:'Holiday homes',farm:'Farm stays',room:'Rooms'}[c],BK.filter(b=>b.s.t===c&&live(b)).length]).sort((a,b)=>b[1]-a[1]))}</section></div>
-   <h3 style="font-size:17px;color:#1e1446;margin:22px 0 12px">Download reports</h3><div class="rps">${R.map((r,k)=>`<div class="rp"><i>${ic(r[0],20,2)}</i><b>${r[1]}</b><small>${r[2]}</small><button type="button" class="btn ghost" data-r="${k}" style="min-height:38px;padding:0 13px;font-size:13.5px">${ic('doc',15,2.2)}CSV</button></div>`).join('')}</div>${mk?'<p class="fhint" style="margin-top:12px">Finance and identity reports are hidden for Marketing.</p>':''}`;
-  el.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b){const r=R[+b.dataset.r];csv(`broopi-${r[1].toLowerCase().replace(/[^a-z]+/g,'-')}-${iso(today)}.csv`,r[3]())}})};
+    <section class="pnl"><div class="ph2">${ic('building',20,2)}Bookings by category</div>${barlist([...new Set(STAYS.map(s=>s.t))].map(c=>[{apartment:'Homes & flats',service:'Service apartments',villa:'Villas',holiday:'Holiday homes',farm:'Farm stays',room:'Rooms'}[c],BK.filter(b=>b.s.t===c&&live(b)).length]).sort((a,b)=>b[1]-a[1]))}</section>
+    <section class="pnl"><div class="ph2">${ic('bag',20,2)}Booking status mix · all bookings</div>${barlist(Object.keys(BST).map(s=>[BST[s][1],BK.filter(b=>b.st===s).length]).filter(r=>r[1]).sort((a,b)=>b[1]-a[1]))}</section>
+    <section class="pnl"><div class="ph2">${ic('clock',20,2)}Booking requests not confirmed</div>${barlist([['Waiting for owner now',BK.filter(b=>b.st==='Request').length],['Declined by owner',BK.filter(b=>b.st==='Declined').length],['Expired (no reply in 24 h)',BK.filter(b=>b.st==='Expired').length]])}</section></div>
+   <h3 id="dlh" style="font-size:17px;color:#1e1446;margin:22px 0 12px;scroll-margin-top:96px">Download reports</h3><div class="rps">${R.map((r,k)=>`<div class="rp"><i>${ic(r[0],20,2)}</i><b>${r[1]}</b><small>${r[2]}</small><button type="button" class="btn ghost" data-r="${k}" style="min-height:38px;padding:0 13px;font-size:13.5px">${ic('doc',15,2.2)}CSV</button></div>`).join('')}</div>${mk?'<p class="fhint" style="margin-top:12px">Finance and identity reports are hidden for Marketing.</p>':''}`;
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b){const r=R[+b.dataset.r];csv(`broopi-${r[1].toLowerCase().replace(/[^a-z]+/g,'-')}-${iso(today)}.csv`,r[3]())}});
+  if(location.hash.split('/')[1]==='dl')setTimeout(()=>$('#dlh')?.scrollIntoView({behavior:'smooth',block:'start'}),60)};
 
 /* ---------- settings ---------- */
 const TPL=[['Booking confirmed','WhatsApp · SMS · Email','Hi {{name}}, your stay at {{property}} is confirmed for {{dates}}. Booking {{id}}. Check-in details arrive 24 hours before. — Broopi','ನಮಸ್ಕಾರ {{name}}, {{property}} ನಲ್ಲಿ ನಿಮ್ಮ ವಾಸ್ತವ್ಯ {{dates}} ಕ್ಕೆ ದೃಢಪಡಿಸಲಾಗಿದೆ. ಬುಕಿಂಗ್ {{id}}. — Broopi'],

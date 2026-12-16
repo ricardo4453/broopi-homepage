@@ -6,7 +6,12 @@ const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
 const U=id=>`img/${id}.jpg`;
 const pic=(id,alt,extra='')=>`<img src="${U(id)}" alt="${esc(alt)}" loading="lazy" decoding="async"${extra}>`;
 const P={
- pause:'<path d="M9 5v14M15 5v14"/>',play:'<path d="M8 5.5v13l10.5-6.5z"/>',
+ pause:'<path d="M9 5v14M15 5v14"/>',
+ rupee:'<path d="M6 4h12M6 9h12M6 4h4a5 5 0 0 1 0 10H6l8 7"/>',bars:'<path d="M3 21h18M6 17v-5M11 17V6M16 17v-8M21 17v-3"/>',
+ clip:'<path d="m21 11-8.6 8.6a5 5 0 0 1-7-7L14 4a3.3 3.3 0 0 1 4.7 4.7L10 17.3a1.7 1.7 0 0 1-2.4-2.4L15.5 7"/>',
+ ext:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+ ticket:'<path d="M3 7a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v3a2 2 0 0 0 0 4v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-3a2 2 0 0 0 0-4z"/><path d="M14 6v12"/>',
+ calchk:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M9 15l2 2 4-4"/>',play:'<path d="M8 5.5v13l10.5-6.5z"/>',
  home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/>',
  house:'<path d="M4 11 12 4l8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/>',
  villa:'<path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9.5 21v-4a2.5 2.5 0 0 1 5 0v4"/><path d="M8.5 11.5h.01M15.5 11.5h.01"/>',
@@ -103,7 +108,7 @@ const P={
  yt:'<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.5 5 2.5-5 2.5z"/>'
 };
 const ic=(n,s=22,w=1.9)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]||''}</svg>`;
-const logo=(v='')=>`<a class="logo" href="index.html" aria-label="Broopi home"><img src="img/logo-text${v==='white'?'-white':''}.svg?v=29" alt="Broopi" width="2323" height="442"></a>`;
+const logo=(v='')=>`<a class="logo" href="index.html" aria-label="Broopi home"><img src="img/logo-text${v==='white'?'-white':''}.svg?v=30" alt="Broopi" width="2323" height="442"></a>`;
 
 /* ---------- sample data ---------- */
 const CATS=[
@@ -508,7 +513,25 @@ function allTrips(){const d=n=>iso(addDays(today,n)),mine=trips().map(t=>({...t}
 const saveTrip=(id,patch)=>{try{const t=trips(),i=t.findIndex(x=>x.id===id);if(i>=0){Object.assign(t[i],patch);localStorage.setItem('broopi-trips',JSON.stringify(t))}}catch(_){}};
 const hostOf=s=>{const i=Math.max(0,STAYS.indexOf(s));return {n:HOSTS[i%HOSTS.length],sh:!!s.sh,rv:s.c+9+i*3,r:s.c?Math.min(5,s.r+.06).toFixed(1):'5.0'}};
 
-window.B={$,$$,esc,inr,U,pic,ic,logo,CATS,TYPES,NEAR,TRENDING,GETAWAYS,AREAS,LOCS,NORTH,STAYS,GAL,AMEN,AM_IC,HOSTS,OFFERS,
+/* dashboards (owner + admin): user menu at top right and bell pop-up */
+function dashMenu(wrap,{name,role,items,onOut,extra=''}){const ini=String(name).split(' ').map(x=>x[0]||'').slice(0,2).join('').toUpperCase();
+  wrap.innerHTML=`<button type="button" class="ubtn" aria-haspopup="true" aria-expanded="false"><span class="ua2">${esc(ini)}</span><span class="un"><b>${esc(name)}</b><small>${esc(role)}</small></span>${ic('down',16,2.4)}</button><div class="umn" hidden>${extra}${items.map(([h,i,t,d])=>`<a href="${h}"${d?` data-go="${d}"`:''}>${ic(i,18,2)}<span>${esc(t)}</span></a>`).join('')}<button type="button" class="uo">${ic('logout',18,2)}<span>Log out</span></button></div>`;
+  const b=wrap.querySelector('.ubtn'),m=wrap.querySelector('.umn'),set=o=>{m.hidden=!o;b.setAttribute('aria-expanded',o)};
+  b.addEventListener('click',e=>{e.stopPropagation();set(m.hidden)});
+  m.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+  wrap.querySelector('.uo').addEventListener('click',onOut);
+  document.addEventListener('click',e=>{if(!wrap.contains(e.target))set(false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden){set(false);b.focus()}});
+  return {set,role:r=>{wrap.querySelector('.un small').textContent=r}}}
+function dashPop(btn,pop,render){btn.setAttribute('aria-haspopup','true');btn.setAttribute('aria-expanded','false');
+  const set=o=>{if(o)pop.innerHTML=render();pop.hidden=!o;btn.setAttribute('aria-expanded',o)};
+  btn.addEventListener('click',e=>{e.stopPropagation();set(pop.hidden)});
+  pop.addEventListener('click',e=>{if(e.target.closest('a,[data-go]'))set(false)});
+  document.addEventListener('click',e=>{if(!pop.hidden&&!pop.contains(e.target)&&!btn.contains(e.target))set(false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden){set(false);btn.focus()}});
+  return set}
+
+window.B={$,$$,esc,inr,U,pic,ic,logo,dashMenu,dashPop,CATS,TYPES,NEAR,TRENDING,GETAWAYS,AREAS,LOCS,NORTH,STAYS,GAL,AMEN,AM_IC,HOSTS,OFFERS,
  toast,showP,hideP,toggleP,place,Cal,Guests,guestText,guestN,today,addDays,addMonths,iso,fmt,fmtL,range,nightsOf,card,title,rating,rnum,beds,initHeader,applyLang,
  wished:id=>W.has(id),listingStatus,isVerified,featuredStays,user:()=>user,setUser:u=>{saveUser(u);drawMe()},gate,allTrips,saveTrip,CLEAN,BLOCKED,isFree,quote,trips,offerFor,hostOf,openAuth,authFlow,logOut:()=>saveUser(null)};
 }
