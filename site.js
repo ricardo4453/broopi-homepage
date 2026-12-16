@@ -103,7 +103,7 @@ const P={
  yt:'<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.5 5 2.5-5 2.5z"/>'
 };
 const ic=(n,s=22,w=1.9)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]||''}</svg>`;
-const logo=(v='')=>`<a class="logo" href="index.html" aria-label="Broopi home"><img src="img/logo-text${v==='white'?'-white':''}.svg?v=27" alt="Broopi" width="2323" height="442"></a>`;
+const logo=(v='')=>`<a class="logo" href="index.html" aria-label="Broopi home"><img src="img/logo-text${v==='white'?'-white':''}.svg?v=28" alt="Broopi" width="2323" height="442"></a>`;
 
 /* ---------- sample data ---------- */
 const CATS=[
@@ -172,7 +172,7 @@ function place(p,a){const par=p.offsetParent||document.body,pr=par.getBoundingCl
  const al=p.dataset.align==='right'?ar.right-w:p.dataset.align==='center'?ar.left+ar.width/2-w/2:ar.left;
  const x=Math.max(16,Math.min(al,innerWidth-16-w)); p.style.left=(x-pr.left)+'px'; p.style.top=(ar.bottom-pr.top+12)+'px'}
 function showP(p,a){const sw=!!(openP&&openP!==p&&innerWidth<=760); if(openP&&openP!==p) hideP(); if(sw){p.classList.add('swap');setTimeout(()=>p.classList.remove('swap'),250)} skip=true; setTimeout(()=>skip=false); p.hidden=false; openP=p; p._a=a; if(a) place(p,a);
- {const r=p.getBoundingClientRect(),over=r.bottom-innerHeight+16;if(getComputedStyle(p).position!=='fixed'&&over>0)scrollBy({top:Math.min(over,r.top-90),behavior:'smooth'})}
+ {const r=p.getBoundingClientRect(),over=r.bottom-innerHeight+16;if(!p.dataset.noscroll&&getComputedStyle(p).position!=='fixed'&&over>0)scrollBy({top:Math.min(over,r.top-90),behavior:'smooth'})}
  $$(`[data-pop="${p.id}"]`).forEach(b=>{b.setAttribute('aria-expanded','true');b.classList.add('on')}); p.dispatchEvent(new Event('popopen'))}
 function hideP(){if(!openP) return; const p=openP; p.hidden=true; $$(`[data-pop="${p.id}"]`).forEach(b=>{b.setAttribute('aria-expanded','false');b.classList.remove('on')}); openP=null; p.dispatchEvent(new Event('popclose'))}
 function toggleP(p,a){openP===p?hideP():showP(p,a)}
@@ -339,7 +339,7 @@ function initHeader(o={}){
     if(k==='login')openAuth();else if(k==='logout'){saveUser(null);drawMe();drawBell();toast('You have logged out.')}
     else if(k==='wish')setTimeout(()=>showP($('#wishPop'),$('#wishBtn')));
     else if(k==='notes')setTimeout(()=>showP($('#bellPop'),$('#bellBtn')));
-    else if(k==='help')location.href='index.html#faq';
+    else if(k==='help')location.href='index.html#help';
     else if({trips:1,msgs:1,profile:1,settings:1,owner:1}[k])location.href={trips:'trips.html',msgs:'messages.html',profile:'profile.html',settings:'profile.html#notify',owner:'owner.html'}[k];
     else toast({trips:'Your trips and booking history open here in the live site.',msgs:'Your chats with hosts and Broopi Support open here.',profile:'Your profile page opens here in the live site.',settings:'Account settings open here in the live site.',help:'The Help Centre opens here in the live site.',refer:'Referrals are not part of this design preview yet.'}[k]||'Coming soon.')});
   $$('a.nl[href="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toast('City tours and experiences are coming soon to Broopi.')}));
@@ -356,9 +356,9 @@ function footerHTML(){
   ${SOCIAL.length?`<div class="soc">${SOCIAL.map(([k,n,u])=>`<a href="${u}" target="_blank" rel="noopener" aria-label="Broopi on ${n}">${ic(k,20)}</a>`).join('')}</div>`:''}</div>
   <nav class="fcols" aria-label="Footer">
   ${col('Explore',[L('index.html?cat=all#stays','All stays',' data-cat="all"'),L('index.html?cat=homes#stays','Homes',' data-cat="homes"'),L('index.html?cat=villa#stays','Villas',' data-cat="villa"'),L('index.html#areas','Bengaluru areas'),L('search.html?where=Bengaluru','Search all stays')])}
-  ${col('For owners',[L('list-your-property.html','List your property'),L('owner.html','Owner dashboard'),L('index.html#faq-verification','How verification works'),L('index.html#faq-owners','Owner questions')])}
-  ${col('Support',[L('index.html#faq','Help centre'),L('index.html#faq-cancellations','Cancellations and refunds'),L('trips.html','Your trips'),L('messages.html','Message support')])}
-  ${col('Company',[L('index.html#why','About Broopi'),L('index.html#how','How Broopi works'),L('login.html?next=admin.html','Broopi staff login')])}
+  ${col('For owners',[L('list-your-property.html','List your property'),L('owner.html','Owner dashboard'),L('list-your-property.html#steps','How onboarding works')])}
+  ${col('Support',[L('index.html#help','Help centre'),L('trips.html','Your trips'),L('messages.html','Message support')])}
+  ${col('Company',[L('index.html#how','How Broopi works'),L('login.html?next=admin.html','Broopi staff login')])}
   ${col('Legal',[soon('Terms of use'),soon('Privacy policy'),soon('Cancellation policy'),soon('Grievance redressal')])}
   </nav></div>
   <div class="fb"><span>© 2026 Broopi. All rights reserved.</span><span>Design preview: stays, prices and reviews are sample content.</span></div></div>`}

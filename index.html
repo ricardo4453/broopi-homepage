@@ -11,8 +11,8 @@
 <!-- Photos: Unsplash licence, stored in img/. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=27">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=28">
 <style>
 /* utility bar: preview note, support, language */
 .ubar{background:var(--p-50);border-bottom:1px solid var(--n-200);font-size:13px;color:var(--n-700)}
@@ -348,28 +348,8 @@
 @media(max-width:940px){.ar{grid-template-columns:1fr}.city{min-height:260px}}
 @media(max-width:600px){.agrid{grid-template-columns:1fr}}
 
-/* why */
+/* section eyebrow label (shared) */
 .kick,.sh p.kick{margin:0 0 10px;max-width:none;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--p-600)}
-.why{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(36px,6vw,96px);align-items:center}
-.wlead{color:var(--n-600);margin:14px 0 0;max-width:52ch;font-size:17px}
-.wl5{list-style:none;margin:28px 0 0;padding:0}
-.wl5 li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:18px;padding:18px 0;border-top:1px solid var(--n-200)}
-.wl5 li:last-child{border-bottom:1px solid var(--n-200)}
-.wl5 i{width:44px;height:44px;border-radius:var(--r-md);background:var(--p-50);color:var(--p-600);display:grid;place-items:center}
-.wl5 h3{font-size:17px;font-weight:800;color:var(--n-900)}
-.wl5 p{margin:4px 0 0;color:var(--n-600);font-size:15px;line-height:1.55;max-width:58ch}
-.vis{position:relative}
-.vis img{border-radius:var(--r-xl);aspect-ratio:4/5;object-fit:cover;width:100%;display:block}
-.vcard{position:absolute;right:-28px;bottom:36px;width:min(320px,86%);background:#fff;border-radius:var(--r-lg);box-shadow:var(--sh-3);padding:18px 20px;border:1px solid var(--n-200)}
-.vh{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;padding-bottom:12px;border-bottom:1px solid var(--n-200)}
-.vh i{width:34px;height:34px;border-radius:50%;background:var(--p-600);color:#fff;display:grid;place-items:center}
-.vcard ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:9px;font-size:14px;font-weight:600;color:var(--n-700)}
-.vcard li{display:flex;gap:10px;align-items:center}
-.vcard li svg{color:var(--green);flex:none}
-.vcard small{display:block;margin-top:12px;color:var(--n-600);font-size:12.5px}
-@media(max-width:940px){.why{grid-template-columns:1fr}.vis{max-width:520px;order:2}.vcard{right:16px}.vis img{aspect-ratio:5/4}}
-@media(max-width:560px){.vcard{position:relative;right:auto;bottom:auto;width:auto;margin:-48px 12px 0}.wl5 li{grid-template-columns:40px minmax(0,1fr);gap:14px}.wl5 i{width:40px;height:40px}}
-
 /* how */
 .hw4{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;counter-reset:none;position:relative}
 .hw4::before{content:"";position:absolute;left:22px;right:calc(25% - 6px);top:68px;height:2px;background:var(--p-200)}
@@ -426,34 +406,19 @@
 .chev{display:inline-grid;place-items:center;color:rgba(255,255,255,.5);margin:0 10px;flex:none}
 @media(prefers-reduced-motion:reduce){.rt{animation-duration:200s}}
 @media(max-width:640px){.runs{padding:12px 0}.chev{margin:0 4px}}
-/* faq */
-.fq{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,5vw,72px)}
-.fq>div>p{color:var(--muted);margin:12px 0 24px}
-.fqt{display:grid;gap:6px;align-content:start}
-.fqt button{text-align:left;min-height:50px;padding:0 18px;border-radius:16px;border:0;background:none;font-weight:700;font-size:15px}
-.fqt button:hover{background:#fff}
-.fqt button[aria-selected=true]{background:#fff;box-shadow:var(--sh);color:var(--brand)}
-.help{margin-top:22px;background:var(--p-700);color:#fff;border-radius:22px;padding:22px}
-.help b{display:block;font-size:17px}
-.help p{margin:6px 0 14px;color:#f5e3fd;font-size:14px}
-.help .btn{background:#fff;color:var(--brand);min-height:44px}
-.acc{border-bottom:1px solid var(--n-300)}
-.acc:first-child{border-top:1px solid var(--n-300)}
-.acc h3{margin:0;font-size:inherit}
-.acc h3 button{display:flex;width:100%;justify-content:space-between;align-items:center;gap:16px;min-height:64px;padding:18px 4px;border:0;background:none;text-align:left;font-weight:700;font-size:17px;color:var(--n-900);cursor:pointer}
-.acc h3 button:hover{color:var(--p-700)}
-.acc h3 button:focus-visible{outline:3px solid var(--p-600);outline-offset:2px;border-radius:var(--r-sm)}
-.acc h3 i{flex:none;width:32px;height:32px;border-radius:50%;background:#fff;border:1px solid var(--n-200);position:relative;transition:background .2s,border-color .2s}
-.acc h3 i::before,.acc h3 i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;margin:-1px 0 0 -6px;border-radius:2px;background:var(--p-600);transition:transform .25s var(--ease)}
-.acc h3 i::after{transform:rotate(90deg)}
-.acc h3 button[aria-expanded=true] i{background:var(--p-600);border-color:var(--p-600)}
-.acc h3 button[aria-expanded=true] i::before,.acc h3 button[aria-expanded=true] i::after{background:#fff;transform:rotate(180deg)}
-.acp p{margin:0 0 22px;padding-right:48px;color:var(--n-600);font-size:15.5px;line-height:1.65;max-width:66ch}
-.acp a{color:var(--p-700);font-weight:600;text-decoration:underline;text-underline-offset:3px}
-.acp:not([hidden]){animation:accIn .25s var(--ease)}
-@keyframes accIn{from{opacity:0;transform:translateY(-4px)}}
-.fqt button:focus-visible,.help .btn:focus-visible{outline:3px solid var(--p-600);outline-offset:2px}
-.help .btn{display:inline-flex;align-items:center}
+/* still need help (the FAQ was removed at the client's request; old #faq links land here) */
+.needhelp{padding-block:clamp(40px,5vw,64px)}
+.needhelp .anchor{display:block;position:relative;top:-120px}
+.help{display:flex;align-items:center;gap:22px;padding:clamp(22px,3vw,32px) clamp(22px,3.5vw,40px);border-radius:var(--r-xl);background:linear-gradient(120deg,var(--p-700),#5b10a0);color:#fff;box-shadow:var(--sh-2)}
+.help>i{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:16px;background:rgba(255,255,255,.14);color:#fff}
+.help>div{flex:1;min-width:0}
+.help h2{margin:0;font-size:clamp(20px,2vw,24px);line-height:1.25;color:#fff;letter-spacing:-.01em}
+.help p{margin:6px 0 0;color:#f1ddfc;font-size:15px}
+.help .btn{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;background:#fff;color:var(--p-700);box-shadow:none}
+.help .btn:hover{background:var(--p-50);filter:none}
+.help .btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:640px){.help{flex-direction:column;align-items:flex-start;gap:14px}.help>i{width:48px;height:48px}.help .btn{width:100%;justify-content:center}}
+#reviews.tinted .rv1{background:#fff;border-color:var(--p-200)}
 
 /* customer reviews (placeholders) */
 .phn{display:flex;align-items:flex-start;gap:10px;margin:-8px 0 24px;padding:12px 16px;border-radius:var(--r-md);background:#fff8e6;border:1px solid #f3dfa6;color:#6b4e00;font-size:14px;line-height:1.5}
@@ -474,7 +439,6 @@
 .rv figcaption em{flex:none;padding:3px 9px;border-radius:999px;background:#fff8e6;border:1px solid #f3dfa6;color:#6b4e00;font-style:normal;font-size:12px;font-weight:700}
 @media(max-width:900px){.rvg{grid-template-columns:1fr}.rv1{grid-row:auto}}
 @media(max-width:560px){.rv{padding:22px 20px}.rv figcaption{flex-wrap:wrap}.acp p{padding-right:0}.acc h3 button{font-size:16px}}
-@media(max-width:900px){.fq{grid-template-columns:1fr}.fq>div{min-width:0}.fqt{display:flex;overflow-x:auto;scrollbar-width:none}.fqt button{flex:none;border:1px solid var(--line)}.help{display:none}}
 
 /* phones: full-screen search, one step at a time */
 .mst{display:none}
@@ -731,10 +695,6 @@
 /* areas: four across from 1000px; "All of Bengaluru" text above its button on smaller screens */
 @media(max-width:1000px){#areas .city>div{grid-template-columns:1fr}#areas .city .cgo{grid-column:1;grid-row:auto;justify-self:start;margin-top:14px}}
 
-/* why: wide photo on tablets, smaller verification card where columns are narrow */
-@media(min-width:941px) and (max-width:1100px){.vcard{width:min(280px,82%);right:-12px;bottom:20px;padding:14px 16px}.vcard ul{gap:7px;font-size:13px}}
-@media(min-width:561px) and (max-width:940px){.vis{max-width:none}.vis img{aspect-ratio:16/9}.vcard{right:20px;bottom:20px}}
-
 /* reviews: two columns on tablets, featured quote on top */
 @media(min-width:601px) and (max-width:900px){.rvg{grid-template-columns:repeat(2,minmax(0,1fr))}.rv1{grid-column:1/-1}}
 
@@ -783,19 +743,40 @@
 .rv{position:relative}.rv figcaption em{position:absolute;top:24px;right:24px}
 .rv1 figcaption em{top:clamp(28px,3.5vw,44px);right:clamp(28px,3.5vw,44px)}
 @media(max-width:640px){.rv figcaption em,.rv1 figcaption em{top:22px;right:20px}}
-/* QA pass: FAQ topics wrap on tablets instead of running off the edge */
-@media(min-width:561px) and (max-width:900px){.fqt{flex-wrap:wrap;overflow:visible}}
 /* QA pass: skip link for keyboard users */
 .skip{position:absolute;left:12px;top:-80px;z-index:300;padding:12px 18px;border-radius:12px;background:var(--p-700);color:#fff;font-weight:700;text-decoration:none}
 .skip:focus{top:12px;outline:3px solid #fff;outline-offset:2px}
 main:focus{outline:none}
+/* typography: a display serif for headlines, Plus Jakarta Sans for everything you read or tap */
+:root{--f-display:"Fraunces","Noto Sans Kannada",Georgia,serif}
+.hero h1,.h2xl,.city h3,.otx h2,.help h2,.rv1 blockquote,.hn{font-family:var(--f-display);font-optical-sizing:auto}
+.hero h1{font-weight:600;letter-spacing:-.025em;line-height:1.02}
+.hero h1 .hx{font-style:italic;font-weight:500}
+.h2xl{font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.city h3,.otx h2{font-weight:600;letter-spacing:-.015em}
+.help h2{font-weight:600;letter-spacing:-.01em}
+.rv1 blockquote{font-weight:500;letter-spacing:-.005em;line-height:1.4}
+.hn{font-weight:600;letter-spacing:-.01em}
+/* alignment by situation: grid sections get a centred intro; split layouts, rails and lists stay left */
+.sh.c{flex-direction:column;align-items:center;text-align:center;gap:14px;margin-bottom:36px}
+.sh.c p{margin-inline:auto}
+.sh.c .va{min-height:0}
+@media(min-width:561px){
+ .hw4 li{text-align:center}
+ .hw4 i{margin:12px auto 18px}
+ .hw4 p{margin-inline:auto}
+ .hw4::before{left:calc(12.5% - 10.5px);right:calc(12.5% - 10.5px)}
+}
+@media(max-width:560px){.hn{font-family:inherit;font-weight:800}.sh.c{margin-bottom:24px}}
+@media(min-width:641px){.sh.c+.phn{justify-content:center;text-align:center}}
+@media(max-width:640px){.help{align-items:center;text-align:center}.help>div{flex:none;width:100%}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 <div class="ubar"><div class="wrap ubi">
   <p class="ubn"><span class="ubd" aria-hidden="true"></span><span class="ubf">Broopi design preview · stays, prices and reviews are sample content</span><span class="ubs">Sample content</span></p>
-  <div class="ubr"><a class="ubl" href="#faq" id="ubHelp" aria-label="Support"><span data-i="support">Support</span></a>
+  <div class="ubr"><a class="ubl" href="#help" id="ubHelp" aria-label="Support"><span data-i="support">Support</span></a>
     <div class="lang ulang" role="group" aria-label="Language"><button type="button" class="lEn" aria-pressed="true">English</button><button type="button" class="lKn" aria-pressed="false" lang="kn">ಕನ್ನಡ</button></div></div>
 </div></div>
 <header class="top" id="top"></header>
@@ -849,7 +830,7 @@ main:focus{outline:none}
 
 <section class="xcat" id="explore" aria-labelledby="xcT">
   <div class="wrap">
-    <div class="sh"><div><h2 class="h2xl" id="xcT">Explore stay categories</h2><p>Start with everything, or go straight to the kind of place you have in mind.</p></div></div>
+    <div class="sh c"><div><h2 class="h2xl" id="xcT">Explore stay categories</h2><p>Start with everything, or go straight to the kind of place you have in mind.</p></div></div>
     <div class="xcg" id="xcg"></div>
   </div>
 </section>
@@ -866,7 +847,7 @@ main:focus{outline:none}
 
 <section class="band" id="areas" aria-labelledby="arT">
   <div class="wrap">
-    <div class="sh"><div><h2 class="h2xl" id="arT">Explore Bengaluru</h2><p>We launch neighbourhood by neighbourhood, so every stay in an area is inspected by our local team first.</p></div></div>
+    <div class="sh c"><div><h2 class="h2xl" id="arT">Explore Bengaluru</h2><p>We launch neighbourhood by neighbourhood, so every stay in an area is inspected by our local team first.</p></div></div>
     <div class="ar">
       <a class="city" id="cityCard" href="search.html?where=Bengaluru"><img src="img/1687158267365-3584c7966bc4.jpg" alt="Bengaluru skyline with high-rise towers under a cloudy sky" loading="lazy"><div><small id="cityN"></small><h3>All of Bengaluru</h3><p>Stays close to tech parks, cafés, lakes and the city's best-known neighbourhoods.</p><span class="cgo">Search the whole city <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
       <div class="agrid" id="areaGrid"></div>
@@ -877,24 +858,15 @@ main:focus{outline:none}
 
 <section class="band tinted" id="featured" aria-labelledby="ftT">
   <div class="wrap">
-    <div class="sh"><div><h2 class="h2xl" id="ftT">Featured verified stays</h2><p>Picked by the Broopi team from homes that have passed our in-person checks.</p></div><a class="va" href="search.html?where=Bengaluru">Browse all stays</a></div>
+    <div class="sh c"><div><h2 class="h2xl" id="ftT">Featured verified stays</h2><p>Picked by the Broopi team from homes that have passed our in-person checks.</p></div><a class="va" href="search.html?where=Bengaluru">Browse all stays</a></div>
     <div class="ftg" id="ftg"></div>
     <p class="note">Sample stays and prices for this design preview.</p>
   </div>
 </section>
 
-<section class="band" id="why" aria-labelledby="whyT">
-  <div class="wrap why">
-    <div class="vis"><img src="img/1560448204-e02f11c3d0e2.jpg" alt="Bright living room with sofas and large windows" loading="lazy">
-      <div class="vcard"><div class="vh"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i>BROOPI Verified</div><ul id="vlist"></ul><small>Sample verification record</small></div></div>
-    <div class="wtx"><p class="kick">Why Broopi?</p><h2 class="h2xl" id="whyT">Every home, seen in person</h2><p class="wlead">We list only homes our team has checked, so what you see on the page is what you find at the door.</p>
-      <ul class="wl5" id="pts"></ul></div>
-  </div>
-</section>
-
-<section class="band tinted" id="how" aria-labelledby="howT">
+<section class="band" id="how" aria-labelledby="howT">
   <div class="wrap">
-    <div class="sh"><div><p class="kick">How Broopi works</p><h2 class="h2xl" id="howT">From search to check-in in four steps</h2></div><a class="va" href="search.html?where=Bengaluru">Browse all stays</a></div>
+    <div class="sh c"><div><p class="kick">How Broopi works</p><h2 class="h2xl" id="howT">From search to check-in in four steps</h2></div><a class="va" href="search.html?where=Bengaluru">Browse all stays</a></div>
     <ol class="hw4" id="steps"></ol>
   </div>
 </section>
@@ -915,27 +887,24 @@ main:focus{outline:none}
   </div>
 </section>
 
-<section class="band" id="reviews" aria-labelledby="rvT">
+<section class="band tinted" id="reviews" aria-labelledby="rvT">
   <div class="wrap">
-    <div class="sh"><div><p class="kick">Customer reviews</p><h2 class="h2xl" id="rvT">What guests say about their stays</h2><p>On the live site, reviews come only from guests who completed a stay booked through Broopi.</p></div></div>
+    <div class="sh c"><div><p class="kick">Customer reviews</p><h2 class="h2xl" id="rvT">What guests say about their stays</h2><p>On the live site, reviews come only from guests who completed a stay booked through Broopi.</p></div></div>
     <p class="phn" role="note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span><b>Placeholder reviews.</b> These show the layout for the design preview. They are not from real guests.</span></p>
     <div class="rvg" id="rvg"></div>
   </div>
 </section>
 
-<section class="band tinted" id="faq" aria-labelledby="faqT">
-  <div class="wrap fq">
-    <div class="fqs"><p class="kick">FAQ</p><h2 class="h2xl" id="faqT">Questions, answered</h2><p>Booking, verification and listing with Broopi.</p><div class="fqt" role="tablist" aria-label="FAQ topics" id="fqt"></div>
-      <div class="help"><b>Still need help?</b><p>Message Broopi Support about a booking, a payment or your stay.</p><a class="btn" href="messages.html">Message support</a></div></div>
-    <div class="fqp" id="faqList" role="tabpanel"></div>
-  </div>
+<section class="needhelp" id="help" aria-labelledby="helpT"><span id="faq" class="anchor" aria-hidden="true"></span>
+  <div class="wrap"><div class="help"><i id="helpI" aria-hidden="true"></i><div><h2 id="helpT">Still need help?</h2><p>Message Broopi Support about a booking, a payment or your stay.</p></div><a class="btn" href="messages.html">Message support<span id="helpA"></span></a></div></div>
 </section>
+
 </main>
 
 <footer id="foot"></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="site.js?v=27"></script>
+<script src="site.js?v=28"></script>
 <script>
 {
 const {$,$$,esc,inr,pic,ic,CATS,TYPES,NEAR,TRENDING,GETAWAYS,AREAS,LOCS,NORTH,STAYS,toast,showP,hideP,toggleP,Cal,Guests,guestText,guestN,today,addMonths,iso,fmt,fmtL,range,nightsOf,card,title}=B;
@@ -1164,6 +1133,14 @@ drawStp();
   touchedG=false;cal.draw();ys();fields();drawStays();if(act==='where')drawWr();toast('Search cleared.')});
 }
 
+/* desktop: opening Where / When / Who brings the bar up under the header once, then each panel fits the
+   space below it (scrolling inside if needed), so moving from step to step never jumps the page */
+$$('#search .pop').forEach(p=>{p.dataset.noscroll='1';p.addEventListener('popopen',()=>{
+  if(innerWidth<1000||$('#search').classList.contains('stuck'))return;
+  const fit=()=>{const t=p.getBoundingClientRect().top;p.style.maxHeight=Math.max(300,innerHeight-t-16)+'px';p.style.overflowY='auto'};
+  const hb=$('#top').offsetHeight,need=$('#search').getBoundingClientRect().top-hb-16;
+  if(need>8){scrollBy({top:need,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});setTimeout(fit,420)}else fit()})});
+
 /* find */
 $('#search').addEventListener('submit',e=>{e.preventDefault();hideP();
   if(mode!=='flex'&&st.ci&&!st.co){openCal();cstat('Choose a check-out date to search with dates, or clear them.');return}
@@ -1272,15 +1249,6 @@ function drawFeatured(){const n=nightsOf(st),L=B.featuredStays();
    <div class="fpr"><p><b>${inr(n?s.p*n:s.p)}</b> ${n?`for ${n} night${n>1?'s':''}`:'/ night'}</p><span class="fgo" aria-hidden="true">${ic('arrow',18,2.4)}</span></div></div></article>`}).join('')}
 drawFeatured();
 
-/* why */
-$('#pts').innerHTML=[['shield','Personally inspected homes','Someone from our local team visits every home in person before it can go live.'],
- ['award','Verified accommodation','We check owner identity and property documents. Only approved listings carry the Broopi Verified badge.'],
- ['doc','Transparent property information','Photos, amenities and house rules are confirmed on the visit, and you see the full price with fees and taxes before you pay.'],
- ['card','Reliable booking','Pay securely by UPI, card or netbanking. Every booking gets its own booking ID and voucher.'],
- ['chat','Dedicated support','Message your host or Broopi Support from your booking, before and during your stay.']]
- .map(([i,h,p])=>`<li><i>${ic(i,22,2)}</i><div><h3>${h}</h3><p>${p}</p></div></li>`).join('');
-$('#vlist').innerHTML=['Owner identity and authority checked','Property documents reviewed','Site inspected on 12 Nov 2026','14 amenities confirmed in person','Photos match the property'].map(x=>`<li>${ic('check',16,2.8)}${x}</li>`).join('');
-
 /* how */
 $('#steps').innerHTML=[['search','Explore verified stays','Search by Bengaluru neighbourhood, dates and guests. Every listing has passed our in-person checks.'],
  ['home','Choose your property','Compare approved photos, amenities, house rules and the full price for your dates.'],
@@ -1292,34 +1260,8 @@ $('#steps').innerHTML=[['search','Explore verified stays','Search by Bengaluru n
 $('#ofx').innerHTML=['Onboarding and in-person verification by our team','Owner dashboard for calendar, prices and bookings','Clear booking statements and payouts'].map(x=>`<li>${ic('check',16,2.8)}${x}</li>`).join('');
 $('#odb').innerHTML=[['bag','Bookings and requests'],['cal','Calendar and availability'],['tag','Prices for your dates'],['wallet','Statements and payouts'],['chat','Messages with guests']].map(([i,t])=>`<li>${ic(i,17,2)}${t}</li>`).join('');
 
-/* faq: topic tabs + accordion (buttons with aria-expanded, arrow keys move between questions) */
-const FAQ={'Top questions':[
-  ['What is Broopi?','Broopi is a stay marketplace for Bengaluru. We list flats, service apartments, villas, holiday homes and farm stays, and every one is checked in person by our team before it can be booked.'],
-  ['What does Broopi Verified mean?',"Our team has checked the owner's identity and right to list the home, reviewed the property documents and inspected it in person. Photos and amenities are confirmed during that visit."],
-  ['How do I book a property?','Search by neighbourhood, dates and guests, then open a stay to check its photos, amenities, house rules and full price. Log in with your mobile number or email and pay by UPI, card or netbanking. Instant Book stays confirm straight away. Others need the host to accept within 24 hours, and you are not charged until they do.'],
-  ['Can I cancel my booking?','Yes. Each stay shows its cancellation policy before you book, and your refund is worked out from that policy and the time you cancel. You can cancel from <a href="trips.html">your trips</a>.'],
-  ['How can I list my property?','Send a short enquiry from <a href="list-your-property.html">List your property</a>. Our onboarding team contacts you, collects documents, visits the property and sets up your listing. Once it is live, you manage it from your owner dashboard.'],
-  ['How does verification work?',"First we check the owner's identity and right to list the property, and review its documents. Then someone from our team inspects the home in person, confirms the amenities and approves the photos. Only then is the listing published with the Broopi Verified badge."]],
- Booking:[['Do I need an account to book?','You can browse without logging in. To book, log in with your mobile number or email. We send a one-time code, so there is no password to remember.'],['Is my booking confirmed instantly?','Stays marked Instant Book confirm straight away. Others need the host to accept within 24 hours, and you are not charged until they do.'],['Can I book for someone else?','Yes. Add the main guest\'s name and mobile number at checkout. They get the booking voucher and check-in details too.']],
- Payments:[['How can I pay?','UPI, debit and credit cards, and netbanking through a secure payment gateway. Broopi never stores your card details.'],['Is the price I see the final price?','Checkout shows the nightly price, number of nights, fees, taxes and any discount before you pay. The price you confirm is locked to your booking.'],['Can I get a GST invoice for work trips?','Yes. Add your company GSTIN at checkout and the invoice is emailed in your company name.']],
- Cancellations:[['Can I cancel my booking?','Yes. Each stay shows its cancellation policy before you book, and your refund is worked out from that policy and the time you cancel.'],['How long do refunds take?','Refunds go back to your original payment method within 5 to 7 working days. UPI refunds are usually faster.'],['What if the host cancels?','You get a full refund straight away, and our team helps you find a similar verified stay nearby.']],
- Verification:[['What does BROOPI Verified mean?',"Our team has checked the owner's identity and right to list the home, reviewed property documents and inspected it in person. Photos and amenities are confirmed during that visit."],['How often are homes checked again?','Every listing is inspected again at least once a year, and sooner if a guest reports a problem.'],['What if the home does not match the listing?','Tell us within 24 hours of check-in and share a few photos. We move you to another verified stay or refund the nights you did not use.']],
- Owners:[['How do I list my property?','Tap List Your Property at the top of the page and send a short enquiry. Our onboarding team will contact you, collect documents and schedule a site visit.'],['What does it cost to list?','Listing is free. Broopi keeps a small commission from each confirmed booking, shown clearly in your owner statement.'],['When do I get paid?','Payouts reach your verified bank account 24 hours after the guest checks in.']]};
-const fslug=k=>k.split(' ')[0].toLowerCase(),FK=Object.keys(FAQ);
-let fk=FK[0];
-function drawFaq(focusTab){
-  $('#fqt').innerHTML=FK.map(k=>`<button type="button" role="tab" id="fqt-${fslug(k)}" aria-selected="${k===fk}" aria-controls="faqList" tabindex="${k===fk?0:-1}" data-fk="${esc(k)}">${esc(k)}</button>`).join('');
-  $('#faqList').setAttribute('aria-labelledby','fqt-'+fslug(fk));
-  const html=t=>fk===FK[0]?t:esc(t);
-  $('#faqList').innerHTML=FAQ[fk].map(([q,a],i)=>`<div class="acc"><h3><button type="button" id="fq-${i}" aria-expanded="${i===0}" aria-controls="fa-${i}">${esc(q)}<i aria-hidden="true"></i></button></h3><div class="acp" id="fa-${i}" role="region" aria-labelledby="fq-${i}"${i===0?'':' hidden'}><p>${html(a)}</p></div></div>`).join('');
-  if(focusTab)$('#fqt [aria-selected=true]').focus()}
-$('#fqt').addEventListener('click',e=>{const b=e.target.closest('[data-fk]');if(b){fk=b.dataset.fk;drawFaq(true)}});
-$('#fqt').addEventListener('keydown',e=>{const i=FK.indexOf(fk),n={ArrowRight:i+1,ArrowDown:i+1,ArrowLeft:i-1,ArrowUp:i-1,Home:0,End:FK.length-1}[e.key];if(n===undefined)return;e.preventDefault();fk=FK[(n+FK.length)%FK.length];drawFaq(true)});
-$('#faqList').addEventListener('click',e=>{const b=e.target.closest('.acc h3 button');if(!b)return;const open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',open);$('#'+b.getAttribute('aria-controls')).hidden=!open});
-$('#faqList').addEventListener('keydown',e=>{const bs=$$('#faqList .acc h3 button'),i=bs.indexOf(document.activeElement);if(i<0)return;const n={ArrowDown:i+1,ArrowUp:i-1,Home:0,End:bs.length-1}[e.key];if(n===undefined)return;e.preventDefault();bs[(n+bs.length)%bs.length].focus()});
-/* deep links such as index.html#faq-cancellations open that topic */
-function faqHash(){const m=location.hash.match(/^#faq-(\w+)/);if(!m)return;const k=FK.find(x=>fslug(x)===m[1]);if(k){fk=k;drawFaq();$('#faq').scrollIntoView()}}
-drawFaq();faqHash();addEventListener('hashchange',faqHash);addEventListener('load',()=>setTimeout(faqHash,60));
+/* still need help */
+$('#helpI').innerHTML=ic('chat',26,2);$('#helpA').innerHTML=ic('arrow',18,2.4);
 
 /* customer reviews: placeholders until real reviews from completed stays exist */
 $('#rvg').innerHTML=[
