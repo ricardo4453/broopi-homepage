@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=25">
+<link rel="stylesheet" href="site.css?v=26">
 <style>
 /* hero */
 .hero{position:relative;background:linear-gradient(180deg,#f6e4ff 0%,#fbe6f4 38%,#f7e2fd 100%);border-bottom:1px solid var(--line)}
@@ -309,6 +309,46 @@ summary::after{content:"";width:12px;height:12px;flex:none;border-right:2.5px so
 details[open] summary::after{transform:rotate(225deg)}
 details p{margin:0 0 22px;color:var(--muted);max-width:66ch}
 @media(max-width:900px){.fq{grid-template-columns:1fr}.fq>div{min-width:0}.fqt{display:flex;overflow-x:auto;scrollbar-width:none}.fqt button{flex:none;border:1px solid var(--line)}.help{display:none}}
+
+/* phones: full-screen search, one step at a time */
+.mst{display:none}
+.msx[hidden]{display:none}
+@media(max-width:760px){
+ html.ms-on{overflow:hidden}
+ .msx{position:fixed;inset:0;z-index:95;display:flex;flex-direction:column;gap:10px;padding:0 12px;background:linear-gradient(180deg,#eedbff 0,#f7efff 170px,#fbf8ff 100%);animation:msIn .26s cubic-bezier(.2,.8,.2,1)}
+ .msh{flex:none;display:flex;align-items:center;gap:12px;min-height:64px;padding-top:max(6px,env(safe-area-inset-top))}
+ .msc{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;color:#1e1446;box-shadow:0 4px 12px -8px rgba(80,18,150,.5)}
+ .msp{flex:1;min-width:0}
+ .msp b{display:block;font-size:16px;color:#1e1446}
+ .msbar{display:flex;gap:4px;margin-top:7px;width:132px}
+ .msbar i{flex:1;height:4px;border-radius:4px;background:#dfc9f3;transition:background .3s}
+ .msbar i.on{background:var(--grad)}
+ .msn{flex:none;font-size:12.5px;font-weight:800;color:var(--brand);background:#fff;border-radius:999px;padding:7px 12px;box-shadow:0 4px 12px -8px rgba(80,18,150,.5)}
+ .mss{flex:none;display:flex;align-items:center;gap:12px;min-height:62px;padding:0 12px 0 14px;border-radius:18px;border:1px solid var(--line);background:#fff;text-align:left;color:inherit;box-shadow:0 6px 16px -12px rgba(80,18,150,.45);animation:msRow .25s ease-out}
+ .mss[hidden]{display:none}
+ .mss>i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px;color:var(--muted);border:1.5px solid var(--line2);background:#fff}
+ .mss.ok>i{background:var(--grad);border-color:transparent;color:#fff}
+ .mss>span{flex:1;min-width:0}
+ .mss small{display:block;font-size:12px;font-weight:700;color:var(--muted)}
+ .mss b{display:block;font-size:15px;color:#1e1446;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .mss em{flex:none;font-style:normal;font-size:13px;font-weight:700;color:var(--brand);background:var(--tint2);border-radius:999px;padding:7px 13px}
+ .msl{display:contents}
+ .msx .pop{position:relative!important;inset:auto!important;left:auto!important;top:auto!important;width:auto!important;max-height:none!important;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0;padding:18px 16px 20px!important;border-radius:24px;border:1px solid var(--line);box-shadow:0 18px 40px -24px rgba(80,18,150,.55);animation:msCard .26s cubic-bezier(.2,.8,.2,1)!important}
+ .msx .pop[hidden]{display:none!important}
+ .msx #pWho{flex:0 1 auto}
+ .msx .pop::before,.msx .stp,.msx .cpop .ys,.msx .gpop .sgo,.msx .gpop .gh{display:none!important}
+ .msx .cpop{gap:0}
+ .msx .pop{align-content:start}
+ .msx .mst{display:block}
+ .mst h3{margin:0;font-size:24px;letter-spacing:-.02em;color:#1e1446}
+ .mst p{margin:4px 0 16px;color:var(--muted);font-size:14px;line-height:1.45}
+ .msf{flex:none;margin:auto -12px 0;display:flex;align-items:center;gap:14px;padding:12px 16px max(12px,env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -10px 24px -18px rgba(60,10,120,.4)}
+ .msf .link{flex:none;min-height:44px;padding:0 4px;font-weight:700}
+ .msf .btn{flex:1;min-height:52px;border-radius:999px;justify-content:center;gap:8px;font-size:16px}
+}
+@keyframes msIn{from{opacity:0;transform:translateY(18px)}}
+@keyframes msCard{from{opacity:0;transform:translateY(10px) scale(.985)}}
+@keyframes msRow{from{opacity:.35}}
 </style>
 </head>
 <body>
@@ -330,7 +370,7 @@ details p{margin:0 0 22px;color:var(--muted);max-width:66ch}
 
       <div class="sbg" aria-hidden="true"></div>
       <div class="pop wpop" id="pWhere" role="dialog" aria-label="Where are you going?" hidden>
-        <div class="wl"><label class="ws"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="wq" placeholder="Search for an area, locality or landmark" aria-label="Search for an area, locality or landmark"></label><div class="wm" id="wm" role="tablist" aria-label="Browse"></div></div>
+        <div class="wl"><label class="ws"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="wq" placeholder="Search an area or landmark" aria-label="Search for an area, locality or landmark"></label><div class="wm" id="wm" role="tablist" aria-label="Browse"></div></div>
         <div class="wr" id="wr"></div>
       </div>
       <div class="pop cpop" id="pCal" role="dialog" aria-label="Travel dates" data-align="center" hidden>
@@ -403,7 +443,7 @@ details p{margin:0 0 22px;color:var(--muted);max-width:66ch}
 <footer id="foot"></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="site.js?v=25"></script>
+<script src="site.js?v=26"></script>
 <script>
 {
 const {$,$$,esc,inr,pic,ic,CATS,TYPES,NEAR,TRENDING,GETAWAYS,AREAS,LOCS,NORTH,STAYS,OFFERS,toast,showP,hideP,toggleP,Cal,Guests,guestText,guestN,today,addMonths,iso,fmt,fmtL,range,nightsOf,card,title}=B;
@@ -431,6 +471,7 @@ function fields(){
   else{caretIfSet($('#vIn'),st.ci?fmt(st.ci):'Add dates',!!st.ci);caretIfSet($('#vOut'),st.co?fmt(st.co):'Add dates',!!st.co)}
   caretIfSet($('#vWho'),touchedG?guestText(st):'Add guests',touchedG);
   if(typeof drawStp==='function')drawStp();
+  if(window.msDraw)msDraw();
   if($('#mpW')){$('#mpW').textContent=where||'Where are you going?';$('#mpD').textContent=(st.ci&&st.co?range(st):'Any dates')+' · '+(touchedG?guestText(st):'Add guests')}
 }
 const MS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -470,7 +511,7 @@ function drawWr(){
   if(wt==='week')wr.innerHTML=head('cal','Weekend Getaways','Short drives from the city')+`<div class="ag">${GETAWAYS.map(([n,s])=>areaBtn(n,s,'mountain')).join('')}</div>`;
   if(wt==='recent'){const r=recent();wr.innerHTML=head('clock','Recent Searches','Pick up where you left off')+(r.length?`<div class="ag">${r.map(x=>areaBtn(x.w,x.d,'clock')).join('')}</div>`:'<p class="wempty">Your recent searches will show here.</p>')}
 }
-$('#fWhere').addEventListener('click',e=>{toggleP($('#pWhere'),$('#search'));if(!$('#pWhere').hidden){drawWr();setTimeout(()=>$('#wq').focus(),30)}});
+$('#fWhere').addEventListener('click',e=>{toggleP($('#pWhere'),$('#search'));if(!$('#pWhere').hidden){drawWr();if(innerWidth>760)setTimeout(()=>$('#wq').focus(),30)}});
 $('#wq').addEventListener('input',drawWr);
 $('#wq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#wr .ab')?.click()}});
 $('#wm').addEventListener('click',e=>{const b=e.target.closest('[data-wt]');if(!b)return;wt=b.dataset.wt;$('#wq').value='';$$('#wm button').forEach(x=>x.setAttribute('aria-selected',x===b));drawWr()});
@@ -517,6 +558,39 @@ document.addEventListener('click',e=>{const b=e.target.closest('.stp [data-step]
 $('#whoGo').addEventListener('click',()=>{touchedG=true;fields();$('#search').requestSubmit()});
 $('#whoBack').addEventListener('click',()=>openCal());
 drawStp();
+
+/* phones: full-screen search, one step at a time. Finished steps fold into a one-line summary you can tap to edit. */
+{
+ const MQ=matchMedia('(max-width:760px)'),K=['where','when','who'],P={where:$('#pWhere'),when:$('#pCal'),who:$('#pWho')};
+ const T={where:['Where to?','Pick an area. Every stay there is checked by our team.'],when:['When are you going?','Add your dates to see the full price.'],who:["Who's joining?",'We show stays that fit your whole group.']};
+ document.body.insertAdjacentHTML('beforeend',`<div class="msx" id="msx" data-pop="msx" role="dialog" aria-modal="true" aria-label="Search stays" hidden>
+  <header class="msh"><button type="button" class="msc" id="msX" aria-label="Close search">${ic('x',20,2.4)}</button><div class="msp"><b>Plan your stay</b><span class="msbar" aria-hidden="true">${K.map(()=>'<i></i>').join('')}</span></div><span class="msn" id="msN"></span></header>
+  ${K.map((k,i)=>`<button type="button" class="mss" data-ms="${k}"><i>${i+1}</i><span><small>${['Where','When','Who'][i]}</small><b></b></span><em>Edit</em></button><div class="msl" data-slot="${k}"></div>`).join('')}
+  <footer class="msf"><button type="button" class="link" id="msClr">Clear all</button><button type="button" class="btn" id="msGo"></button></footer></div>`);
+ const ox=$('#msx');let act=null;
+ K.forEach(k=>P[k].insertAdjacentHTML('afterbegin',`<div class="mst"><h3>${T[k][0]}</h3><p>${T[k][1]}</p></div>`));
+ const count=()=>STAYS.filter(s=>(!where||where==='Bengaluru'||where==='Near me'||s.a===where)&&s.g>=st.ad+st.ch).length;
+ function draw(){if(ox.hidden)return;
+  const v={where:where||'Anywhere in Bengaluru',when:mode==='flex'&&flex.mon.size?'Flexible dates':st.ci&&st.co?range(st):'Any dates',who:touchedG?guestText(st):'Add guests'},
+   ok={where:!!where,when:!!(st.ci&&st.co)||(mode==='flex'&&flex.mon.size>0),who:touchedG},i=K.indexOf(act);
+  $$('.mss',ox).forEach(b=>{const k=b.dataset.ms;$('b',b).textContent=v[k];b.classList.toggle('ok',ok[k]);$('i',b).innerHTML=ok[k]?ic('check',13,3.2):K.indexOf(k)+1;b.hidden=k===act});
+  $('#msN').textContent=`Step ${i+1} of 3`;$$('.msbar i',ox).forEach((b,j)=>b.classList.toggle('on',j<=i));
+  const n=count();$('#msGo').innerHTML=act==='who'?`${ic('search',18,2.6)}${n?`Show ${n} stay${n>1?'s':''}`:'Search'}`:`Next ${ic('arrow',18,2.6)}`}
+ window.msDraw=draw;
+ function open(k){act=k;if(ox.hidden){ox.hidden=false;document.documentElement.classList.add('ms-on')}draw()}
+ function close(){if(ox.hidden)return;ox.hidden=true;act=null;document.documentElement.classList.remove('ms-on');if(K.some(k=>!P[k].hidden))hideP()}
+ K.forEach(k=>{P[k].addEventListener('popopen',()=>{if(MQ.matches)open(k)});P[k].addEventListener('popclose',()=>setTimeout(()=>{if(!ox.hidden&&K.every(x=>P[x].hidden))close()}))});
+ function mount(){if(MQ.matches)K.forEach(k=>$(`[data-slot="${k}"]`,ox).appendChild(P[k]));else{close();K.forEach(k=>$('#search').appendChild(P[k]))}}
+ MQ.addEventListener('change',mount);mount();
+ const go=k=>{if(k==='where'){showP(P.where,$('#fWhere'));drawWr()}else if(k==='when')openCal();else showP(P.who,$('#fWho'))};
+ ox.addEventListener('click',e=>{const b=e.target.closest('[data-ms]');if(b)go(b.dataset.ms)});
+ $('#msX').addEventListener('click',close);
+ $('#msGo').addEventListener('click',()=>{if(act==='where')go('when');else if(act==='when')$('#applyD').click();else $('#whoGo').click()});
+ $('#msClr').addEventListener('click',()=>{where='';$('#wq').value='';st.ci=st.co=null;flex.mon.clear();$$('#fMon button').forEach(b=>b.setAttribute('aria-pressed','false'));
+  st.ch=0;st.inf=0;st.pets=false;const sw=$('#pWho .sw');if(sw)sw.checked=false;
+  const pl=$('#pWho [data-g="ad:1"]');if(pl&&!pl.disabled){st.ad=1;pl.click()}else{st.ad=3;$('#pWho [data-g="ad:-1"]').click()}
+  touchedG=false;cal.draw();ys();fields();drawStays();if(act==='where')drawWr();toast('Search cleared.')});
+}
 
 /* find */
 $('#search').addEventListener('submit',e=>{e.preventDefault();hideP();

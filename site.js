@@ -102,7 +102,7 @@ const P={
  yt:'<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.5 5 2.5-5 2.5z"/>'
 };
 const ic=(n,s=22,w=1.9)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]||''}</svg>`;
-const logo=(v='')=>`<a class="logo" href="index.html" aria-label="Broopi home"><img src="img/logo-text${v==='white'?'-white':''}.svg?v=25" alt="Broopi" width="2323" height="442"></a>`;
+const logo=(v='')=>`<a class="logo" href="index.html" aria-label="Broopi home"><img src="img/logo-text${v==='white'?'-white':''}.svg?v=26" alt="Broopi" width="2323" height="442"></a>`;
 
 /* ---------- sample data ---------- */
 const CATS=[
@@ -177,7 +177,7 @@ function hideP(){if(!openP) return; const p=openP; p.hidden=true; $$(`[data-pop=
 function toggleP(p,a){openP===p?hideP():showP(p,a)}
 /* phones: while a bottom sheet is open, the page behind must not move (iOS Safari ignores overflow:hidden for touch).
    Touches outside the sheet are blocked; inside, only a part that can still scroll that way may move. */
-{const SHEETS='#hpops .pop:not([hidden]),.search .pop:not([hidden]),#bCal:not([hidden])',DLG='dialog[open]';let sx=0,sy=0;
+{const SHEETS='#hpops .pop:not([hidden]),.search .pop:not([hidden]),#bCal:not([hidden]),.msx:not([hidden])',DLG='dialog[open]';let sx=0,sy=0;
  addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
  addEventListener('touchmove',e=>{if(e.touches.length>1)return;const dlg=document.querySelector(DLG),open=dlg||(innerWidth<=760&&document.querySelector(SHEETS));if(!open)return;
   const sh=e.target.closest&&e.target.closest(dlg?DLG:SHEETS);if(!sh){e.preventDefault();return}
