@@ -117,7 +117,7 @@ const NAV=[['home','home','Dashboard'],['listings','building','My Properties'],[
 function shell(){const name=`${u.first} ${u.last||''}`.trim();
   $('#side').innerHTML=`<div class="sbr2">${B.logo('white')}<span>Owner Dashboard</span></div>
    <nav class="onav">${NAV.map(([k,i,t])=>`<a href="#${k}" data-k="${k}">${ic(i,20,1.9)}<span>${t}</span><span class="nb" id="nb-${k}" hidden></span></a>`).join('')}</nav>
-   <div class="shelp2"><i>${ic('help',22,1.9)}</i><b>Need Help?</b><p>Raise a ticket or chat with Broopi Support.</p><button type="button" id="sRt">Raise a Ticket</button><a class="sgd" href="guide.html" target="_blank" rel="noopener">How the dashboards work</a></div>`;
+   <div class="shelp2"><i>${ic('help',22,1.9)}</i><b>Need Help?</b><p>Raise a ticket or chat with Broopi Support.</p><button type="button" id="sRt">Raise a Ticket</button></div>`;
   $('#mb').innerHTML=ic('menu',22,2);
   B.dashMenu($('#uw'),{name,role:'Owner',items:[['index.html','search','Guest view'],['#settings','gear','Profile & Settings'],['#messages','chat','Chat with Broopi Support','osupport']],onOut:()=>{B.logOut();location.href='login.html?role=owner'}});
   $('#uw').addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a){goThread=a.dataset.go;if(location.hash==='#messages')route()}});
