@@ -218,8 +218,8 @@ dialog::backdrop{background:rgba(30,15,60,.55);backdrop-filter:blur(2px)}
 .err{color:#dc2626;font-size:13px;font-weight:600}
 .or{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px;margin:22px 0 16px}
 .or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
-.soc2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.soc2 button{display:grid;justify-items:center;gap:6px;padding:14px;border-radius:16px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:14px;box-shadow:0 4px 12px -6px rgba(80,18,150,.2)}
+.soc2{display:grid;gap:12px}
+.soc2 button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 14px;border-radius:16px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:14px;box-shadow:0 4px 12px -6px rgba(80,18,150,.2)}
 .soc2 button:hover{border-color:var(--line2)}
 .aill{width:100%;margin-top:18px;opacity:.9}
 .otp{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:16px}
