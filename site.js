@@ -102,7 +102,7 @@ const P={
  yt:'<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.5 5 2.5-5 2.5z"/>'
 };
 const ic=(n,s=22,w=1.9)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]||''}</svg>`;
-const logo=(v='')=>`<a class="logo" href="index.html" aria-label="Broopi home"><img src="img/logo-text${v==='white'?'-white':''}.svg?v=20" alt="Broopi" width="2323" height="442"></a>`;
+const logo=(v='')=>`<a class="logo" href="index.html" aria-label="Broopi home"><img src="img/logo-text${v==='white'?'-white':''}.svg?v=21" alt="Broopi" width="2323" height="442"></a>`;
 
 /* ---------- sample data ---------- */
 const CATS=[
@@ -244,7 +244,7 @@ const beds=s=>s.b?`${s.b} bedroom${s.b>1?'s':''}`:'Studio';
 const title=s=>`${s.kind} in ${s.a}`;
 const rnum=s=>String(+s.r.toFixed(2));
 const rating=s=>s.c?`${ic('star',14)}<b>${rnum(s)}</b> (${s.c} reviews)`:`${ic('star',14)}<b>New</b>`;
-function card(s,n=0){return `<article class="card"><a class="cph" href="listing.html?s=${s.id}" tabindex="-1" aria-hidden="true">${pic(s.img,'')}</a>${s.fav?`<span class="fav">${ic('heart',13,2.4)}Guest Favourite</span>`:''}<button class="hrt" type="button" data-w="${s.id}" aria-pressed="${W.has(s.id)}" aria-label="Save ${esc(s.n)} to wishlist">${ic('heart',24,2)}</button>
+function card(s,n=0){return `<article class="card"><a class="cph" href="listing.html?s=${s.id}" tabindex="-1" aria-hidden="true">${pic(s.img,'')}</a>${s.fav?`<span class="fav">${ic('sparkle',13,2.4)}Broopi Pick</span>`:''}<button class="hrt" type="button" data-w="${s.id}" aria-pressed="${W.has(s.id)}" aria-label="Save ${esc(s.n)} to wishlist">${ic('heart',24,2)}</button>
  <h3><a href="listing.html?s=${s.id}">${esc(title(s))}</a><span class="vf" title="Broopi Verified">${ic('shield',15,2.2)}</span></h3><p class="cn2">${esc(s.n)}</p>
  <p class="crt">${rating(s)}${n?` <span>·</span> ${n} night${n>1?'s':''}`:''}</p><p class="cpr"><b>${inr(n?s.p*n:s.p)}</b> ${n?'total':'night'}</p></article>`}
 const wishCb=[];

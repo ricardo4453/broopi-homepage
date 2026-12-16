@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=20">
+<link rel="stylesheet" href="site.css?v=21">
 <style>
 .lw{max-width:1240px}
 .crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13.5px;color:var(--muted);padding-top:22px}
@@ -206,7 +206,7 @@
 .feat small{color:var(--muted);font-size:13px}
 .rep{display:inline-flex;gap:8px;align-items:center;justify-self:center;color:var(--muted);font-size:14px;text-decoration:underline;background:none;border:0;min-height:40px}
 .mbar{display:none}
-@media(max-width:1020px){.bside{position:static;max-width:560px}
+@media(max-width:1020px){.bside{position:static;z-index:auto;max-width:560px}
  .mbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 20px max(12px,env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -10px 30px -16px rgba(80,18,150,.4)}
  .mbar b{font-size:17px}.mbar small{display:block;color:var(--muted);font-size:13px;font-weight:600}body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}.mbar>div{min-width:0}.mbar .btn{flex:none;white-space:nowrap}.toast{bottom:100px}}
 .morest{padding-block:56px 72px}
@@ -332,7 +332,7 @@ dialog.rtb{width:min(1080px,calc(100vw - 24px));max-width:none;max-height:calc(1
 <dialog class="lb" id="lb" aria-labelledby="lbC"><div class="lbh"><span id="lbC"></span><button class="dx" type="button" id="lbX" aria-label="Close photos"></button></div><div class="lbs"><img id="lbImg" src="" alt=""><button class="gn p" type="button" id="lbP" aria-label="Previous photo"></button><button class="gn n" type="button" id="lbN" aria-label="Next photo"></button></div><div class="lbt" id="lbT"></div></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="site.js?v=20"></script>
+<script src="site.js?v=21"></script>
 <script>
 {
 const {$,$$,esc,inr,pic,ic,U,AREAS,STAYS,GAL,AMEN,AM_IC,HOSTS,OFFERS,toast,showP,hideP,toggleP,Cal,Guests,guestText,guestN,today,addDays,fmt,fmtL,range,nightsOf,card,title,rnum,beds}=B;
@@ -361,7 +361,7 @@ $('#shareBtn').addEventListener('click',async()=>{try{if(navigator.share){await 
 
 /* gallery + lightbox */
 $('#gal').innerHTML=photos.slice(0,5).map((p,i)=>`<button type="button" class="gp" data-ph="${i}" aria-label="Open photo ${i+1} of ${photos.length}">${pic(p,`${s.n}, photo ${i+1}`,i===0?' fetchpriority="high"':'')}</button>`).join('')
- +(s.fav?`<span class="gfav">${ic('staro',15,2.2)}Guest Favourite</span>`:'')+`<span class="gcount">${ic('photo',15,2)}1 / ${photos.length}</span><button class="gall" type="button" data-ph="0">${ic('grid',16,2)}Show all photos</button>`;
+ +(s.fav?`<span class="gfav">${ic('sparkle',15,2.2)}Broopi Pick</span>`:'')+`<span class="gcount">${ic('photo',15,2)}1 / ${photos.length}</span><button class="gall" type="button" data-ph="0">${ic('grid',16,2)}Show all photos</button>`;
 let gi=0;const lb=$('#lb');
 $('#lbP').innerHTML=ic('left',22,2.4);$('#lbN').innerHTML=ic('right',22,2.4);$('#lbX').innerHTML=ic('x',22,2.2);
 $('#lbT').innerHTML=photos.map((p,i)=>`<button type="button" data-lt="${i}" aria-label="Show photo ${i+1}">${pic(p,'')}</button>`).join('');
@@ -407,7 +407,7 @@ if(s.c){const f=d=>Math.min(5,Math.max(1,s.r+d)).toFixed(1);
  <div class="rtop"><div class="ov"><b>${rnum(s)}</b><div class="s5">${stars(5)}</div><small>Overall rating</small></div>
  <div class="bars">${[['bed','Cleanliness',0],['pin','Location',-.1],['check','Check-in',0],['chatq','Communication',-.15],['trophy','Value for money',-.25]].map(([i,n,d])=>`<div class="br">${ic(i,20,1.8)}<span>${n}</span><i style="--w:${f(d)/5*100}%"></i><b>${f(d)}</b></div>`).join('')}</div></div>
  <div class="gm"><h4>Guests mention</h4><div class="gmc">${MENT[s.t].map(([i,t,n])=>`<span>${ic(i,18,1.9)}${t} <em>${n}</em></span>`).join('')}</div></div>
- <div class="rcs">${RN.map(([n,d,fv],k)=>`<div class="rc"><div class="who"><span>${n[0]}</span><span><b>${n}</b><small>Stayed ${k%2?'with friends':'for '+(k+2)+' nights'}</small></span>${fv?`<span class="gfv">${ic('staro',14,2.2)}Guest Favourite</span>`:''}</div><div class="rs5">${stars(k===3&&s.r<4.9?4:5)}<span>${d}</span></div><p>${RT[s.t][k]}</p></div>`).join('')}</div>
+ <div class="rcs">${RN.map(([n,d,fv],k)=>`<div class="rc"><div class="who"><span>${n[0]}</span><span><b>${n}</b><small>Stayed ${k%2?'with friends':'for '+(k+2)+' nights'}</small></span>${fv?`<span class="gfv">${ic('heart',14,2.2)}Would stay again</span>`:''}</div><div class="rs5">${stars(k===3&&s.r<4.9?4:5)}<span>${d}</span></div><p>${RT[s.t][k]}</p></div>`).join('')}</div>
  <div class="rnote"><button class="btn ghost" type="button" id="allRev">Show all ${s.c} reviews ${ic('arrow',18,2.2)}</button><span class="note" style="margin:0">Sample reviews for this design preview.</span></div>`;
  $('#allRev').addEventListener('click',()=>toast(`All ${s.c} reviews open here in the live site.`))}
 else $('#reviews').innerHTML=`<div class="rvh"><h2>${ic('star',26)}Reviews <span>New on Broopi</span></h2><button class="btn ghost" type="button" id="wRev">${ic('pen',18,2)}Write a review</button></div><div class="newb"><i>${ic('shield',26,2)}</i><div><b>No reviews yet</b><p>This stay passed the BROOPI Verified inspection. Reviews from guests appear here after their stays.</p></div></div>`;
