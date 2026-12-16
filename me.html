@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=38">
+<link rel="stylesheet" href="site.css?v=39">
 <style>
 /* about me profile (client design PDF, page 13) */
 body{background:var(--tint)}
@@ -109,6 +109,45 @@ dialog.ed{width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 32px);ove
 .ed .err:empty{display:none}
 .ed .btn{min-height:50px}
 .ed .nt3{margin:0;color:var(--muted);font-size:12.5px}
+/* identity verification popup (design PDF, page 14) */
+dialog.idp{width:min(580px,calc(100vw - 24px));padding:26px 30px 28px}
+.idp>.dx{position:absolute;top:14px;right:14px;z-index:2}
+.idc{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 116px;gap:20px;align-items:end;margin:30px 0 0;padding:28px 26px 32px;border-radius:26px;color:#fff;overflow:hidden;isolation:isolate;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='170' fill='white' font-family='Arial,sans-serif' font-weight='900'%3E%3Ctext x='18' y='52' font-size='40' fill-opacity='.13' transform='rotate(-14 18 52)'%3EB%3C/text%3E%3Ctext x='92' y='40' font-size='30' fill-opacity='.10' transform='rotate(12 92 40)'%3EB%3C/text%3E%3Ctext x='140' y='86' font-size='44' fill-opacity='.15' transform='rotate(-8 140 86)'%3EB%3C/text%3E%3Ctext x='62' y='112' font-size='34' fill-opacity='.09' transform='rotate(16 62 112)'%3EB%3C/text%3E%3Ctext x='120' y='156' font-size='32' fill-opacity='.12' transform='rotate(-18 120 156)'%3EB%3C/text%3E%3C/svg%3E") right -10px top -6px/200px no-repeat,radial-gradient(120% 90% at 15% 10%,#6d28d9 0%,#4c1d95 55%,#3b0f75 100%);box-shadow:0 26px 44px -26px rgba(59,15,117,.9)}
+.idc::after{content:"";position:absolute;z-index:-1;right:-60px;bottom:-78px;width:330px;height:128px;border-radius:50%;background:linear-gradient(100deg,rgba(192,132,252,0) 10%,#c084fc 70%,#e9a8ff);transform:rotate(-11deg)}
+.idt b{display:block;font-size:30px;line-height:1.15;letter-spacing:-.01em}
+.idt>span{display:block;margin-top:6px;font-size:16.5px;font-weight:600;color:#e9d5ff}
+.idt hr{width:52px;height:3px;border:0;border-radius:3px;background:#c084fc;margin:20px 0 16px}
+.idt p{margin:0;font-size:15px;line-height:1.55;color:#f3e8ff;max-width:30ch}
+.idf{width:116px;height:116px;border-radius:22px;border:3px solid rgba(255,255,255,.92);overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,#a855f7,#7e22ce);font-size:46px;font-weight:800;box-shadow:0 12px 26px -12px rgba(0,0,0,.55)}
+.idf img{width:100%;height:100%;object-fit:cover}
+.idfw{position:relative}
+.idk{position:absolute;right:-8px;bottom:-8px;width:32px;height:32px;border-radius:50%;background:#fff;color:#6d28d9;display:grid;place-items:center;box-shadow:0 6px 14px -6px rgba(0,0,0,.5)}
+.idb{padding:22px 2px 0}
+.idb>p{margin:0;color:var(--ink2);font-size:16px;line-height:1.65}
+.idb .lm{border:0;background:none;padding:0;font:inherit;font-weight:700;color:var(--brand);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.idm{display:grid;gap:12px;margin:16px 0 0;padding:16px;border-radius:18px;background:var(--tint)}
+.idm[hidden]{display:none}
+.idm div{display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px}
+.idm i{width:38px;height:38px;border-radius:12px;background:#fff;color:var(--brand);display:grid;place-items:center}
+.idm b{display:block;color:#1e1446;font-size:14.5px}
+.idm span{color:var(--ink2);font-size:13.5px;line-height:1.5}
+.ido{display:flex;align-items:flex-start;gap:8px;margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.ido svg{color:var(--brand);flex:none;margin-top:1px}.ido span{flex:1;min-width:0}
+.ido a{color:var(--brand);font-weight:700;flex:none;white-space:nowrap}
+.mav .vbd{position:absolute;right:-2px;bottom:4px;width:36px;height:36px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;border:3px solid #fff;padding:0;cursor:pointer;transition:transform .15s}
+.mav .vbd:hover{transform:scale(1.08)}
+.chips3 button{font-family:inherit;font-weight:700;cursor:pointer}
+.chips3 button.ok:hover{background:#ead9ff}
+@media(max-width:560px){
+ dialog.idp{padding:20px 18px 22px}
+ .idc{grid-template-columns:minmax(0,1fr) 84px;gap:14px;padding:22px 18px 26px;margin-top:34px;border-radius:22px}
+ .idt b{font-size:24px}.idt>span{font-size:14.5px}.idt p{font-size:14px}.idt hr{margin:14px 0 12px}
+ .idf{width:84px;height:84px;font-size:34px;border-radius:18px}
+ .idk{width:28px;height:28px;right:-6px;bottom:-6px}
+ .idb>p{font-size:15px}
+ .mav .vbd{width:30px;height:30px}
+}
 @media(max-width:1180px){
  .mpc{grid-template-columns:auto minmax(0,1fr)}
  .mst{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);padding:14px 0 0;justify-content:space-around}
@@ -127,7 +166,6 @@ dialog.ed{width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 32px);ove
  .mh .ob{padding:0 14px}
  .mpc{padding:18px;gap:16px}
  .mav{width:84px;height:84px;font-size:34px}
- .mav i{width:30px;height:30px}
  .mid b{font-size:24px}
  .mst a,.mst div{min-width:0;flex:1;padding:6px 4px}
  .mst b{font-size:22px}
@@ -142,10 +180,11 @@ dialog.ed{width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 32px);ove
 <header class="top" id="top"></header>
 <main class="wrap" id="pg"></main>
 <dialog class="ed" id="ed" aria-labelledby="edT"></dialog>
+<dialog class="idp" id="idp" aria-labelledby="idT"></dialog>
 <footer id="foot"></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="site.js?v=38"></script>
+<script src="site.js?v=39"></script>
 <script>
 {
 const {$,$$,esc,pic,ic,toast,allTrips,hostOf,STAYS}=B;
@@ -168,11 +207,11 @@ function render(){const u=B.user(),T=allTrips(),mine=T.filter(t=>!t.sample),past
   $('#pg').innerHTML=`<div class="mp"><nav class="mnav" aria-label="Profile"><h2>Profile</h2>${NAV.map(x=>x?`<a href="${x[3]}" data-k="${x[0]}"${x[0]==='about'?' aria-current="true"':''}>${ic(x[1],21,2)}${x[2]}</a>`:'<span class="sep" aria-hidden="true"></span>').join('')}</nav>
    <div class="mc" id="about">
     <div class="mh"><h1>About me</h1><button type="button" class="ob" id="edB" aria-label="Edit profile">${ic('pen',17,2.2)}<span>Edit profile</span></button></div>
-    <section class="mpc" aria-label="Profile summary"><div class="mav">${avatar(u)}${u.idk?`<i title="Identity verified">${ic('check',17,3.2)}</i>`:''}</div>
+    <section class="mpc" aria-label="Profile summary"><div class="mav">${avatar(u)}${u.idk?`<button type="button" class="vbd" data-id title="Identity verified" aria-label="Identity verified: what this means">${ic('check',17,3.2)}</button>`:''}</div>
      <div class="mid"><b>${esc(u.first||'Guest')}</b><span>${ic('pin',17,2)}${u.city?esc(u.city):'<button type="button" class="add" data-ed>Add your city</button>'}</span><span>${ic('cal',17,2)}Member since ${since.toLocaleDateString('en-IN',{month:'short',year:'numeric'})}</span></div>
      <div class="mst"><a href="trips.html">${ic('bag',24,2)}<b>${mine.length}</b><small>Trip${mine.length===1?'':'s'}</small></a><a href="#rev">${ic('star',24,1.8)}<b>${myRv.length}</b><small>Review${myRv.length===1?'':'s'}</small></a><div>${ic('calchk',24,2)}<b>${tenure[0]}</b><small>${tenure[1]}</small></div></div></section>
     <div class="chips3"><span>${ic('globe',19,2)}Speaks ${esc(langTxt(langs))}</span>
-     ${u.idk?`<span class="ok">${ic('shield',19,2.2)}Identity verified</span>`:`<a class="todo" href="profile.html#info">${ic('shield',19,2)}Verify your identity</a>`}
+     ${u.idk?`<button type="button" class="ok" data-id aria-haspopup="dialog">${ic('shield',19,2.2)}Identity verified</button>`:`<a class="todo" href="profile.html#info">${ic('shield',19,2)}Verify your identity</a>`}
      ${pv?`<span class="ok">${ic('phone',19,2)}Phone verified</span>`:`<a class="todo" href="profile.html#info">${ic('phone',19,2)}Verify phone</a>`}
      ${ev?`<span class="ok">${ic('mail',19,2)}Email verified</span>`:`<a class="todo" href="profile.html#info">${ic('mail',19,2)}Verify email</a>`}</div>
     <section class="sec2" aria-labelledby="wbT"><div class="mhd"><h2 id="wbT">Where I've been</h2><a href="trips.html#past">${ic('map',17,2.2)}View travel map ${ic('arrow',16,2.4)}</a></div>
@@ -188,7 +227,7 @@ function render(){const u=B.user(),T=allTrips(),mine=T.filter(t=>!t.sample),past
     <section class="sec2" id="saved" aria-labelledby="svT"><div class="mhd"><h2 id="svT">Saved homes</h2></div>
      ${saved.length?`<div class="car"><div class="wb">${saved.map(s=>`<a class="pc2" href="listing.html?s=${s.id}">${pic(s.img,'')}<span><b>${esc(s.n)}</b><small>${ic('pin',13,2.4)}${esc(s.a)}</small></span></a>`).join('')}</div></div>`:'<div class="emp3">Tap the heart on any stay to save it here. <a href="index.html">Explore stays</a></div>'}</section>
    </div></div>`;
-  $('#edB').addEventListener('click',edit);$$('[data-ed]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();edit()}));
+  $('#edB').addEventListener('click',edit);$$('[data-id]').forEach(b=>b.addEventListener('click',idPop));$$('[data-ed]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();edit()}));
   $('.mnav').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const k=a.dataset.k;
     if(k==='out'){e.preventDefault();B.logOut();toast('You\'re logged out.');setTimeout(()=>location.href='index.html',700);return}
     if(a.getAttribute('href').startsWith('#')){e.preventDefault();const el=$(a.getAttribute('href'));if(el)el.scrollIntoView({behavior:'smooth',block:'start'});$$('.mnav a').forEach(x=>x.setAttribute('aria-current',x===a))}});
@@ -197,6 +236,21 @@ function render(){const u=B.user(),T=allTrips(),mine=T.filter(t=>!t.sample),past
     P.addEventListener('click',()=>wb.scrollBy({left:-wb.clientWidth*.8,behavior:'smooth'}));N.addEventListener('click',()=>wb.scrollBy({left:wb.clientWidth*.8,behavior:'smooth'}));
     wb.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd()});
   B.applyLang()}
+
+/* identity verification popup (design page 14) */
+function idPop(){const u=B.user();if(!u.idk)return;const d=$('#idp'),at=new Date(u.idAt||u.since||Date.now());
+  const W=[['doc','What we check','Your name and photo against one government ID, such as Aadhaar, passport or driving licence. The full build uses DigiLocker, so you never upload pictures of your ID.'],
+    ['user','What others see','Hosts see only the Identity verified badge and the month you were verified. Never your ID number, date of birth or address.'],
+    ['info','What it doesn\'t mean','It isn\'t a background check. Keep booking, chatting and paying on Broopi so our support team can help if anything goes wrong.']];
+  d.innerHTML=`<button type="button" class="dx" data-x aria-label="Close">${ic('x',22,2.6)}</button>
+   <div class="idc"><div class="idt"><b id="idT">${esc(u.first||'Guest')}</b><span>Verified since ${at.toLocaleDateString('en-IN',{month:'long',year:'numeric'})}</span><hr><p>Trust is what makes Broopi work, and verified guests and hosts are how we build it.</p></div><div class="idfw"><div class="idf">${u.photo?`<img src="${u.photo}" alt="">`:esc((u.first||'G')[0].toUpperCase())}</div><span class="idk" title="Identity verified">${ic('check',15,3.4)}</span></div></div>
+   <div class="idb"><p>Broopi checks a person's details against a government ID and trusted records. It adds a real layer of safety, but no check can fully guarantee that someone is who they say they are. <button type="button" class="lm" aria-expanded="false" aria-controls="idm">Learn more</button></p>
+    <div class="idm" id="idm" hidden>${W.map(([i,t,x])=>`<div><i>${ic(i,19,2.2)}</i><p style="margin:0"><b>${t}</b><span>${x}</span></p></div>`).join('')}</div>
+    <p class="ido">${ic('shield',16,2.2)}<span>On file: ${esc(u.idk)} · only you can see this</span><a href="profile.html#info">Manage ID</a></p></div>`;
+  d.showModal();$('[data-x]',d).focus();
+  $('[data-x]',d).addEventListener('click',()=>d.close());
+  $('.lm',d).addEventListener('click',e=>{const m=$('#idm'),o=m.hidden;m.hidden=!o;e.target.setAttribute('aria-expanded',o);e.target.textContent=o?'Show less':'Learn more'})}
+$('#idp').addEventListener('click',e=>{if(e.target===$('#idp'))$('#idp').close()});
 
 /* edit profile */
 let photo;

@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=38">
+<link rel="stylesheet" href="site.css?v=39">
 <style>
 body{background:var(--tint)}
 .pf{display:grid;grid-template-columns:292px minmax(0,1fr);gap:26px;align-items:start;padding:26px 0 70px}
@@ -141,7 +141,7 @@ dialog.pd{width:min(460px,calc(100vw - 24px))}
 <footer id="foot"></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="site.js?v=38"></script>
+<script src="site.js?v=39"></script>
 <script>
 {
 const {$,$$,esc,ic,toast,allTrips}=B;
@@ -263,7 +263,7 @@ function edit(k){const u=B.user();
   if(k==='work')return dlg('Work email',`<p>We'll send a one-time code to confirm it.</p>${fld('eW','Work email',u.work||'','type="email" maxlength="80" placeholder="you@company.com"')}`,()=>{const v=$('#eW').value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v))return'Enter a valid email address.';
     dlg('Enter the code',`<p>We sent a 6-digit code to <b>${esc(v)}</b>. Demo code: <b>123456</b></p>${fld('eC','6-digit code','','inputmode="numeric" maxlength="6" autocomplete="one-time-code"')}`,()=>{if($('#eC').value.trim()!=='123456')return'That code is not right. Try 123456.';save({work:v});toast('Work email verified')},'Verify');return false},'Send code');
   if(k==='sos')return dlg('Emergency contact',`<p>We only contact this person if something serious happens during a stay.</p>${fld('eS','Name and mobile',u.sos||'','placeholder="e.g. Asha, 98765 43210" maxlength="60"')}`,()=>{const v=$('#eS').value.trim();if(v&&!/\d{10}/.test(v.replace(/\D/g,'')))return'Add a 10-digit mobile number.';save({sos:v});toast(v?'Emergency contact saved':'Emergency contact removed')});
-  if(k==='id')return dlg('Government ID',`<p>Add one ID. The full build uses DigiLocker so you never upload photos of your ID.</p><label class="fl"><span class="lb">ID type</span><span class="inp"><select id="eI"><option>Aadhaar</option><option>Driving licence</option><option>Passport</option><option>Voter ID</option></select></span></label>${fld('eN','Last 4 digits','','inputmode="numeric" maxlength="4" placeholder="1234"')}`,()=>{const n=$('#eN').value.trim();if(!/^\d{4}$/.test(n))return'Enter the last 4 digits.';save({idk:`${$('#eI').value} ending ${n}`});toast('ID added')},'Verify ID');
+  if(k==='id')return dlg('Government ID',`<p>Add one ID. The full build uses DigiLocker so you never upload photos of your ID.</p><label class="fl"><span class="lb">ID type</span><span class="inp"><select id="eI"><option>Aadhaar</option><option>Driving licence</option><option>Passport</option><option>Voter ID</option></select></span></label>${fld('eN','Last 4 digits','','inputmode="numeric" maxlength="4" placeholder="1234"')}`,()=>{const n=$('#eN').value.trim();if(!/^\d{4}$/.test(n))return'Enter the last 4 digits.';save({idk:`${$('#eI').value} ending ${n}`,idAt:Date.now()});toast('ID added')},'Verify ID');
   const ph=k==='phone';
   dlg(ph?'Mobile number':'Email',`<p>We'll send a one-time code to confirm it's yours.</p>${ph?fld('eV','Mobile number',(u.phone||'').replace(/^\+91\s?/,''),'inputmode="tel" maxlength="12" placeholder="98765 43210"'):fld('eV','Email',u.email,'type="email" maxlength="80" placeholder="you@example.com"')}`,()=>{
     const raw=$('#eV').value.trim(),v=ph?raw.replace(/\D/g,''):raw;
