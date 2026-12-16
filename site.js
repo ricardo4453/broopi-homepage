@@ -108,7 +108,7 @@ const P={
  yt:'<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.5 5 2.5-5 2.5z"/>'
 };
 const ic=(n,s=22,w=1.9)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]||''}</svg>`;
-const logo=(v='')=>`<a class="logo" href="index.html" aria-label="Broopi home"><img src="img/logo-text${v==='white'?'-white':''}.svg?v=37" alt="Broopi" width="2323" height="442"></a>`;
+const logo=(v='')=>`<a class="logo" href="index.html" aria-label="Broopi home"><img src="img/logo-text${v==='white'?'-white':''}.svg?v=38" alt="Broopi" width="2323" height="442"></a>`;
 
 /* ---------- sample data ---------- */
 const CATS=[
@@ -304,7 +304,7 @@ function tabsHTML(){const pg=(location.pathname.split('/').pop()||'index.html'),
 function drawTabs(){const a=$('#tAv');if(!a)return;a.className='tav'+(user?' av':'');a.innerHTML=user?esc(user.first[0].toUpperCase()):ic('user',24,1.9);$('#tMeL').textContent='Profile';$('#tMe').setAttribute('aria-label',user?'Profile and account menu':'Profile: log in or sign up')}
 function drawMe(){
   const sb=$('#signBtn');if(sb){sb.hidden=!!user;$('#meBtn').hidden=!user}
-  const av=$('#meAv'); av.className='av'+(user?'':' anon'); av.innerHTML=user?esc(user.first[0].toUpperCase()):ic('user',20,2);
+  const av=$('#meAv'); av.className='av'+(user?'':' anon'); av.innerHTML=user?(user.photo?`<img src="${user.photo}" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover">`:esc(user.first[0].toUpperCase())):ic('user',20,2);
   const L=(i,t,a,b='')=>`<button type="button" class="mi" data-act="${a}">${ic(i,21,1.8)}<span>${t}</span>${b?`<span class="b">${b}</span>`:''}</button>`;
   const lang=`<div class="mlang"><span>${ic('globe',21,1.8)}Language</span><div class="lang" role="group" aria-label="Language"><button type="button" class="lEn" aria-pressed="true">EN</button><button type="button" class="lKn" aria-pressed="false" lang="kn">ಕನ್ನಡ</button></div></div>`;
   const lcard=`<div class="mcard"><b>List your property on BROOPI</b><p>We verify your home in person and help you set up your listing.</p><a class="btn" href="list-your-property.html">List Your Property ${ic('arrow',16,2.4)}</a><svg class="hs" viewBox="0 0 120 90" aria-hidden="true"><ellipse cx="62" cy="80" rx="54" ry="8" fill="#f1d6fb"/><path d="M28 44 62 16l34 28v34H28z" fill="#fff"/><path d="M22 47 62 13l40 34" fill="none" stroke="#9512cf" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><rect x="54" y="56" width="16" height="22" rx="2" fill="#9512cf"/><rect x="36" y="50" width="11" height="10" rx="1.5" fill="#f5c34b"/><rect x="77" y="50" width="11" height="10" rx="1.5" fill="#f5c34b"/><circle cx="16" cy="74" r="9" fill="#4a2c96"/><circle cx="104" cy="72" r="11" fill="#4a2c96"/></svg></div>`;
@@ -345,7 +345,7 @@ function initHeader(o={}){
     else if(k==='wish')setTimeout(()=>showP($('#wishPop'),$('#wishBtn')));
     else if(k==='notes')setTimeout(()=>showP($('#bellPop'),$('#bellBtn')));
     else if(k==='help')location.href='index.html#help';
-    else if({trips:1,msgs:1,profile:1,settings:1,owner:1}[k])location.href={trips:'trips.html',msgs:'messages.html',profile:'profile.html',settings:'profile.html#notify',owner:'owner.html'}[k];
+    else if({trips:1,msgs:1,profile:1,settings:1,owner:1}[k])location.href={trips:'trips.html',msgs:'messages.html',profile:'me.html',settings:'profile.html',owner:'owner.html'}[k];
     else toast({trips:'Your trips and booking history open here in the live site.',msgs:'Your chats with hosts and Broopi Support open here.',profile:'Your profile page opens here in the live site.',settings:'Account settings open here in the live site.',help:'The Help Centre opens here in the live site.',refer:'Referrals are not part of this design preview yet.'}[k]||'Coming soon.')});
   $$('a.nl[href="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toast('City tours and experiences are coming soon to Broopi.')}));
   if($('#foot'))$('#foot').innerHTML=footerHTML();

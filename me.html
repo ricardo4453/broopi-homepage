@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About me · Broopi</title>
+<meta name="description" content="Your Broopi profile: photo, city, languages, verifications, places you've stayed, reviews you've written, hosts you've stayed with and saved homes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=38">
+<style>
+/* about me profile (client design PDF, page 13) */
+body{background:var(--tint)}
+.mp{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;align-items:start;padding:26px 0 70px}
+.mnav{position:sticky;top:96px;display:grid;gap:2px;padding:12px 10px;border-radius:24px;background:#fff;border:1px solid var(--line)}
+.mnav h2{font-size:24px;color:#1e1446;margin:2px 12px 10px}
+.mnav a{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 14px;border-radius:14px;font-weight:600;font-size:14.5px;color:var(--ink2);white-space:nowrap}
+.mnav a svg{color:#3b2a5e;flex:none}
+.mnav a:hover{background:var(--tint)}
+.mnav a[aria-current=true]{background:var(--tint2);color:var(--brand);font-weight:700}
+.mnav a[aria-current=true] svg{color:var(--brand)}
+.mnav .sep{height:1px;background:var(--line);margin:8px 10px}
+.mc{display:grid;gap:22px;min-width:0}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.mh h1{font-size:clamp(26px,3vw,34px);letter-spacing:-.02em;color:#1e1446;margin:0}
+.ob{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border-radius:999px;border:1.5px solid var(--brand);background:#fff;color:var(--brand);font-weight:700;font-size:14.5px}
+.ob:hover{background:var(--tint)}
+.mpc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:26px;align-items:center;padding:24px 26px;border-radius:26px;background:linear-gradient(120deg,#fff 0%,#faf5ff 100%);border:1px solid var(--line);box-shadow:0 14px 34px -26px rgba(80,18,150,.55)}
+.mav{position:relative;width:116px;height:116px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:46px;font-weight:800;box-shadow:0 0 0 5px #fff,0 10px 26px -10px rgba(80,18,150,.6)}
+.mav img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.mav i{position:absolute;right:-2px;bottom:4px;width:36px;height:36px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;border:3px solid #fff}
+.mid b{display:block;font-size:30px;color:#1e1446;line-height:1.15;letter-spacing:-.01em}
+.mid span{display:flex;align-items:center;gap:8px;margin-top:8px;color:var(--ink2);font-size:14.5px}
+.mid span svg{color:#3b2a5e;flex:none}
+.mid .add{color:var(--brand);font-weight:700;background:none;border:0;padding:0;font:inherit;font-weight:700;cursor:pointer}
+.mst{display:flex;border-left:1px solid var(--line);padding-left:10px}
+.mst a,.mst div{display:grid;justify-items:center;gap:2px;min-width:110px;padding:6px 12px;border-radius:16px;color:inherit}
+.mst a:hover{background:var(--tint)}
+.mst>*+*{position:relative}.mst>*+*::before{content:"";position:absolute;left:0;top:12%;bottom:12%;border-left:1px solid var(--line)}
+.mst svg{color:var(--brand)}
+.mst b{font-size:26px;color:#1e1446;line-height:1.1;margin-top:4px}
+.mst small{color:var(--muted);font-size:13px;white-space:nowrap}
+.chips3{display:flex;flex-wrap:wrap;gap:10px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.chips3>*{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line2);background:#fff;font-weight:600;font-size:14px;color:#1e1446}
+.chips3 svg{color:#3b2a5e;flex:none}
+.chips3 .ok{background:var(--tint2);border-color:transparent;color:var(--brand);font-weight:700}
+.chips3 .ok svg{color:var(--brand)}
+.chips3 a.todo{border-style:dashed;color:var(--ink2)}
+.chips3 a.todo:hover{border-color:var(--brand);color:var(--brand)}
+.mhd{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.mhd h2{font-size:21px;color:#1e1446;margin:0}
+.mhd a{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;color:var(--brand)}
+.sec2{padding-bottom:22px;border-bottom:1px solid var(--line);scroll-margin-top:96px}
+.sec2:last-child{border-bottom:0}
+.car{position:relative}
+.wb{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 42px)/4);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px}
+.wb::-webkit-scrollbar{display:none}
+.pc2{position:relative;display:block;aspect-ratio:1.33;border-radius:18px;overflow:hidden;scroll-snap-align:start;color:#fff;box-shadow:0 10px 24px -16px rgba(30,10,70,.6)}
+.pc2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.pc2:hover img{transform:scale(1.05)}
+.pc2::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(20,6,40,.78))}
+.pc2 span{position:absolute;left:14px;right:14px;bottom:12px;z-index:1}
+.pc2 b{display:block;font-size:17px;line-height:1.2}
+.pc2 small{display:flex;align-items:center;gap:5px;font-size:12.5px;opacity:.92;margin-top:3px}
+.pc2 em{position:absolute;top:10px;left:10px;z-index:1;font-style:normal;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.92);color:#1e1446}
+.cnx{position:absolute;right:-14px;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#1e1446;display:grid;place-items:center;box-shadow:0 8px 20px -8px rgba(30,10,70,.5)}
+.cnx.pr{right:auto;left:-14px}
+.cnx[hidden]{display:none}
+.bio{padding:16px 18px;border-radius:18px;background:#fff;border:1px solid var(--line);color:var(--ink2);font-size:15px;line-height:1.65;white-space:pre-line}
+.bio.no{color:var(--muted);border-style:dashed}
+.emp3{padding:22px;border-radius:18px;background:#fff;border:1px dashed var(--line2);color:var(--muted);font-size:14.5px;text-align:center}
+.emp3 a{color:var(--brand);font-weight:700}
+.rvl3{display:grid;gap:10px}
+.rvl3 article{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:14px;border-radius:18px;background:#fff;border:1px solid var(--line)}
+.rvl3 img{width:64px;height:64px;border-radius:12px;object-fit:cover}
+.rvl3 b{color:#1e1446;font-size:15px}
+.rvl3 .stz{color:#6d28d9;letter-spacing:1px;font-size:14px}
+.rvl3 p{margin:4px 0 0;color:var(--ink2);font-size:14px;line-height:1.5}
+.rvl3 small{color:var(--muted);font-size:12.5px}
+.rvl3 .pv2{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#eef0f4;color:var(--muted);font-size:11.5px;font-weight:700}
+.hosts{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.hosts a{display:flex;align-items:center;gap:12px;padding:12px;border-radius:18px;background:#fff;border:1px solid var(--line);color:inherit}
+.hosts a:hover{border-color:var(--line2)}
+.hosts .av{width:44px;height:44px;font-size:17px}
+.hosts b{display:block;color:#1e1446;font-size:15px}
+.hosts a>span:last-child{min-width:0}.hosts small{display:block;color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+dialog.ed{width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 32px);overflow:auto}
+.ed .pdh{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px 22px;background:#fff;border-bottom:1px solid var(--line)}
+.ed .pdh h2{font-size:19px;color:#1e1446}
+.ed form{display:grid;gap:16px;padding:16px 22px 22px}
+.ed .ph3{display:flex;align-items:center;gap:16px}
+.ed .ph3 .mav{width:76px;height:76px;font-size:30px;box-shadow:none}
+.ed .ph3 .mav i{display:none}
+.ed .ph3>div:last-child{display:flex;gap:8px;flex-wrap:wrap}
+.ed .lk2{min-height:38px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line2);background:#fff;font-weight:700;font-size:13.5px;color:var(--brand)}
+.ed label.f{display:grid;gap:6px;font-weight:700;font-size:13.5px;color:var(--ink2)}
+.ed input[type=text],.ed textarea{font:inherit;font-weight:500;font-size:15px;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line2);color:#1e1446;background:#fff}
+.ed textarea{min-height:120px;resize:vertical}
+.ed input:focus,.ed textarea:focus{outline:none;border-color:var(--brand)}
+.ed fieldset{border:0;padding:0;margin:0}
+.ed legend{font-weight:700;font-size:13.5px;color:var(--ink2);margin-bottom:8px}
+.lgs{display:flex;flex-wrap:wrap;gap:8px}
+.lgs label{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line2);font-size:13.5px;font-weight:600;color:var(--ink2);cursor:pointer}
+.lgs label:has(input:checked){border-color:var(--brand);background:var(--tint);color:var(--brand)}
+.lgs input{accent-color:var(--brand)}
+.ed .cc{justify-self:end;font-size:12.5px;color:var(--muted);margin-top:-10px}
+.ed .err{color:#be123c;font-size:13px;font-weight:600}
+.ed .err:empty{display:none}
+.ed .btn{min-height:50px}
+.ed .nt3{margin:0;color:var(--muted);font-size:12.5px}
+@media(max-width:1180px){
+ .mpc{grid-template-columns:auto minmax(0,1fr)}
+ .mst{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);padding:14px 0 0;justify-content:space-around}
+ .wb{grid-auto-columns:calc((100% - 28px)/3)}
+}
+@media(max-width:900px){
+ .mp{grid-template-columns:1fr;gap:16px;padding-top:14px}
+ .mnav{position:sticky;top:64px;z-index:5;display:flex;overflow-x:auto;scrollbar-width:none;padding:6px;border-radius:18px;box-shadow:var(--sh)}
+ .mnav h2,.mnav .sep{display:none}
+ .mnav a{flex:none;min-height:40px;font-size:13.5px;padding:0 12px}
+ .mnav a svg{display:none}
+ .wb{grid-auto-columns:calc((100% - 14px)/2)}
+}
+@media(max-width:560px){
+ .mh .ob span{display:none}
+ .mh .ob{padding:0 14px}
+ .mpc{padding:18px;gap:16px}
+ .mav{width:84px;height:84px;font-size:34px}
+ .mav i{width:30px;height:30px}
+ .mid b{font-size:24px}
+ .mst a,.mst div{min-width:0;flex:1;padding:6px 4px}
+ .mst b{font-size:22px}
+ .chips3>*{min-height:40px;padding:0 14px;font-size:13px}
+ .wb{grid-auto-columns:72%}
+ .cnx{display:none}
+}
+</style>
+</head>
+<body>
+<div class="pv">Broopi design preview<span class="pvl"> · stays, prices, reviews and offers are</span><span class="pvs"> ·</span> sample content</div>
+<header class="top" id="top"></header>
+<main class="wrap" id="pg"></main>
+<dialog class="ed" id="ed" aria-labelledby="edT"></dialog>
+<footer id="foot"></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="site.js?v=38"></script>
+<script>
+{
+const {$,$$,esc,pic,ic,toast,allTrips,hostOf,STAYS}=B;
+B.initHeader({});
+const LS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')??d}catch(_){return d}};
+const LANGS=['English','Kannada','Hindi','Tamil','Telugu','Malayalam','Marathi','Bengali'];
+const NAV=[['about','user','About me','#about'],['trips','bag','Trips','trips.html'],['map','map','Travel map','trips.html#past'],['cnx','users','Connections','#cnx'],null,['rev','star','Reviews','#rev'],['saved','heart','Saved homes','#saved'],['host','home','Hosting','owner.html'],['set','gear','Account settings','profile.html'],null,['out','logout','Log out','#']];
+const langTxt=l=>l.length===1?l[0]:l.slice(0,-1).join(', ')+' and '+l[l.length-1];
+const avatar=u=>u.photo?`<img src="${u.photo}" alt="">`:esc((u.first||'G')[0].toUpperCase());
+
+function render(){const u=B.user(),T=allTrips(),mine=T.filter(t=>!t.sample),past=T.filter(t=>t.state==='past'),rv=LS('broopi-reviews',{}),W=LS('broopi-wish',[]);
+  const since=new Date(u.since||Date.now()),mo=Math.max(0,Math.floor((Date.now()-since)/(30.44*864e5))),yrs=Math.floor(mo/12);
+  const tenure=yrs>=1?[yrs,`Year${yrs>1?'s':''} on Broopi`]:[Math.max(1,mo),`Month${Math.max(1,mo)>1?'s':''} on Broopi`];
+  const pv=u.via==='phone'||u.pv,ev=u.via==='email'||u.via==='google'||u.ev,langs=u.langs&&u.langs.length?u.langs:['English'];
+  /* where I've been: one card per area, newest first */
+  const areas=[];past.sort((a,b)=>b.ciD-a.ciD).forEach(t=>{const a=areas.find(x=>x.a===t.stay.a);if(a)a.n++;else areas.push({a:t.stay.a,img:t.stay.img,n:1,last:t.coD})});
+  const myRv=Object.entries(rv).map(([id,r])=>({id,...r,t:T.find(x=>x.id===id)})).filter(r=>r.t).sort((a,b)=>b.at-a.at);
+  const hosts=[];T.filter(t=>t.state!=='cancelled').forEach(t=>{const h=hostOf(t.stay);if(!hosts.some(x=>x.n===h.n))hosts.push({n:h.n,stay:t.stay,trip:t})});
+  const saved=W.map(id=>STAYS.find(s=>s.id===id)).filter(Boolean);
+  $('#pg').innerHTML=`<div class="mp"><nav class="mnav" aria-label="Profile"><h2>Profile</h2>${NAV.map(x=>x?`<a href="${x[3]}" data-k="${x[0]}"${x[0]==='about'?' aria-current="true"':''}>${ic(x[1],21,2)}${x[2]}</a>`:'<span class="sep" aria-hidden="true"></span>').join('')}</nav>
+   <div class="mc" id="about">
+    <div class="mh"><h1>About me</h1><button type="button" class="ob" id="edB" aria-label="Edit profile">${ic('pen',17,2.2)}<span>Edit profile</span></button></div>
+    <section class="mpc" aria-label="Profile summary"><div class="mav">${avatar(u)}${u.idk?`<i title="Identity verified">${ic('check',17,3.2)}</i>`:''}</div>
+     <div class="mid"><b>${esc(u.first||'Guest')}</b><span>${ic('pin',17,2)}${u.city?esc(u.city):'<button type="button" class="add" data-ed>Add your city</button>'}</span><span>${ic('cal',17,2)}Member since ${since.toLocaleDateString('en-IN',{month:'short',year:'numeric'})}</span></div>
+     <div class="mst"><a href="trips.html">${ic('bag',24,2)}<b>${mine.length}</b><small>Trip${mine.length===1?'':'s'}</small></a><a href="#rev">${ic('star',24,1.8)}<b>${myRv.length}</b><small>Review${myRv.length===1?'':'s'}</small></a><div>${ic('calchk',24,2)}<b>${tenure[0]}</b><small>${tenure[1]}</small></div></div></section>
+    <div class="chips3"><span>${ic('globe',19,2)}Speaks ${esc(langTxt(langs))}</span>
+     ${u.idk?`<span class="ok">${ic('shield',19,2.2)}Identity verified</span>`:`<a class="todo" href="profile.html#info">${ic('shield',19,2)}Verify your identity</a>`}
+     ${pv?`<span class="ok">${ic('phone',19,2)}Phone verified</span>`:`<a class="todo" href="profile.html#info">${ic('phone',19,2)}Verify phone</a>`}
+     ${ev?`<span class="ok">${ic('mail',19,2)}Email verified</span>`:`<a class="todo" href="profile.html#info">${ic('mail',19,2)}Verify email</a>`}</div>
+    <section class="sec2" aria-labelledby="wbT"><div class="mhd"><h2 id="wbT">Where I've been</h2><a href="trips.html#past">${ic('map',17,2.2)}View travel map ${ic('arrow',16,2.4)}</a></div>
+     ${areas.length?`<div class="car"><div class="wb">${areas.map(a=>`<a class="pc2" href="search.html?where=${encodeURIComponent(a.a)}">${pic(a.img,'')}${a.n>1?`<em>${a.n} stays</em>`:''}<span><b>${esc(a.a)}</b><small>${ic('pin',13,2.4)}Bengaluru, India</small></span></a>`).join('')}</div></div>`
+      :`<div class="emp3">Places you stay at show up here after check-out. <a href="index.html">Find a stay</a></div>`}</section>
+    <section class="sec2" aria-labelledby="abT"><div class="mhd"><h2 id="abT">About me</h2>${u.bio?'':'<a href="#" data-ed>Add</a>'}</div>
+     ${u.bio?`<div class="bio">${esc(u.bio)}</div>`:`<div class="bio no">Tell hosts a little about yourself: where you're from, why you travel and what makes a stay great for you.</div>`}</section>
+    <section class="sec2" id="rev" aria-labelledby="rvT"><div class="mhd"><h2 id="rvT">Reviews I've written</h2>${past.some(t=>!rv[t.id])?'<a href="trips.html#past">Review a stay</a>':''}</div>
+     ${myRv.length?`<div class="rvl3">${myRv.map(r=>`<article>${pic(r.t.stay.img,'')}<div><b>${esc(r.t.stay.n)}</b>${r.priv?'<span class="pv2">Private to host</span>':''}<div class="stz" aria-label="${r.stars} of 5 stars">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</div><p>${esc(r.text)}</p><small>${new Date(r.at).toLocaleDateString('en-IN',{month:'short',year:'numeric'})} · <a href="review.html?b=${encodeURIComponent(r.id)}" style="color:var(--brand);font-weight:700">Edit</a></small></div></article>`).join('')}</div>`
+      :`<div class="emp3">No reviews yet. ${past.length?'<a href="trips.html#past">Review a past stay</a>':'After a stay, you can review it from My trips.'}</div>`}</section>
+    <section class="sec2" id="cnx" aria-labelledby="cxT"><div class="mhd"><h2 id="cxT">Hosts I've stayed with</h2></div>
+     ${hosts.length?`<div class="hosts">${hosts.map(h=>`<a href="messages.html?t=${encodeURIComponent(h.trip.id)}"><span class="av">${esc(h.n[0])}</span><span><b>${esc(h.n)}</b><small>${esc(h.stay.n)}</small></span></a>`).join('')}</div>`:'<div class="emp3">Hosts you book with show here.</div>'}</section>
+    <section class="sec2" id="saved" aria-labelledby="svT"><div class="mhd"><h2 id="svT">Saved homes</h2></div>
+     ${saved.length?`<div class="car"><div class="wb">${saved.map(s=>`<a class="pc2" href="listing.html?s=${s.id}">${pic(s.img,'')}<span><b>${esc(s.n)}</b><small>${ic('pin',13,2.4)}${esc(s.a)}</small></span></a>`).join('')}</div></div>`:'<div class="emp3">Tap the heart on any stay to save it here. <a href="index.html">Explore stays</a></div>'}</section>
+   </div></div>`;
+  $('#edB').addEventListener('click',edit);$$('[data-ed]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();edit()}));
+  $('.mnav').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const k=a.dataset.k;
+    if(k==='out'){e.preventDefault();B.logOut();toast('You\'re logged out.');setTimeout(()=>location.href='index.html',700);return}
+    if(a.getAttribute('href').startsWith('#')){e.preventDefault();const el=$(a.getAttribute('href'));if(el)el.scrollIntoView({behavior:'smooth',block:'start'});$$('.mnav a').forEach(x=>x.setAttribute('aria-current',x===a))}});
+  $$('.car').forEach(c=>{const wb=$('.wb',c);c.insertAdjacentHTML('afterbegin',`<button type="button" class="cnx pr" aria-label="Scroll back" hidden>${ic('back',20,2.4)}</button>`);c.insertAdjacentHTML('beforeend',`<button type="button" class="cnx nx" aria-label="Show more" hidden>${ic('right',20,2.4)}</button>`);
+    const P=$('.pr',c),N=$('.nx',c),upd=()=>{P.hidden=wb.scrollLeft<8;N.hidden=wb.scrollLeft+wb.clientWidth>=wb.scrollWidth-8};
+    P.addEventListener('click',()=>wb.scrollBy({left:-wb.clientWidth*.8,behavior:'smooth'}));N.addEventListener('click',()=>wb.scrollBy({left:wb.clientWidth*.8,behavior:'smooth'}));
+    wb.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd()});
+  B.applyLang()}
+
+/* edit profile */
+let photo;
+function edit(){const u=B.user(),d=$('#ed'),langs=u.langs&&u.langs.length?u.langs:['English'];photo=u.photo||'';
+  d.innerHTML=`<div class="pdh"><h2 id="edT">Edit profile</h2><button type="button" class="dx" data-x aria-label="Close">${ic('x',20,2.4)}</button></div>
+   <form novalidate><div class="ph3"><div class="mav" id="pvA">${avatar({...u,photo})}</div><div><button type="button" class="lk2" id="phB">${u.photo?'Change photo':'Add photo'}</button>${u.photo?'<button type="button" class="lk2" id="phX">Remove</button>':''}<input type="file" id="phF" accept="image/*" hidden></div></div>
+    <p class="nt3">Use a clear photo of your face. Hosts see it after you book.</p>
+    <label class="f">City<input type="text" id="eCity" value="${esc(u.city||'')}" maxlength="40" placeholder="e.g. Bengaluru, India" autocomplete="address-level2"></label>
+    <fieldset><legend>Languages I speak</legend><div class="lgs">${LANGS.map(l=>`<label><input type="checkbox" value="${l}" ${langs.includes(l)?'checked':''}>${l}</label>`).join('')}</div></fieldset>
+    <label class="f">About me<textarea id="eBio" maxlength="400" placeholder="I'm from Bengaluru and travel for work and weekends. I like clean, quiet homes and I always leave a place as I found it.">${esc(u.bio||'')}</textarea></label><span class="cc" id="bc"></span>
+    <p class="nt3">Don't share your phone number, email or address here. Hosts see your full contact details only after a booking is confirmed.</p>
+    <p class="err" id="eE"></p><button class="btn" type="submit">Save profile</button></form>`;
+  d.showModal();
+  const bio=$('#eBio'),cc=()=>{$('#bc').textContent=`${bio.value.length}/400`};cc();bio.addEventListener('input',cc);
+  $('[data-x]',d).addEventListener('click',()=>d.close());
+  $('#phB').addEventListener('click',()=>$('#phF').click());
+  $('#phX')?.addEventListener('click',()=>{photo='';$('#pvA').innerHTML=avatar({...u,photo:''});$('#phX').remove();$('#phB').textContent='Add photo'});
+  $('#phF').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(!/^image\//.test(f.type)){toast('Choose a photo (JPG or PNG).');return}if(f.size>8*1024*1024){toast('That photo is over 8 MB.');return}
+    const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,240/Math.min(im.width,im.height)),c=document.createElement('canvas'),sz=Math.round(Math.min(im.width,im.height)*k);c.width=c.height=sz;
+      const sx=(im.width-Math.min(im.width,im.height))/2,sy=(im.height-Math.min(im.width,im.height))/2;c.getContext('2d').drawImage(im,sx,sy,Math.min(im.width,im.height),Math.min(im.width,im.height),0,0,sz,sz);
+      photo=c.toDataURL('image/jpeg',.8);$('#pvA').innerHTML=avatar({...u,photo});$('#phB').textContent='Change photo'};im.src=r.result};r.readAsDataURL(f)});
+  $('form',d).addEventListener('submit',e=>{e.preventDefault();const city=$('#eCity').value.trim(),ls=$$('.lgs input:checked',d).map(i=>i.value),b=bio.value.trim();
+    if(!ls.length){$('#eE').textContent='Choose at least one language.';return}
+    if(/(\+?\d[\d\s-]{8,}\d)|[\w.+-]+@[\w-]+\.[\w.]+/.test(b)){$('#eE').textContent='Please remove phone numbers and emails from your About me.';bio.focus();return}
+    try{B.setUser({...B.user(),city,langs:ls,bio:b,photo})}catch(_){$('#eE').textContent='Could not save. Try a smaller photo.';return}
+    d.close();render();toast('Profile saved')})}
+$('#ed').addEventListener('click',e=>{if(e.target===$('#ed'))$('#ed').close()});
+
+B.gate($('#pg'),render,'your profile');
+B.applyLang();
+}
+</script>
+</body>
+</html>
