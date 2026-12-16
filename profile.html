@@ -8,10 +8,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=34">
+<link rel="stylesheet" href="site.css?v=35">
 <style>
 body{background:var(--tint)}
-.pf{display:grid;grid-template-columns:270px minmax(0,1fr);gap:26px;align-items:start;padding:26px 0 70px}
+.pf{display:grid;grid-template-columns:292px minmax(0,1fr);gap:26px;align-items:start;padding:26px 0 70px}
 .pnav{position:sticky;top:96px;display:grid;gap:4px;padding:10px;border-radius:24px;background:#fff;border:1px solid var(--line)}
 .pnav a{display:flex;align-items:center;gap:12px;height:48px;padding:0 14px;border-radius:14px;font-weight:700;font-size:14.5px;color:var(--ink2)}
 .pnav a svg{color:var(--muted)}
@@ -62,6 +62,40 @@ body{background:var(--tint)}
 .dz .btn{min-height:48px}
 .btn.rd{background:#fff;color:#be123c;border:1.5px solid #fecdd6;box-shadow:none}
 .btn.rd:hover{background:#fff1f3;filter:none}
+/* design PDF page 21: account settings */
+.pnt{font-size:22px;color:#1e1446;margin:0 0 8px;padding:8px 14px 4px}
+.pnav .nw{margin-left:auto;padding:2px 8px;border-radius:999px;background:var(--tint2);color:var(--brand);font-size:11.5px;font-weight:800}
+.pnav .sep{height:1px;background:var(--line);margin:6px 8px}
+.sbn{position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:16px;margin:-24px -24px 8px;padding:26px 28px;border-radius:28px 28px 0 0;background:linear-gradient(100deg,#f8f0ff 0%,#efe2fb 60%,#e3cdf7 100%);border-bottom:1px solid var(--line)}
+.sbn h2{font-size:24px;color:#1e1446;margin:0}
+.sbn p{margin:4px 0 0;color:var(--ink2);font-size:14.5px}
+.sbn .ill{flex:none;display:flex;align-items:center;gap:10px;padding:14px 16px;border-radius:16px;background:#fff;box-shadow:0 12px 26px -16px rgba(80,18,150,.55);color:var(--brand)}
+.sbn .ill i{display:grid;gap:6px}
+.sbn .ill i b{display:block;height:5px;border-radius:3px;background:#d9c0f4}
+.sbn .ill i b:first-child{width:44px;background:#b98ae8}
+.sbn .ill i b:last-child{width:30px}
+.irow{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.sbn+.irow{border-top:0}
+.pnav a{white-space:nowrap}
+.irow>i{width:44px;height:44px;border-radius:13px;background:var(--tint2);color:var(--brand);display:grid;place-items:center}
+.irow b{display:block;color:#1e1446;font-size:15.5px}
+.irow .v{display:block;color:var(--ink2);font-size:14.5px;margin-top:2px;overflow-wrap:anywhere}
+.irow .v.no{color:var(--muted)}
+.irow small{display:block;color:var(--muted);font-size:12.5px;margin-top:4px}
+.irow .vok{display:inline-flex;align-items:center;gap:6px;margin-top:4px;color:#15803d;font-weight:700;font-size:14px}
+.irow .vok svg{background:#16a34a;color:#fff;border-radius:50%;padding:3px}
+.cf{display:inline-flex;align-items:center;margin-top:8px;padding:5px 12px;border-radius:999px;border:0;background:var(--tint2);color:var(--brand);font-weight:700;font-size:12.5px}
+.cf:hover{background:#ead7fb}
+.ob{flex:none;min-width:72px;min-height:38px;padding:0 16px;border-radius:12px;border:1.5px solid var(--brand);background:#fff;color:var(--brand);font-weight:700;font-size:14px}
+.ob:hover{background:var(--tint)}
+.chk{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--ink2)}
+.chk input{width:18px;height:18px;accent-color:var(--brand)}
+.pl{display:grid;gap:8px;margin-top:6px}
+.pl div{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--tint)}
+.pl div span{flex:1;min-width:0}
+.pl div b{display:block;color:#1e1446;font-size:14.5px}
+.pl div small{color:var(--muted);font-size:12.5px}
+.pl div>svg{color:var(--brand);flex:none}
 dialog.pd{width:min(460px,calc(100vw - 24px))}
 .pdh{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 0 22px}
 .pdh h2{font-size:19px;color:#1e1446}
@@ -76,6 +110,7 @@ dialog.pd{width:min(460px,calc(100vw - 24px))}
  .pnav{position:sticky;top:64px;z-index:5;display:flex;overflow-x:auto;scrollbar-width:none;padding:6px;border-radius:18px;box-shadow:var(--sh)}
  .pnav a{flex:none;height:40px;font-size:13.5px;padding:0 12px}
  .pnav a svg{display:none}
+ .pnt,.pnav .sep{display:none}
  .phero{grid-template-columns:auto minmax(0,1fr);padding:20px}
  .stt{grid-column:1/-1}
  .stt a{flex:1;min-width:0}
@@ -89,6 +124,12 @@ dialog.pd{width:min(460px,calc(100vw - 24px))}
  .mx thead th{font-size:12px}
  .mx .sw{width:44px;height:26px}.mx .sw::after{width:20px;height:20px}.mx .sw:checked::after{transform:translateX(18px)}
  .two{grid-template-columns:1fr}
+ .sbn{margin:-18px -18px 6px;padding:20px 18px;border-radius:22px 22px 0 0}
+ .sbn .ill{display:none}
+ .sbn h2{font-size:20px}
+ .irow{grid-template-columns:40px minmax(0,1fr) auto;gap:12px}
+ .irow>i{width:40px;height:40px;align-self:start}
+ .irow .ob{min-width:0;min-height:34px;padding:0 12px;font-size:13.5px;align-self:start}
 }
 </style>
 </head>
@@ -100,51 +141,77 @@ dialog.pd{width:min(460px,calc(100vw - 24px))}
 <footer id="foot"></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="site.js?v=34"></script>
+<script src="site.js?v=35"></script>
 <script>
 {
 const {$,$$,esc,ic,toast,allTrips}=B;
 B.initHeader({});
 const LS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')??d}catch(_){return d}};
 const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}};
-const SECS=[['info','user','Personal info'],['notify','bell','Notifications'],['lang','globe','Language'],['security','shield','Login & security'],['privacy','doc','Privacy & data']];
+const SECS=[['info','user','Personal information'],['security','shield','Login & security'],['pay','card','Payments & payouts'],['notify','bell','Notifications'],['privacy','doc','Privacy'],['tax','rupee','Taxes'],['lang','globe','Languages & translation'],['perm','users','Booking permissions',1],['work','bag','Travel for work']];
+const mE=e=>{const [a,d]=String(e).split('@');return d?`${a[0]}***${a.length>1?a[a.length-1]:''}@${d}`:e};
+const mP=p=>{const d=String(p).replace(/\D/g,'').slice(-10);return d.length===10?`+91 *****${d.slice(-4)}`:p};
+const adr=a=>a?`${a.line}, ${a.city} ${a.pin}, ${a.st}`:'';
 const NOTI=[['book','Booking updates','Confirmations, check-in details, changes',1],['msg','Messages','When a host or support replies',0],['pay','Payments & refunds','Receipts and refund status',1],['offer','Offers & tips','Deals, new stays near you',0]];
 const CH=[['email','Email'],['sms','SMS'],['wa','WhatsApp']];
 const defN=()=>{const n={};NOTI.forEach(([k,,,lock])=>CH.forEach(([c])=>n[k+'.'+c]=k==='offer'?!!(B.user()||{}).offers:c!=='sms'||lock));return n};
 const pd=$('#pd');
 const ok=v=>`<span class="chip2 g">${ic('check',13,3)}Verified</span>`;
 
+const irow=(i,t,v,ed,btn,note='')=>`<div class="irow"><i>${ic(i,21,2)}</i><div><b>${t}</b>${v}${note?`<small>${note}</small>`:''}</div><button type="button" class="ob" data-ed="${ed}">${btn}</button></div>`;
+let PM=[];
 function render(){const u=B.user(),T=allTrips().filter(t=>!t.sample),rv=Object.keys(LS('broopi-reviews',{})).length,wl=LS('broopi-wish',[]).length,N={...defN(),...LS('broopi-notify',{})};
   const name=((u.first||'')+' '+(u.last||'')).trim()||'Guest',since=new Date(u.since||Date.now()).toLocaleDateString('en-IN',{month:'long',year:'numeric'});
+  PM=[...new Set(B.trips().map(t=>t.method).filter(Boolean))].slice(0,4);
   const pv=u.via==='phone'||u.pv,ev=u.via==='email'||u.via==='google'||u.ev;
-  $('#pg').innerHTML=`<div class="pf"><nav class="pnav" aria-label="Profile sections">${SECS.map(([k,i,t],n)=>`<a href="#${k}" data-s="${k}" aria-current="${!n}">${ic(i,20,2)}${t}</a>`).join('')}<a href="#" data-out>${ic('logout',20,2)}Log out</a></nav>
+  $('#pg').innerHTML=`<div class="pf"><nav class="pnav" aria-label="Account settings"><h2 class="pnt">Account settings</h2>${SECS.map(([k,i,t,nw],n)=>`<a href="#${k}" data-s="${k}" aria-current="${!n}">${ic(i,20,2)}${t}${nw?'<span class="nw">New</span>':''}</a>`).join('')}<span class="sep" aria-hidden="true"></span><a href="#" data-out>${ic('logout',20,2)}Log out</a></nav>
    <div class="pc">
     <section class="phero"><div class="big">${esc(name[0].toUpperCase())}<i title="Verified guest">${ic('check',15,3.2)}</i></div><div><h1>${esc(name)}</h1><p>Verified guest · Member since ${since}</p></div>
      <div class="stt"><a href="trips.html"><b>${T.length}</b><span>Trips</span></a><a href="trips.html#past"><b>${rv}</b><span>Reviews</span></a><a href="index.html#wish" data-wl><b>${wl}</b><span>Saved</span></a></div></section>
 
-    <section class="sec" id="info"><h2>${ic('user',22,2)}Personal info</h2><p class="sd">Hosts see your first name and verified status. Contact details are shared only after a booking is confirmed.</p>
-     <div class="row"><div><span class="l">Legal name</span><b>${esc(name)}</b></div><button type="button" class="lk" data-ed="name">Edit</button></div>
-     <div class="row"><div><span class="l">Mobile number</span>${u.phone?`<b>${esc(u.phone)} ${pv?ok():'<span class="chip2 a">Not verified</span>'}</b>`:'<b class="no">Not added</b>'}</div><button type="button" class="lk" data-ed="phone">${!u.phone?'Add':pv?'Change':'Verify'}</button></div>
-     <div class="row"><div><span class="l">Email</span>${u.email?`<b>${esc(u.email)} ${ev?ok():'<span class="chip2 a">Not verified</span>'}</b>`:'<b class="no">Not added</b>'}</div><button type="button" class="lk" data-ed="email">${!u.email?'Add':ev?'Change':'Verify'}</button></div>
-     <div class="row"><div><span class="l">Government ID</span>${u.idk?`<b>${esc(u.idk)} ${ok()}</b>`:'<b class="no">Not added · speeds up check-in at most homes</b>'}</div><button type="button" class="lk" data-ed="id">${u.idk?'Update':'Add'}</button></div>
-     <div class="row"><div><span class="l">Emergency contact</span>${u.sos?`<b>${esc(u.sos)}</b>`:'<b class="no">Not added</b>'}</div><button type="button" class="lk" data-ed="sos">${u.sos?'Edit':'Add'}</button></div></section>
-
-    <section class="sec" id="notify"><h2>${ic('bell',22,2)}Notifications</h2><p class="sd">Choose how Broopi reaches you. Booking updates by email stay on so you never miss a check-in detail.</p>
-     <table class="mx"><thead><tr><th scope="col">Topic</th>${CH.map(([,l])=>`<th scope="col">${l}</th>`).join('')}</tr></thead><tbody>
-      ${NOTI.map(([k,t,d])=>`<tr><td><b>${t}</b><small>${d}</small></td>${CH.map(([c,l])=>{const lock=k==='book'&&c==='email';return `<td><input type="checkbox" class="sw" data-n="${k}.${c}" ${N[k+'.'+c]||lock?'checked':''} ${lock?'disabled':''} aria-label="${t} by ${l}"></td>`}).join('')}</tr>`).join('')}</tbody></table></section>
-
-    <section class="sec" id="lang"><h2>${ic('globe',22,2)}Language</h2><p class="sd">Menus and buttons switch language straight away. Prices are always in Indian rupees (₹).</p>
-     <div class="lgx"><button type="button" class="lEn" aria-pressed="true"><i>En</i><span><b>English</b><small>English (India)</small></span></button><button type="button" class="lKn" aria-pressed="false" lang="kn"><i>ಕ</i><span><b>ಕನ್ನಡ</b><small>Kannada</small></span></button></div></section>
+    <section class="sec" id="info"><div class="sbn"><div><h2>Personal information</h2><p>Update your personal details and how we can reach you.</p></div><span class="ill" aria-hidden="true">${ic('user',30,2.2)}<i><b></b><b></b><b></b></i></span></div>
+     ${irow('user','Legal name',`<span class="v">${esc(name)}</span>`,'name','Edit')}
+     ${irow('users','Preferred first name',u.pref?`<span class="v">${esc(u.pref)}</span>`:'<span class="v no">Not provided</span>','pref',u.pref?'Edit':'Add')}
+     ${irow('mail','Email address',u.email?`<span class="v">${esc(mE(u.email))}</span>${ev?'':'<button type="button" class="cf" data-ed="email">Confirm email</button>'}`:'<span class="v no">Not provided</span>','email',u.email?'Edit':'Add')}
+     ${irow('phone','Phone number',u.phone?`<span class="v">${esc(mP(u.phone))}${pv?'':' · not verified'}</span>`:'<span class="v no">Not provided</span>','phone',u.phone?'Edit':'Add','Contact number for confirmed hosts and Broopi to get in touch. It is shared only after a booking is confirmed.')}
+     ${irow('shield','Identity verification',u.idk?`<span class="vok">${ic('check',16,3.4)}Verified</span><small>${esc(u.idk)}</small>`:'<span class="v no">Not verified · speeds up check-in at most homes</span>','id',u.idk?'Update':'Verify')}
+     ${irow('home','Residential address',u.res?`<span class="v">${esc(adr(u.res))}</span>`:'<span class="v no">Not provided</span>','res',u.res?'Edit':'Add')}
+     ${irow('pin','Postal address',u.post?`<span class="v">${esc(u.post==='same'?'Same as residential address':adr(u.post))}</span>`:'<span class="v no">Not provided</span>','post',u.post?'Edit':'Add')}
+     ${irow('aid','Emergency contact',u.sos?`<span class="v">${esc(u.sos)}</span>`:'<span class="v no">Not provided</span>','sos',u.sos?'Edit':'Add')}</section>
 
     <section class="sec" id="security"><h2>${ic('shield',22,2)}Login & security</h2><p class="sd">Broopi has no passwords. You log in with a one-time code sent to your verified mobile or email.</p>
      <div class="row"><div><span class="l">Log in with</span><b>${u.via==='phone'?'Mobile number + one-time code':u.via==='email'?'Email + one-time code':esc((u.via||'').replace(/^./,c=>c.toUpperCase()))+' account'}</b></div><span></span></div>
      <h3 style="font-size:15px;color:#1e1446;margin:14px 0 4px">Where you're logged in</h3>
      <div id="devs"></div></section>
 
+    <section class="sec" id="pay"><h2>${ic('card',22,2)}Payments & payouts</h2><p class="sd">Broopi never stores your card number or UPI PIN. Payment methods are kept by the payment partner.</p>
+     <h3 style="font-size:15px;color:#1e1446;margin:6px 0 4px">Used on your bookings</h3>
+     ${PM.length?`<div class="pl">${PM.map(m=>`<div>${ic(/card|visa|master|rupay|amex/i.test(m)?'card':/net/i.test(m)?'building':'phone',20,2)}<span><b>${esc(m.split(' · ')[0])}</b><small>${esc(m.split(' · ').slice(1).join(' · ')||'')}</small></span></div>`).join('')}</div>`:'<p class="sd" style="margin:4px 0 0">No payments yet. Methods you pay with show here.</p>'}
+     <div class="row" style="margin-top:8px"><div><span class="l">Payouts</span><b class="no">For hosts. Add your bank account in the owner dashboard.</b></div><a class="lk" href="owner.html">Open</a></div></section>
+
+    <section class="sec" id="notify"><h2>${ic('bell',22,2)}Notifications</h2><p class="sd">Choose how Broopi reaches you. Booking updates by email stay on so you never miss a check-in detail.</p>
+     <table class="mx"><thead><tr><th scope="col">Topic</th>${CH.map(([,l])=>`<th scope="col">${l}</th>`).join('')}</tr></thead><tbody>
+      ${NOTI.map(([k,t,d])=>`<tr><td><b>${t}</b><small>${d}</small></td>${CH.map(([c,l])=>{const lock=k==='book'&&c==='email';return `<td><input type="checkbox" class="sw" data-n="${k}.${c}" ${N[k+'.'+c]||lock?'checked':''} ${lock?'disabled':''} aria-label="${t} by ${l}"></td>`}).join('')}</tr>`).join('')}</tbody></table></section>
+
     <section class="sec" id="privacy"><h2>${ic('doc',22,2)}Privacy & data</h2><p class="sd">Your data is stored in India and handled under the Digital Personal Data Protection Act, 2023.</p>
      <div class="row"><div><span class="l">Marketing</span><b>${u.offers?'You get offers and tips':'No marketing messages'}</b></div><input type="checkbox" class="sw" id="mk" ${u.offers?'checked':''} aria-label="Receive offers and tips"></div>
      <div class="row"><div><span class="l">Download your data</span><b class="no">Profile, bookings and messages as a file</b></div><button type="button" class="lk" id="dl">Download</button></div>
      <div class="dz" style="margin-top:12px"><button type="button" class="btn rd" id="del">${ic('x',18,2.4)}Delete my account</button></div></section>
+
+    <section class="sec" id="tax"><h2>${ic('rupee',22,2)}Taxes</h2><p class="sd">Add your GSTIN to get GST invoices for business stays and claim input tax credit.</p>
+     <div class="row"><div><span class="l">GST details</span>${u.gst?`<b>${esc(u.gst.co)} · ${esc(u.gst.no)}</b>`:'<b class="no">Not added</b>'}</div><button type="button" class="ob" data-ed="gst">${u.gst?'Edit':'Add'}</button></div>
+     <div class="row"><div><span class="l">Tax invoices</span><b class="no">Download them from each booking in My trips</b></div><a class="lk" href="trips.html#past">My trips</a></div></section>
+
+    <section class="sec" id="lang"><h2>${ic('globe',22,2)}Language</h2><p class="sd">Menus and buttons switch language straight away. Prices are always in Indian rupees (₹).</p>
+     <div class="lgx"><button type="button" class="lEn" aria-pressed="true"><i>En</i><span><b>English</b><small>English (India)</small></span></button><button type="button" class="lKn" aria-pressed="false" lang="kn"><i>ಕ</i><span><b>ಕನ್ನಡ</b><small>Kannada</small></span></button></div></section>
+
+    <section class="sec" id="perm"><h2>${ic('users',22,2)}Booking permissions</h2><p class="sd">Let a family member or assistant book stays for you. They book with their own login, and you get every confirmation too.</p>
+     ${(u.perm||[]).length?`<div class="pl">${u.perm.map((x,i)=>`<div>${ic('user',20,2)}<span><b>${esc(x.n)}</b><small>${esc(x.m)} · ${x.r==='approve'?'Needs your approval':'Can book directly'}</small></span><button type="button" class="lk" data-rmp="${i}">Remove</button></div>`).join('')}</div>`:'<p class="sd" style="margin:4px 0 0">Nobody can book for you yet.</p>'}
+     <div class="dz" style="margin-top:12px"><button type="button" class="ob" data-ed="perm">${ic('plus',16,2.4)} Add a person</button></div></section>
+
+    <section class="sec" id="work"><h2>${ic('bag',22,2)}Travel for work</h2><p class="sd">Add a work email to keep business trips separate and send GST invoices to your company.</p>
+     <div class="row"><div><span class="l">Work email</span>${u.work?`<b>${esc(u.work)} ${ok()}</b>`:'<b class="no">Not added</b>'}</div><button type="button" class="ob" data-ed="work">${u.work?'Edit':'Add'}</button></div>
+     <div class="row"><div><span class="l">Send invoices to work email</span><b class="no">${u.work?'Invoices for work trips go to your work email':'Add a work email first'}</b></div><input type="checkbox" class="sw" id="wInv" ${u.workInv?'checked':''} ${u.work?'':'disabled'} aria-label="Send invoices to work email"></div></section>
    </div></div>`;
   devices();
   $('.pnav').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();if(a.hasAttribute('data-out')){logout();return}
@@ -156,6 +223,8 @@ function render(){const u=B.user(),T=allTrips().filter(t=>!t.sample),rv=Object.k
   $('#dl').addEventListener('click',()=>{const data={profile:B.user(),trips:B.trips(),messages:LS('broopi-msgs',{}),reviews:LS('broopi-reviews',{}),notifications:LS('broopi-notify',{}),saved:LS('broopi-wish',[]),exported:new Date().toISOString()};
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='broopi-my-data.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast('Your data file is downloading.')});
   $('#del').addEventListener('click',delAcct);
+  $$('[data-rmp]').forEach(b=>b.addEventListener('click',()=>{const pp=[...(B.user().perm||[])];const x=pp.splice(+b.dataset.rmp,1)[0];save({perm:pp});toast(`${x.n} can no longer book for you.`)}));
+  $('#wInv').addEventListener('change',e=>{B.setUser({...B.user(),workInv:e.target.checked});toast(e.target.checked?'Work trip invoices will go to your work email.':'Invoices go to your personal email.')});
   const h=location.hash.slice(1);if(SECS.some(s=>s[0]===h)){mark(h);setTimeout(()=>$('#'+h).scrollIntoView({block:'start'}),60)}
   B.applyLang();
   spy()}
@@ -178,6 +247,21 @@ const fld=(id,l,v='',a='')=>`<label class="fl"><span class="lb">${l}</span><span
 const save=p=>{B.setUser({...B.user(),...p});render()};
 function edit(k){const u=B.user();
   if(k==='name')return dlg('Legal name',`<p>Use the name on your government ID. Hosts may check it at check-in.</p><div class="two">${fld('eF','First name',u.first,'autocomplete="given-name" maxlength="40"')}${fld('eL','Last name',u.last,'autocomplete="family-name" maxlength="40"')}</div>`,f=>{const a=$('#eF').value.trim(),b=$('#eL').value.trim();if(!/^[\p{L} .'-]{2,}$/u.test(a))return'Enter your first name.';if(!/^[\p{L} .'-]{1,}$/u.test(b))return'Enter your last name.';save({first:a,last:b});toast('Name updated')});
+  if(k==='pref')return dlg('Preferred first name',`<p>This is the name hosts see. Your legal name stays on bookings and invoices.</p>${fld('eP','Preferred first name',u.pref||'','maxlength="30" autocomplete="nickname"')}`,()=>{const v=$('#eP').value.trim();if(v&&!/^[\p{L} .'-]{2,}$/u.test(v))return'Use letters only.';save({pref:v});toast(v?'Preferred name saved':'Preferred name removed')});
+  if(k==='res'||k==='post'){const cur=k==='post'&&u.post==='same'?null:u[k]||{},st=['Karnataka','Tamil Nadu','Kerala','Andhra Pradesh','Telangana','Maharashtra','Delhi','Other'];
+    dlg(k==='res'?'Residential address':'Postal address',`${k==='post'&&u.res?`<label class="chk"><input type="checkbox" id="eSm" ${u.post==='same'?'checked':''}>Same as residential address</label>`:''}<div id="aF">${fld('eA','House and street',cur&&cur.line||'','autocomplete="street-address" maxlength="90"')}<div class="two">${fld('eC2','City',cur&&cur.city||'Bengaluru','autocomplete="address-level2" maxlength="40"')}${fld('eZ','PIN code',cur&&cur.pin||'','inputmode="numeric" maxlength="6" autocomplete="postal-code"')}</div><label class="fl"><span class="lb">State</span><span class="inp"><select id="eSt">${st.map(x=>`<option${(cur&&cur.st||'Karnataka')===x?' selected':''}>${x}</option>`).join('')}</select></span></label></div>`,
+      ()=>{if($('#eSm')&&$('#eSm').checked){save({post:'same'});toast('Postal address saved');return}
+        const line=$('#eA').value.trim(),city=$('#eC2').value.trim(),pin=$('#eZ').value.trim();if(line.length<5)return'Enter the house and street.';if(!city)return'Enter the city.';if(!/^[1-9]\d{5}$/.test(pin))return'Enter a valid 6-digit PIN code.';
+        save({[k]:{line,city,pin,st:$('#eSt').value}});toast('Address saved')});
+    const sm=$('#eSm');if(sm){const f=()=>{$('#aF').hidden=sm.checked};sm.addEventListener('change',f);f()}return}
+  if(k==='gst')return dlg('GST details',`<p>Shown on tax invoices for your business stays.</p>${fld('eGc','Company name',u.gst&&u.gst.co||'','autocomplete="organization" maxlength="80"')}${fld('eGn','GSTIN',u.gst&&u.gst.no||'','maxlength="15" placeholder="29ABCDE1234F1Z5" style="text-transform:uppercase"')}${u.gst?'<label class="chk"><input type="checkbox" id="eGx">Remove GST details</label>':''}`,()=>{
+    if($('#eGx')&&$('#eGx').checked){save({gst:null});toast('GST details removed');return}const co=$('#eGc').value.trim(),no=$('#eGn').value.trim().toUpperCase();
+    if(!co)return'Enter the company name.';if(!/^\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(no))return'Enter a valid 15-character GSTIN.';save({gst:{co,no}});toast('GST details saved')});
+  if(k==='perm')return dlg('Add a person',`<p>They'll get an invite by SMS to book stays for you with their own Broopi login.</p>${fld('eQn','Name','','maxlength="40" autocomplete="off"')}${fld('eQm','Mobile number','','inputmode="tel" maxlength="12" placeholder="98765 43210"')}<label class="fl"><span class="lb">What they can do</span><span class="inp"><select id="eQr"><option value="approve">Book, but I approve each booking</option><option value="direct">Book directly</option></select></span></label>`,()=>{
+    const n=$('#eQn').value.trim(),m=$('#eQm').value.replace(/\D/g,'');if(n.length<2)return'Enter their name.';if(!/^[6-9]\d{9}$/.test(m))return'Enter a valid 10-digit mobile number.';
+    const pp=[...(u.perm||[])];if(pp.length>=5)return'You can add up to 5 people.';pp.push({n,m:`+91 ${m.slice(0,5)} ${m.slice(5)}`,r:$('#eQr').value});save({perm:pp});toast(`${n} added. In the full build they get an SMS invite.`)},'Add person');
+  if(k==='work')return dlg('Work email',`<p>We'll send a one-time code to confirm it.</p>${fld('eW','Work email',u.work||'','type="email" maxlength="80" placeholder="you@company.com"')}`,()=>{const v=$('#eW').value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v))return'Enter a valid email address.';
+    dlg('Enter the code',`<p>We sent a 6-digit code to <b>${esc(v)}</b>. Demo code: <b>123456</b></p>${fld('eC','6-digit code','','inputmode="numeric" maxlength="6" autocomplete="one-time-code"')}`,()=>{if($('#eC').value.trim()!=='123456')return'That code is not right. Try 123456.';save({work:v});toast('Work email verified')},'Verify');return false},'Send code');
   if(k==='sos')return dlg('Emergency contact',`<p>We only contact this person if something serious happens during a stay.</p>${fld('eS','Name and mobile',u.sos||'','placeholder="e.g. Asha, 98765 43210" maxlength="60"')}`,()=>{const v=$('#eS').value.trim();if(v&&!/\d{10}/.test(v.replace(/\D/g,'')))return'Add a 10-digit mobile number.';save({sos:v});toast(v?'Emergency contact saved':'Emergency contact removed')});
   if(k==='id')return dlg('Government ID',`<p>Add one ID. The full build uses DigiLocker so you never upload photos of your ID.</p><label class="fl"><span class="lb">ID type</span><span class="inp"><select id="eI"><option>Aadhaar</option><option>Driving licence</option><option>Passport</option><option>Voter ID</option></select></span></label>${fld('eN','Last 4 digits','','inputmode="numeric" maxlength="4" placeholder="1234"')}`,()=>{const n=$('#eN').value.trim();if(!/^\d{4}$/.test(n))return'Enter the last 4 digits.';save({idk:`${$('#eI').value} ending ${n}`});toast('ID added')},'Verify ID');
   const ph=k==='phone';
