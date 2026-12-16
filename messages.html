@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=32">
+<link rel="stylesheet" href="site.css?v=33">
 <style>
 body{background:var(--tint)}
 .inbox{display:grid;grid-template-columns:360px minmax(0,1fr);height:clamp(540px,calc(100dvh - 230px),820px);border-radius:28px;background:#fff;border:1px solid var(--line);box-shadow:var(--sh);overflow:hidden;margin-bottom:60px}
@@ -73,6 +73,39 @@ body{background:var(--tint)}
 .cmp textarea:focus{outline:none;border-color:var(--brand)}
 .cmp .snd{width:48px;height:48px;border-radius:50%;border:0;background:var(--grad);color:#fff;display:grid;place-items:center;flex:none}
 .cmp .snd:disabled{opacity:.4}
+/* design PDF page 15: attach, photo, emoji, quick actions, badges */
+.cmp{align-items:flex-end}
+.cbt{width:44px;height:44px;margin-bottom:2px;border-radius:50%;border:1.5px solid var(--line2);background:#fff;color:#3b2a5e;display:grid;place-items:center;flex:none}
+.cbt:hover{background:var(--tint);color:var(--brand)}
+.cbx{position:relative;flex:1;min-width:0;border-radius:24px;border:1.5px solid var(--line2);background:#fff;transition:border-color .2s}
+.cbx:focus-within{border-color:var(--brand)}
+.cmp .cbx textarea{display:block;width:100%;border:0;border-radius:24px;padding-right:50px;background:none}
+.cmp .cbx textarea:focus{border:0}
+.emb{position:absolute;right:6px;bottom:4px;width:40px;height:40px;border-radius:50%;border:0;background:none;color:#3b2a5e;display:grid;place-items:center}
+.emb:hover{background:var(--tint);color:var(--brand)}
+.emp{position:absolute;right:0;bottom:54px;z-index:5;display:grid;grid-template-columns:repeat(6,38px);gap:2px;padding:8px;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:0 18px 40px -16px rgba(40,10,90,.45)}
+.emp[hidden]{display:none}
+.emp button{width:38px;height:38px;border:0;background:none;border-radius:10px;font-size:20px}
+.emp button:hover{background:var(--tint)}
+.cat{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px 0}
+.cat:empty{display:none}
+.cat span{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:4px 4px 4px 4px;border-radius:12px;background:var(--tint);font-size:12.5px;font-weight:600;color:var(--ink2)}
+.cat img{width:32px;height:32px;border-radius:8px;object-fit:cover}
+.cat span>svg{margin-left:6px;color:var(--brand)}
+.cat em{font-style:normal;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cat button{width:24px;height:24px;border-radius:50%;border:0;background:#fff;color:var(--muted);display:grid;place-items:center}
+.m .ims{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px;margin:2px 0 6px;min-width:min(240px,60vw)}
+.m .ims img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:#fff}
+.m .fil{display:flex;align-items:center;gap:8px;margin:2px 0 6px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.18);font-weight:600;font-size:13.5px}
+.m.them .fil{background:#fff}
+.m .fil small{opacity:.8;font-weight:500;margin-left:auto;padding-left:8px}
+.m .ims+time,.m .fil+time{margin-top:0}
+.qr.qa button{display:inline-flex;align-items:center;gap:7px;height:38px;border-radius:12px;color:#1e1446;border-color:var(--line);background:#fff;box-shadow:0 4px 12px -10px rgba(80,18,150,.6)}
+.qr.qa button svg{color:var(--brand)}
+.shb{display:inline-flex;align-items:center;gap:4px;margin-left:8px;padding:2px 9px;border-radius:999px;background:var(--tint2);color:var(--brand);font-size:12px;font-weight:700;vertical-align:2px}
+.ifl button .uc{display:inline-grid;place-items:center;min-width:20px;height:20px;margin-left:6px;padding:0 6px;border-radius:10px;background:var(--tint2);color:var(--brand);font-size:11.5px}
+.ifl button[aria-pressed=true] .uc{background:#fff}
+.ifl button .uc:empty{display:none}
 .safe{display:flex;align-items:center;gap:6px;justify-content:center;font-size:12px;color:var(--muted);padding:0 16px 10px}
 .safe svg{color:var(--brand);flex:none}
 .warn{margin:0 16px;padding:9px 12px;border-radius:12px;background:#fff3d6;color:#7a4500;font-size:12.5px;font-weight:600}
@@ -92,6 +125,14 @@ body{background:var(--tint)}
  .thh .btn span{display:none}
  .msgs{padding:14px 12px}
  .m{max-width:86%}
+ .cmp{gap:6px;padding:8px 10px 12px}
+ .cbt{width:40px;height:40px}
+ #atI{display:none}
+ .thh small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .thh small i{display:inline-block;margin-right:6px}
+ .emp{grid-template-columns:repeat(6,36px)}
+ .ifl{overflow-x:auto;scrollbar-width:none}
+ .ifl button{flex:none}
 }
 </style>
 </head>
@@ -102,7 +143,7 @@ body{background:var(--tint)}
 <footer id="foot"></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="site.js?v=32"></script>
+<script src="site.js?v=33"></script>
 <script>
 {
 const {$,$$,esc,inr,pic,ic,toast,addDays,today,hostOf,allTrips}=B;
@@ -129,13 +170,13 @@ function build(){const u=B.user()||{},me=u.first||'there',st=LS('broopi-msgs',{}
   return out.sort((a,b)=>b.last.t-a.last.t)}
 const readMap=()=>LS('broopi-read',{});
 const unread=x=>{const r=readMap()[x.id]||0;return x.last&&!x.last.sys&&x.last.from==='them'&&x.last.t>r};
-function badge(){const n=TH.filter(unread).length,b=$('#tMsgCnt');if(b){b.textContent=n;b.hidden=!n}}
+function badge(){const n=TH.filter(unread).length,b=$('#tMsgCnt');if(b){b.textContent=n;b.hidden=!n}const u=$('#ucN');if(u)u.textContent=n||''}
 const avatar=x=>x.kind==='sup'?`<span class="mav sup">${ic('help',26,2)}</span>`:`<span class="mav">${pic(x.trip.stay.img,'')}<span class="hin">${esc(x.name[0])}</span></span>`;
 
 function render(){TH=build();
   $('#pg').innerHTML=`<div class="ahero"><div><h1>Messages</h1><p>Chat with hosts and Broopi support. Keep all payments on Broopi.</p></div></div>
    <div class="inbox" id="ib"><section class="il" aria-label="Conversations"><div class="ilh"><label class="isr">${ic('search',18,2.2)}<input id="iq" type="search" placeholder="Search messages" aria-label="Search messages"></label>
-     <div class="ifl" role="group" aria-label="Filter">${[['all','All'],['host','Hosts'],['sup','Support'],['un','Unread']].map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${F===k}">${l}</button>`).join('')}</div></div><div class="its" id="its"></div></section>
+     <div class="ifl" role="group" aria-label="Filter">${[['all','All'],['host','Hosts'],['sup','Support'],['un','Unread']].map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${F===k}">${l}${k==='un'?'<span class="uc" id="ucN"></span>':''}</button>`).join('')}</div></div><div class="its" id="its"></div></section>
     <section class="th" id="th" aria-live="polite"></section></div>`;
   $('#iq').addEventListener('input',e=>{Q=e.target.value.trim().toLowerCase();list()});
   $('.ifl').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;F=b.dataset.f;$$('.ifl button').forEach(x=>x.setAttribute('aria-pressed',x===b));list()});
@@ -146,47 +187,89 @@ function render(){TH=build();
   badge()}
 
 function list(){const L=TH.filter(x=>(F==='all'||(F==='un'?unread(x):x.kind===F))&&(!Q||(x.name+' '+x.sub+' '+x.msgs.map(m=>m.text).join(' ')).toLowerCase().includes(Q)));
-  $('#its').innerHTML=L.length?L.map(x=>{const u=unread(x),l=x.last;return `<button type="button" class="it${u?' unr':''}" data-id="${x.id}" aria-current="${cur===x.id}">${avatar(x)}<span><b>${esc(x.name)}</b><small>${esc(x.sub)}</small><span class="sn">${l.from==='me'?'You: ':''}${esc(l.text.split('\n')[0])}</span></span><span><time>${when(l.t)}</time>${u?'<i class="udot" aria-label="Unread"></i>':''}</span></button>`}).join('')
+  $('#its').innerHTML=L.length?L.map(x=>{const u=unread(x),l=x.last;return `<button type="button" class="it${u?' unr':''}" data-id="${x.id}" aria-current="${cur===x.id}">${avatar(x)}<span><b>${esc(x.name)}</b><small>${esc(x.sub)}</small><span class="sn">${l.from==='me'?'You: ':''}${esc(snip(l))}</span></span><span><time>${when(l.t)}</time>${u?'<i class="udot" aria-label="Unread"></i>':''}</span></button>`}).join('')
     :`<p class="ie">${Q?'No messages match your search.':F==='un'?'You\'re all caught up 🎉':'No conversations here yet.'}</p>`}
 
 function empty(){$('#th').innerHTML=`<div class="none"><div><i>${ic('chat',30,1.9)}</i><b>Pick a conversation</b><p>Your hosts and Broopi support are on the left.</p></div></div>`}
 
+const QA=[['avail','calchk','Check availability'],['offer','tag','Request an offer'],['det','doc','Share details']];
+const EMO=['😊','👍','🙏','👋','😀','🎉','❤️','🙂','✨','🏡','🚗','🧳'];
+let PEND=[];
+const snip=m=>m.text?m.text.split('\n')[0]:m.att&&m.att.length?(m.att.every(a=>a.k==='img')?`📷 ${m.att.length>1?m.att.length+' photos':'Photo'}`:`📎 ${m.att[0].n}`):'';
+const kb=n=>n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
+function shrink(f){return new Promise((ok,no)=>{const r=new FileReader();r.onerror=no;r.onload=()=>{const im=new Image();im.onerror=no;im.onload=()=>{const k=Math.min(1,480/Math.max(im.width,im.height)),c=document.createElement('canvas');
+  c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.72))};im.src=r.result};r.readAsDataURL(f)})}
+const attH=m=>{if(!m.att||!m.att.length)return '';const im=m.att.filter(a=>a.k==='img'),fl=m.att.filter(a=>a.k!=='img');
+  return (im.length?`<div class="ims">${im.map(a=>`<img src="${a.src}" alt="${esc(a.n)}">`).join('')}</div>`:'')+fl.map(a=>`<div class="fil">${ic('doc',18,2)}<span>${esc(a.n)}</span><small>${kb(a.sz||0)}</small></div>`).join('')};
+const bub=m=>`<div class="m ${m.from==='me'?'mine':'them'}">${attH(m)}${m.text?esc(m.text):''}<time>${tm(m.t)}</time></div>`;
 const QR={host:['What time can I check in?','Is parking available?','Can I check in early?','How do I reach the property?'],sup:['Where is my refund?','I want to change my dates','My payment failed','Report a problem with a stay']};
 function open(id,push){const x=TH.find(t=>t.id===id);if(!x)return;cur=id;const r=readMap();r[id]=Date.now();put('broopi-read',r);
   $('#ib').classList.add('open');if(push)history.replaceState(null,'','?t='+encodeURIComponent(id));
   const t=x.trip,s=t&&t.stay;
-  $('#th').innerHTML=`<div class="thh"><button type="button" class="dx tbk" aria-label="Back to conversations">${ic('back',20,2.4)}</button>${avatar(x)}<div class="grow"><b>${esc(x.name)}</b><small>${x.kind==='sup'?'<i></i>Online now':esc(x.sub)}</small></div>${t?`<a class="btn ghost" href="trips.html?b=${encodeURIComponent(t.id)}">${ic('bag',17,2.2)}<span>Trip</span></a>`:`<a class="btn ghost" href="help.html" data-help>${ic('help',17,2.2)}<span>Help centre</span></a>`}</div>
+  $('#th').innerHTML=`<div class="thh"><button type="button" class="dx tbk" aria-label="Back to conversations">${ic('back',20,2.4)}</button>${avatar(x)}<div class="grow"><b>${esc(x.name)}${t&&hostOf(s).sh?`<span class="shb">${ic('award',12,2.4)}Star Host</span>`:''}</b><small>${x.kind==='sup'?'<i></i>Online now':esc(x.sub)}</small></div>${t?`<a class="btn ghost" href="listing.html?s=${s.id}#host">${ic('user',17,2.2)}<span>View profile</span></a><a class="btn ghost" href="trips.html?b=${encodeURIComponent(t.id)}">${ic('bag',17,2.2)}<span>Trip</span></a>`:`<a class="btn ghost" href="help.html" data-help>${ic('help',17,2.2)}<span>Help centre</span></a>`}</div>
    <div class="msgs" id="msgs">${t?`<div class="ctx">${pic(s.img,s.n)}<div class="grow"><b>${esc(s.n)}</b><small>${sd(t.ciD)} – ${sd(t.coD)} · ${t.status} · ${t.id}</small></div><a href="listing.html?s=${s.id}">View stay</a></div>`:''}${bubbles(x)}</div>
-   <div class="qr" aria-label="Quick replies">${QR[x.kind].map(q=>`<button type="button">${q}</button>`).join('')}</div>
+   ${t?`<div class="qr qa" role="group" aria-label="Quick actions">${QA.map(([k,i,l])=>`<button type="button" data-qa="${k}">${ic(i,17,2)}${l}</button>`).join('')}</div>`:`<div class="qr" role="group" aria-label="Quick replies">${QR.sup.map(q=>`<button type="button">${q}</button>`).join('')}</div>`}
    <p class="warn" id="warn" hidden>For your safety, phone numbers and emails are hidden until a booking is confirmed. Keep payments on Broopi.</p>
-   <form class="cmp" id="cmp"><textarea id="tx" rows="1" placeholder="Message ${esc(x.name)}" aria-label="Write a message" maxlength="1000"></textarea><button class="snd" type="submit" aria-label="Send" disabled>${ic('send',20,2.2)}</button></form>
+   <form class="cmp" id="cmp"><button type="button" class="cbt" id="atF" aria-label="Attach a file (PDF or photo)" title="Attach a file">${ic('plus',20,2.2)}</button><button type="button" class="cbt" id="atI" aria-label="Send photos" title="Send photos">${ic('photo',19,2)}</button>
+    <input type="file" id="fF" accept="application/pdf,image/*" multiple hidden><input type="file" id="fI" accept="image/*" multiple hidden>
+    <div class="cbx"><div class="cat" id="cat"></div><textarea id="tx" rows="1" placeholder="Write a message…" aria-label="Write a message to ${esc(x.name)}" maxlength="1000"></textarea>
+     <button type="button" class="emb" id="emB" aria-label="Add emoji" aria-expanded="false">${ic('smile',21,2)}</button><div class="emp" id="emP" hidden role="group" aria-label="Emoji">${EMO.map(e=>`<button type="button">${e}</button>`).join('')}</div></div>
+    <button class="snd" type="submit" aria-label="Send" disabled>${ic('send',20,2.2)}</button></form>
    <p class="safe">${ic('shield',14,2.2)}Messages are kept on Broopi so we can help if something goes wrong.</p>`;
   $('[data-help]',$('#th'))?.addEventListener('click',e=>{e.preventDefault();toast('The help centre is part of the full build.')});
   $('.tbk').addEventListener('click',()=>{$('#ib').classList.remove('open');cur=null;history.replaceState(null,'',location.pathname);list()});
-  const tx=$('#tx'),snd=$('.snd');
-  tx.addEventListener('input',()=>{snd.disabled=!tx.value.trim();tx.style.height='auto';tx.style.height=Math.min(140,tx.scrollHeight)+'px'});
-  tx.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();if(tx.value.trim())send(x,tx.value)}});
-  $('#cmp').addEventListener('submit',e=>{e.preventDefault();if(tx.value.trim())send(x,tx.value)});
-  $('.qr').addEventListener('click',e=>{const b=e.target.closest('button');if(b)send(x,b.textContent)});
+  const tx=$('#tx'),snd=$('.snd');PEND=[];
+  const can=()=>{snd.disabled=!tx.value.trim()&&!PEND.length};
+  const grow=()=>{tx.style.height='auto';tx.style.height=Math.min(140,tx.scrollHeight)+'px'};
+  tx.addEventListener('input',()=>{can();grow()});
+  const go=()=>{if(tx.value.trim()||PEND.length)send(x,tx.value,PEND.splice(0))};
+  tx.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();go()}});
+  $('#cmp').addEventListener('submit',e=>{e.preventDefault();go()});
+  $('.qr').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    if(!b.dataset.qa){send(x,b.textContent);return}
+    const g=t.ad+(t.ch||0),dates=`${sd(t.ciD)} – ${sd(t.coD)}`;
+    if(b.dataset.qa==='avail')send(x,`Hi! Are ${dates} still available for ${g} guest${g>1?'s':''}?`);
+    else if(b.dataset.qa==='offer')send(x,`Could you offer a better price for ${dates}?`);
+    else{tx.value=`My trip details: ${dates}, ${g} guest${g>1?'s':''}. Arriving around `;tx.focus();tx.setSelectionRange(tx.value.length,tx.value.length);can();grow()}});
+  /* attachments: up to 4 per message; photos are shrunk so they fit in this preview's storage */
+  const drawP=()=>{$('#cat').innerHTML=PEND.map((a,i)=>`<span>${a.k==='img'?`<img src="${a.src}" alt="">`:ic('doc',16,2)}<em>${esc(a.n)}</em><button type="button" data-rm="${i}" aria-label="Remove ${esc(a.n)}">${ic('x',12,2.6)}</button></span>`).join('');can()};
+  const addFiles=async list=>{let msg='';for(const f of list){if(PEND.length>=4){msg='You can send up to 4 files at a time.';break}
+      if(f.size>10*1024*1024){msg=`${f.name} is over 10 MB.`;continue}
+      if(/^image\//.test(f.type)){const src=await shrink(f).catch(()=>'');if(src)PEND.push({k:'img',n:f.name,src});else msg=`${f.name} couldn't be read.`}
+      else if(f.type==='application/pdf')PEND.push({k:'file',n:f.name,sz:f.size});else msg=`${f.name} isn't a PDF or photo.`}
+    drawP();if(msg)toast(msg);tx.focus()};
+  $('#atF').addEventListener('click',()=>$('#fF').click());$('#atI').addEventListener('click',()=>$('#fI').click());
+  ['#fF','#fI'].forEach(id=>$(id).addEventListener('change',e=>{const l=[...e.target.files];e.target.value='';addFiles(l)}));
+  $('#cat').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){PEND.splice(+b.dataset.rm,1);drawP();tx.focus()}});
+  const emP=$('#emP'),emB=$('#emB'),emShow=o=>{emP.hidden=!o;emB.setAttribute('aria-expanded',o)};
+  emB.addEventListener('click',()=>emShow(emP.hidden));
+  emP.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=tx.selectionStart,z=tx.selectionEnd,v=b.textContent;
+    tx.value=tx.value.slice(0,a)+v+tx.value.slice(z);tx.focus();tx.setSelectionRange(a+v.length,a+v.length);emShow(false);can();grow()});
+  $('#msgs').addEventListener('click',()=>emShow(false));$('#cmp').addEventListener('click',e=>{if(!e.target.closest('.cbx'))emShow(false)});
+  $('#cmp').addEventListener('keydown',e=>{if(e.key==='Escape'&&!emP.hidden){e.stopPropagation();emShow(false);emB.focus()}});
   scroll();list();badge()}
 
 function bubbles(x){let day='',prev='';return x.msgs.map(m=>{let h='';const d=dayOf(m.t);if(d!==day){h+=`<div class="day">${d}</div>`;day=d;prev=''}
   if(m.sys){prev='';return h+`<div class="sys">${ic('check',14,2.6)}${esc(m.text)}</div>`}
   if(m.from==='them'&&prev!=='them'&&x.kind==='sup')h+=`<div class="who">${esc(m.who||'Broopi Support')}</div>`;prev=m.from;
-  return h+`<div class="m ${m.from==='me'?'mine':'them'}">${esc(m.text)}<time>${tm(m.t)}</time></div>`}).join('')}
+  return h+bub(m)}).join('')}
 const scroll=()=>{const m=$('#msgs');if(m)m.scrollTop=m.scrollHeight};
 
-function reply(x,text){const q=text.toLowerCase(),me=(B.user()||{}).first||'';
+function reply(x,text,att){const q=text.toLowerCase(),me=(B.user()||{}).first||'';
+  if(!q.trim()&&att&&att.length)return x.kind==='sup'?{who:'Kavya',text:`Thanks ${me}, we've got your file${att.length>1?'s':''}. We'll look and reply here shortly.`}:{text:'Thanks, got it! 👍'};
+  if(x.kind!=='sup'&&/still available/.test(q))return {text:x.trip.status==='Confirmed'?'Yes, these dates are booked for you and confirmed. See you soon! 😊':x.trip.status==='Waiting for host'?'I\'m checking the calendar now and will confirm your request within 24 hours.':'Let me check the calendar and get back to you shortly.'};
+  if(x.kind!=='sup'&&/better price|offer/.test(q))return {text:'Prices are set on Broopi, so I can\'t change them in chat. If I can do a special price, I\'ll send it as an offer on Broopi and it will show at checkout.'};
   if(x.kind==='sup')return {who:'Kavya',text:`Thanks ${me}! I've opened ticket SUP-${Math.floor(1000+Math.random()*9000)} for you. ${/refund/.test(q)?'Refunds reach your account 5–7 working days after cancellation. I\'ll check its status with the bank now.':/date|change/.test(q)?'Tell me the new dates and I\'ll check them with the host.':/pay/.test(q)?'If money left your account, it is either confirmed or refunded automatically within 48 hours.':'Someone from the team will reply here shortly.'}`};
   return {text:/park/.test(q)?'Yes, there is one free covered parking slot for guests.':/early|check in|check-in|time/.test(q)?'Check-in is from 2 PM. If the previous guest leaves early, I can let you in sooner. I\'ll confirm a day before.':/reach|address|direction|where/.test(q)?'I\'ll share the exact pin and directions 24 hours before check-in. It\'s easy to find by cab.':'Thanks for your message! I\'ll get back to you shortly.'}}
 
-function send(x,raw){let text=raw.trim();const masked=text.replace(/(\+?\d[\d\s-]{8,}\d)/g,'••••••••••').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g,'••••@••••');
+function send(x,raw,att=[]){let text=raw.trim();const masked=text.replace(/(\+?\d[\d\s-]{8,}\d)/g,'••••••••••').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g,'••••@••••');
   $('#warn').hidden=masked===text;text=masked;
-  const st=LS('broopi-msgs',{});(st[x.id]=st[x.id]||[]).push({from:'me',t:Date.now(),text});put('broopi-msgs',st);
-  x.msgs.push({from:'me',t:Date.now(),text});x.last=x.msgs[x.msgs.length-1];
-  const tx=$('#tx');tx.value='';tx.style.height='';$('.snd').disabled=true;
-  $('#msgs').innerHTML=$('#msgs').innerHTML.replace(/<div class="typ"[\s\S]*$/,'')+`<div class="m mine">${esc(text)}<time>${tm(Date.now())}</time></div><div class="typ" aria-label="${esc(x.name)} is typing"><i></i><i></i><i></i></div>`;scroll();list();
-  setTimeout(()=>{const r=reply(x,raw),m={from:'them',t:Date.now(),...r};const st2=LS('broopi-msgs',{});(st2[x.id]=st2[x.id]||[]).push(m);put('broopi-msgs',st2);
+  const me={from:'me',t:Date.now(),text,...(att.length?{att}:{})},st=LS('broopi-msgs',{});(st[x.id]=st[x.id]||[]).push(me);
+  try{localStorage.setItem('broopi-msgs',JSON.stringify(st))}catch(_){toast('This preview ran out of storage for photos. Try fewer or smaller photos.');st[x.id].pop();return}
+  x.msgs.push(me);x.last=me;
+  const tx=$('#tx');tx.value='';tx.style.height='';$('.snd').disabled=true;$('#cat').innerHTML='';
+  $('#msgs').innerHTML=$('#msgs').innerHTML.replace(/<div class="typ"[\s\S]*$/,'')+bub(me)+`<div class="typ" aria-label="${esc(x.name)} is typing"><i></i><i></i><i></i></div>`;scroll();list();
+  setTimeout(()=>{const r=reply(x,raw,att),m={from:'them',t:Date.now(),...r};const st2=LS('broopi-msgs',{});(st2[x.id]=st2[x.id]||[]).push(m);put('broopi-msgs',st2);
     const rd=readMap();if(cur===x.id){rd[x.id]=Date.now()+1;put('broopi-read',rd)}
     x.msgs.push(m);x.last=m;if(cur===x.id){$('#msgs').innerHTML=($('.ctx')?$('.ctx').outerHTML:'')+bubbles(x);scroll()}list();badge()},1600)}
 
