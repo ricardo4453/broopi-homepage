@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=24">
+<link rel="stylesheet" href="site.css?v=25">
 <style>
 /* hero */
 .hero{position:relative;background:linear-gradient(180deg,#f6e4ff 0%,#fbe6f4 38%,#f7e2fd 100%);border-bottom:1px solid var(--line)}
@@ -403,7 +403,7 @@ details p{margin:0 0 22px;color:var(--muted);max-width:66ch}
 <footer id="foot"></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="site.js?v=24"></script>
+<script src="site.js?v=25"></script>
 <script>
 {
 const {$,$$,esc,inr,pic,ic,CATS,TYPES,NEAR,TRENDING,GETAWAYS,AREAS,LOCS,NORTH,STAYS,OFFERS,toast,showP,hideP,toggleP,Cal,Guests,guestText,guestN,today,addMonths,iso,fmt,fmtL,range,nightsOf,card,title}=B;
@@ -604,11 +604,11 @@ $('#vlist').innerHTML=['Owner identity and authority checked','Property document
 $('#steps').innerHTML=[['search','Search','Pick a locality, your dates and who is joining.'],['grid','Compare','Check verified photos, amenities, house rules and the full price.'],['card','Book','Pay securely by UPI, card or netbanking.'],['mail','Get confirmation','Your booking ID and voucher arrive by email and SMS.'],['chat','Stay in touch','Message your host or our support team from your booking.']].map(([i,h,p])=>`<li class="step"><i>${ic(i,26)}</i><div><h3>${h}</h3><p>${p}</p></div></li>`).join('');
 
 /* faq */
-const FAQ={Booking:[['Do I need an account to book?','You can browse without logging in. To book, log in with your mobile number or email. We send a one-time code, so there is no password to remember.'],['Is my booking confirmed instantly?','Stays marked Instant Book confirm straight away. Others need the host to accept within 24 hours, and you are not charged until they do.']],
+const FAQ={Booking:[['Do I need an account to book?','You can browse without logging in. To book, log in with your mobile number or email. We send a one-time code, so there is no password to remember.'],['Is my booking confirmed instantly?','Stays marked Instant Book confirm straight away. Others need the host to accept within 24 hours, and you are not charged until they do.'],['Can I book for someone else?','Yes. Add the main guest\'s name and mobile number at checkout. They get the booking voucher and check-in details too.']],
  Payments:[['How can I pay?','UPI, debit and credit cards, and netbanking through a secure payment gateway. Broopi never stores your card details.'],['Is the price I see the final price?','Checkout shows the nightly price, number of nights, fees, taxes and any discount before you pay. The price you confirm is locked to your booking.'],['Can I get a GST invoice for work trips?','Yes. Add your company GSTIN at checkout and the invoice is emailed in your company name.']],
- Cancellations:[['Can I cancel my booking?','Yes. Each stay shows its cancellation policy before you book, and your refund is worked out from that policy and the time you cancel.']],
- Verification:[['What does BROOPI Verified mean?',"Our team has checked the owner's identity and right to list the home, reviewed property documents and inspected it in person. Photos and amenities are confirmed during that visit."]],
- Owners:[['How do I list my property?','Tap List Your Property at the top of the page and send a short enquiry. Our onboarding team will contact you, collect documents and schedule a site visit.']]};
+ Cancellations:[['Can I cancel my booking?','Yes. Each stay shows its cancellation policy before you book, and your refund is worked out from that policy and the time you cancel.'],['How long do refunds take?','Refunds go back to your original payment method within 5 to 7 working days. UPI refunds are usually faster.'],['What if the host cancels?','You get a full refund straight away, and our team helps you find a similar verified stay nearby.']],
+ Verification:[['What does BROOPI Verified mean?',"Our team has checked the owner's identity and right to list the home, reviewed property documents and inspected it in person. Photos and amenities are confirmed during that visit."],['How often are homes checked again?','Every listing is inspected again at least once a year, and sooner if a guest reports a problem.'],['What if the home does not match the listing?','Tell us within 24 hours of check-in and share a few photos. We move you to another verified stay or refund the nights you did not use.']],
+ Owners:[['How do I list my property?','Tap List Your Property at the top of the page and send a short enquiry. Our onboarding team will contact you, collect documents and schedule a site visit.'],['What does it cost to list?','Listing is free. Broopi keeps a small commission from each confirmed booking, shown clearly in your owner statement.'],['When do I get paid?','Payouts reach your verified bank account 24 hours after the guest checks in.']]};
 let fk='Booking';
 function drawFaq(){$('#fqt').innerHTML=Object.keys(FAQ).map(k=>`<button type="button" role="tab" aria-selected="${k===fk}" data-fk="${k}">${k}</button>`).join('');
   $('#faqList').innerHTML=FAQ[fk].map(([q,a],i)=>`<details${i===0?' open':''}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}

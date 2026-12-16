@@ -9,9 +9,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=24">
+<link rel="stylesheet" href="site.css?v=25">
 <style>
-.crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13.5px;color:var(--muted);padding-top:22px}
+.crumbs{display:flex;flex-wrap:wrap;gap:0 6px;align-items:center;font-size:13.5px;color:var(--muted);padding-top:12px}
+.crumbs a{display:inline-flex;align-items:center;min-height:40px}
 .crumbs a:hover{color:var(--ink);text-decoration:underline}
 .crumbs span[aria-current]{color:var(--ink);font-weight:600}
 #owners{padding-top:0}#owners .crumbs{padding:20px 0 26px}
@@ -36,7 +37,7 @@
 .ok{text-align:center;padding:30px 6px}
 .ok i{width:72px;height:72px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;margin:0 auto 18px}
 .ok p{color:var(--muted)}
-@media(max-width:940px){.own{grid-template-columns:1fr}}
+@media(max-width:940px){.own{grid-template-columns:1fr}.own .shot{aspect-ratio:auto;height:clamp(150px,40vw,260px);margin-top:24px;border-radius:20px}}
 
 
 /* onboarding steps */
@@ -98,7 +99,7 @@
 <footer id="foot"></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="site.js?v=24"></script>
+<script src="site.js?v=25"></script>
 <script>
 {
 const {$,$$,ic,LOCS,toast}=B;
