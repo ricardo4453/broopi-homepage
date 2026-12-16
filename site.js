@@ -102,7 +102,7 @@ const P={
  yt:'<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.5 5 2.5-5 2.5z"/>'
 };
 const ic=(n,s=22,w=1.9)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]||''}</svg>`;
-const logo=(v='')=>`<a class="logo" href="index.html" aria-label="Broopi home"><img src="img/logo-text${v==='white'?'-white':''}.svg?v=22" alt="Broopi" width="2323" height="442"></a>`;
+const logo=(v='')=>`<a class="logo" href="index.html" aria-label="Broopi home"><img src="img/logo-text${v==='white'?'-white':''}.svg?v=23" alt="Broopi" width="2323" height="442"></a>`;
 
 /* ---------- sample data ---------- */
 const CATS=[
@@ -170,11 +170,22 @@ let openP=null,skip=false;
 function place(p,a){const par=p.offsetParent||document.body,pr=par.getBoundingClientRect(),ar=a.getBoundingClientRect(),w=p.offsetWidth;
  const al=p.dataset.align==='right'?ar.right-w:p.dataset.align==='center'?ar.left+ar.width/2-w/2:ar.left;
  const x=Math.max(16,Math.min(al,innerWidth-16-w)); p.style.left=(x-pr.left)+'px'; p.style.top=(ar.bottom-pr.top+12)+'px'}
-function showP(p,a){if(openP&&openP!==p) hideP(); skip=true; setTimeout(()=>skip=false); p.hidden=false; openP=p; p._a=a; if(a) place(p,a);
+function showP(p,a){const sw=!!(openP&&openP!==p&&innerWidth<=760); if(openP&&openP!==p) hideP(); if(sw){p.classList.add('swap');setTimeout(()=>p.classList.remove('swap'),250)} skip=true; setTimeout(()=>skip=false); p.hidden=false; openP=p; p._a=a; if(a) place(p,a);
  {const r=p.getBoundingClientRect(),over=r.bottom-innerHeight+16;if(getComputedStyle(p).position!=='fixed'&&over>0)scrollBy({top:Math.min(over,r.top-90),behavior:'smooth'})}
  $$(`[data-pop="${p.id}"]`).forEach(b=>{b.setAttribute('aria-expanded','true');b.classList.add('on')}); p.dispatchEvent(new Event('popopen'))}
 function hideP(){if(!openP) return; const p=openP; p.hidden=true; $$(`[data-pop="${p.id}"]`).forEach(b=>{b.setAttribute('aria-expanded','false');b.classList.remove('on')}); openP=null; p.dispatchEvent(new Event('popclose'))}
 function toggleP(p,a){openP===p?hideP():showP(p,a)}
+/* phones: while a bottom sheet is open, the page behind must not move (iOS Safari ignores overflow:hidden for touch).
+   Touches outside the sheet are blocked; inside, only a part that can still scroll that way may move. */
+{const SHEETS='#hpops .pop:not([hidden]),.search .pop:not([hidden]),#bCal:not([hidden])';let sx=0,sy=0;
+ addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+ addEventListener('touchmove',e=>{if(innerWidth>760||e.touches.length>1)return;const open=document.querySelector(SHEETS);if(!open)return;
+  const sh=e.target.closest&&e.target.closest(SHEETS);if(!sh){e.preventDefault();return}
+  const dx=e.touches[0].clientX-sx,dy=e.touches[0].clientY-sy,hz=Math.abs(dx)>Math.abs(dy);
+  for(let el=e.target;el&&el!==sh.parentElement;el=el.parentElement){const cs=getComputedStyle(el);
+   if(hz){if(el.scrollWidth>el.clientWidth+1&&/auto|scroll/.test(cs.overflowX))return}
+   else if(el.scrollHeight>el.clientHeight+1&&/auto|scroll/.test(cs.overflowY)&&((dy>0&&el.scrollTop>0)||(dy<0&&el.scrollTop+el.clientHeight<el.scrollHeight-1)))return}
+  e.preventDefault()},{passive:false})}
 document.addEventListener('click',e=>{if(skip||!openP||!e.target.isConnected) return; if(openP.contains(e.target)||e.target.closest('[data-pop]')) return; hideP()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&openP){const a=openP._a; hideP(); a?.focus?.()}});
 addEventListener('resize',()=>{if(openP&&openP._a) place(openP,openP._a)});

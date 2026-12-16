@@ -325,9 +325,13 @@ footer .lang button{color:#bdb4da}
  body.has-tabs .acts{display:none}
  body.has-tabs .bar{justify-content:flex-start}
  body.has-tabs .logo img{height:28px}
- #hpops .pop{position:fixed!important;left:0!important;right:0;top:auto!important;bottom:0;width:auto!important;max-height:84dvh;overflow-y:auto;overscroll-behavior:contain;border-radius:24px 24px 0 0;border-bottom:0;padding:10px 12px max(16px,env(safe-area-inset-bottom));animation:sheetUp .22s ease-out}
+ #hpops .pop{position:fixed!important;left:0!important;right:0;top:auto!important;bottom:0;width:auto!important;max-height:84dvh;overflow-y:auto;overscroll-behavior:contain;border-radius:24px 24px 0 0;border-bottom:0;padding:10px 12px var(--sb);animation:sheetUp .22s ease-out}
  #hpops .pop::before{content:"";display:block;width:44px;height:5px;border-radius:5px;background:#e6d4f1;margin:2px auto 10px}
  body:has(#hpops .pop:not([hidden]))::after{content:"";position:fixed;inset:0;background:rgba(20,8,46,.5);z-index:290}
  html:has(#hpops .pop:not([hidden])){overflow:hidden}
 }
 @keyframes sheetUp{from{transform:translateY(40px);opacity:.5}}
+/* phones: room under bottom sheets for the browser's floating toolbar; one sheet replacing another fades in place instead of sliding again */
+:root{--sb:max(34px,calc(env(safe-area-inset-bottom) + 22px))}
+.pop.swap{animation:sheetSwap .18s ease-out!important}
+@keyframes sheetSwap{from{opacity:.4}}

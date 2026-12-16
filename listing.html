@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=22">
+<link rel="stylesheet" href="site.css?v=23">
 <style>
 .lw{max-width:1240px}
 .crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13.5px;color:var(--muted);padding-top:22px}
@@ -189,7 +189,7 @@
 .sum .dc{color:var(--green);font-weight:700}
 .sum .tot{border-top:1px solid var(--line);padding-top:12px;font-weight:800}
 .bpop{width:min(700px,calc(100vw - 32px));padding:20px 22px}
-@media(max-width:760px){#bCal{position:fixed!important;left:0!important;right:0;top:auto!important;bottom:0;width:auto!important;max-height:88dvh;overflow-y:auto;overscroll-behavior:contain;border-radius:24px 24px 0 0;border-bottom:0;padding-bottom:max(20px,env(safe-area-inset-bottom));z-index:300;animation:sheetUp .22s ease-out}
+@media(max-width:760px){#bCal{position:fixed!important;left:0!important;right:0;top:auto!important;bottom:0;width:auto!important;max-height:88dvh;overflow-y:auto;overscroll-behavior:contain;border-radius:24px 24px 0 0;border-bottom:0;padding-bottom:var(--sb);z-index:300;animation:sheetUp .22s ease-out}
  #bCal::before{content:"";display:block;width:44px;height:5px;border-radius:5px;background:#e6d4f1;margin:-6px auto 12px}#bCal .cn{top:37px}
  body:has(#bCal:not([hidden]))::after{content:"";position:fixed;inset:0;background:rgba(20,8,46,.5);z-index:290}
  html:has(#bCal:not([hidden])){overflow:hidden}}
@@ -332,7 +332,7 @@ dialog.rtb{width:min(1080px,calc(100vw - 24px));max-width:none;max-height:calc(1
 <dialog class="lb" id="lb" aria-labelledby="lbC"><div class="lbh"><span id="lbC"></span><button class="dx" type="button" id="lbX" aria-label="Close photos"></button></div><div class="lbs"><img id="lbImg" src="" alt=""><button class="gn p" type="button" id="lbP" aria-label="Previous photo"></button><button class="gn n" type="button" id="lbN" aria-label="Next photo"></button></div><div class="lbt" id="lbT"></div></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="site.js?v=22"></script>
+<script src="site.js?v=23"></script>
 <script>
 {
 const {$,$$,esc,inr,pic,ic,U,AREAS,STAYS,GAL,AMEN,AM_IC,HOSTS,OFFERS,toast,showP,hideP,toggleP,Cal,Guests,guestText,guestN,today,addDays,fmt,fmtL,range,nightsOf,card,title,rnum,beds}=B;
