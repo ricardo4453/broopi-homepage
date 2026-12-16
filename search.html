@@ -81,62 +81,88 @@
 .mapbtn{display:none}
 .leaflet-control-attribution{font-size:10px!important;border-radius:8px 0 0 0}
 
-/* filters dialog */
-dialog.fd{width:min(720px,calc(100vw - 32px));max-height:min(860px,calc(100dvh - 40px));display:flex;flex-direction:column;overflow:hidden}
+/* filters drawer (Broopi style: side drawer with section menu and card sections) */
+dialog.fd{position:fixed;inset:0 0 0 auto;margin:0;width:min(700px,100vw);max-width:100vw;height:100dvh;max-height:100dvh;border-radius:30px 0 0 30px;display:flex;flex-direction:column;overflow:hidden;background:#fff}
 dialog.fd:not([open]){display:none}
-dialog.fd[open]{animation:dlgIn .28s cubic-bezier(.2,.8,.2,1)}
-@keyframes dlgIn{from{opacity:0;transform:translateY(24px) scale(.98)}}
-.fdh{display:grid;grid-template-columns:42px 1fr 42px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
-.fdh h2{text-align:center;font-size:17px;outline:0}
-.fdb{overflow-y:auto;padding:4px 28px 10px;overscroll-behavior:contain}
-.fs{padding:24px 0;border-bottom:1px solid var(--line)}
-.fs:last-child{border-bottom:0}
-.fs h3{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:800;color:#1e1446}
-.fs h3 svg{color:var(--brand)}
-.fs .sub{margin:4px 0 16px;color:var(--muted);font-size:14px}
-.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
-.tl{display:grid;justify-items:start;gap:14px;padding:16px;border-radius:18px;border:1.5px solid var(--line2);background:#fff;font-weight:700;font-size:14px;color:#1e1446;text-align:left;transition:border-color .2s,background .2s,transform .15s}
-.tl svg{color:var(--brand)}
-.tl:hover{border-color:var(--brand)}
-.tl:active{transform:scale(.97)}
-.tl[aria-pressed=true]{border-color:var(--brand);background:var(--tint2);box-shadow:inset 0 0 0 1px var(--brand)}
-.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:5px;border-radius:18px;background:var(--tint);margin-top:16px;position:relative}
-.seg.two{grid-template-columns:1fr 1fr}
-.seg button{position:relative;z-index:1;height:46px;border:0;background:none;border-radius:14px;font-weight:700;font-size:14.5px;color:var(--ink2);transition:color .2s}
-.seg button[aria-pressed=true]{color:var(--brand)}
-.seg i{position:absolute;top:5px;bottom:5px;left:5px;border-radius:14px;background:#fff;box-shadow:0 4px 14px -6px rgba(80,18,150,.4);border:1.5px solid var(--line2);transition:transform .3s cubic-bezier(.2,.8,.2,1),width .3s}
-.hist{display:flex;align-items:flex-end;gap:3px;height:70px;margin:22px 12px 0}
-.hist span{flex:1;border-radius:4px 4px 0 0;background:#e7daf1;min-height:3px;transition:background .2s}
-.hist span.in{background:linear-gradient(180deg,#b213ec,#7a1fc9)}
-.dual{position:relative;height:28px;margin:-14px 0 0}
-.dual::before{content:"";position:absolute;left:12px;right:12px;top:13px;height:3px;border-radius:3px;background:#e7daf1}
-.dual .fill{position:absolute;top:13px;height:3px;border-radius:3px;background:var(--brand)}
-.dual input{position:absolute;left:0;right:0;top:0;width:100%;height:28px;margin:0;background:none;-webkit-appearance:none;appearance:none;pointer-events:none}
-.dual input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:28px;height:28px;border-radius:50%;background:#fff;border:1.5px solid var(--line2);box-shadow:0 4px 12px -2px rgba(80,18,150,.45);cursor:grab}
-.dual input::-moz-range-thumb{pointer-events:auto;width:26px;height:26px;border-radius:50%;background:#fff;border:1.5px solid var(--line2);box-shadow:0 4px 12px -2px rgba(80,18,150,.45);cursor:grab}
+dialog.fd[open]{animation:drawerIn .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes drawerIn{from{transform:translateX(80px);opacity:0}}
+.fdh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:22px 22px 20px 26px;background:var(--grad);color:#fff;position:relative;overflow:hidden}
+.fdh::after{content:"";position:absolute;right:-40px;top:-60px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.08)}
+.fdh h2{font-size:23px;color:#fff;outline:0;letter-spacing:-.01em}
+.fdh p{margin:3px 0 0;font-size:13.5px;font-weight:600;opacity:.9}
+.fdh .dx{position:relative;z-index:1;color:#fff;background:rgba(255,255,255,.16)}
+.fdh .dx:hover{background:rgba(255,255,255,.3)}
+.fdw{flex:1;min-height:0;display:grid;grid-template-columns:186px minmax(0,1fr)}
+.fnav{display:flex;flex-direction:column;gap:4px;padding:16px 10px;background:var(--tint);border-right:1px solid var(--line);overflow-y:auto;scrollbar-width:none}
+.fnav a{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:14px;font-weight:700;font-size:13.5px;color:var(--ink2);position:relative;white-space:nowrap}
+.fnav a svg{color:var(--brand);flex:none}
+.fnav a:hover{background:#fff}
+.fnav a.on{background:#fff;color:var(--brand);box-shadow:0 8px 18px -12px rgba(80,18,150,.6)}
+.fnav a.on::before{content:"";position:absolute;left:-10px;top:10px;bottom:10px;width:4px;border-radius:0 4px 4px 0;background:var(--grad)}
+.fnav a b{margin-left:auto;min-width:20px;height:20px;border-radius:10px;background:var(--brand);color:#fff;font-size:11px;display:grid;place-items:center;padding:0 6px}
+.fnav a b:empty{display:none}
+.fdb{overflow-y:auto;padding:16px 20px 28px;overscroll-behavior:contain;display:grid;gap:14px;align-content:start}
+.fs{padding:18px;border-radius:22px;background:var(--tint);border:1px solid var(--line)}
+.fs h3{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:800;color:#1e1446}
+.fs h3 i{width:34px;height:34px;border-radius:11px;background:#fff;color:var(--brand);display:grid;place-items:center;box-shadow:0 4px 12px -6px rgba(80,18,150,.5);flex:none}
+.fs .sub{margin:2px 0 0 44px;color:var(--muted);font-size:13px}
+.fs button{transition:border-color .2s,background .2s,color .2s,box-shadow .2s,transform .15s}
+.fs button:active{transform:scale(.97)}
+.bud{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.bud button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 14px;border-radius:16px;border:1.5px solid transparent;background:#fff;text-align:left}
+.bud b{font-size:14.5px;color:#1e1446}
+.bud small{font-size:12px;color:var(--muted);font-weight:600}
+.bud button:hover{border-color:var(--line2)}
+.bud button[aria-pressed=true]{border-color:var(--brand);box-shadow:0 10px 22px -16px rgba(122,31,201,.9)}
+.bud button[aria-pressed=true] small{color:var(--brand)}
+.bud button:disabled{opacity:.45;cursor:default}
+.rngv{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:18px 2px 6px}
+.rngv b{font-size:19px;color:#1e1446}
+.rngv span{font-size:12.5px;color:var(--muted)}
+.dual{position:relative;height:30px}
+.dual::before{content:"";position:absolute;left:13px;right:13px;top:13px;height:5px;border-radius:5px;background:#e6d5f2}
+.dual .fill{position:absolute;top:13px;height:5px;border-radius:5px;background:var(--grad)}
+.dual input{position:absolute;left:0;right:0;top:0;width:100%;height:30px;margin:0;background:none;-webkit-appearance:none;appearance:none;pointer-events:none}
+.dual input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:26px;height:26px;border-radius:9px;background:#fff;border:2px solid var(--brand);box-shadow:0 6px 14px -4px rgba(80,18,150,.5);cursor:grab}
+.dual input::-moz-range-thumb{pointer-events:auto;width:22px;height:22px;border-radius:9px;background:#fff;border:2px solid var(--brand);box-shadow:0 6px 14px -4px rgba(80,18,150,.5);cursor:grab}
 .dual input:focus-visible::-webkit-slider-thumb{outline:3px solid rgba(149,18,207,.35)}
-.mm{display:flex;justify-content:space-between;gap:16px;margin-top:16px}
-.mm label{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--muted)}
-.mm label:last-child{text-align:right}
-.mm span{display:flex;align-items:center;height:46px;border:1.5px solid var(--line2);border-radius:999px;padding:0 16px;gap:2px;font-weight:700;color:#1e1446;background:#fff}
-.mm input{width:76px;border:0;outline:0;font:inherit;font-weight:700;color:#1e1446;background:none}
+.mm{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.mm label{display:grid;gap:4px;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.mm span{display:flex;align-items:center;height:44px;border:1.5px solid transparent;border-radius:14px;padding:0 14px;gap:2px;font-weight:700;color:#1e1446;background:#fff;text-transform:none;letter-spacing:0;font-size:15px}
+.mm input{width:100%;min-width:0;border:0;outline:0;font:inherit;font-weight:700;color:#1e1446;background:none}
 .mm span:focus-within{border-color:var(--brand)}
-.stp{display:flex;justify-content:space-between;align-items:center;padding:12px 0}
-.stp b{font-size:15.5px;font-weight:600;color:#1e1446}
-.stp div{display:flex;align-items:center;gap:14px}
-.stp output{min-width:46px;text-align:center;font-weight:700}
-.stp button{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line2);background:#fff;display:grid;place-items:center;color:var(--brand)}
-.stp button:disabled{opacity:.35}
-.cl{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.ch{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line2);background:#fff;font-weight:600;font-size:14px;color:var(--ink2);transition:background .2s,border-color .2s}
-.ch svg{color:var(--brand)}
-.ch:hover{border-color:var(--brand)}
-.ch[aria-pressed=true]{border-color:var(--brand);background:var(--tint2);color:var(--brand)}
-.more{margin-top:14px}
-.more[hidden]{display:none}
-.fdf{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 24px;border-top:1px solid var(--line);background:#fff}
-.fdf .link{font-size:15px;text-decoration:underline;color:#1e1446}
-.fdf .btn{min-width:180px;min-height:52px;border-radius:16px;font-size:15.5px}
+.tc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.tc button{display:grid;justify-items:center;gap:6px;padding:16px 8px 14px;border-radius:18px;border:1.5px solid transparent;background:#fff;font-weight:700;font-size:13.5px;color:var(--ink2);text-align:center}
+.tc button svg{color:var(--brand);margin-bottom:2px}
+.tc button small{font-weight:500;color:var(--muted);font-size:11.5px}
+.tc button:hover{border-color:var(--line2)}
+.tc button[aria-pressed=true]{border-color:var(--brand);color:var(--brand);box-shadow:0 10px 22px -16px rgba(122,31,201,.9)}
+.nr{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:14px}
+.nr b{font-size:14.5px;font-weight:700;color:var(--ink2)}
+.nc{display:flex;gap:6px}
+.nc button{min-width:44px;height:40px;padding:0 10px;border-radius:12px;border:1.5px solid transparent;background:#fff;font-weight:700;font-size:13.5px;color:var(--ink2)}
+.nc button:hover{border-color:var(--line2)}
+.nc button[aria-pressed=true]{background:#1e1446;color:#fff}
+.at{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.at button{position:relative;display:grid;justify-items:center;align-content:center;gap:8px;min-height:94px;padding:12px 6px;border-radius:18px;border:1.5px solid transparent;background:#fff;font-weight:600;font-size:12.5px;line-height:1.25;color:var(--ink2);text-align:center}
+.at button svg{color:var(--brand)}
+.at button:hover{border-color:var(--line2)}
+.at button[aria-pressed=true]{border-color:var(--brand);color:var(--brand);font-weight:700}
+.at .ck{position:absolute;top:7px;right:7px;width:20px;height:20px;border-radius:50%;background:var(--grad);color:#fff;display:none;place-items:center}
+.at button[aria-pressed=true] .ck{display:grid;animation:okpop .3s cubic-bezier(.2,.9,.3,1.4)}
+.at.more[hidden]{display:none}
+.mlink{margin-top:8px;font-size:14px}
+.sws{display:grid;gap:8px;margin-top:14px}
+.swr{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:#fff;cursor:pointer;border:1.5px solid transparent;transition:border-color .2s}
+.swr:has(input:checked){border-color:var(--brand)}
+.swr i{width:36px;height:36px;border-radius:11px;background:var(--tint2);color:var(--brand);display:grid;place-items:center;flex:none}
+.swr span{flex:1;min-width:0}
+.swr b{display:block;font-size:14.5px;color:#1e1446}
+.swr small{display:block;font-size:12.5px;color:var(--muted)}
+.fdf{display:flex;gap:12px;padding:14px 20px max(14px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fff}
+.fdf .btn{min-height:52px;border-radius:16px;font-size:15.5px}
+.fdf .ghost{flex:none;padding-inline:22px}
+.fdf #fdGo{flex:1}
 .fdf .btn[disabled]{background:#cfc4dc;box-shadow:none;cursor:default}
 
 @media(max-width:1099px){
@@ -166,12 +192,23 @@ dialog.fd[open]{animation:dlgIn .28s cubic-bezier(.2,.8,.2,1)}
  body.mapview .mapbox{bottom:calc(68px + env(safe-area-inset-bottom))}
  .mapbox .leaflet-bottom.leaflet-right{bottom:auto;top:0}
  .mapbox .leaflet-control-attribution{border-radius:0 0 0 8px}
- dialog.fd{width:100vw;max-width:100vw;height:auto;max-height:92dvh;margin:auto 0 0;border-radius:24px 24px 0 0}
+ dialog.fd{inset:auto 0 0 0;width:100vw;height:92dvh;max-height:92dvh;border-radius:26px 26px 0 0}
  dialog.fd[open]{animation:sheetUp .3s cubic-bezier(.2,.8,.2,1)}
- .fdb{padding:0 20px 10px}
- .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
- .fdf{padding:12px 20px max(12px,env(safe-area-inset-bottom))}
- .fdf .btn{min-width:0;flex:1;max-width:220px}
+ .fdh{padding:18px 16px 16px 20px}
+ .fdh h2{font-size:20px}
+ .fdw{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+ .fnav{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:10px 12px;gap:6px}
+ .fnav a{flex:none;padding:9px 12px;font-size:13px;background:#fff;border:1px solid var(--line)}
+ .fnav a.on{border-color:var(--brand)}
+ .fnav a.on::before{display:none}
+ .fnav a b{margin-left:4px}
+ .fdb{padding:12px 12px 24px;gap:12px}
+ .fs{padding:16px 14px}
+ .fs .sub{margin-left:0;margin-top:6px}
+ .nc{width:100%;justify-content:space-between}
+ .nc button{flex:1;min-width:0;padding:0}
+ .tc button small{display:none}
+ .fdf{padding:12px 14px max(12px,env(safe-area-inset-bottom))}
 }
 </style>
 </head>
@@ -194,9 +231,9 @@ dialog.fd[open]{animation:dlgIn .28s cubic-bezier(.2,.8,.2,1)}
 <button type="button" class="mapbtn" id="mapbtn"></button>
 
 <dialog class="fd" id="fd" aria-labelledby="fdT">
-  <div class="fdh"><span></span><h2 id="fdT" tabindex="-1" autofocus>Filters</h2><button type="button" class="dx" id="fdX" aria-label="Close filters"></button></div>
-  <div class="fdb" id="fdb"></div>
-  <div class="fdf"><button type="button" class="link" id="fdClr">Clear all</button><button type="button" class="btn" id="fdGo"></button></div>
+  <div class="fdh"><div><h2 id="fdT" tabindex="-1" autofocus>Refine your stay</h2><p id="fdN"></p></div><button type="button" class="dx" id="fdX" aria-label="Close filters"></button></div>
+  <div class="fdw"><nav class="fnav" id="fnav" aria-label="Filter sections"></nav><div class="fdb" id="fdb"></div></div>
+  <div class="fdf"><button type="button" class="btn ghost" id="fdClr">Reset</button><button type="button" class="btn" id="fdGo"></button></div>
 </dialog>
 
 <footer id="foot"></footer>
@@ -267,17 +304,20 @@ $('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 
 /* ---------- results ---------- */
 let map=null,layer=null,marks={},order=[],fitPts=[];
+const SRT={rec:(a,b)=>(b.r*Math.log(b.c+2))-(a.r*Math.log(a.c+2)),lo:(a,b)=>a.p-b.p||b.r-a.r,hi:(a,b)=>b.p-a.p||b.r-a.r,top:(a,b)=>b.r-a.r||b.c-a.c};
+const SORTS=[['rec','Recommended'],['lo','Price: low to high'],['hi','Price: high to low'],['top','Top rated']];
 function results(){
-  const all=STAYS.filter(s=>ok(s,F)),srt={rec:(a,b)=>(b.r*Math.log(b.c+2))-(a.r*Math.log(a.c+2)),lo:(a,b)=>a.p-b.p,hi:(a,b)=>b.p-a.p,top:(a,b)=>b.r-a.r}[F.sort];
+  const all=STAYS.filter(s=>ok(s,F)),srt=SRT[F.sort];
   const here=inCity?all:all.filter(s=>s.a===where),near=inCity?[]:all.filter(s=>s.a!==where).sort((a,b)=>km(center,pos(a))-km(center,pos(b)));
   return {all,here:here.sort(srt),near:F.sort==='rec'?near:near.sort(srt)}}
 function cardX(s,showDist){return card(s,n).replace('<article class="card">',`<article class="card" data-id="${s.id}">`).replace(/<\/article>$/,(showDist?`<span class="dist">${ic('pin',13,2.4)}${km(center,pos(s)).toFixed(1)} km from ${esc(where)}</span>`:'')+'</article>')}
 function drawList(){
-  const {all,here,near}=results(),place=inCity?'Bengaluru':where;
-  const head=`<div class="rhd"><div><h1>${here.length||!near.length?`${here.length} verified stay${here.length!==1?'s':''} in ${esc(place)}`:`${near.length} verified stay${near.length!==1?'s':''} near ${esc(place)}`}</h1><p>${esc(when)} · ${esc(guestText(st))}${n?` · prices are totals for ${n} night${n>1?'s':''}`:' · prices per night'}</p></div>
-   <label class="sort">Sort by<select id="sortSel">${[['rec','Recommended'],['lo','Price: low to high'],['hi','Price: high to low'],['top','Top rated']].map(([k,t])=>`<option value="${k}"${F.sort===k?' selected':''}>${t}</option>`).join('')}</select></label></div>`;
+  const {all,here,near}=results(),place=inCity?'Bengaluru':where,flat=!inCity&&F.sort!=='rec'&&here.length&&near.length;
+  const head=`<div class="rhd"><div><h1>${flat?`${all.length} verified stays in and near ${esc(place)}`:here.length||!near.length?`${here.length} verified stay${here.length!==1?'s':''} in ${esc(place)}`:`${near.length} verified stay${near.length!==1?'s':''} near ${esc(place)}`}</h1><p>${esc(when)} · ${esc(guestText(st))}${n?` · prices are totals for ${n} night${n>1?'s':''}`:' · prices per night'}</p></div>
+   <label class="sort">Sort by<select id="sortSel">${SORTS.map(([k,t])=>`<option value="${k}"${F.sort===k?' selected':''}>${t}</option>`).join('')}</select></label></div>`;
   let body='';
   if(!all.length)body=`<div class="empty2"><i>${ic('search',28,2.2)}</i><h2>No stays match all your filters</h2><p>Try removing a filter or widening the price range.</p><button type="button" class="btn" id="clrAll">Clear all filters</button></div>`;
+  else if(flat)body+=`<p class="note">${ic('info',18,2.2)}<span>Stays in ${esc(where)} and nearby are shown together, sorted by ${SORTS.find(x=>x[0]===F.sort)[1].toLowerCase()}.</span></p><div class="rgrid">${here.concat(near).sort(SRT[F.sort]).map(s=>cardX(s,s.a!==where)).join('')}</div>`;
   else{
     if(here.length)body+=`<div class="rgrid">${here.map(s=>cardX(s,false)).join('')}</div>`;
     else body+=`<p class="note">${ic('info',18,2.2)}<span>No exact matches inside ${esc(where)} for these filters, so here are the closest verified stays.</span></p><div class="rgrid">${near.map(s=>cardX(s,true)).join('')}</div>`;
@@ -318,46 +358,58 @@ $('#mapbtn').addEventListener('click',()=>{document.body.style.setProperty('--mt
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(fit,200)});
 setMapBtn();
 
-/* ---------- filters dialog ---------- */
+/* ---------- filters drawer ---------- */
 let D=clone(F);
 const fd=$('#fd'),fb=$('#fdb');
-const pill=(g,k,i,t)=>`<button type="button" class="ch" data-t="${g}:${esc(k)}" aria-pressed="${D[g].has(k)}">${ic(i,18,2)}${esc(t)}</button>`;
-function bins(){const N=24,w=(HI-LO)/N,c=Array(N).fill(0);STAYS.forEach(s=>c[Math.min(N-1,Math.floor((s.p-LO)/w))]++);const m=Math.max(...c);return c.map((v,i)=>({h:v?18+82*v/m:6,lo:LO+i*w,hi:LO+(i+1)*w}))}
+const BKD={inst:'Book straight away, no waiting for the host',self:'Smart lock or key box, arrive any time',fav:'Most-loved homes, based on guest reviews',sh:'Hosts with great ratings and quick replies'};
+const SEC=[['price','wallet','Budget'],['type','home','Type of place'],['rooms','bed','Rooms'],['amen','check','Amenities'],['book','bolt','Booking'],['kind','building','Property type']];
+const BUD=[[LO,3000],[3000,6000],[6000,10000],[10000,HI]].filter(([a,b])=>a<b);
+const budT=([a,b])=>a<=LO?`Under ${money(b)}`:b>=HI?`${money(a)}+`:`${money(a)} – ${money(b)}`;
+const secN={price:()=>+(D.min>LO||D.max<HI),type:()=>+(D.type!=='any'),rooms:()=>(D.bed>0)+(D.bath>0),amen:()=>D.am.size,book:()=>D.bk.size,kind:()=>D.kinds.size};
+const tile=(g,k,i,t)=>`<button type="button" data-t="${g}:${esc(k)}" aria-pressed="${D[g].has(k)}"><span class="ck">${ic('check',12,3.4)}</span>${ic(i,26,1.8)}${esc(t)}</button>`;
+const nchips=(k,t)=>`<div class="nr"><b>${t}</b><div class="nc" role="group" aria-label="${t}">${[0,1,2,3,4,5].map(v=>`<button type="button" data-n="${k}:${v}" aria-pressed="${D[k]===v}">${v?v+'+':'Any'}</button>`).join('')}</div></div>`;
+const sec=(id,i,t,sub,body)=>`<section class="fs" id="f-${id}" aria-labelledby="h-${id}"><h3 id="h-${id}"><i>${ic(i,18,2.2)}</i>${t}</h3>${sub?`<p class="sub">${sub}</p>`:''}${body}</section>`;
 function drawFD(){
-  const B6=AMS.slice(0,6),moreOpen=fb.querySelector('.more:not([hidden])')!==null;
-  fb.innerHTML=`
-  <section class="fs"><h3>${ic('sparkle',22,2)}Popular with guests</h3><div class="tiles">${[['Wi-Fi','wifi'],['Free parking','car'],['Pool','pool'],['Dedicated workspace','desk']].map(([k,i])=>`<button type="button" class="tl" data-t="am:${k}" aria-pressed="${D.am.has(k)}">${ic(i,28,1.8)}${k==='Dedicated workspace'?'Workspace':k}</button>`).join('')}</div></section>
-  <section class="fs"><h3>${ic('home',22,2)}Type of place</h3><div class="seg" id="segT">${[['any','Any type'],['room','Room'],['entire','Entire home']].map(([k,t])=>`<button type="button" data-type="${k}" aria-pressed="${D.type===k}">${t}</button>`).join('')}<i aria-hidden="true"></i></div>
-   <p class="sub" style="margin-top:12px">${D.type==='room'?'A private room in a home, with shared or private spaces.':D.type==='entire'?'A whole place to yourself.':'Rooms, entire homes and more.'}</p></section>
-  <section class="fs"><h3>${ic('wallet',22,2)}Price range</h3><p class="sub">${n?`Total for ${n} night${n>1?'s':''}, before taxes`:'Nightly price, before taxes'}</p>
-   <div class="hist" id="hist">${bins().map(b=>`<span data-lo="${b.lo}" data-hi="${b.hi}" style="height:${b.h}%"></span>`).join('')}</div>
-   <div class="dual"><div class="fill" id="fill"></div><input type="range" id="rMin" min="${LO}" max="${HI}" step="100" value="${D.min}" aria-label="Minimum price"><input type="range" id="rMax" min="${LO}" max="${HI}" step="100" value="${D.max}" aria-label="Maximum price"></div>
-   <div class="mm"><label>Minimum<span>₹<input id="nMin" inputmode="numeric" value="${nf(D.min)}" aria-label="Minimum price in rupees"></span></label><label>Maximum<span>₹<input id="nMax" inputmode="numeric" value="${nf(D.max)}" aria-label="Maximum price in rupees"></span>${D.max>=HI?'':''}</label></div></section>
-  <section class="fs"><h3>${ic('bed',22,2)}Rooms and space</h3>${[['bed','Bedrooms'],['bath','Bathrooms']].map(([k,t])=>`<div class="stp"><b>${t}</b><div><button type="button" data-s="${k}:-1" aria-label="Fewer ${t.toLowerCase()}" ${D[k]?'':'disabled'}>${ic('minus',16,2.6)}</button><output>${D[k]?D[k]+'+':'Any'}</output><button type="button" data-s="${k}:1" aria-label="More ${t.toLowerCase()}" ${D[k]>=5?'disabled':''}>${ic('plus',16,2.6)}</button></div></div>`).join('')}</section>
-  <section class="fs"><h3>${ic('check',22,2.2)}Amenities</h3><div class="cl">${B6.map(k=>pill('am',k,AMI[k],k)).join('')}</div>
-   <div class="cl more" ${moreOpen?'':'hidden'}>${AMS.slice(6).map(k=>pill('am',k,AMI[k],k)).join('')}</div>
-   <button type="button" class="link" id="amMore" style="margin-top:10px">${moreOpen?'Show less':'Show more'} ${ic(moreOpen?'up':'down',16,2.4)}</button></section>
-  <section class="fs"><h3>${ic('bolt',22,2)}Booking options</h3><div class="cl">${BK.map(([k,t,i])=>pill('bk',k,i,t)).join('')}</div></section>
-  <section class="fs"><h3>${ic('building',22,2)}Property type</h3><div class="cl">${KINDS.map(([k,i])=>pill('kinds',k,i,k)).join('')}</div></section>`;
-  rng();seg();count();
+  const moreOpen=!!fb.querySelector('.at.more:not([hidden])');
+  fb.innerHTML=
+   sec('price','wallet','Budget',n?`Total for ${n} night${n>1?'s':''}, before taxes`:'Price per night, before taxes',
+     `<div class="bud" id="bud"></div><div class="rngv"><b id="rngT"></b><span>Drag to fine-tune</span></div>
+      <div class="dual"><div class="fill" id="fill"></div><input type="range" id="rMin" min="${LO}" max="${HI}" step="100" value="${D.min}" aria-label="Minimum price"><input type="range" id="rMax" min="${LO}" max="${HI}" step="100" value="${D.max}" aria-label="Maximum price"></div>
+      <div class="mm"><label>Min<span>₹<input id="nMin" inputmode="numeric" value="${nf(D.min)}" aria-label="Minimum price in rupees"></span></label><label>Max<span>₹<input id="nMax" inputmode="numeric" value="${nf(D.max)}" aria-label="Maximum price in rupees"></span></label></div>`)
+  +sec('type','home','Type of place','',`<div class="tc">${[['any','sparkle','Any type','Rooms and homes'],['room','door','Private room','In a shared home'],['entire','house','Entire home','All to yourself']].map(([k,i,t,d])=>`<button type="button" data-type="${k}" aria-pressed="${D.type===k}">${ic(i,26,1.8)}${t}<small>${d}</small></button>`).join('')}</div>`)
+  +sec('rooms','bed','Rooms','',nchips('bed','Bedrooms')+nchips('bath','Bathrooms'))
+  +sec('amen','check','Amenities','Pick everything you need',`<div class="at">${AMS.slice(0,9).map(k=>tile('am',k,AMI[k],k)).join('')}</div><div class="at more" ${moreOpen?'':'hidden'}>${AMS.slice(9).map(k=>tile('am',k,AMI[k],k)).join('')}</div><button type="button" class="link mlink" id="amMore">${moreOpen?'Show fewer':`Show all ${AMS.length} amenities`} ${ic(moreOpen?'up':'down',16,2.4)}</button>`)
+  +sec('book','bolt','Booking options','',`<div class="sws">${BK.map(([k,t,i])=>`<label class="swr"><i>${ic(i,18,2.2)}</i><span><b>${t}</b><small>${BKD[k]}</small></span><input type="checkbox" class="sw" data-t="bk:${k}" ${D.bk.has(k)?'checked':''} aria-label="${t}"></label>`).join('')}</div>`)
+  +sec('kind','building','Property type','',`<div class="at">${KINDS.map(([k,i])=>tile('kinds',k,i,k)).join('')}</div>`);
+  $('#fnav').innerHTML=SEC.map(([k,i,t],x)=>`<a href="#f-${k}" data-sec="${k}"${x?'':' class="on"'}>${ic(i,17,2.2)}${t}<b></b></a>`).join('');
+  rng();count();
 }
-function seg(){const s=$('#segT'),b=$$('#segT button'),i=b.findIndex(x=>x.getAttribute('aria-pressed')==='true'),k=$('#segT i');k.style.width=`calc((100% - 10px)/3)`;k.style.transform=`translateX(${i*100}%)`}
-function rng(){const a=$('#rMin'),b=$('#rMax');const p=v=>(v-LO)/(HI-LO)*100;$('#fill').style.left=`calc(12px + (100% - 24px)*${p(D.min)/100})`;$('#fill').style.width=`calc((100% - 24px)*${(p(D.max)-p(D.min))/100})`;
-  $$('#hist span').forEach(s=>s.classList.toggle('in',+s.dataset.hi>D.min&&+s.dataset.lo<D.max))}
-function count(){const c=STAYS.filter(s=>ok(s,D)).length,g=$('#fdGo');g.disabled=!c;g.textContent=c?`Show ${c} stay${c!==1?'s':''}`:'No exact matches'}
+function rng(){const p=v=>(v-LO)/(HI-LO);$('#fill').style.left=`calc(13px + (100% - 26px)*${p(D.min)})`;$('#fill').style.width=`calc((100% - 26px)*${p(D.max)-p(D.min)})`;
+  $('#rngT').textContent=`${money(D.min)} – ${money(D.max)}${D.max>=HI?'+':''}`}
+function count(){const c=STAYS.filter(s=>ok(s,D)).length,g=$('#fdGo');g.disabled=!c;g.textContent=c?`Show ${c} stay${c!==1?'s':''}`:'No exact matches';
+  $('#fdN').textContent=c?`${c} of ${STAYS.length} verified stays match`:'No stays match. Try removing a filter.';
+  $('#bud').innerHTML=BUD.map(b=>{const k=STAYS.filter(s=>ok(s,{...D,min:b[0],max:b[1]})).length;return `<button type="button" data-b="${b[0]}:${b[1]}" aria-pressed="${D.min===b[0]&&D.max===b[1]}" ${k?'':'disabled'}><b>${budT(b)}</b><small>${k} stay${k!==1?'s':''}</small></button>`}).join('');
+  $$('#fnav a').forEach(a=>{const v=secN[a.dataset.sec]();$('b',a).textContent=v||''})}
+const setP=(min,max)=>{D.min=min;D.max=max;$('#rMin').value=min;$('#rMax').value=max;$('#nMin').value=nf(min);$('#nMax').value=nf(max);rng();count()};
 fb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.t){const [g,k]=b.dataset.t.split(/:(.*)/s);D[g].has(k)?D[g].delete(k):D[g].add(k);b.setAttribute('aria-pressed',D[g].has(k));
-    $$(`[data-t="${CSS.escape(b.dataset.t)}"]`,fb).forEach(x=>x.setAttribute('aria-pressed',D[g].has(k)));count();return}
-  if(b.dataset.type){D.type=b.dataset.type;$$('#segT button').forEach(x=>x.setAttribute('aria-pressed',x===b));seg();$('#segT').nextElementSibling.textContent=D.type==='room'?'A private room in a home, with shared or private spaces.':D.type==='entire'?'A whole place to yourself.':'Rooms, entire homes and more.';count();return}
-  if(b.dataset.s){const [k,d]=b.dataset.s.split(':');D[k]=Math.max(0,Math.min(5,D[k]+ +d));const r=b.closest('.stp');$('output',r).textContent=D[k]?D[k]+'+':'Any';$$('button',r)[0].disabled=!D[k];$$('button',r)[1].disabled=D[k]>=5;count();return}
-  if(b.id==='amMore'){const m=$('.more',fb),o=m.hidden;m.hidden=!o;b.innerHTML=`${o?'Show less':'Show more'} ${ic(o?'up':'down',16,2.4)}`}});
+  if(b.dataset.t){const [g,k]=b.dataset.t.split(/:(.*)/s);D[g].has(k)?D[g].delete(k):D[g].add(k);b.setAttribute('aria-pressed',D[g].has(k));count();return}
+  if(b.dataset.type){D.type=b.dataset.type;$$('.tc button',fb).forEach(x=>x.setAttribute('aria-pressed',x===b));count();return}
+  if(b.dataset.n){const [k,v]=b.dataset.n.split(':');D[k]=+v;$$('button',b.parentNode).forEach(x=>x.setAttribute('aria-pressed',x===b));count();return}
+  if(b.dataset.b){const [a,z]=b.dataset.b.split(':').map(Number);b.getAttribute('aria-pressed')==='true'?setP(LO,HI):setP(a,z);return}
+  if(b.id==='amMore'){const m=$('.at.more',fb),o=m.hidden;m.hidden=!o;b.innerHTML=`${o?'Show fewer':`Show all ${AMS.length} amenities`} ${ic(o?'up':'down',16,2.4)}`}});
 fb.addEventListener('input',e=>{const t=e.target;
   if(t.id==='rMin'){D.min=Math.min(+t.value,D.max-500);t.value=D.min;$('#nMin').value=nf(D.min)}
   else if(t.id==='rMax'){D.max=Math.max(+t.value,D.min+500);t.value=D.max;$('#nMax').value=nf(D.max)}
   else return;rng();count()});
-fb.addEventListener('change',e=>{const t=e.target;if(t.id!=='nMin'&&t.id!=='nMax')return;let v=+String(t.value).replace(/\D/g,'')||0;if(n)v=Math.round(v/n);
-  if(t.id==='nMin')D.min=Math.max(LO,Math.min(v,D.max-500));else D.max=Math.min(HI,Math.max(v,D.min+500));
-  $('#rMin').value=D.min;$('#rMax').value=D.max;$('#nMin').value=nf(D.min);$('#nMax').value=nf(D.max);rng();count()});
+fb.addEventListener('change',e=>{const t=e.target;
+  if(t.matches('.sw[data-t]')){const [g,k]=t.dataset.t.split(':');t.checked?D[g].add(k):D[g].delete(k);count();return}
+  if(t.id!=='nMin'&&t.id!=='nMax')return;let v=+String(t.value).replace(/\D/g,'')||0;if(n)v=Math.round(v/n);
+  if(t.id==='nMin')setP(Math.max(LO,Math.min(v,D.max-500)),D.max);else setP(D.min,Math.min(HI,Math.max(v,D.min+500)))});
+$('#fnav').addEventListener('click',e=>{const a=e.target.closest('a[data-sec]');if(!a)return;e.preventDefault();const t=$('#f-'+a.dataset.sec);
+  fb.scrollTo({top:t.getBoundingClientRect().top-fb.getBoundingClientRect().top+fb.scrollTop-12,behavior:'smooth'});$$('#fnav a').forEach(x=>x.classList.toggle('on',x===a));a.scrollIntoView({block:'nearest',inline:'center'})});
+fb.addEventListener('scroll',()=>{const top=fb.getBoundingClientRect().top+60;let cur=SEC[0][0];SEC.forEach(([k])=>{if($('#f-'+k).getBoundingClientRect().top<=top)cur=k});
+  if(fb.scrollTop+fb.clientHeight>=fb.scrollHeight-4)cur=SEC[SEC.length-1][0];
+  $$('#fnav a').forEach(x=>x.classList.toggle('on',x.dataset.sec===cur))},{passive:true});
 $('#fbtn').addEventListener('click',()=>{D=clone(F);drawFD();fd.showModal();fb.scrollTop=0});
 $('#fdX').innerHTML=ic('x',20,2.4);$('#fdX').addEventListener('click',()=>fd.close());
 fd.addEventListener('click',e=>{if(e.target===fd)fd.close()});
