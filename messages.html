@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Messages · Broopi</title>
+<meta name="description" content="Chat with your Broopi hosts and guest support about your bookings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=18">
+<style>
+body{background:var(--tint)}
+.inbox{display:grid;grid-template-columns:360px minmax(0,1fr);height:clamp(540px,calc(100dvh - 230px),820px);border-radius:28px;background:#fff;border:1px solid var(--line);box-shadow:var(--sh);overflow:hidden;margin-bottom:60px}
+/* list */
+.il{display:flex;flex-direction:column;border-right:1px solid var(--line);min-height:0}
+.ilh{padding:16px 16px 10px;display:grid;gap:10px}
+.isr{display:flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:14px;background:var(--tint);color:var(--muted)}
+.isr input{flex:1;border:0;background:none;font:inherit;font-size:14.5px;min-width:0}
+.isr input:focus{outline:none}
+.isr:focus-within{box-shadow:0 0 0 2px var(--brand)}
+.ifl{display:flex;gap:6px}
+.ifl button{height:34px;padding:0 13px;border-radius:999px;border:1.5px solid var(--line2);background:#fff;font-weight:700;font-size:13px;color:var(--ink2)}
+.ifl button[aria-pressed=true]{background:var(--ink2);border-color:var(--ink2);color:#fff}
+.its{flex:1;overflow:auto;padding:4px 8px 10px}
+.it{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:11px 10px;border:0;border-radius:18px;background:none;text-align:left;font:inherit;color:inherit}
+.it:hover{background:var(--tint)}
+.it[aria-current=true]{background:var(--tint2)}
+.mav{position:relative;width:52px;height:52px}
+.mav img{width:52px;height:52px;border-radius:16px;object-fit:cover}
+.mav .hin{position:absolute;right:-4px;bottom:-4px;width:26px;height:26px;border-radius:50%;background:var(--grad);color:#fff;font-weight:800;font-size:12px;display:grid;place-items:center;border:2.5px solid #fff}
+.mav.sup{border-radius:16px;background:var(--grad);display:grid;place-items:center;color:#fff}
+.it b{display:block;color:#1e1446;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it small{display:block;color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it .sn{display:block;font-size:13.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.it.unr .sn{font-weight:800;color:#1e1446}
+.it time{font-size:12px;color:var(--muted);align-self:start;margin-top:4px;text-align:right}
+.it .udot{display:block;width:10px;height:10px;border-radius:50%;background:var(--brand);margin:8px 0 0 auto}
+.ie{padding:30px 16px;text-align:center;color:var(--muted);font-size:14px}
+/* thread */
+.th{display:flex;flex-direction:column;min-height:0;min-width:0}
+.thh{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.thh .tbk{display:none}
+.thh b{display:block;color:#1e1446;font-size:16px}
+.thh small{color:var(--muted);font-size:13px;display:flex;align-items:center;gap:6px}
+.thh small i{width:8px;height:8px;border-radius:50%;background:#16a34a}
+.thh .grow{flex:1;min-width:0}
+.thh .btn{min-height:40px;padding:0 14px;font-size:14px}
+.msgs{flex:1;overflow:auto;padding:18px 20px;display:flex;flex-direction:column;gap:6px;background:linear-gradient(#fff,#fdfaff)}
+.ctx{display:flex;gap:12px;align-items:center;padding:12px;border-radius:18px;border:1px solid var(--line);background:#fff;margin-bottom:12px;box-shadow:0 6px 18px -14px rgba(80,18,150,.4)}
+.ctx img{width:64px;height:56px;border-radius:12px;object-fit:cover}
+.ctx b{display:block;color:#1e1446;font-size:14.5px}
+.ctx small{color:var(--muted);font-size:12.5px}
+.ctx .grow{flex:1;min-width:0}
+.ctx a{font-weight:700;color:var(--brand);font-size:13.5px;white-space:nowrap}
+.day{align-self:center;font-size:12px;font-weight:700;color:var(--muted);margin:10px 0 4px}
+.sys{align-self:center;display:inline-flex;align-items:center;gap:6px;max-width:90%;padding:7px 12px;border-radius:999px;background:var(--tint2);color:#3d2a8a;font-size:12.5px;font-weight:700;text-align:center;margin:4px 0}
+.m{max-width:min(78%,520px);padding:10px 14px;border-radius:20px;font-size:14.5px;line-height:1.5;white-space:pre-wrap;word-wrap:break-word}
+.m time{display:block;font-size:11px;margin-top:4px;opacity:.7}
+.m.them{align-self:flex-start;background:#f3eff8;color:var(--ink2);border-bottom-left-radius:6px}
+.m.mine{align-self:flex-end;background:var(--grad);color:#fff;border-bottom-right-radius:6px}
+.m.mine time{text-align:right}
+.who{font-size:12px;font-weight:700;color:var(--muted);margin:8px 0 0 4px}
+.typ{align-self:flex-start;display:inline-flex;gap:4px;padding:14px 16px;border-radius:20px;background:#f3eff8}
+.typ i{width:7px;height:7px;border-radius:50%;background:#a99bbf;animation:tp 1s infinite}
+.typ i:nth-child(2){animation-delay:.15s}.typ i:nth-child(3){animation-delay:.3s}
+@keyframes tp{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+.qr{display:flex;gap:8px;overflow-x:auto;padding:10px 16px 0;scrollbar-width:none}
+.qr button{flex:none;height:34px;padding:0 13px;border-radius:999px;border:1.5px solid var(--line2);background:#fff;color:var(--brand);font-weight:700;font-size:13px}
+.qr button:hover{background:var(--tint)}
+.cmp{display:flex;gap:10px;align-items:flex-end;padding:10px 16px 14px}
+.cmp textarea{flex:1;min-height:48px;max-height:140px;padding:13px 16px;border-radius:24px;border:1.5px solid var(--line2);font:inherit;font-size:15px;resize:none;line-height:1.4}
+.cmp textarea:focus{outline:none;border-color:var(--brand)}
+.cmp .snd{width:48px;height:48px;border-radius:50%;border:0;background:var(--grad);color:#fff;display:grid;place-items:center;flex:none}
+.cmp .snd:disabled{opacity:.4}
+.safe{display:flex;align-items:center;gap:6px;justify-content:center;font-size:12px;color:var(--muted);padding:0 16px 10px}
+.safe svg{color:var(--brand);flex:none}
+.warn{margin:0 16px;padding:9px 12px;border-radius:12px;background:#fff3d6;color:#7a4500;font-size:12.5px;font-weight:600}
+.warn[hidden]{display:none}
+.none{flex:1;display:grid;place-items:center;text-align:center;color:var(--muted);padding:30px}
+.none i{width:72px;height:72px;border-radius:24px;background:var(--tint2);color:var(--brand);display:grid;place-items:center;margin:0 auto 14px}
+.none b{display:block;color:#1e1446;font-size:18px}
+@media(max-width:860px){
+ .ahero{padding-block:14px 10px}
+ .ahero p{display:none}
+ .inbox{grid-template-columns:1fr;height:calc(100dvh - 252px);min-height:420px;border-radius:22px;margin-bottom:14px}
+ #pg:has(.inbox.open) .ahero{display:none}
+ .inbox.open{height:calc(100dvh - 190px);margin-top:10px}
+ .inbox.open .il{display:none}
+ .inbox:not(.open) .th{display:none}
+ .thh .tbk{display:grid}
+ .thh .btn span{display:none}
+ .msgs{padding:14px 12px}
+ .m{max-width:86%}
+}
+</style>
+</head>
+<body>
+<div class="pv">Broopi design preview<span class="pvl"> · stays, prices, reviews and offers are</span><span class="pvs"> ·</span> sample content</div>
+<header class="top" id="top"></header>
+<main class="wrap" id="pg"></main>
+<footer id="foot"></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="site.js?v=18"></script>
+<script>
+{
+const {$,$$,esc,inr,pic,ic,toast,addDays,today,hostOf,allTrips}=B;
+B.initHeader({});
+const LS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')??d}catch(_){return d}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}};
+const sd=d=>d.toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+const tm=ts=>new Date(ts).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'});
+const when=ts=>{const d=new Date(ts),t0=new Date();t0.setHours(0,0,0,0);return d>=t0?tm(ts):d>=addDays(t0,-1)?'Yesterday':sd(d)};
+const dayOf=ts=>{const d=new Date(ts),t0=new Date();t0.setHours(0,0,0,0);return d>=t0?'Today':d>=addDays(t0,-1)?'Yesterday':d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'})};
+let F='all',Q='',cur=null,TH=[];
+
+/* threads: support + one per booking. Seed messages are built from the booking, your messages are stored */
+function build(){const u=B.user()||{},me=u.first||'there',st=LS('broopi-msgs',{}),since=u.since?new Date(u.since).getTime():Date.now()-2*864e5;
+  const out=[{id:'support',kind:'sup',name:'Broopi Support',sub:'Kavya · replies in about 30 min',seed:[{from:'them',who:'Kavya',t:since+6e4,text:`Hi ${me}! Welcome to Broopi 👋\nI'm Kavya from guest support. Every home on Broopi is checked in person by our team before it goes live.\nIf anything about a booking, payment or refund is unclear, message us here. We're online 7 AM – 11 PM, every day.`}]}];
+  allTrips().forEach(t=>{const s=t.stay,h=hostOf(s),at=new Date(t.at||Date.now()).getTime(),dates=`${sd(t.ciD)} – ${sd(t.coD)}`,seed=[];
+    if(t.status==='Waiting for host'){seed.push({sys:1,t:at,text:`Booking request sent for ${dates}. ${h.n} replies within 24 hours.`},{from:'them',t:at+4*6e4,text:`Hi ${me}, thanks for your request for ${s.n}! I'm checking the dates and will confirm very soon.`})}
+    else if(t.status==='Payment pending'){seed.push({sys:1,t:at,text:'Payment pending. We hold the dates while your bank confirms.'})}
+    else{seed.push({sys:1,t:at,text:`Booking confirmed for ${dates} · ${t.id}`},{from:'them',t:at+3*6e4,text:`Hi ${me}, thanks for booking ${s.n}! 😊\nCheck-in is from 2 PM. The exact address and self check-in steps unlock 24 hours before you arrive.\nLet me know your arrival time or if you need anything.`})}
+    if(t.sample&&t.state==='past')seed.push({from:'me',t:t.ciD.getTime()-864e5+10*36e5,text:'Hi! Could we check in around 1 PM?'},{from:'them',t:t.ciD.getTime()-864e5+10.5*36e5,text:'Sure, the flat will be ready by 1 PM. Parking is in the basement, slot B-12.'},{from:'them',t:t.coD.getTime()+14*36e5,text:'Thanks for staying with us! Hope you enjoyed the lake view. A review would really help 🙏'});
+    if(t.state==='cancelled')seed.push({sys:1,t:new Date(t.cancelAt||at).getTime(),text:`Booking cancelled${t.refundPct?` · ${inr(Math.round(t.total*t.refundPct/100))} refund ${t.sample?'sent':'started'}`:''}`});
+    out.push({id:t.id,kind:'host',name:h.n,sub:`Host · ${s.n}`,trip:t,seed})});
+  out.forEach(x=>{x.msgs=x.seed.concat(st[x.id]||[]).sort((a,b)=>a.t-b.t);x.last=x.msgs[x.msgs.length-1]});
+  return out.sort((a,b)=>b.last.t-a.last.t)}
+const readMap=()=>LS('broopi-read',{});
+const unread=x=>{const r=readMap()[x.id]||0;return x.last&&!x.last.sys&&x.last.from==='them'&&x.last.t>r};
+function badge(){const n=TH.filter(unread).length,b=$('#tMsgCnt');if(b){b.textContent=n;b.hidden=!n}}
+const avatar=x=>x.kind==='sup'?`<span class="mav sup">${ic('help',26,2)}</span>`:`<span class="mav">${pic(x.trip.stay.img,'')}<span class="hin">${esc(x.name[0])}</span></span>`;
+
+function render(){TH=build();
+  $('#pg').innerHTML=`<div class="ahero"><div><h1>Messages</h1><p>Chat with hosts and Broopi support. Keep all payments on Broopi.</p></div></div>
+   <div class="inbox" id="ib"><section class="il" aria-label="Conversations"><div class="ilh"><label class="isr">${ic('search',18,2.2)}<input id="iq" type="search" placeholder="Search messages" aria-label="Search messages"></label>
+     <div class="ifl" role="group" aria-label="Filter">${[['all','All'],['host','Hosts'],['sup','Support'],['un','Unread']].map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${F===k}">${l}</button>`).join('')}</div></div><div class="its" id="its"></div></section>
+    <section class="th" id="th" aria-live="polite"></section></div>`;
+  $('#iq').addEventListener('input',e=>{Q=e.target.value.trim().toLowerCase();list()});
+  $('.ifl').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;F=b.dataset.f;$$('.ifl button').forEach(x=>x.setAttribute('aria-pressed',x===b));list()});
+  $('#its').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)open(b.dataset.id,true)});
+  const want=new URLSearchParams(location.search).get('t');
+  list();
+  if(want&&TH.some(x=>x.id===want))open(want,true);else if(innerWidth>860&&TH[0])open(TH[0].id,false);else empty();
+  badge()}
+
+function list(){const L=TH.filter(x=>(F==='all'||(F==='un'?unread(x):x.kind===F))&&(!Q||(x.name+' '+x.sub+' '+x.msgs.map(m=>m.text).join(' ')).toLowerCase().includes(Q)));
+  $('#its').innerHTML=L.length?L.map(x=>{const u=unread(x),l=x.last;return `<button type="button" class="it${u?' unr':''}" data-id="${x.id}" aria-current="${cur===x.id}">${avatar(x)}<span><b>${esc(x.name)}</b><small>${esc(x.sub)}</small><span class="sn">${l.from==='me'?'You: ':''}${esc(l.text.split('\n')[0])}</span></span><span><time>${when(l.t)}</time>${u?'<i class="udot" aria-label="Unread"></i>':''}</span></button>`}).join('')
+    :`<p class="ie">${Q?'No messages match your search.':F==='un'?'You\'re all caught up 🎉':'No conversations here yet.'}</p>`}
+
+function empty(){$('#th').innerHTML=`<div class="none"><div><i>${ic('chat',30,1.9)}</i><b>Pick a conversation</b><p>Your hosts and Broopi support are on the left.</p></div></div>`}
+
+const QR={host:['What time can I check in?','Is parking available?','Can I check in early?','How do I reach the property?'],sup:['Where is my refund?','I want to change my dates','My payment failed','Report a problem with a stay']};
+function open(id,push){const x=TH.find(t=>t.id===id);if(!x)return;cur=id;const r=readMap();r[id]=Date.now();put('broopi-read',r);
+  $('#ib').classList.add('open');if(push)history.replaceState(null,'','?t='+encodeURIComponent(id));
+  const t=x.trip,s=t&&t.stay;
+  $('#th').innerHTML=`<div class="thh"><button type="button" class="dx tbk" aria-label="Back to conversations">${ic('back',20,2.4)}</button>${avatar(x)}<div class="grow"><b>${esc(x.name)}</b><small>${x.kind==='sup'?'<i></i>Online now':esc(x.sub)}</small></div>${t?`<a class="btn ghost" href="trips.html?b=${encodeURIComponent(t.id)}">${ic('bag',17,2.2)}<span>Trip</span></a>`:`<a class="btn ghost" href="help.html" data-help>${ic('help',17,2.2)}<span>Help centre</span></a>`}</div>
+   <div class="msgs" id="msgs">${t?`<div class="ctx">${pic(s.img,s.n)}<div class="grow"><b>${esc(s.n)}</b><small>${sd(t.ciD)} – ${sd(t.coD)} · ${t.status} · ${t.id}</small></div><a href="listing.html?s=${s.id}">View stay</a></div>`:''}${bubbles(x)}</div>
+   <div class="qr" aria-label="Quick replies">${QR[x.kind].map(q=>`<button type="button">${q}</button>`).join('')}</div>
+   <p class="warn" id="warn" hidden>For your safety, phone numbers and emails are hidden until a booking is confirmed. Keep payments on Broopi.</p>
+   <form class="cmp" id="cmp"><textarea id="tx" rows="1" placeholder="Message ${esc(x.name)}" aria-label="Write a message" maxlength="1000"></textarea><button class="snd" type="submit" aria-label="Send" disabled>${ic('send',20,2.2)}</button></form>
+   <p class="safe">${ic('shield',14,2.2)}Messages are kept on Broopi so we can help if something goes wrong.</p>`;
+  $('[data-help]',$('#th'))?.addEventListener('click',e=>{e.preventDefault();toast('The help centre is part of the full build.')});
+  $('.tbk').addEventListener('click',()=>{$('#ib').classList.remove('open');cur=null;history.replaceState(null,'',location.pathname);list()});
+  const tx=$('#tx'),snd=$('.snd');
+  tx.addEventListener('input',()=>{snd.disabled=!tx.value.trim();tx.style.height='auto';tx.style.height=Math.min(140,tx.scrollHeight)+'px'});
+  tx.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();if(tx.value.trim())send(x,tx.value)}});
+  $('#cmp').addEventListener('submit',e=>{e.preventDefault();if(tx.value.trim())send(x,tx.value)});
+  $('.qr').addEventListener('click',e=>{const b=e.target.closest('button');if(b)send(x,b.textContent)});
+  scroll();list();badge()}
+
+function bubbles(x){let day='',prev='';return x.msgs.map(m=>{let h='';const d=dayOf(m.t);if(d!==day){h+=`<div class="day">${d}</div>`;day=d;prev=''}
+  if(m.sys){prev='';return h+`<div class="sys">${ic('check',14,2.6)}${esc(m.text)}</div>`}
+  if(m.from==='them'&&prev!=='them'&&x.kind==='sup')h+=`<div class="who">${esc(m.who||'Broopi Support')}</div>`;prev=m.from;
+  return h+`<div class="m ${m.from==='me'?'mine':'them'}">${esc(m.text)}<time>${tm(m.t)}</time></div>`}).join('')}
+const scroll=()=>{const m=$('#msgs');if(m)m.scrollTop=m.scrollHeight};
+
+function reply(x,text){const q=text.toLowerCase(),me=(B.user()||{}).first||'';
+  if(x.kind==='sup')return {who:'Kavya',text:`Thanks ${me}! I've opened ticket SUP-${Math.floor(1000+Math.random()*9000)} for you. ${/refund/.test(q)?'Refunds reach your account 5–7 working days after cancellation. I\'ll check its status with the bank now.':/date|change/.test(q)?'Tell me the new dates and I\'ll check them with the host.':/pay/.test(q)?'If money left your account, it is either confirmed or refunded automatically within 48 hours.':'Someone from the team will reply here shortly.'}`};
+  return {text:/park/.test(q)?'Yes, there is one free covered parking slot for guests.':/early|check in|check-in|time/.test(q)?'Check-in is from 2 PM. If the previous guest leaves early, I can let you in sooner. I\'ll confirm a day before.':/reach|address|direction|where/.test(q)?'I\'ll share the exact pin and directions 24 hours before check-in. It\'s easy to find by cab.':'Thanks for your message! I\'ll get back to you shortly.'}}
+
+function send(x,raw){let text=raw.trim();const masked=text.replace(/(\+?\d[\d\s-]{8,}\d)/g,'••••••••••').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g,'••••@••••');
+  $('#warn').hidden=masked===text;text=masked;
+  const st=LS('broopi-msgs',{});(st[x.id]=st[x.id]||[]).push({from:'me',t:Date.now(),text});put('broopi-msgs',st);
+  x.msgs.push({from:'me',t:Date.now(),text});x.last=x.msgs[x.msgs.length-1];
+  const tx=$('#tx');tx.value='';tx.style.height='';$('.snd').disabled=true;
+  $('#msgs').innerHTML=$('#msgs').innerHTML.replace(/<div class="typ"[\s\S]*$/,'')+`<div class="m mine">${esc(text)}<time>${tm(Date.now())}</time></div><div class="typ" aria-label="${esc(x.name)} is typing"><i></i><i></i><i></i></div>`;scroll();list();
+  setTimeout(()=>{const r=reply(x,raw),m={from:'them',t:Date.now(),...r};const st2=LS('broopi-msgs',{});(st2[x.id]=st2[x.id]||[]).push(m);put('broopi-msgs',st2);
+    const rd=readMap();if(cur===x.id){rd[x.id]=Date.now()+1;put('broopi-read',rd)}
+    x.msgs.push(m);x.last=m;if(cur===x.id){$('#msgs').innerHTML=($('.ctx')?$('.ctx').outerHTML:'')+bubbles(x);scroll()}list();badge()},1600)}
+
+B.gate($('#pg'),render,'your messages');
+B.applyLang();
+}
+</script>
+</body>
+</html>

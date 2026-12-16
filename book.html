@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=17">
+<link rel="stylesheet" href="site.css?v=18">
 <style>
 body{background:var(--tint)}
 .ckm{display:inline-flex;align-items:center;gap:8px;margin:0 auto;padding:9px 16px;border-radius:999px;background:#e8f8ee;color:#15803d;font-weight:700;font-size:14px}
@@ -233,7 +233,7 @@ body{background:var(--tint)}
 <footer id="foot"></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="site.js?v=17"></script>
+<script src="site.js?v=18"></script>
 <script>
 {
 const {$,$$,esc,inr,pic,ic,STAYS,toast,guestText,fmtL,nightsOf,iso,addDays,today,quote,offerFor,isFree,hostOf,trips}=B;
@@ -410,8 +410,8 @@ function finish(state){clearInterval(holdT);$('#pov').hidden=true;document.body.
    $('#chk')?.addEventListener('click',()=>{toast('Your bank confirmed the payment.');try{const t=trips();if(t[0]&&t[0].id===id){t[0].status=instant?'Confirmed':'Waiting for host';localStorage.setItem('broopi-trips',JSON.stringify(t))}}catch(_){}draw('ok')});
    $('#ics').addEventListener('click',()=>{const f=d=>iso(d).replace(/-/g,''),ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Broopi//Booking//EN','BEGIN:VEVENT',`UID:${id}@broopi`,`DTSTART;VALUE=DATE:${f(st.ci)}`,`DTEND;VALUE=DATE:${f(st.co)}`,`SUMMARY:Broopi stay: ${s.n}`,`LOCATION:${s.a}, Bengaluru`,`DESCRIPTION:Booking ${id}. Check in after 2 PM, check out before 11 AM.`,'END:VEVENT','END:VCALENDAR'].join('\r\n');
      const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download=`broopi-${id}.ics`;a.click();toast('Calendar file downloaded.')});
-   $('#msg').addEventListener('click',()=>toast(`Chat with ${host.n} opens here in the live site. Messages stay inside Broopi.`));
-   $('#trp').addEventListener('click',()=>toast('Your trips page is coming next in the design.'))};
+   $('#msg').addEventListener('click',()=>location.href='messages.html?t='+encodeURIComponent(id));
+   $('#trp').addEventListener('click',()=>location.href='trips.html')};
   draw(state)}
 
 drawSum();drawDet();progress();

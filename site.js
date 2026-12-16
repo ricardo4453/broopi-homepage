@@ -102,7 +102,7 @@ const P={
  yt:'<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.5 5 2.5-5 2.5z"/>'
 };
 const ic=(n,s=22,w=1.9)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]||''}</svg>`;
-const logo=(v='')=>`<a class="logo" href="index.html" aria-label="Broopi home"><img src="img/logo-text${v==='white'?'-white':''}.svg?v=17" alt="Broopi" width="2323" height="442"></a>`;
+const logo=(v='')=>`<a class="logo" href="index.html" aria-label="Broopi home"><img src="img/logo-text${v==='white'?'-white':''}.svg?v=18" alt="Broopi" width="2323" height="442"></a>`;
 
 /* ---------- sample data ---------- */
 const CATS=[
@@ -268,11 +268,11 @@ function headerHTML(o){
     <button class="ib" type="button" id="bellBtn" data-pop="bellPop" aria-label="Notifications" aria-expanded="false">${ic('bell',23,1.9)}<span class="dot"></span></button>
     <button class="me" type="button" id="meBtn" data-pop="mePop" aria-label="Account menu" aria-expanded="false"><span class="av" id="meAv"></span>${ic('down',16,2.6)}</button></div></div>
    <div class="pop mpop" id="mePop" data-align="right" hidden></div><div class="pop npop" id="bellPop" data-align="right" hidden></div><div class="pop npop" id="wishPop" data-align="right" hidden></div>`}
-function tabsHTML(){const here=/(^|\/)((index|search)\.html)?$/.test(location.pathname);
+function tabsHTML(){const pg=(location.pathname.split('/').pop()||'index.html'),here=/^(index|search)\.html$|^$/.test(pg),cur=f=>pg===f?' aria-current="page"':'';
   const T=(i,t,attrs,extra='')=>`<button type="button" class="tab" ${attrs}>${ic(i,24,1.9)}${extra}<span>${t}</span></button>`;
   return `<nav class="tabs" id="tabs" aria-label="Quick links"><a class="tab" href="index.html"${here?' aria-current="page"':''}>${ic('search',24,2)}<span>Explore</span></a>`
    +T('heart','Wishlists','id="tWish" data-pop="wishPop" aria-label="Wishlists"','<span class="cnt" id="tWishCnt" hidden></span>')
-   +T('bag','Trips','data-tab="trips"')+T('chat','Messages','data-tab="msgs"')
+   +`<a class="tab" href="trips.html"${cur('trips.html')}>${ic('bag',24,1.9)}<span>Trips</span></a><a class="tab" href="messages.html"${cur('messages.html')}>${ic('chat',24,1.9)}<span class="cnt" id="tMsgCnt" hidden></span><span>Messages</span></a>`
    +`<button type="button" class="tab" id="tMe" data-pop="mePop" aria-label="Account menu"><span class="tav" id="tAv"></span><span id="tMeL">Log in</span></button></nav>`}
 function drawTabs(){const a=$('#tAv');if(!a)return;a.className='tav'+(user?' av':'');a.innerHTML=user?esc(user.first[0].toUpperCase()):ic('user',24,1.9);$('#tMeL').textContent=user?'Profile':'Log in'}
 function drawMe(){
@@ -305,8 +305,7 @@ function initHeader(o={}){
   if(!o.noTabs){document.body.insertAdjacentHTML('beforeend',tabsHTML());document.body.classList.add('has-tabs');
     $('#tWish').addEventListener('click',e=>toggleP($('#wishPop'),e.currentTarget));
     $('#tMe').addEventListener('click',e=>toggleP($('#mePop'),e.currentTarget));
-    if(!/search\.html$/.test(location.pathname))$('#tabs a.tab[aria-current]')?.addEventListener('click',e=>{e.preventDefault();hideP();scrollTo({top:0,behavior:'smooth'})});
-    $$('#tabs [data-tab]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.tab;hideP();window.B.requireSignIn(()=>toast(k==='trips'?'Your trips and booking history open here in the live site.':'Your chats with hosts and Broopi Support open here.'))}))}
+    if(!/search\.html$/.test(location.pathname))$('#tabs a.tab[aria-current]')?.addEventListener('click',e=>{e.preventDefault();hideP();scrollTo({top:0,behavior:'smooth'})})}
   const top=$('#top'); addEventListener('scroll',()=>top.classList.toggle('sc',scrollY>4),{passive:true});
   drawMe();drawBell();drawWish();wishCb.push(drawWish);
   $('#meBtn').addEventListener('click',e=>toggleP($('#mePop'),e.currentTarget));
@@ -316,6 +315,7 @@ function initHeader(o={}){
     if(k==='login')openAuth();else if(k==='logout'){saveUser(null);drawMe();drawBell();toast('You have logged out.')}
     else if(k==='wish')setTimeout(()=>showP($('#wishPop'),$('#wishBtn')));
     else if(k==='notes')setTimeout(()=>showP($('#bellPop'),$('#bellBtn')));
+    else if({trips:1,msgs:1,profile:1,settings:1}[k])location.href={trips:'trips.html',msgs:'messages.html',profile:'profile.html',settings:'profile.html#notify'}[k];
     else toast({trips:'Your trips and booking history open here in the live site.',msgs:'Your chats with hosts and Broopi Support open here.',profile:'Your profile page opens here in the live site.',settings:'Account settings open here in the live site.',help:'The Help Centre opens here in the live site.',refer:'Referral rewards open here in the live site.'}[k]||'Coming soon.')});
   $$('a.nl[href="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toast('City tours and experiences are coming soon to Broopi.')}));
   if($('#foot'))$('#foot').innerHTML=footerHTML();
@@ -463,9 +463,20 @@ function offerFor(code,s,st){const o=OFFERS.find(x=>x.code===String(code||'').tr
   if(o.code==='STAY7'&&!['apartment','service'].includes(s.t))return {err:'STAY7 works for homes and service apartments.'};
   if(o.code==='FIRSTSTAY'&&trips().length)return {err:'FIRSTSTAY is only for your first Broopi booking.'};
   return {o}}
+function gate(el,render,what='this page'){if(user){render();return}
+  el.innerHTML=`<div class="gate"><i>${ic('user',30,1.9)}</i><h2>Log in to see ${what}</h2><p>Use your mobile number or email. It takes less than a minute.</p><button type="button" class="btn">Log in or sign up ${ic('arrow',18,2.4)}</button></div>`;
+  el.querySelector('.gate .btn').addEventListener('click',()=>B.requireSignIn(()=>{render();drawMe()}))}
+/* trips: your bookings plus two sample past trips so the pages are never empty */
+function allTrips(){const d=n=>iso(addDays(today,n)),mine=trips().map(t=>({...t}));
+  const sm=[{id:'BRP-2611-4821',s:'hebbal-lake-view-2bhk',ci:d(-24),co:d(-21),ad:2,ch:0,inf:0,status:'Confirmed',ref:'pay_8KD2M1QX7Z',method:'UPI · guest@okaxis',at:addDays(today,-40).toISOString(),sample:1},
+    {id:'BRP-2610-1937',s:'studio-loft-indiranagar',ci:d(-12),co:d(-10),ad:1,ch:0,inf:0,status:'Cancelled',ref:'pay_3JX9QW2LMA',method:'Card · VISA •••• 4242',at:addDays(today,-30).toISOString(),cancelAt:addDays(today,-20).toISOString(),refundPct:100,reason:'Change of plans',sample:1}];
+  return mine.concat(sm).map(t=>{const st=STAYS.find(x=>x.id===t.s)||STAYS[0],ci=new Date(t.ci+'T00:00'),co=new Date(t.co+'T00:00'),n=Math.round((co-ci)/864e5),q=quote(st,n,OFFERS.find(o=>o.code===t.offer)||null);
+    const state=t.status==='Cancelled'?'cancelled':co<today?'past':'up',status=t.status==='Cancelled'?'Cancelled':state==='past'?'Completed':ci<=today?'In stay':t.status;
+    return {...t,stay:st,ciD:ci,coD:co,n,q,total:t.total||q.total,state,status}})}
+const saveTrip=(id,patch)=>{try{const t=trips(),i=t.findIndex(x=>x.id===id);if(i>=0){Object.assign(t[i],patch);localStorage.setItem('broopi-trips',JSON.stringify(t))}}catch(_){}};
 const hostOf=s=>{const i=Math.max(0,STAYS.indexOf(s));return {n:HOSTS[i%HOSTS.length],sh:!!s.sh,rv:s.c+9+i*3,r:s.c?Math.min(5,s.r+.06).toFixed(1):'5.0'}};
 
 window.B={$,$$,esc,inr,U,pic,ic,logo,CATS,TYPES,NEAR,TRENDING,GETAWAYS,AREAS,LOCS,NORTH,STAYS,GAL,AMEN,AM_IC,HOSTS,OFFERS,
  toast,showP,hideP,toggleP,place,Cal,Guests,guestText,guestN,today,addDays,addMonths,iso,fmt,fmtL,range,nightsOf,card,title,rating,rnum,beds,initHeader,applyLang,
- wished:id=>W.has(id),user:()=>user,CLEAN,BLOCKED,isFree,quote,trips,offerFor,hostOf,openAuth,authFlow,logOut:()=>saveUser(null)};
+ wished:id=>W.has(id),user:()=>user,setUser:u=>{saveUser(u);drawMe()},gate,allTrips,saveTrip,CLEAN,BLOCKED,isFree,quote,trips,offerFor,hostOf,openAuth,authFlow,logOut:()=>saveUser(null)};
 }
