@@ -24,6 +24,7 @@ const log=(what)=>{O.audit.unshift({what,at:Date.now(),by:`${u.first} (owner)`})
 /* ---------- properties assigned to this owner ---------- */
 const PROPS=[{id:'courtyard-2bhk-koramangala',st:'live',since:-210},{id:'palm-court-villa-whitefield',st:'live',since:-120},{id:'garden-room-jakkur',st:'review',since:-6}]
   .map(p=>({...p,s:STAYS.find(x=>x.id===p.id)||STAYS[0]}));
+try{const AD=JSON.parse(localStorage.getItem('broopi-admin')||'{}');if(((AD.onb||{})['ONB-2612-031']||{}).stage==='Approved')PROPS[2].st='live'}catch(_){}
 const LIVE=PROPS.filter(p=>p.st==='live');
 const P=id=>PROPS.find(p=>p.id===id);
 const C=LIVE[0].id,V=LIVE[1].id;
@@ -331,7 +332,7 @@ VIEWS.pricing=()=>{const pr=price(PP),s=P(PP).s,mn=Math.round(s.p*.6/100)*100,mx
     if(we<w){er.textContent='Weekend price should not be lower than the weekday price.';er.hidden=false;return}
     if(w===pr.wd&&we===pr.we){toast('No change to save.');return}
     const big=Math.abs(w-pr.wd)/pr.wd>.25||Math.abs(we-pr.we)/pr.we>.25;
-    O.hist.push({p:PP,at:Date.now(),what:`Weekday ${inr(pr.wd)} → ${inr(w)}, weekend ${inr(pr.we)} → ${inr(we)}`,st:big?'Waiting for Broopi':'Live'});
+    O.hist.push({p:PP,at:Date.now(),what:`Weekday ${inr(pr.wd)} → ${inr(w)}, weekend ${inr(pr.we)} → ${inr(we)}`,st:big?'Waiting for Broopi':'Live',wd:w,we});
     if(!big)O.price[PP]={wd:w,we};log(`Price change at ${s.n}: ${inr(w)} / ${inr(we)}${big?' (sent for approval)':''}`);saveO();VIEWS.pricing();
     toast(big?'Change is over 25%, so Broopi will approve it within 24 hours.':'New prices are live for new bookings.')});
   $('#sfm').addEventListener('submit',e=>{e.preventDefault();const f=$('#sf').value,t=$('#stt').value,p=+$('#sp').value.replace(/\D/g,''),er=$('#serr');er.hidden=true;

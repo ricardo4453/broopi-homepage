@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=19">
+<link rel="stylesheet" href="site.css?v=20">
 <style>
 body{background:var(--tint)}
 .lh{background:transparent}
@@ -81,13 +81,13 @@ body{background:var(--tint)}
 <p class="lf">Need help signing in? <a href="index.html#faq">Visit the Help Centre</a> · <a href="index.html#faq">Privacy Policy</a></p>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="site.js?v=19"></script>
+<script src="site.js?v=20"></script>
 <script>
 {
 const {$,ic,esc,logo,toast,authFlow,user}=B;
 const qp=new URLSearchParams(location.search),owner=qp.get('role')==='owner';
 const nx=qp.get('next')||'',safe=/^[a-z-]+\.html(\?[^<>"']*)?$/i.test(nx)?nx:'',target=safe||(owner?'owner.html':'index.html');
-const label={'search.html':'your search','listing.html':'the stay','index.html':'the home page','list-your-property.html':'your property','owner.html':'your owner dashboard'}[target.split('?')[0]]||'where you were';
+const label={'search.html':'your search','listing.html':'the stay','index.html':'the home page','list-your-property.html':'your property','owner.html':'your owner dashboard','admin.html':'the admin dashboard'}[target.split('?')[0]]||'where you were';
 
 $('#lgo').innerHTML=logo();
 $('#lBack').innerHTML=`${ic('back',18,2.4)}${safe?'Back':'Back to stays'}`;$('#lBack').href=safe||'index.html';

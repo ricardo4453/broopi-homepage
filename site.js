@@ -102,7 +102,7 @@ const P={
  yt:'<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.5 5 2.5-5 2.5z"/>'
 };
 const ic=(n,s=22,w=1.9)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]||''}</svg>`;
-const logo=(v='')=>`<a class="logo" href="index.html" aria-label="Broopi home"><img src="img/logo-text${v==='white'?'-white':''}.svg?v=19" alt="Broopi" width="2323" height="442"></a>`;
+const logo=(v='')=>`<a class="logo" href="index.html" aria-label="Broopi home"><img src="img/logo-text${v==='white'?'-white':''}.svg?v=20" alt="Broopi" width="2323" height="442"></a>`;
 
 /* ---------- sample data ---------- */
 const CATS=[
@@ -326,7 +326,7 @@ function footerHTML(){return `<div class="wrap"><div class="fgd"><div>${logo('wh
   <div class="soc">${[['ig','Instagram'],['fb','Facebook'],['li','LinkedIn'],['yt','YouTube']].map(([k,n])=>`<a href="#" aria-label="Broopi on ${n}">${ic(k,20)}</a>`).join('')}</div></div>
   <div><h4>Stays</h4><ul><li><a href="index.html#stays" data-cat="all">All stays</a></li><li><a href="index.html#stays" data-cat="homes">Homes and flats</a></li><li><a href="index.html#stays" data-cat="villa">Villas</a></li><li><a href="index.html#stays" data-cat="cottage">Cottages</a></li><li><a href="index.html#stays" data-cat="farm">Farm stays</a></li></ul></div>
   <div><h4>Areas</h4><ul><li><a href="index.html#areas">Koramangala</a></li><li><a href="index.html#areas">HSR Layout</a></li><li><a href="index.html#areas">Whitefield</a></li><li><a href="index.html#areas">Indiranagar</a></li><li><a href="index.html#areas">Yelahanka</a></li></ul></div>
-  <div><h4>Broopi</h4><ul><li><a href="index.html#why">About us</a></li><li><a href="index.html#why">How verification works</a></li><li><a href="list-your-property.html">List your property</a></li><li><a href="login.html?role=owner">Owner login</a></li></ul></div>
+  <div><h4>Broopi</h4><ul><li><a href="index.html#why">About us</a></li><li><a href="index.html#why">How verification works</a></li><li><a href="list-your-property.html">List your property</a></li><li><a href="login.html?role=owner">Owner login</a></li><li><a href="login.html?next=admin.html">Broopi staff</a></li></ul></div>
   <div><h4>Help and policies</h4><ul><li><a href="index.html#faq">Help centre</a></li><li><a href="index.html#faq">Cancellations and refunds</a></li><li><a href="index.html#faq">Terms of use</a></li><li><a href="index.html#faq">Privacy policy</a></li><li><a href="index.html#faq">Grievance redressal</a></li></ul></div></div>
   <div class="fb"><span>© 2026 Broopi. All rights reserved.</span><span>Design preview: stays, prices, reviews and offers are sample content.</span></div></div>`}
 
