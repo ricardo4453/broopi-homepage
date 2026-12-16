@@ -86,8 +86,8 @@ body{background:var(--tint)}
 {
 const {$,ic,esc,logo,toast,authFlow,user}=B;
 const qp=new URLSearchParams(location.search),owner=qp.get('role')==='owner';
-const nx=qp.get('next')||'',safe=/^[a-z-]+\.html(\?[^<>"']*)?$/i.test(nx)?nx:'',target=safe||(owner?'list-your-property.html':'index.html');
-const label={'search.html':'your search','listing.html':'the stay','index.html':'the home page','list-your-property.html':'your property'}[target.split('?')[0]]||'where you were';
+const nx=qp.get('next')||'',safe=/^[a-z-]+\.html(\?[^<>"']*)?$/i.test(nx)?nx:'',target=safe||(owner?'owner.html':'index.html');
+const label={'search.html':'your search','listing.html':'the stay','index.html':'the home page','list-your-property.html':'your property','owner.html':'your owner dashboard'}[target.split('?')[0]]||'where you were';
 
 $('#lgo').innerHTML=logo();
 $('#lBack').innerHTML=`${ic('back',18,2.4)}${safe?'Back':'Back to stays'}`;$('#lBack').href=safe||'index.html';

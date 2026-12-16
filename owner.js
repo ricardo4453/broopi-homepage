@@ -1,0 +1,479 @@
+/* Broopi owner dashboard (design preview). Sample data lives in this browser only. */
+{
+const {$,$$,esc,inr,pic,ic,toast,addDays,today,iso,STAYS,quote}=B;
+const u=B.user();
+if(!u){location.replace('login.html?role=owner&next=owner.html')}
+else{
+
+/* ---------- storage + helpers ---------- */
+const LS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')??d}catch(_){return d}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}};
+const O=Object.assign({bk:{},blocks:{},price:{},hist:[],reqs:[],changes:[],read:{},notify:{},audit:[]},LS('broopi-owner',{}));
+const saveO=()=>put('broopi-owner',O);
+const D=n=>addDays(today,n);
+const sd=d=>d.toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+const wd=d=>d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});
+const dy=d=>d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+const tm=ts=>new Date(ts).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'});
+const ago=ts=>{const m=Math.round((Date.now()-ts)/6e4);return m<60?`${Math.max(1,m)} min ago`:m<1440?`${Math.round(m/60)} h ago`:sd(new Date(ts))};
+const nights=(a,b)=>Math.round((b-a)/864e5);
+const ini=n=>n.split(' ').map(x=>x[0]).slice(0,2).join('').toUpperCase();
+const first=n=>n.split(' ')[0];
+const log=(what)=>{O.audit.unshift({what,at:Date.now(),by:`${u.first} (owner)`});O.audit=O.audit.slice(0,30);saveO()};
+
+/* ---------- properties assigned to this owner ---------- */
+const PROPS=[{id:'courtyard-2bhk-koramangala',st:'live',since:-210},{id:'palm-court-villa-whitefield',st:'live',since:-120},{id:'garden-room-jakkur',st:'review',since:-6}]
+  .map(p=>({...p,s:STAYS.find(x=>x.id===p.id)||STAYS[0]}));
+const LIVE=PROPS.filter(p=>p.st==='live');
+const P=id=>PROPS.find(p=>p.id===id);
+const C=LIVE[0].id,V=LIVE[1].id;
+const basePrice=id=>({wd:P(id).s.p,we:Math.round(P(id).s.p*1.15/100)*100});
+const price=id=>O.price[id]||basePrice(id);
+const special=(id,d)=>O.reqs.find(r=>r.p===id&&r.status==='Approved'&&d>=new Date(r.from+'T00:00')&&d<=new Date(r.to+'T00:00'));
+const priceOn=(id,d)=>{const sp=special(id,d);if(sp)return sp.price;const w=d.getDay();return w===5||w===6?price(id).we:price(id).wd};
+
+/* money: sample rates until Broopi confirms commission, GST treatment and payout cycle */
+const RATE={com:.15,gst:.18,tds:.001};
+function money(s,n){const q=quote(s,n,null),host=q.base+q.clean,com=Math.round(host*RATE.com),cg=Math.round(com*RATE.gst),tds=Math.round(host*RATE.tds);return {q,guest:q.total,host,com,cg,tds,net:host-com-cg-tds}}
+
+/* ---------- bookings ---------- */
+const G=['Rohan Mehta','Priya Nair','Aditya Kulkarni','Sneha Reddy','Vikram Shetty','Fatima Khan','Karan Joshi','Divya Menon','Arjun Rao','Neha Gowda','Imran Sheikh','Lakshmi Iyer'];
+const SB=[
+ ['BRP-2612-8143',V,0,9,11,4,2,'Request',6,{msg:"Family get-together for my parents' anniversary. We are 6 including 2 kids. Can we use the pool till 9 PM?",purpose:'Family celebration'}],
+ ['BRP-2612-8177',V,1,23,26,6,0,'Request',20,{msg:'Small team offsite for our design studio. We need good Wi-Fi and a quiet space for meetings during the day.',purpose:'Work trip'}],
+ ['BRP-2612-7954',C,2,2,5,2,0,'Confirmed',90,{msg:'Arriving by the late-evening flight, around 9 PM.',purpose:'Work trip'}],
+ ['BRP-2612-7311',C,5,-1,1,2,1,'Confirmed',200,{purpose:'Family visit'}],
+ ['BRP-2612-8020',C,3,12,14,2,0,'Confirmed',30],
+ ['BRP-2612-8091',C,10,19,22,3,0,'Confirmed',12],
+ ['BRP-2612-8102',C,11,27,29,2,0,'Confirmed',10],
+ ['BRP-2612-7720',V,4,31,33,8,2,'Confirmed',150,{purpose:'Birthday weekend'}],
+ ['BRP-2612-7402',V,6,5,7,4,0,'Cancelled',300,{by:'Guest',reason:'Change of plans',refund:50}],
+ ['BRP-2611-6610',C,7,-9,-6,2,0,'Confirmed',600,{rating:5}],
+ ['BRP-2611-6455',V,8,-16,-14,6,2,'Confirmed',700,{rating:4}],
+ ['BRP-2611-6120',C,9,-25,-22,2,0,'Confirmed',900,{rating:5}],
+ ['BRP-2611-5830',V,1,-40,-37,5,0,'Confirmed',1200,{rating:5}],
+ ['BRP-2610-5502',C,4,-55,-52,1,0,'Confirmed',1500]];
+for(let k=0;k<16;k++){const n=2+k%3,ci=-62-k*9;SB.push([`BRP-26${String(10-Math.floor(k/6)).padStart(2,'0')}-${4900-k*137}`,k%2?V:C,(k+3)%12,ci,ci+n,2+k%3,k%4===1?1:0,'Confirmed',(-ci+20)*24,k%3?{rating:k%5?5:4}:{}])}
+
+function bookings(){
+  const out=SB.map(([id,p,g,ci,co,ad,ch,st,h,x={}])=>({id,p,g:G[g],ci:D(ci),co:D(co),ad,ch,base:st,created:Date.now()-h*36e5,...x}));
+  B.trips().forEach(t=>{const pr=P(t.s);if(!pr||pr.st!=='live'||t.status==='Payment pending')return;
+    const dec=String(t.reason||'').startsWith('Declined');
+    out.push({id:t.id,p:t.s,g:`${u.first} ${u.last||''}`.trim(),ci:new Date(t.ci+'T00:00'),co:new Date(t.co+'T00:00'),ad:t.ad,ch:t.ch||0,
+      base:t.status==='Waiting for host'?'Request':t.status==='Cancelled'?(dec?'Declined':'Cancelled'):'Confirmed',created:new Date(t.at||Date.now()).getTime(),own:1,msg:t.msg||'',
+      refund:t.refundPct,by:t.status==='Cancelled'?(dec?'You':'Guest'):'',reason:dec?t.reason.replace(/^Declined by host:\s*/,''):t.reason})});
+  return out.map(b=>{const d=O.bk[b.id];if(d&&!b.own)Object.assign(b,{base:d.status,reason:d.reason,by:d.by});
+    const s=P(b.p).s,n=nights(b.ci,b.co),m=money(s,n);let status=b.base;
+    if(status==='Confirmed')status=b.co<=today?'Completed':b.ci<=today?'In stay':'Upcoming';
+    const deadline=status==='Request'?b.created+24*36e5:null;
+    if(status==='Request'&&deadline<Date.now())status='Expired';
+    return {...b,s,n,m,status,deadline}}).sort((a,b)=>b.created-a.created)}
+const ST={Request:['a','Needs reply'],Upcoming:['b','Upcoming'],'In stay':['g','In stay'],Completed:['n','Completed'],Cancelled:['r','Cancelled'],Declined:['r','Declined'],Expired:['n','Expired']};
+const chip=b=>`<span class="chip2 ${ST[b.status][0]}">${ST[b.status][1]}</span>`;
+const active=b=>['Request','Upcoming','In stay'].includes(b.status);
+const left=b=>{const h=(b.deadline-Date.now())/36e5;return h<1?`${Math.max(1,Math.round(h*60))} min left`:`${Math.floor(h)} h left`};
+const payState=b=>b.status==='Request'?'Payment authorised, captured on confirmation':b.status==='Cancelled'?`Refunded ${b.refund??100}% to guest`:b.status==='Declined'||b.status==='Expired'?'Authorisation released, guest not charged':'Paid in full by guest';
+
+/* ---------- calendar state ---------- */
+if(!O.seeded){O.blocks={[C]:{[iso(D(8))]:'maint',[iso(D(9))]:'maint'},[V]:{[iso(D(15))]:'owner',[iso(D(16))]:'owner'}};O.seeded=1;saveO()}
+function dayInfo(id,d,BK){const k=iso(d);
+  const b=BK.find(b=>b.p===id&&['Request','Upcoming','In stay','Completed'].includes(b.status)&&d>=b.ci&&d<b.co);
+  if(b)return {t:b.status==='Request'?'req':'book',b};
+  const o=(O.blocks[id]||{})[k];if(o)return {t:o};
+  if(B.BLOCKED.has(d.getTime())&&d>=today)return {t:'ext'};
+  return {t:''}}
+const TL={book:'Booked',req:'Request pending',owner:'Blocked by you',maint:'Maintenance',ext:'Booked on your other site (calendar sync)','':'Open'};
+
+/* ---------- messages (shared store with the guest Messages page) ---------- */
+const MS=()=>LS('broopi-msgs',{});
+function threads(BK){const st=MS(),out=[];
+  out.push({id:'osupport',sup:1,name:'Broopi Owner Success',sub:'Ravi · replies within 1 hour',seed:[{from:'g',who:'Ravi',t:Date.now()-5*864e5,text:`Hi ${u.first}, I'm Ravi, your owner success manager at Broopi. Message me here about payouts, verification, pricing approvals or any guest issue.`}]});
+  BK.filter(b=>b.status!=='Expired'&&(active(b)||b.co>=D(-10))).forEach(b=>{
+    const key=b.own?b.id:'o:'+b.id,seed=[{sys:1,t:b.created,text:b.status==='Request'?`Booking request · ${sd(b.ci)} – ${sd(b.co)}`:`Booking ${b.id} · ${sd(b.ci)} – ${sd(b.co)}`}];
+    if(!b.own){if(b.msg)seed.push({from:'g',t:b.created+6e4,text:b.msg});
+      if(b.status==='Upcoming'&&b.id==='BRP-2612-7954')seed.push({from:'h',t:b.created+30*6e4,text:`Hi ${first(b.g)}, you're all set! Late check-in is fine, the smart lock code comes 24 hours before.`},{from:'g',t:Date.now()-50*6e4,text:'Thank you! Is there a place nearby to grab dinner that late?'});
+      if(b.status==='In stay')seed.push({from:'g',t:Date.now()-25*6e4,text:"Hi, the geyser in the second bathroom isn't heating. Could someone take a look?"})}
+    const stored=(st[key]||[]).map(m=>({...m,from:m.from==='me'?'g':m.from==='them'?'h':m.from}));
+    const msgs=seed.concat(stored).sort((a,b)=>a.t-b.t);
+    out.push({id:key,b,name:b.g,sub:`${P(b.p).s.n} · ${sd(b.ci)} – ${sd(b.co)}`,msgs})});
+  out[0].msgs=out[0].seed.concat((st.osupport||[]).map(m=>({...m,from:m.from==='me'?'h':'g'}))).sort((a,b)=>a.t-b.t);
+  out.forEach(x=>x.last=x.msgs[x.msgs.length-1]);
+  return out.sort((a,b)=>b.last.t-a.last.t)}
+const unr=x=>x.last&&!x.last.sys&&x.last.from==='g'&&x.last.t>(O.read[x.id]||0);
+
+/* ---------- tickets, docs, team, bank seeds ---------- */
+if(!O.tickets){O.tickets=[
+  {id:'TKT-25102',cat:'Guest complaint',sub:'Balcony door glass cracked after a stay',pri:'High',st:'In progress',at:Date.now()-3*864e5,bk:'BRP-2611-6610',p:C,
+   log:[{by:'You',t:Date.now()-3*864e5,text:'Found the balcony door glass cracked after check-out. Photos attached.'},{by:'Ravi · Broopi',t:Date.now()-3*864e5+2*36e5,text:'Thanks. We have asked the guest for their side and booked a glass repair quote. We will update you within 48 hours.'}]},
+  {id:'TKT-24817',cat:'Payment / payout',sub:'Payout for 2 Nov stay showed processing',pri:'Medium',st:'Resolved',at:Date.now()-26*864e5,bk:'BRP-2611-5830',p:V,
+   log:[{by:'You',t:Date.now()-26*864e5,text:'Payout still shows processing after 3 days.'},{by:'Ravi · Broopi',t:Date.now()-25*864e5,text:'The bank returned the first attempt. It was re-sent and credited today, UTR HDFCN52026110482.'}]}];saveO()}
+if(!O.docs){O.docs=[{n:'Owner ID (Aadhaar via DigiLocker)',p:'All properties',st:'Verified'},{n:'Sale deed',p:'Courtyard 2BHK',st:'Verified'},{n:'Rental agreement & owner NOC',p:'Palm Court pool villa',st:'Verified'},{n:'Trade licence (BBMP)',p:'Palm Court pool villa',st:'Expiring',exp:iso(D(23))},{n:'Fire safety certificate',p:'Palm Court pool villa',st:'Verified',exp:iso(D(310))},{n:'Electricity bill (address proof)',p:'Garden room, Jakkur',st:'In review'}];saveO()}
+if(!O.team){O.team=[{n:'Manjunath',ph:'98450 •• •• 12',role:'Caretaker',sc:'Check-ins and messages for Palm Court villa'}];saveO()}
+if(!O.bank){O.bank={bank:'HDFC Bank',last:'4821',holder:`${u.first} ${u.last||''}`.trim(),ifsc:'HDFC0001234',st:'Verified'};saveO()}
+
+/* ---------- shell ---------- */
+const NAV=[['home','home','Overview'],['bookings','bag','Bookings'],['calendar','cal','Calendar'],['listings','building','Properties'],['pricing','tag','Pricing'],['earnings','wallet','Earnings'],['messages','chat','Messages'],['support','help','Support'],['settings','gear','Settings']];
+function shell(){const name=`${u.first} ${u.last||''}`.trim();
+  $('#side').innerHTML=`<div class="sbr">${B.logo('white')}<span class="stag">Owner</span></div>
+   <div class="org"><i>${esc(u.first[0].toUpperCase())}</i><span><b>${esc(u.first)}'s homes</b><small>${LIVE.length} live · ${PROPS.length-LIVE.length} in verification</small></span></div>
+   <nav class="onav">${NAV.map(([k,i,t],n)=>`${n===6?'<hr>':''}<a href="#${k}" data-k="${k}">${ic(i,20,1.9)}<span>${t}</span><span class="nb" id="nb-${k}" hidden></span></a>`).join('')}</nav>
+   <div class="shelp"><b>Need help?</b>Ravi, your owner success manager, replies within 1 hour. <a href="#messages" data-go="osupport">Message Ravi</a></div>
+   <div class="suser"><span class="ua">${esc(u.first[0].toUpperCase())}</span><span><b>${esc(name)}</b><small>Owner account</small></span><button type="button" id="oOut" aria-label="Log out">${ic('logout',20,1.9)}</button></div>`;
+  $('#mb').innerHTML=ic('menu',22,2);$('#gv').innerHTML=`${ic('search',17,2.2)}<span>Guest view</span>`;
+  $('#oOut').addEventListener('click',()=>{B.logOut();location.href='login.html?role=owner'});
+  $('#mb').addEventListener('click',()=>side(true));$('#scrim').addEventListener('click',()=>side(false));
+  $('#side').addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){if(a.dataset.go)goThread=a.dataset.go;side(false)}});
+  $('#ob').addEventListener('click',()=>{location.hash='#home';setTimeout(()=>$('#alerts')?.scrollIntoView({behavior:'smooth',block:'center'}),60)});
+  addEventListener('hashchange',route);
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#drw').hidden)closeB()})}
+const side=o=>{$('#side').classList.toggle('open',o);$('#scrim').classList.toggle('open',o)};
+let BK=[],TH=[],goThread=null;
+function counts(){BK=bookings();TH=threads(BK);
+  const rq=BK.filter(b=>b.status==='Request').length,um=TH.filter(unr).length,tk=O.tickets.filter(t=>t.st!=='Resolved'&&t.st!=='Closed').length;
+  [['bookings',rq],['messages',um],['support',tk]].forEach(([k,n])=>{const e=$('#nb-'+k);e.textContent=n;e.hidden=!n});
+  const al=alerts().length;$('#ob').innerHTML=ic('bell',21,1.9)+(al?`<i>${al}</i>`:'')}
+
+function route(){const k=(location.hash.slice(1)||'home').split('/')[0],r=VIEWS[k]?k:'home';
+  $$('.onav a').forEach(a=>{if(a.dataset.k===r)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  $('#oT').textContent=NAV.find(n=>n[0]===r)[2];document.title=`${NAV.find(n=>n[0]===r)[2]} · Broopi owner`;
+  counts();$('#ov').innerHTML='';VIEWS[r]();scrollTo(0,0)}
+
+/* ---------- alerts ---------- */
+function alerts(){const A=[];
+  BK.filter(b=>b.status==='Request').sort((a,b)=>a.deadline-b.deadline).forEach(b=>{const h=(b.deadline-Date.now())/36e5;A.push({c:h<6?'r':'u',i:'timer',t:`<b>${esc(first(b.g))}</b> wants to book ${esc(P(b.p).s.n)}`,s:`Reply · ${left(b)}`,go:`bk:${b.id}`})});
+  BK.filter(b=>b.status==='Upcoming'&&b.ci<=D(3)).forEach(b=>A.push({i:'key',t:`<b>${esc(first(b.g))}</b> checks in ${b.ci.getTime()===D(1).getTime()?'tomorrow':wd(b.ci)} at 2 PM`,s:esc(P(b.p).s.n.split(' ').slice(0,2).join(' ')),go:`bk:${b.id}`}));
+  BK.filter(b=>b.status==='In stay').forEach(b=>A.push({i:'home',t:`<b>${esc(first(b.g))}</b> is staying now, checks out ${b.co.getTime()===D(1).getTime()?'tomorrow':wd(b.co)}`,s:'In stay',go:`bk:${b.id}`}));
+  const um=TH.filter(unr).length;if(um)A.push({c:'u',i:'chat',t:`<b>${um} unread guest message${um>1?'s':''}</b>`,s:'Reply fast',go:'#messages'});
+  const nx=payouts().filter(p=>p.st==='Scheduled').pop();if(nx)A.push({i:'wallet',t:`Payout of <b>${inr(nx.amt)}</b> scheduled`,s:sd(nx.date),go:'#earnings'});
+  O.docs.filter(d=>d.st==='Expiring').forEach(d=>A.push({c:'r',i:'doc',t:`<b>${esc(d.n)}</b> expires in ${nights(today,new Date(d.exp+'T00:00'))} days`,s:'Upload renewal',go:'#settings'}));
+  PROPS.filter(p=>p.st==='review').forEach(p=>A.push({i:'shield',t:`${esc(p.s.n)}: on-site inspection`,s:`${wd(D(3))}, 11 AM`,go:'#listings'}));
+  if(O.bank.st==='Verifying')A.push({c:'u',i:'card',t:'<b>New bank account</b> is being verified',s:'Payouts on hold',go:'#settings'});
+  return A}
+const alertHTML=A=>`<div class="alr">${A.map(a=>`<a href="${a.go.startsWith('#')?a.go:'#'}" data-go="${a.go}" class="${a.c||''}"><i>${ic(a.i,18,2)}</i><span>${a.t}</span><small>${a.s}</small></a>`).join('')||'<p class="empty2">All clear. Nothing needs your attention.</p>'}</div>`;
+document.addEventListener('click',e=>{const a=e.target.closest('[data-go^="bk:"]');if(a){e.preventDefault();openB(a.dataset.go.slice(3))}});
+
+/* ---------- payouts ---------- */
+function payouts(){return BK.filter(b=>['Upcoming','In stay','Completed'].includes(b.status)||(b.status==='Cancelled'&&b.refund<100)).map((b,i)=>{
+  const date=addDays(b.ci,1),cx=b.status==='Cancelled',amt=cx?Math.round(b.m.net*(100-(b.refund??100))/100):b.m.net;
+  const st=date<today?'Paid':b.status==='In stay'||date.getTime()===today.getTime()?'Processing':'Scheduled';
+  return {id:`PO-${b.id.slice(4)}`,b,amt,date,st,ref:st==='Paid'?`HDFCN5${b.id.replace(/\D/g,'').slice(0,10)}`:''}}).sort((a,b)=>b.date-a.date)}
+
+/* ---------- views ---------- */
+const VIEWS={};
+const fresh=()=>{const o=$('#ov'),n=o.cloneNode(false);o.replaceWith(n);return n};
+const hour=new Date().getHours();
+VIEWS.home=()=>{const rq=BK.filter(b=>b.status==='Request').sort((a,b)=>a.deadline-b.deadline),up=BK.filter(b=>b.status==='Upcoming'||b.status==='In stay'),A=alerts();
+  const m0=new Date(today.getFullYear(),today.getMonth(),1),m1=new Date(today.getFullYear(),today.getMonth()+1,1);
+  const mon=payouts().filter(p=>p.date>=m0&&p.date<m1).reduce((a,p)=>a+p.amt,0),um=TH.filter(unr).length;
+  fresh().innerHTML=`<div class="hi"><div><h2>Good ${hour<12?'morning':hour<17?'afternoon':'evening'}, ${esc(u.first)}</h2><p>${wd(today)} · here is what needs you today.</p></div></div>
+   <div class="kpis">
+    <a class="kpi" href="#listings"><span class="ki">${ic('building',20,2)}</span><b>${PROPS.length}</b><span>Properties</span><small>${LIVE.length} live · ${PROPS.length-LIVE.length} in verification</small></a>
+    <a class="kpi${rq.length?' hot':''}" href="#bookings/req"><span class="ki">${ic('timer',20,2)}</span><b>${rq.length}</b><span>Booking requests</span><small>${rq.length?`Oldest: ${left(rq[0])}`:'All answered'}</small></a>
+    <a class="kpi" href="#bookings/up"><span class="ki">${ic('cal',20,2)}</span><b>${up.length}</b><span>Upcoming & in stay</span><small>${(()=>{const n=up.filter(b=>b.status==='Upcoming').sort((a,b)=>a.ci-b.ci)[0];return n?'Next check-in: '+wd(n.ci):'No check-ins soon'})()}</small></a>
+    <a class="kpi" href="#earnings"><span class="ki">${ic('wallet',20,2)}</span><b>${inr(mon)}</b><span>${today.toLocaleDateString('en-IN',{month:'long'})} earnings</span><small>After Broopi fees</small></a>
+    <a class="kpi${um?' hot':''}" href="#messages"><span class="ki">${ic('chat',20,2)}</span><b>${um}</b><span>Unread messages</span><small>${O.tickets.filter(t=>t.st!=='Resolved').length} open support ticket(s)</small></a></div>
+   <div class="qa"><a href="#pricing">${ic('tag',18,2)}Update pricing</a><a href="#calendar">${ic('cal',18,2)}Block dates</a><a href="#bookings">${ic('bag',18,2)}View bookings</a><a href="#messages">${ic('chat',18,2)}Message a guest</a><button type="button" data-nt>${ic('help',18,2)}Raise a ticket</button></div>
+   <div class="g2"><div class="stack">
+     <section class="pnl"><div class="ph2">${ic('timer',20,2)}Booking requests<span class="grow"></span><a href="#bookings/req">All requests</a></div>
+      <div class="rqs">${rq.length?rq.map(b=>`<article class="rq">${pic(b.s.img,b.s.n)}<div><span class="dl${(b.deadline-Date.now())/36e5<6?' u':''}">${ic('clock',13,2.6)}Reply within ${left(b)}</span><h3>${esc(b.g)} · ${b.ad+b.ch} guest${b.ad+b.ch>1?'s':''}</h3><p>${esc(b.s.n)} · ${wd(b.ci)} – ${wd(b.co)} · ${b.n} nights · you earn <b style="color:#15803d">${inr(b.m.net)}</b></p>${b.msg?`<q>${esc(b.msg)}</q>`:''}
+        <div class="row2"><button type="button" class="btn" data-ok="${b.id}">${ic('check',16,2.6)}Confirm</button><button type="button" class="btn ghost" data-no="${b.id}">Decline</button><button type="button" class="btn ghost" data-go="bk:${b.id}">Details</button></div></div></article>`).join(''):`<p class="empty2">${ic('check',18,2.4)} No requests waiting. Instant Book stays confirm automatically.</p>`}</div></section>
+     <section class="pnl"><div class="ph2">${ic('cal',20,2)}Availability<span class="grow"></span><span class="seg" role="group" aria-label="Range"><button type="button" data-r="7" aria-pressed="false">7 days</button><button type="button" data-r="30" aria-pressed="true">30 days</button></span></div><div id="snap"></div>
+      <div class="lgd">${[['','Open'],['book','Booked'],['req','Request'],['owner','Blocked'],['maint','Maintenance'],['ext','Other site']].map(([t,l])=>`<span><i class="${t?'t-'+t:''}"></i>${l}</span>`).join('')}</div></section>
+</div>
+    <div class="stack"><section class="pnl" id="alerts"><div class="ph2">${ic('bell',20,2)}Alerts</div>${alertHTML(A)}</section>
+     <section class="pnl"><div class="ph2">${ic('wallet',20,2)}Next payouts<span class="grow"></span><a href="#earnings">Earnings</a></div>${payouts().filter(p=>p.st!=='Paid').slice(-3).reverse().map(p=>`<div class="srow"><div><span class="l">${sd(p.date)} · ${esc(first(p.b.g))} · ${esc(P(p.b.p).s.n.split(' ').slice(0,2).join(' '))}</span><b>${inr(p.amt)}</b></div><span class="chip2 ${p.st==='Processing'?'b':'n'}">${p.st}</span></div>`).join('')||'<p class="empty2">No payouts scheduled.</p>'}
+      <div class="bankc"><i>${ic('card',20,2)}</i><span><b>${esc(O.bank.bank)} •••• ${esc(O.bank.last)}</b><small>Paid out 24 hours after guest check-in (sample cycle)</small></span></div></section></div></div>
+   <section class="pnl" style="margin-top:18px"><div class="ph2">${ic('bag',20,2)}Recent bookings<span class="grow"></span><a href="#bookings">See all</a></div><div class="tw">${table(BK.filter(b=>b.status!=='Expired').slice(0,6))}</div></section>`;
+  let R=30;const snap=()=>{const days=[...Array(R)].map((_,i)=>D(i));
+    $('#snap').innerHTML=`<div class="snap">${LIVE.map(p=>`<div class="snr"><b title="${esc(p.s.n)}">${esc(p.s.n)}</b><div class="snc" style="grid-template-columns:repeat(${R},minmax(0,1fr))">${days.map(d=>{const x=dayInfo(p.id,d,BK);return `<span class="${x.t?'t-'+x.t:''}" title="${wd(d)}: ${TL[x.t]}${x.b?' · '+esc(x.b.g):''}"></span>`}).join('')}</div></div>`).join('')}
+      <div class="snd" style="grid-template-columns:repeat(${R},minmax(0,1fr))">${days.map((d,i)=>`<span>${R===7||i%5===0?(R===7?wd(d).split(',')[0]:d.getDate()):''}</span>`).join('')}</div></div>`};
+  snap();$('.seg').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;R=+b.dataset.r;$$('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));snap()});
+  wireReq($('#ov'));$('[data-nt]').addEventListener('click',()=>newTicket())};
+
+function table(L,short){if(!L.length)return '<p class="empty2">No bookings match.</p>';
+  return `<table class="tbl rsp"><thead><tr><th>Guest</th>${short?'':'<th>Booking</th>'}<th>Property</th><th>Dates</th>${short?'':'<th>Guests</th>'}<th class="num">You earn</th><th>Status</th><th></th></tr></thead><tbody>
+   ${L.map(b=>`<tr data-go="bk:${b.id}"><td class="nol"><span class="gc"><span class="gi">${ini(b.g)}</span><span><b>${esc(b.g)}</b>${short?`<small>${b.id}</small>`:''}</span></span></td>${short?'':`<td data-l="Booking"><span class="mono">${b.id}</span></td>`}
+    <td data-l="Property">${esc(b.s.n)}</td><td data-l="Dates">${sd(b.ci)} – ${sd(b.co)}<small>${b.n} night${b.n>1?'s':''}</small></td>${short?'':`<td data-l="Guests">${b.ad+b.ch}</td>`}
+    <td data-l="You earn" class="num"><b>${['Cancelled','Declined','Expired'].includes(b.status)?(b.status==='Cancelled'&&b.refund<100?inr(Math.round(b.m.net*(100-b.refund)/100)):'—'):inr(b.m.net)}</b></td><td data-l="Status">${chip(b)}</td>
+    <td class="nol">${b.status==='Request'?`<button type="button" class="tbtn p" data-ok="${b.id}">Confirm</button>`:`<button type="button" class="tbtn" data-go="bk:${b.id}">View</button>`}</td></tr>`).join('')}</tbody></table>`}
+
+function wireReq(root){root.addEventListener('click',e=>{const ok=e.target.closest('[data-ok]'),no=e.target.closest('[data-no]');
+  if(ok){e.stopPropagation();confirmB(ok.dataset.ok)}else if(no){e.stopPropagation();declineB(no.dataset.no)}})}
+
+/* bookings list */
+VIEWS.bookings=()=>{const sub=location.hash.split('/')[1];let F=sub==='req'?'req':sub==='up'?'up':'all',PF='',Q='';
+  const groups={all:b=>b.status!=='Expired',req:b=>b.status==='Request',up:b=>b.status==='Upcoming',stay:b=>b.status==='In stay',done:b=>b.status==='Completed',cx:b=>['Cancelled','Declined','Expired'].includes(b.status)};
+  const labels=[['all','All'],['req','Requests'],['up','Upcoming'],['stay','In stay'],['done','Completed'],['cx','Cancelled']];
+  fresh().innerHTML=`<div class="tb"><div class="stabs" role="group" aria-label="Status">${labels.map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${F===k}">${l}<b>${BK.filter(groups[k]).length}</b></button>`).join('')}</div></div>
+   <div class="tb"><input class="fsrch" id="bq" type="search" placeholder="Search guest or booking ID" aria-label="Search bookings"><select class="fsel" id="pf" aria-label="Property"><option value="">All properties</option>${LIVE.map(p=>`<option value="${p.id}">${esc(p.s.n)}</option>`).join('')}</select></div>
+   <section class="pnl"><div class="tw" id="btbl"></div></section><p class="fhint" style="margin-top:12px">${ic('info',14,2)} You can't cancel a confirmed booking or change its price yourself. Open the booking and send a change request to Broopi.</p>`;
+  const draw=()=>{let L=BK.filter(groups[F]).filter(b=>(!PF||b.p===PF)&&(!Q||(b.g+' '+b.id).toLowerCase().includes(Q)));
+    if(F==='up'||F==='req')L=L.sort((a,b)=>a.ci-b.ci);$('#btbl').innerHTML=table(L)};
+  draw();
+  $('.stabs').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;F=b.dataset.f;$$('.stabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+  $('#pf').addEventListener('change',e=>{PF=e.target.value;draw()});$('#bq').addEventListener('input',e=>{Q=e.target.value.trim().toLowerCase();draw()});
+  wireReq($('#ov'));if(/^BRP-/.test(sub||''))openB(sub)};
+
+/* booking drawer */
+function openB(id){const b=BK.find(x=>x.id===id);if(!b)return;const m=b.m,q=m.q,ok=['Upcoming','In stay'].includes(b.status),key=b.own?b.id:'o:'+b.id;
+  const phone=ok?`+91 9${String(8000000000+parseInt(b.id.slice(-4))*13771).slice(0,4)} ${String(parseInt(b.id.slice(-4))*7).padStart(5,'0').slice(0,5)}`:'Shown after you confirm';
+  $('#dpan').innerHTML=`<div class="dph"><h2 id="dpT">Booking ${b.id}</h2><button type="button" class="dx" data-x aria-label="Close">${ic('x',20,2.4)}</button></div>
+   <div class="dpb"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px">${chip(b)}${b.status==='Request'?`<span class="dl${(b.deadline-Date.now())/36e5<6?' u':''}">${ic('clock',13,2.6)}Reply within ${left(b)}</span>`:''}</div>
+    <div class="gcard"><span class="gi">${ini(b.g)}</span><span><b>${esc(b.g)}</b><small>${ic('check',12,3)} Verified mobile & email · ${b.own?'Booked from this browser':`${2+parseInt(b.id.slice(-2))%7} past stays on Broopi`}</small></span></div>
+    ${b.msg?`<div class="req2"><small>Message from ${esc(first(b.g))}${b.purpose?` · ${esc(b.purpose)}`:''}</small>${esc(b.msg)}</div>`:''}
+    <div class="bx"><h3>${ic('cal',17,2)}Stay</h3><div class="kv3"><div><span>Property</span><b>${esc(b.s.n)}</b></div><div><span>Check-in</span><b>${wd(b.ci)}, 2 PM</b></div><div><span>Check-out</span><b>${wd(b.co)}, 11 AM</b></div><div><span>Nights</span><b>${b.n}</b></div><div><span>Guests</span><b>${b.ad} adult${b.ad>1?'s':''}${b.ch?`, ${b.ch} child${b.ch>1?'ren':''}`:''}</b></div><div><span>Phone</span><b>${phone}</b></div><div><span>Requested</span><b>${ago(b.created)}</b></div></div></div>
+    <div class="bx"><h3>${ic('wallet',17,2)}Money</h3><div class="kv3"><div><span>${b.n} nights × ${inr(b.s.p)}</span><b>${inr(q.base)}</b></div>${q.clean?`<div><span>Cleaning fee</span><b>${inr(q.clean)}</b></div>`:''}<div><span>Broopi commission (15%)</span><b>−${inr(m.com)}</b></div><div><span>GST on commission (18%)</span><b>−${inr(m.cg)}</b></div><div><span>TDS, Sec. 194-O (0.1%)</span><b>−${inr(m.tds)}</b></div>
+     <div class="tt grn"><span>You earn</span><b>${inr(m.net)}</b></div><div><span>Guest paid (incl. ${q.rate}% GST)</span><b>${inr(m.guest)}</b></div><div><span>Payment</span><b>${payState(b)}</b></div></div>
+     <p class="fhint">Sample rates. Final commission, GST treatment and payout cycle are set by Broopi.</p></div>
+    <div class="bx"><h3>${ic('doc',17,2)}Cancellation terms</h3><div class="kv3"><div><span>Free cancellation</span><b>Until ${wd(addDays(b.ci,-1))}, 2 PM</b></div><div><span>Then</span><b>50% refund until check-in</b></div>${b.status==='Cancelled'||b.status==='Declined'?`<div><span>Cancelled by</span><b>${esc(b.by||'Guest')}</b></div><div><span>Reason</span><b>${esc(b.reason||'')}</b></div>`:''}</div></div></div>
+   <div class="dpf">${b.status==='Request'?`<button type="button" class="btn ghost" data-no="${b.id}">Decline</button><button type="button" class="btn" data-ok="${b.id}">${ic('check',17,2.6)}Confirm booking</button>`
+     :`<a class="btn ghost" href="#messages" data-th="${key}">${ic('chat',17,2.2)}Message</a>${ok?`<button type="button" class="btn ghost" data-vc>${ic('doc',17,2.2)}Voucher</button><button type="button" class="btn ghost" data-cr>Request change</button>`:''}`}</div>`;
+  $('#drw').hidden=false;document.body.style.overflow='hidden';$('[data-x]',$('#dpan')).focus();
+  $('[data-x]',$('#dpan')).addEventListener('click',closeB);
+  $('[data-ok]',$('#dpan'))?.addEventListener('click',()=>{closeB();confirmB(b.id)});
+  $('[data-no]',$('#dpan'))?.addEventListener('click',()=>{closeB();declineB(b.id)});
+  $('[data-th]',$('#dpan'))?.addEventListener('click',e=>{goThread=e.currentTarget.dataset.th;closeB();if(location.hash==='#messages')route()});
+  $('[data-vc]',$('#dpan'))?.addEventListener('click',()=>print());
+  $('[data-cr]',$('#dpan'))?.addEventListener('click',()=>{closeB();newTicket({cat:'Booking',bk:b.id,p:b.p,sub:`Change request for ${b.id}`})})}
+function closeB(){$('#drw').hidden=true;document.body.style.overflow=''}
+$('#drw').addEventListener('click',e=>{if(e.target.id==='drw')closeB()});
+
+function confirmB(id){const b=BK.find(x=>x.id===id);if(!b)return;
+  if(b.own)B.saveTrip(id,{status:'Confirmed'});else O.bk[id]={status:'Confirmed',at:Date.now()};
+  log(`Confirmed booking ${id} (${b.g})`);saveO();route();toast(`Confirmed. ${first(b.g)} gets check-in details 24 hours before arrival.`)}
+function declineB(id){const b=BK.find(x=>x.id===id);if(!b)return;
+  dlg('Decline this request?',`<p>${esc(b.g)} · ${wd(b.ci)} – ${wd(b.co)}. The guest is not charged and Broopi suggests similar homes to them.</p>
+   <div class="rsn2">${['These dates are no longer available','Group size is too large for the property','Property needs maintenance on these dates',"Guest's plans don't fit the house rules",'Other reason'].map((r,i)=>`<label><input type="radio" name="dr" value="${r}" ${i?'':'checked'}>${r}</label>`).join('')}</div>
+   <textarea class="ta" id="dnote" placeholder="Add a note for Broopi (required for 'Other reason')" maxlength="300"></textarea>
+   <p class="fhint">Declines are shared with Broopi. Frequent declines can lower how your listing ranks.</p>`,()=>{
+    let r=$('input[name=dr]:checked').value;const note=$('#dnote').value.trim();if(r==='Other reason'){if(note.length<5)return 'Tell us why in a few words.';r=note}
+    if(b.own)B.saveTrip(id,{status:'Cancelled',cancelAt:new Date().toISOString(),refundPct:100,reason:'Declined by host: '+r});else O.bk[id]={status:'Declined',reason:r,by:'You',at:Date.now()};
+    log(`Declined booking ${id}: ${r}`);saveO();route();toast('Request declined. The guest has been told and is not charged.')},'Decline request','dng')}
+
+/* calendar */
+let CP=C,CM=new Date(today.getFullYear(),today.getMonth(),1);
+VIEWS.calendar=()=>{let a=null,z=null;
+  fresh().innerHTML=`<div class="tb"><div class="pchips" role="group" aria-label="Property">${LIVE.map(p=>`<button type="button" data-p="${p.id}" aria-pressed="${p.id===CP}">${pic(p.s.img,'')}${esc(p.s.n)}</button>`).join('')}</div></div>
+   <div class="g2"><section class="pnl"><div class="calh"><button type="button" class="cnav" id="cpv" aria-label="Previous month">${ic('left',18,2.4)}</button><h3 id="cmn"></h3><button type="button" class="cnav" id="cnx" aria-label="Next month">${ic('right',18,2.4)}</button><span class="grow"></span></div>
+     <div class="cgrid" id="cg"></div>
+     <div class="lgd">${[['','Open · nightly price'],['book','Booked'],['req','Request'],['owner','Blocked by you'],['maint','Maintenance'],['ext','Other site (sync)']].map(([t,l])=>`<span><i class="${t?'t-'+t:''}"></i>${l}</span>`).join('')}<span><i style="background:#f5a524;border-radius:50%;width:9px;height:9px;border:0"></i>Special price</span></div>
+     <div class="cbar" id="cbar" hidden><b id="csel"></b><button type="button" class="w" data-c="owner">Block</button><button type="button" data-c="maint">Maintenance</button><button type="button" data-c="open">Open</button><button type="button" data-c="price">Special price</button><button type="button" data-c="clear" aria-label="Clear selection">${ic('x',16,2.6)}</button></div></section>
+    <div class="stack"><section class="pnl"><div class="ph2">${ic('bag',20,2)}Coming up</div><div class="cside" id="cside"></div></section>
+     <section class="pnl"><div class="ph2">${ic('info',20,2)}How blocks work</div><div class="prv" style="font-size:13.5px;color:var(--ink2);gap:10px">
+      <span>${ic('check',14,2.6)} Tap a start and end date, then block, mark maintenance or open them again.</span><span>${ic('check',14,2.6)} Dates with a booking or request can't be blocked. Ask Broopi support if plans change.</span><span>${ic('check',14,2.6)} Calendar sync with other booking sites (iCal) comes with the full build.</span></div></section></div></div>`;
+  const draw=()=>{const y=CM.getFullYear(),mo=CM.getMonth(),f0=new Date(y,mo,1),dim=new Date(y,mo+1,0).getDate(),pad=(f0.getDay()+6)%7;
+    $('#cmn').textContent=CM.toLocaleDateString('en-IN',{month:'long',year:'numeric'});
+    $('#cpv').disabled=CM<=new Date(today.getFullYear(),today.getMonth(),1);$('#cnx').disabled=CM>=new Date(today.getFullYear(),today.getMonth()+5,1);
+    const lo=a&&z?(a<z?a:z):a,hi=a&&z?(a<z?z:a):a;
+    $('#cg').innerHTML=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<span class="cwd">${d}</span>`).join('')+[...Array(pad)].map(()=>'<span class="cday blank"></span>').join('')+
+     [...Array(dim)].map((_,i)=>{const d=new Date(y,mo,i+1),x=dayInfo(CP,d,BK),past=d<today,sel=lo&&d>=lo&&d<=hi,s0=x.b&&x.b.ci.getTime()===d.getTime();
+       return `<button type="button" class="cday${x.t?' t-'+x.t:''}${past?' t-past':''}${d.getTime()===today.getTime()?' today':''}${sel?' sel':''}" data-d="${iso(d)}" ${past?'disabled':''} aria-label="${wd(d)}: ${TL[x.t]}${x.b?', '+esc(x.b.g):''}">
+        <span class="dn">${i+1}</span>${x.b&&(s0||d.getDay()===1||i===0)?`<span class="who">${esc(first(x.b.g))}</span>`:x.t==='maint'?'<span class="who">Maint.</span>':x.t==='owner'?'<span class="who">Blocked</span>':x.t==='ext'?'<span class="who">Other site</span>':''}
+        ${special(CP,d)?'<i class="spc" title="Special price"></i>':''}${x.t===''||x.t==='owner'||x.t==='maint'?`<span class="pr"><span class="pf">${inr(priceOn(CP,d))}</span><span class="pk">${+(priceOn(CP,d)/1000).toFixed(1)}k</span></span>`:''}</button>`}).join('');
+    const bar=$('#cbar');bar.hidden=!lo;if(lo){const n=nights(lo,hi)+1;$('#csel').textContent=`${sd(lo)}${n>1?' – '+sd(hi):''} · ${n} night${n>1?'s':''} selected`}};
+  const side2=()=>{const L=BK.filter(b=>b.p===CP&&active(b)).sort((a,b)=>a.ci-b.ci).slice(0,5);
+    $('#cside').innerHTML=L.map(b=>`<button type="button" class="it2" data-go="bk:${b.id}"><i class="${b.status==='Request'?'t-req':'t-book'}">${ini(b.g)}</i><span><b>${esc(b.g)}</b><small>${sd(b.ci)} – ${sd(b.co)} · ${ST[b.status][1]}</small></span></button>`).join('')||'<p class="empty2">No upcoming stays.</p>'};
+  draw();side2();
+  $('.pchips').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;CP=b.dataset.p;a=z=null;$$('.pchips button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw();side2()});
+  $('#cpv').addEventListener('click',()=>{CM=new Date(CM.getFullYear(),CM.getMonth()-1,1);draw()});$('#cnx').addEventListener('click',()=>{CM=new Date(CM.getFullYear(),CM.getMonth()+1,1);draw()});
+  $('#cg').addEventListener('click',e=>{const c=e.target.closest('[data-d]');if(!c||c.disabled)return;const d=new Date(c.dataset.d+'T00:00');if(!a||z){a=d;z=null}else z=d;draw()});
+  $('#cbar').addEventListener('click',e=>{const k=e.target.closest('[data-c]')?.dataset.c;if(!k)return;
+    if(k==='clear'){a=z=null;draw();return}
+    const lo=z&&z<a?z:a,hi=z?(z<a?a:z):a,days=[];for(let d=new Date(lo);d<=hi;d=addDays(d,1))days.push(d);
+    if(k==='price'){location.hash='#pricing';setTimeout(()=>{$('#sf')&&($('#sf').value=iso(lo),$('#stt').value=iso(hi),$('#sp').focus())},80);return}
+    const clash=days.find(d=>['book','req','ext'].includes(dayInfo(CP,d,BK).t));
+    if(clash&&k!=='open'){toast(`${sd(clash)} has a booking or request. Those dates can't be blocked — contact Broopi support if plans change.`);return}
+    const bl=O.blocks[CP]=O.blocks[CP]||{};days.forEach(d=>{const t=dayInfo(CP,d,BK).t;if(k==='open'){if(t==='owner'||t==='maint')delete bl[iso(d)]}else bl[iso(d)]=k});
+    log(`${k==='open'?'Opened':k==='maint'?'Maintenance block':'Blocked'} ${sd(lo)}${days.length>1?' – '+sd(hi):''} at ${P(CP).s.n}`);saveO();a=z=null;draw();
+    toast(k==='open'?'Dates opened for booking.':k==='maint'?'Marked for maintenance. Guests can’t book these dates.':'Dates blocked. Guests can’t book them.')})};
+
+/* properties */
+VIEWS.listings=()=>{const occ=id=>{let n=0;for(let i=0;i<30;i++){const t=dayInfo(id,D(i),BK).t;if(t==='book'||t==='ext')n++}return Math.round(n/30*100)};
+  fresh().innerHTML=`<div class="ro" style="margin-bottom:16px">${ic('shield',16,2.2)}<span>Broopi manages your public listing (title, photos, description, amenities and address) so every stay stays verified. Send a change request and our team updates it within 2 working days.</span></div>
+   <div class="lst">${PROPS.map(p=>{const s=p.s,rv=p.st==='live';return `<article class="lc"><div class="lim">${pic(s.img,s.n)}<span class="chip2 ${rv?'g':'a'}">${rv?ic('check',13,3)+'Live':'In verification'}</span></div><div class="lb2">
+     <div><h3>${esc(s.n)}</h3><p class="lm">${esc(s.kind)} in ${esc(s.a)} · ${s.g} guests · ${s.b} bedroom${s.b>1?'s':''} · ${s.ba} bath${s.ba>1?'s':''} · ${s.inst?'Instant Book':'Request to book'} (set by Broopi)</p></div>
+     ${rv?`<div class="lstat"><div><b>★ ${s.r}</b><span>${s.c} reviews</span></div><div><b>${occ(p.id)}%</b><span>Booked, next 30 days</span></div><div><b>${BK.filter(b=>b.p===p.id&&active(b)).length}</b><span>Upcoming stays</span></div><div><b>${inr(price(p.id).wd)}</b><span>Weekday price</span></div></div>
+      <div class="lbtns"><a class="btn" href="listing.html?s=${s.id}" target="_blank" rel="noopener">${ic('search',16,2.2)}View public page</a><a class="btn ghost" href="#calendar" data-cp="${p.id}">${ic('cal',16,2.2)}Calendar</a><a class="btn ghost" href="#pricing" data-cp="${p.id}">${ic('tag',16,2.2)}Pricing</a><button type="button" class="btn ghost" data-ch="${p.id}">${ic('pen',16,2.2)}Request a change</button></div>`
+     :`<ol class="vst"><li class="ok"><i>${ic('check',14,3)}</i><span><b>Application submitted</b><small>${dy(D(p.since))}</small></span></li><li class="ok"><i>${ic('check',14,3)}</i><span><b>Documents checked</b><small>${dy(D(p.since+3))} · 1 document in review</small></span></li><li class="now"><i>3</i><span><b>On-site inspection</b><small>${wd(D(3))}, 11 AM · Broopi verification executive</small></span></li><li><i>4</i><span><b>Photo shoot by Broopi</b><small>After the inspection</small></span></li><li><i>5</i><span><b>Goes live</b><small>You'll get a WhatsApp and email</small></span></li></ol>
+      <div class="lbtns"><button type="button" class="btn ghost" data-rs>${ic('cal',16,2.2)}Reschedule inspection</button><a class="btn ghost" href="#settings">${ic('doc',16,2.2)}Documents</a></div>`}</div></article>`}).join('')}</div>
+   ${O.changes.length?`<section class="pnl" style="margin-top:18px"><div class="ph2">${ic('pen',20,2)}Your change requests</div><div class="tw"><table class="tbl rsp"><thead><tr><th>Sent</th><th>Property</th><th>Change</th><th>Status</th></tr></thead><tbody>${O.changes.map(c=>`<tr><td data-l="Sent">${sd(new Date(c.at))}</td><td data-l="Property">${esc(P(c.p).s.n)}</td><td data-l="Change"><b>${esc(c.f)}</b><small>${esc(c.text)}</small></td><td data-l="Status"><span class="chip2 a">${c.st}</span></td></tr>`).join('')}</tbody></table></div></section>`:''}`;
+  $('#ov').addEventListener('click',e=>{const cp=e.target.closest('[data-cp]');if(cp){CP=PP=cp.dataset.cp}
+    const ch=e.target.closest('[data-ch]');if(ch)changeReq(ch.dataset.ch);
+    if(e.target.closest('[data-rs]'))toast('Ravi from Broopi will call you to pick a new inspection slot.')})};
+function changeReq(id){dlg('Request a listing change',`<p>${esc(P(id).s.n)}. Broopi checks the change and updates your public page within 2 working days.</p>
+   <label class="fl"><span class="lb">What should change?</span><span class="inp"><select id="cf"><option>Title or description</option><option>Photos</option><option>Amenities</option><option>House rules</option><option>Check-in / check-out times</option><option>Address or map pin</option><option>Something else</option></select></span></label>
+   <textarea class="ta" id="ct" placeholder="Describe the change, e.g. 'We added a 55-inch TV and a washing machine.'" maxlength="600"></textarea>`,()=>{
+   const t=$('#ct').value.trim();if(t.length<10)return 'Describe the change in a sentence or two.';O.changes.unshift({p:id,f:$('#cf').value,text:t,at:Date.now(),st:'In review'});log(`Change request: ${$('#cf').value} at ${P(id).s.n}`);saveO();route();toast('Change request sent to Broopi.')},'Send request')}
+
+/* pricing */
+let PP=C;
+VIEWS.pricing=()=>{const pr=price(PP),s=P(PP).s,mn=Math.round(s.p*.6/100)*100,mx=Math.round(s.p*1.6/100)*100;
+  fresh().innerHTML=`<div class="tb"><div class="pchips" role="group" aria-label="Property">${LIVE.map(p=>`<button type="button" data-p="${p.id}" aria-pressed="${p.id===PP}">${pic(p.s.img,'')}${esc(p.s.n)}</button>`).join('')}</div></div>
+   <div class="pgrid"><section class="pnl"><div class="ph2">${ic('tag',20,2)}Nightly price</div>
+     <div class="cur"><div><span>Weekdays (Sun–Thu nights)</span><b>${inr(pr.wd)}</b></div><div><span>Weekends (Fri & Sat nights)</span><b>${inr(pr.we)}</b></div></div>
+     <form id="pfm" novalidate><div class="pin"><label class="fl"><span class="lb">New weekday price</span><span class="inp rupee"><input id="pw" inputmode="numeric" value="${pr.wd}" maxlength="6"></span></label><label class="fl"><span class="lb">New weekend price</span><span class="inp rupee"><input id="pe" inputmode="numeric" value="${pr.we}" maxlength="6"></span></label></div>
+      <p class="fhint">Allowed range for this home: ${inr(mn)} – ${inr(mx)}. Bigger changes go to Broopi for approval. Confirmed bookings keep the price they were booked at.</p><p class="ferr" id="perr" hidden></p>
+      <button class="btn" type="submit" style="margin-top:14px;min-height:48px">Save prices</button></form></section>
+    <section class="pnl"><div class="ph2">${ic('search',20,2)}What guests see</div><div class="prv" id="prv"></div></section>
+    <section class="pnl"><div class="ph2">${ic('sparkle',20,2)}Special date price</div><p class="fhint" style="margin:-6px 0 12px">For festivals, long weekends or events. Broopi reviews special prices within 24 hours.</p>
+     <form id="sfm" novalidate><div class="pin"><label class="fl"><span class="lb">From</span><span class="inp"><input type="date" id="sf" min="${iso(today)}"></span></label><label class="fl"><span class="lb">To</span><span class="inp"><input type="date" id="stt" min="${iso(today)}"></span></label>
+      <label class="fl"><span class="lb">Price per night</span><span class="inp rupee"><input id="sp" inputmode="numeric" maxlength="6" placeholder="${pr.we+1000}"></span></label><label class="fl"><span class="lb">Reason</span><span class="inp"><select id="sr"><option>Festival</option><option>Long weekend</option><option>Local event</option><option>Low season offer</option></select></span></label></div>
+      <p class="ferr" id="serr" hidden></p><button class="btn ghost" type="submit" style="margin-top:14px;min-height:48px">Send for approval</button></form></section>
+    <section class="pnl"><div class="ph2">${ic('clock',20,2)}Price history</div><div class="tw">${(()=>{const H=O.hist.filter(h=>h.p===PP).concat(O.reqs.filter(r=>r.p===PP).map(r=>({at:r.at,what:`Special ${inr(r.price)}/night, ${sd(new Date(r.from+'T00:00'))} – ${sd(new Date(r.to+'T00:00'))} (${r.reason})`,st:r.status}))).sort((a,b)=>b.at-a.at);
+      return H.length?`<table class="tbl rsp"><thead><tr><th>Date</th><th>Change</th><th>Status</th></tr></thead><tbody>${H.map(h=>`<tr><td data-l="Date">${sd(new Date(h.at))}</td><td data-l="Change">${esc(h.what)}</td><td data-l="Status"><span class="chip2 ${h.st==='Approved'||h.st==='Live'?'g':'a'}">${h.st}</span></td></tr>`).join('')}</tbody></table>`:`<p class="empty2">No changes yet. Prices were set with Broopi at onboarding (${inr(basePrice(PP).wd)} weekday).</p>`})()}</div></section></div>`;
+  const prev=()=>{const w=+$('#pw').value.replace(/\D/g,'')||pr.wd,e=+$('#pe').value.replace(/\D/g,'')||pr.we,s2={...s,p:w},q=quote(s2,2,null),host=q.base+q.clean,com=Math.round(host*RATE.com),cg=Math.round(com*RATE.gst),tds=Math.round(host*RATE.tds);
+    $('#prv').innerHTML=`<div><span>2 weeknights × ${inr(w)}</span><b>${inr(q.base)}</b></div>${q.clean?`<div><span>Cleaning fee (set by Broopi)</span><b>${inr(q.clean)}</b></div>`:''}<div><span>GST (${q.rate}%)${w>7500?' · above ₹7,500 a night':''}</span><b>${inr(q.gst)}</b></div><div class="tt"><span>Guest pays</span><b>${inr(q.total)}</b></div>
+     <div class="you"><span>You earn after fees</span><b>${inr(host-com-cg-tds)}</b></div><p class="fhint">A weekend night at ${inr(e)} earns you about ${inr(Math.round(e*(1-RATE.com*(1+RATE.gst)-RATE.tds)))} before cleaning.</p>`};
+  prev();['#pw','#pe'].forEach(s=>$(s).addEventListener('input',prev));
+  $('.pchips').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){PP=b.dataset.p;VIEWS.pricing()}});
+  $('#pfm').addEventListener('submit',e=>{e.preventDefault();const w=+$('#pw').value.replace(/\D/g,''),we=+$('#pe').value.replace(/\D/g,''),er=$('#perr');er.hidden=true;
+    const bad=[w,we].some(v=>!v||v<mn||v>mx);if(bad){er.textContent=`Prices must be between ${inr(mn)} and ${inr(mx)}.`;er.hidden=false;return}
+    if(we<w){er.textContent='Weekend price should not be lower than the weekday price.';er.hidden=false;return}
+    if(w===pr.wd&&we===pr.we){toast('No change to save.');return}
+    const big=Math.abs(w-pr.wd)/pr.wd>.25||Math.abs(we-pr.we)/pr.we>.25;
+    O.hist.push({p:PP,at:Date.now(),what:`Weekday ${inr(pr.wd)} → ${inr(w)}, weekend ${inr(pr.we)} → ${inr(we)}`,st:big?'Waiting for Broopi':'Live'});
+    if(!big)O.price[PP]={wd:w,we};log(`Price change at ${s.n}: ${inr(w)} / ${inr(we)}${big?' (sent for approval)':''}`);saveO();VIEWS.pricing();
+    toast(big?'Change is over 25%, so Broopi will approve it within 24 hours.':'New prices are live for new bookings.')});
+  $('#sfm').addEventListener('submit',e=>{e.preventDefault();const f=$('#sf').value,t=$('#stt').value,p=+$('#sp').value.replace(/\D/g,''),er=$('#serr');er.hidden=true;
+    const fail=m=>{er.textContent=m;er.hidden=false};
+    if(!f||!t)return fail('Pick the start and end dates.');if(t<f)return fail('The end date must be on or after the start date.');if(f<iso(today))return fail('Dates must be today or later.');
+    if(!p||p<mn||p>mx*1.5)return fail(`Special price must be between ${inr(mn)} and ${inr(Math.round(mx*1.5))}.`);
+    O.reqs.push({id:'SP-'+Date.now().toString().slice(-5),p:PP,from:f,to:t,price:p,reason:$('#sr').value,status:'Waiting for Broopi',at:Date.now()});log(`Special price request ${inr(p)} for ${f} – ${t} at ${s.n}`);saveO();VIEWS.pricing();toast('Special price sent. Broopi reviews it within 24 hours.')})};
+
+/* earnings */
+let EM=0;
+VIEWS.earnings=()=>{const PO=payouts(),months=[...Array(6)].map((_,i)=>new Date(today.getFullYear(),today.getMonth()-5+i,1));
+  const inM=(p,m)=>p.date>=m&&p.date<new Date(m.getFullYear(),m.getMonth()+1,1);
+  const vals=months.map(m=>PO.filter(p=>inM(p,m)));
+  const sel=5+EM,M=months[sel],L=vals[sel];
+  const sum=k=>L.reduce((a,p)=>a+(p.b.status==='Cancelled'?0:p.b.m[k]),0),adj=L.filter(p=>p.b.status==='Cancelled').reduce((a,p)=>a+p.amt,0);
+  const gross=sum('guest'),host=sum('host'),com=sum('com'),cg=sum('cg'),tds=sum('tds'),net=host-com-cg-tds+adj;
+  fresh().innerHTML=`<div class="g2"><section class="pnl"><div class="ph2">${ic('trend',20,2)}Net earnings by month<span class="grow"></span><button type="button" class="lnk" id="csv">${ic('doc',15,2.2)} Download statement</button></div>
+     <div class="ech" id="ech"><div class="tip" id="tip" hidden></div></div><p class="fhint">Tap a month to see its breakdown. Payouts are counted on the day they are released.</p></section>
+    <section class="pnl"><div class="ph2">${ic('wallet',20,2)}${M.toLocaleDateString('en-IN',{month:'long',year:'numeric'})}</div><div class="brk">
+     <div><span>Gross booking value<small>What guests paid, incl. GST collected by Broopi</small></span><b>${inr(gross)}</b></div>
+     <div><span>Your booking earnings<small>Nightly price + cleaning, ${L.filter(p=>p.b.status!=='Cancelled').length} stays</small></span><b>${inr(host)}</b></div>
+     <div class="neg"><span>Broopi commission<small>15% (sample rate)</small></span><b>−${inr(com)}</b></div>
+     <div class="neg"><span>GST on commission<small>18%, claimable if you are GST-registered</small></span><b>−${inr(cg)}</b></div>
+     <div class="neg"><span>TDS, Section 194-O<small>0.1%, shows in your Form 26AS</small></span><b>−${inr(tds)}</b></div>
+     <div><span>Refunds & adjustments<small>Your share of partly refunded cancellations</small></span><b>${adj?'+':''}${inr(adj)}</b></div>
+     <div class="net"><span>Net payout</span><b>${inr(net)}</b></div></div>
+     <div class="bankc"><i>${ic('card',20,2)}</i><span><b>${esc(O.bank.bank)} •••• ${esc(O.bank.last)}</b><small>${O.bank.st==='Verified'?'Verified · payouts 24 hours after check-in':'Being verified · payouts on hold'}</small></span><a class="lk2" href="#settings" style="margin-left:auto">Change</a></div></section></div>
+   <section class="pnl" style="margin-top:18px"><div class="ph2">${ic('bag',20,2)}Payouts in ${M.toLocaleDateString('en-IN',{month:'long'})}</div><div class="tw">${L.length?`<table class="tbl rsp"><thead><tr><th>Payout ID</th><th>Guest & stay</th><th>Release date</th><th>Bank</th><th class="num">Amount</th><th>Status</th><th>Reference</th></tr></thead><tbody>
+    ${L.map(p=>`<tr data-go="bk:${p.b.id}"><td data-l="Payout ID"><span class="mono">${p.id}</span></td><td data-l="Guest & stay"><b>${esc(p.b.g)}</b><small>${esc(p.b.s.n)} · ${sd(p.b.ci)} – ${sd(p.b.co)}${p.b.status==='Cancelled'?' · cancelled, partial':''}</small></td><td data-l="Release date">${sd(p.date)}</td><td data-l="Bank">${esc(O.bank.bank.split(' ')[0])} ••${esc(O.bank.last)}</td><td data-l="Amount" class="num"><b>${inr(p.amt)}</b></td><td data-l="Status"><span class="chip2 ${p.st==='Paid'?'g':p.st==='Processing'?'b':'n'}">${p.st}</span></td><td data-l="Reference"><span class="mono">${p.ref||'—'}</span></td></tr>`).join('')}</tbody></table>`:'<p class="empty2">No payouts in this month.</p>'}</div></section>`;
+  chart(months,vals,sel);
+  $('#csv').addEventListener('click',()=>{const rows=[['Payout ID','Booking','Guest','Property','Check-in','Release date','Guest paid','Your earnings','Commission','GST on commission','TDS','Net payout','Status','Reference']].concat(L.map(p=>[p.id,p.b.id,p.b.g,p.b.s.n,iso(p.b.ci),iso(p.date),p.b.m.guest,p.b.m.host,p.b.m.com,p.b.m.cg,p.b.m.tds,p.amt,p.st,p.ref]));
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n')],{type:'text/csv'}));a.download=`broopi-statement-${iso(M).slice(0,7)}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast('Statement downloaded (CSV).')})};
+function chart(months,vals,sel){const el=$('#ech'),W=el.clientWidth||600,H=250,pl=58,pr=10,pt=26,pb=30,iw=W-pl-pr,ih=H-pt-pb;
+  const tot=vals.map(L=>L.reduce((a,p)=>a+p.amt,0)),mx=Math.max(...tot,1),mag=Math.pow(10,Math.floor(Math.log10(mx*1.1))),unit=[1,2,5,10,20,50].map(k=>k*mag/10).find(u=>Math.ceil(mx*1.1/u)<=5),top=Math.ceil(mx*1.1/unit)*unit;
+  const ticks=[...Array(Math.round(top/unit)+1)].map((_,i)=>i*unit),bw=Math.min(54,iw/months.length*.5),cx=i=>pl+iw/months.length*(i+.5),y=v=>pt+ih-(v/top)*ih;
+  const kfmt=v=>v>=1e5?`₹${+(v/1e5).toFixed(2)}L`:v>=1e3?`₹${+(v/1e3).toFixed(1)}k`:`₹${v}`;
+  el.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Net earnings for the last 6 months">
+   ${ticks.map(t=>`<line x1="${pl}" x2="${W-pr}" y1="${y(t)}" y2="${y(t)}" stroke="${t?'#efe6f6':'#cdbfdc'}" stroke-width="1"/><text x="${pl-10}" y="${y(t)+4}" text-anchor="end" font-size="11.5" fill="#6b6580">${kfmt(t)}</text>`).join('')}
+   ${tot.map((v,i)=>{const h=Math.max(v?3:0,(v/top)*ih),x=cx(i)-bw/2,yy=pt+ih-h,r=Math.min(4,h);return `<g class="bar" data-i="${i}" style="cursor:pointer">
+     <rect x="${cx(i)-iw/months.length/2}" y="${pt}" width="${iw/months.length}" height="${ih+pb}" fill="transparent"/>
+     ${h?`<path d="M${x},${pt+ih} V${yy+r} Q${x},${yy} ${x+r},${yy} H${x+bw-r} Q${x+bw},${yy} ${x+bw},${yy+r} V${pt+ih} Z" fill="${i===sel?'#7a1fc9':'#d9b8f2'}"/>`:''}
+     ${i===sel&&v?`<text x="${cx(i)}" y="${yy-8}" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e1446">${inr(v)}</text>`:''}
+     <text x="${cx(i)}" y="${H-8}" text-anchor="middle" font-size="12" font-weight="${i===sel?800:600}" fill="${i===sel?'#1e1446':'#6b6580'}">${months[i].toLocaleDateString('en-IN',{month:'short'})}</text></g>`}).join('')}</svg>`);
+  const tip=$('#tip');
+  $$('.bar',el).forEach(g=>{const i=+g.dataset.i;
+    g.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect();tip.innerHTML=`${months[i].toLocaleDateString('en-IN',{month:'long',year:'numeric'})}<b>${inr(tot[i])}</b>${vals[i].length} payout${vals[i].length===1?'':'s'}`;tip.style.left=Math.min(r.width-70,Math.max(70,e.clientX-r.left))+'px';tip.style.top=(y(tot[i])-10)+'px';tip.hidden=false});
+    g.addEventListener('mouseleave',()=>tip.hidden=true);
+    g.addEventListener('click',()=>{EM=i-5;VIEWS.earnings()})})}
+
+/* messages */
+VIEWS.messages=()=>{fresh().innerHTML=`<div class="obox" id="obox"><div class="otl" id="otl"></div><section class="oth" id="oth" aria-live="polite"></section></div>`;
+  const list=()=>{$('#otl').innerHTML=TH.map(x=>`<button type="button" class="oti${unr(x)?' unr':''}" data-t="${x.id}" aria-current="${cur===x.id}"><span class="gi${x.sup?' sup':''}">${x.sup?ic('help',22,2):ini(x.name)}</span><span><b>${esc(x.name)}</b><small>${esc(x.sub)}</small><span class="ls">${x.last.from==='h'?'You: ':''}${esc(x.last.text.split('\n')[0])}</span></span><span><time>${ago(x.last.t)}</time>${unr(x)?'<i class="ud"></i>':''}</span></button>`).join('')};
+  let cur=null;
+  const open=id=>{const x=TH.find(t=>t.id===id);if(!x)return;cur=id;O.read[id]=Date.now();saveO();$('#obox').classList.add('open');
+    const b=x.b;
+    $('#oth').innerHTML=`<div class="othh"><button type="button" class="dx tbk2" aria-label="Back">${ic('back',20,2.4)}</button><span class="gi${x.sup?' sup':''}">${x.sup?ic('help',20,2):ini(x.name)}</span><div class="grow"><b>${esc(x.name)}</b><small>${esc(x.sub)}</small></div></div>
+     <div class="oms" id="oms">${b?`<div class="obk">${chip(b)}<span class="grow"><b>${b.id}</b> · ${b.ad+b.ch} guests · you earn ${inr(b.m.net)}</span><button type="button" data-go="bk:${b.id}">Booking</button></div>`:''}${x.msgs.map(m=>m.sys?`<div class="osys">${esc(m.text)}</div>`:`<div class="obb ${m.from}">${esc(m.text)}<time>${m.from==='h'?'You · ':m.who?esc(m.who)+' · ':''}${tm(m.t)}</time></div>`).join('')}</div>
+     <div class="oqr">${(x.sup?['When is my next payout?','Please approve my special price','A guest damaged something']:['Check-in is from 2 PM. The smart lock code comes 24 hours before.','Yes, that works for us!','Sending someone to check right away.','Free parking is in the basement.']).map(q=>`<button type="button">${esc(q)}</button>`).join('')}</div>
+     <form class="ocmp" id="ocmp"><textarea id="otx" rows="1" placeholder="Message ${esc(first(x.name))}" aria-label="Write a message" maxlength="1000"></textarea><button type="submit" aria-label="Send">${ic('send',19,2.2)}</button></form>`;
+    const ms=$('#oms');ms.scrollTop=ms.scrollHeight;list();counts();
+    $('.tbk2').addEventListener('click',()=>{$('#obox').classList.remove('open');cur=null;list()});
+    const send=raw=>{let text=raw.trim();if(!text)return;text=text.replace(/(\+?\d[\d\s-]{8,}\d)/g,'••••••••••').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g,'••••@••••');
+      const st=MS(),k=x.id;(st[k]=st[k]||[]).push(x.sup?{from:'me',t:Date.now(),text}:{from:'them',t:Date.now(),text});put('broopi-msgs',st);
+      if(text!==raw.trim())toast('Contact details are hidden. Keep chats and payments on Broopi.');
+      TH=threads(BK);open(k);
+      const reply=x.sup?`Thanks ${u.first}, I've logged this as ticket TKT-${25200+Math.floor(Math.random()*90)}. I'll update you within the hour.`:x.b&&!x.b.own?'Thank you! 🙏':null;
+      if(reply)setTimeout(()=>{const s2=MS();(s2[k]=s2[k]||[]).push(x.sup?{from:'them',who:'Ravi',t:Date.now(),text:reply}:{from:'me',t:Date.now(),text:reply});put('broopi-msgs',s2);O.read[k]=Date.now()+1;saveO();TH=threads(BK);if(cur===k)open(k)},1500)};
+    $('#ocmp').addEventListener('submit',e=>{e.preventDefault();send($('#otx').value)});
+    $('#otx').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send($('#otx').value)}});
+    $('.oqr').addEventListener('click',e=>{const q=e.target.closest('button');if(q)send(q.textContent)})};
+  list();$('#otl').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)open(b.dataset.t)});
+  if(goThread&&TH.some(t=>t.id===goThread))open(goThread);else if(innerWidth>960)open((TH.find(unr)||TH[0]).id);goThread=null};
+
+/* support */
+VIEWS.support=()=>{const steps=['Open','In progress','Waiting for you','Resolved'];
+  fresh().innerHTML=`<div class="hi"><div><h2>Support tickets</h2><p>For payouts, guest issues, damages, pricing or anything else. Urgent during a stay? Call +91 80 0000 0000 (sample).</p></div><button type="button" class="btn" data-nt>${ic('plus',18,2.4)}New ticket</button></div>
+   <section class="pnl"><div class="tkt">${O.tickets.map((t,i)=>`<div class="tk"><button type="button" data-tk="${i}" aria-expanded="${i===0}"><span><b>${esc(t.sub)}</b><small>${t.id} · ${esc(t.cat)} · ${t.pri} priority · ${t.bk?t.bk+' · ':''}opened ${sd(new Date(t.at))}</small></span><span class="chip2 ${t.st==='Resolved'?'g':t.st==='Open'?'a':'b'}">${t.st}</span></button>
+     <div class="tkb" ${i?'hidden':''}><div class="tsteps">${steps.map(s=>`<span class="${steps.indexOf(s)<=steps.indexOf(t.st)?'on':''}">${s}</span>`).join('')}</div><div class="tlog">${t.log.map(l=>`<div><small>${esc(l.by)} · ${sd(new Date(l.t))}, ${tm(l.t)}</small>${esc(l.text)}</div>`).join('')}</div>
+      ${t.st!=='Resolved'?`<form class="ocmp" data-tr="${i}" style="padding:0;border:0"><textarea rows="1" placeholder="Add a reply" aria-label="Reply to ticket"></textarea><button type="submit" aria-label="Send">${ic('send',19,2.2)}</button></form>`:''}</div></div>`).join('')}</div></section>`;
+  $('#ov').addEventListener('click',e=>{if(e.target.closest('[data-nt]'))newTicket();const b=e.target.closest('[data-tk]');if(b){const p=b.nextElementSibling;p.hidden=!p.hidden;b.setAttribute('aria-expanded',!p.hidden)}});
+  $$('[data-tr]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const t=O.tickets[+f.dataset.tr],v=$('textarea',f).value.trim();if(!v)return;t.log.push({by:'You',t:Date.now(),text:v});if(t.st==='Waiting for you')t.st='In progress';saveO();VIEWS.support();toast('Reply added to the ticket.')}))};
+function newTicket(o={}){dlg('New support ticket',`<div class="two2"><label class="fl"><span class="lb">Category</span><span class="inp"><select id="tc">${['Booking','Payment / payout','Cancellation / refund','Property issue','Guest complaint','Pricing','Availability','Technical issue','Account','Other'].map(c=>`<option ${c===o.cat?'selected':''}>${c}</option>`).join('')}</select></span></label>
+   <label class="fl"><span class="lb">Priority</span><span class="inp"><select id="tp"><option>Low</option><option selected>Medium</option><option>High</option><option>Urgent (guest in stay)</option></select></span></label></div>
+   <label class="fl"><span class="lb">Linked booking (optional)</span><span class="inp"><select id="tb"><option value="">None</option>${BK.filter(b=>b.status!=='Expired').slice(0,20).map(b=>`<option value="${b.id}" ${b.id===o.bk?'selected':''}>${b.id} · ${esc(b.g)} · ${sd(b.ci)}</option>`).join('')}</select></span></label>
+   <label class="fl"><span class="lb">Subject</span><span class="inp"><input id="ts" maxlength="90" value="${esc(o.sub||'')}" placeholder="Short summary"></span></label>
+   <textarea class="ta" id="td" placeholder="What happened? Add dates, amounts and what you'd like Broopi to do." maxlength="1500"></textarea>
+   <label class="fl"><span class="lb">Photos or documents (optional)</span><span class="inp"><input type="file" id="tf" accept="image/*,.pdf" multiple></span></label>`,()=>{
+   const s=$('#ts').value.trim(),d=$('#td').value.trim();if(s.length<5)return 'Add a short subject.';if(d.length<15)return 'Describe the issue in a little more detail.';
+   const bk=$('#tb').value,id='TKT-'+(25200+O.tickets.length*7+Math.floor(Math.random()*6)),files=$('#tf').files.length;
+   O.tickets.unshift({id,cat:$('#tc').value,sub:s,pri:$('#tp').value.split(' ')[0],st:'Open',at:Date.now(),bk,log:[{by:'You',t:Date.now(),text:d+(files?`\n📎 ${files} attachment${files>1?'s':''}`:'')}]});
+   log(`Raised ticket ${id}`);saveO();location.hash='#support';route();toast(`Ticket ${id} created. Broopi replies within ${$('#tp').value.startsWith('Urgent')?'30 minutes':'4 working hours'}.`)},'Create ticket')}
+
+/* settings */
+VIEWS.settings=()=>{const N=Object.assign({req:{wa:1,sms:1,email:1},chk:{wa:1,sms:0,email:1},msg:{wa:1,sms:0,email:0},pay:{wa:0,sms:1,email:1},doc:{wa:1,sms:0,email:1}},O.notify),bk=O.bank;
+  fresh().innerHTML=`<div class="g2"><div class="stack">
+   <section class="pnl"><div class="ph2">${ic('user',20,2)}Owner profile</div>
+    <div class="srow"><div><span class="l">Name</span><b>${esc(`${u.first} ${u.last||''}`)}</b></div><a class="lk2" href="profile.html">Edit</a></div>
+    <div class="srow"><div><span class="l">Mobile</span><b>${esc(u.phone||'Not added')} ${u.phone?'<span class="chip2 g">Verified</span>':''}</b></div><a class="lk2" href="profile.html">Change</a></div>
+    <div class="srow"><div><span class="l">Email</span><b>${esc(u.email||'Not added')}</b></div><a class="lk2" href="profile.html">Change</a></div>
+    <div class="srow"><div><span class="l">Owner type</span><b>Individual owner</b></div><span></span></div></section>
+   <section class="pnl"><div class="ph2">${ic('card',20,2)}Bank & tax details</div>
+    <div class="srow"><div><span class="l">Payout account</span><b>${esc(bk.bank)} •••• ${esc(bk.last)} <span class="chip2 ${bk.st==='Verified'?'g':'a'}">${bk.st==='Verified'?'Verified':'Verifying · ₹1 test deposit'}</span></b></div><button type="button" class="lk2" data-bank>Change</button></div>
+    <div class="srow"><div><span class="l">Account holder</span><b>${esc(bk.holder)} · IFSC ${esc(bk.ifsc.slice(0,4))}•••••••</b></div><span></span></div>
+    <div class="srow"><div><span class="l">PAN</span><b>ABCPR••••K <span class="chip2 g">Verified</span></b></div><span></span></div>
+    <div class="srow"><div><span class="l">GSTIN</span><b class="no">Not registered · add one to claim GST on commission</b></div><button type="button" class="lk2" data-gst>Add</button></div>
+    <p class="fhint">${ic('shield',13,2.2)} Bank changes need a one-time code and a ₹1 test deposit. Payouts pause for up to 24 hours while we verify.</p></section>
+   <section class="pnl"><div class="ph2">${ic('users',20,2)}People who help you<span class="grow"></span><button type="button" class="lnk" data-inv>${ic('plus',15,2.4)} Invite</button></div>
+    ${O.team.map((t,i)=>`<div class="srow"><div><span class="l">${esc(t.role)} · ${esc(t.sc)}</span><b>${esc(t.n)} · ${esc(t.ph)}</b></div><button type="button" class="lk2 red" data-rm="${i}">Remove</button></div>`).join('')||'<p class="empty2">Only you can manage these homes.</p>'}
+    <p class="fhint">Helpers log in with their own mobile number. They never see your bank details or earnings unless they are an Accountant.</p></section></div>
+   <div class="stack"><section class="pnl" id="docs"><div class="ph2">${ic('doc',20,2)}Documents</div>
+    ${O.docs.map((d,i)=>`<div class="doc"><i>${ic('doc',19,2)}</i><span><b>${esc(d.n)}</b><small>${esc(d.p)}${d.exp?` · expires ${dy(new Date(d.exp+'T00:00'))}`:''}</small></span>${d.st==='Expiring'?`<button type="button" class="btn" data-up="${i}" style="min-height:38px;padding:0 13px;font-size:13.5px">Upload renewal</button>`:`<span class="chip2 ${d.st==='Verified'?'g':'a'}">${d.st}</span>`}</div>`).join('')}</section>
+   <section class="pnl"><div class="ph2">${ic('bell',20,2)}Notifications</div><table class="nmx"><thead><tr><th scope="col">Event</th><th scope="col">WhatsApp</th><th scope="col">SMS</th><th scope="col">Email</th></tr></thead><tbody>
+    ${[['req','New booking request'],['chk','Check-in reminders'],['msg','Guest messages'],['pay','Payouts'],['doc','Document expiry']].map(([k,l])=>`<tr><td>${l}</td>${['wa','sms','email'].map(c=>{const lock=k==='req'&&c==='sms';return `<td><input type="checkbox" class="sw" data-n="${k}.${c}" ${N[k][c]||lock?'checked':''} ${lock?'disabled':''} aria-label="${l} by ${c}"></td>`}).join('')}</tr>`).join('')}</tbody></table><p class="fhint">Booking request SMS stays on so you never miss a reply deadline.</p></section>
+   <section class="pnl"><div class="ph2">${ic('clock',20,2)}Activity log</div>${O.audit.length?O.audit.slice(0,8).map(a=>`<div class="srow"><div><span class="l">${sd(new Date(a.at))}, ${tm(a.at)} · ${esc(a.by)}</span><b style="font-size:14px;font-weight:600">${esc(a.what)}</b></div><span></span></div>`).join(''):'<p class="empty2">Changes you make show here for your records.</p>'}</section></div></div>`;
+  $$('[data-n]').forEach(i=>i.addEventListener('change',()=>{const [k,c]=i.dataset.n.split('.');O.notify[k]={...N[k],...(O.notify[k]||{}),[c]:i.checked?1:0};saveO();toast('Saved')}));
+  $('[data-bank]').addEventListener('click',bankDlg);
+  $('[data-gst]').addEventListener('click',()=>dlg('Add GSTIN',`<p>Add your GSTIN to get tax invoices for Broopi's commission and claim input credit.</p><label class="fl"><span class="lb">GSTIN</span><span class="inp"><input id="gi" maxlength="15" placeholder="29ABCDE1234F1Z5" style="text-transform:uppercase"></span></label>`,()=>{const v=$('#gi').value.trim().toUpperCase();if(!/^\d{2}[A-Z]{5}\d{4}[A-Z][A-Z\d]Z[A-Z\d]$/.test(v))return 'Enter a valid 15-character GSTIN.';log('Added GSTIN '+v.slice(0,4)+'•••');toast('GSTIN sent for verification.')}, 'Save'));
+  $('[data-inv]').addEventListener('click',()=>dlg('Invite a helper',`<label class="fl"><span class="lb">Name</span><span class="inp"><input id="hn" maxlength="40"></span></label><label class="fl"><span class="lb">Mobile number</span><span class="inp"><input id="hp" inputmode="tel" maxlength="12" placeholder="98765 43210"></span></label>
+    <div class="rsn2">${[['Co-host','Bookings, calendar and guest messages'],['Caretaker','Check-ins and guest messages'],['Accountant','Earnings, payouts and statements only']].map(([r,d],i)=>`<label><input type="radio" name="hr" value="${r}|${d}" ${i?'':'checked'}><span><b>${r}</b><br><small style="color:var(--muted)">${d}</small></span></label>`).join('')}</div>`,()=>{
+    const n=$('#hn').value.trim(),p=$('#hp').value.replace(/\D/g,'');if(n.length<2)return 'Enter their name.';if(!/^[6-9]\d{9}$/.test(p))return 'Enter a valid 10-digit mobile number.';const [r,d]=$('input[name=hr]:checked').value.split('|');
+    O.team.push({n,ph:`${p.slice(0,5)} •• •• ${p.slice(-2)}`,role:r,sc:d});log(`Invited ${n} as ${r}`);saveO();VIEWS.settings();toast(`Invite sent to ${n} by SMS.`)},'Send invite'));
+  $$('[data-rm]').forEach(b=>b.addEventListener('click',()=>{const t=O.team[+b.dataset.rm];O.team.splice(+b.dataset.rm,1);log(`Removed ${t.n} (${t.role})`);saveO();VIEWS.settings();toast(`${t.n} no longer has access.`)}));
+  $$('[data-up]').forEach(b=>b.addEventListener('click',()=>dlg('Upload renewal',`<p>${esc(O.docs[+b.dataset.up].n)} for ${esc(O.docs[+b.dataset.up].p)}.</p><label class="fl"><span class="lb">Renewed document (PDF or photo)</span><span class="inp"><input type="file" id="uf" accept="image/*,.pdf"></span></label><label class="fl"><span class="lb">New expiry date</span><span class="inp"><input type="date" id="ue" min="${iso(D(30))}"></span></label>`,()=>{
+    if(!$('#uf').files.length)return 'Choose the file to upload.';if(!$('#ue').value)return 'Add the new expiry date.';const d=O.docs[+b.dataset.up];d.st='In review';d.exp=$('#ue').value;log(`Uploaded renewal: ${d.n}`);saveO();route();toast('Uploaded. Broopi checks it within 2 working days.')},'Upload')))};
+function bankDlg(){dlg('Change payout account',`<p>For your safety we confirm it's you with a one-time code, then send ₹1 to the new account.</p>
+  <label class="fl"><span class="lb">Account holder name</span><span class="inp"><input id="bh" maxlength="60" value="${esc(O.bank.holder)}"></span></label>
+  <div class="two2"><label class="fl"><span class="lb">Account number</span><span class="inp"><input id="ba" inputmode="numeric" maxlength="18"></span></label><label class="fl"><span class="lb">IFSC</span><span class="inp"><input id="bi" maxlength="11" placeholder="HDFC0001234" style="text-transform:uppercase"></span></label></div>`,()=>{
+  const h=$('#bh').value.trim(),a=$('#ba').value.replace(/\D/g,''),i=$('#bi').value.trim().toUpperCase();
+  if(h.length<3)return 'Enter the account holder name.';if(a.length<9||a.length>18)return 'Account numbers have 9 to 18 digits.';if(!/^[A-Z]{4}0[A-Z0-9]{6}$/.test(i))return 'Enter a valid 11-character IFSC, like HDFC0001234.';
+  dlg('Enter the code',`<p>We sent a 6-digit code to ${esc(u.phone||'your mobile')}. Demo code: <b>123456</b></p><label class="fl"><span class="lb">6-digit code</span><span class="inp"><input id="bc" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></span></label>`,()=>{
+    if($('#bc').value.trim()!=='123456')return 'That code is not right. Try 123456.';
+    const BN={HDFC:'HDFC Bank',ICIC:'ICICI Bank',SBIN:'State Bank of India',UTIB:'Axis Bank',KKBK:'Kotak Mahindra Bank',CNRB:'Canara Bank'};
+    O.bank={bank:BN[i.slice(0,4)]||i.slice(0,4)+' Bank',last:a.slice(-4),holder:h,ifsc:i,st:'Verifying'};log(`Changed payout account to •••• ${a.slice(-4)} (verifying)`);saveO();route();toast('New account added. Payouts resume once the ₹1 test deposit is confirmed.')},'Verify');return false},'Continue')}
+
+/* dialog helper */
+const od=$('#od');
+function dlg(title,body,onOk,btn='Save',cls=''){od.innerHTML=`<div class="odh"><h2 id="odT">${title}</h2><button type="button" class="dx" data-x aria-label="Close">${ic('x',20,2.4)}</button></div><form class="odb" novalidate>${body}<p class="oerr" hidden></p><button class="btn ${cls}" type="submit" style="min-height:50px">${btn}</button></form>`;
+  if(!od.open)od.showModal();$('[data-x]',od).addEventListener('click',()=>od.close());
+  const f=$('form',od),er=$('.oerr',od);f.addEventListener('submit',e=>{e.preventDefault();const r=onOk();if(typeof r==='string'){er.textContent=r;er.hidden=false}else if(r!==false)od.close()});
+  setTimeout(()=>$('input:not([type=radio]),select,textarea',od)?.focus(),40)}
+od.addEventListener('click',e=>{if(e.target===od)od.close()});
+
+shell();route();
+}
+}
