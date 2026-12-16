@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-<link rel="stylesheet" href="site.css?v=16">
+<link rel="stylesheet" href="site.css?v=17">
 <style>
 /* toolbar */
 .sbar{position:sticky;top:81px;z-index:40;background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
@@ -240,7 +240,7 @@ dialog.fd[open]{animation:drawerIn .35s cubic-bezier(.2,.8,.2,1)}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-<script src="site.js?v=16"></script>
+<script src="site.js?v=17"></script>
 <script>
 {
 const {$,$$,esc,inr,pic,ic,STAYS,AMEN,toast,guestText,range,nightsOf,card}=B;
@@ -310,7 +310,8 @@ function results(){
   const all=STAYS.filter(s=>ok(s,F)),srt=SRT[F.sort];
   const here=inCity?all:all.filter(s=>s.a===where),near=inCity?[]:all.filter(s=>s.a!==where).sort((a,b)=>km(center,pos(a))-km(center,pos(b)));
   return {all,here:here.sort(srt),near:F.sort==='rec'?near:near.sort(srt)}}
-function cardX(s,showDist){return card(s,n).replace('<article class="card">',`<article class="card" data-id="${s.id}">`).replace(/<\/article>$/,(showDist?`<span class="dist">${ic('pin',13,2.4)}${km(center,pos(s)).toFixed(1)} km from ${esc(where)}</span>`:'')+'</article>')}
+const stayQ=(()=>{const q=new URLSearchParams();if(st.ci){q.set('checkin',B.iso(st.ci));q.set('checkout',B.iso(st.co))}q.set('adults',st.ad);if(st.ch)q.set('children',st.ch);if(st.inf)q.set('infants',st.inf);if(st.pets)q.set('pets',1);return q.toString()})();
+function cardX(s,showDist){return card(s,n).replaceAll(`listing.html?s=${s.id}"`,`listing.html?s=${s.id}&amp;${stayQ.replace(/&/g,'&amp;')}"`).replace('<article class="card">',`<article class="card" data-id="${s.id}">`).replace(/<\/article>$/,(showDist?`<span class="dist">${ic('pin',13,2.4)}${km(center,pos(s)).toFixed(1)} km from ${esc(where)}</span>`:'')+'</article>')}
 function drawList(){
   const {all,here,near}=results(),place=inCity?'Bengaluru':where,flat=!inCity&&F.sort!=='rec'&&here.length&&near.length;
   const head=`<div class="rhd"><div><h1>${flat?`${all.length} verified stays in and near ${esc(place)}`:here.length||!near.length?`${here.length} verified stay${here.length!==1?'s':''} in ${esc(place)}`:`${near.length} verified stay${near.length!==1?'s':''} near ${esc(place)}`}</h1><p>${esc(when)} · ${esc(guestText(st))}${n?` · prices are totals for ${n} night${n>1?'s':''}`:' · prices per night'}</p></div>

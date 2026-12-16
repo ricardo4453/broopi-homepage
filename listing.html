@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=16">
+<link rel="stylesheet" href="site.css?v=17">
 <style>
 .lw{max-width:1240px}
 .crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13.5px;color:var(--muted);padding-top:22px}
@@ -330,16 +330,18 @@ dialog.rtb{width:min(1080px,calc(100vw - 24px));max-width:none;max-height:calc(1
 <div class="mbar" id="mbar"><div><b id="mbP"></b><small id="mbD"></small></div><button class="btn" type="button" id="mbBtn"></button></div>
 
 <dialog class="lb" id="lb" aria-labelledby="lbC"><div class="lbh"><span id="lbC"></span><button class="dx" type="button" id="lbX" aria-label="Close photos"></button></div><div class="lbs"><img id="lbImg" src="" alt=""><button class="gn p" type="button" id="lbP" aria-label="Previous photo"></button><button class="gn n" type="button" id="lbN" aria-label="Next photo"></button></div><div class="lbt" id="lbT"></div></dialog>
-<dialog class="rtb" id="rtb" aria-labelledby="rtbT"></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="site.js?v=16"></script>
+<script src="site.js?v=17"></script>
 <script>
 {
 const {$,$$,esc,inr,pic,ic,U,AREAS,STAYS,GAL,AMEN,AM_IC,HOSTS,OFFERS,toast,showP,hideP,toggleP,Cal,Guests,guestText,guestN,today,addDays,fmt,fmtL,range,nightsOf,card,title,rnum,beds}=B;
 const idx=Math.max(0,STAYS.findIndex(x=>x.id===new URLSearchParams(location.search).get('s'))),s=STAYS[idx];
 try{const vw=JSON.parse(localStorage.getItem('broopi-viewed')||'[]').filter(x=>x!==s.id);vw.unshift(s.id);localStorage.setItem('broopi-viewed',JSON.stringify(vw.slice(0,12)))}catch(_){}
 const st={ci:null,co:null,ad:Math.min(2,s.g),ch:0,inf:0,pets:false};
+{const q=new URLSearchParams(location.search),pd=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(q.get(v)||'');return m?new Date(+m[1],m[2]-1,+m[3]):null},ci=pd('checkin'),co=pd('checkout');
+ if(ci&&co&&co>ci&&ci>=today&&B.isFree({ci,co})){st.ci=ci;st.co=co}
+ const ad=+q.get('adults'),ch=+q.get('children')||0;if(ad>=1&&ad+ch<=s.g){st.ad=ad;st.ch=ch}st.inf=Math.min(5,+q.get('infants')||0);st.pets=q.get('pets')==='1'}
 B.initHeader({noTabs:true,mini:{where:s.a,when:'Add dates',who:guestText(st)}});
 document.title=`${s.n} · ${s.a} · Broopi`;
 const host={n:HOSTS[idx%HOSTS.length],sh:!!s.sh,rv:s.c+9+idx*3,r:s.c?Math.min(5,s.r+.06).toFixed(1):'5.0',mo:6+idx%7,rate:s.sh?'100%':'98%'};
@@ -434,8 +436,7 @@ $('#rulesL').innerHTML=[['clock','House rules',['Check-in after 2:00 PM','Checko
  ['doc','Cancellation policy',['Free cancellation up to 24 hours before check-in','50% refund until check-in','No refund after check-in','Sample policy for this preview']]].map(([i,h,l])=>`<div class="rule"><h3>${ic(i,20,2)}${h}</h3><ul>${l.filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
 
 /* booking */
-const blocked=new Set([4,5,6,13,14,22,23,24,25,38,39].map(o=>addDays(today,o).getTime()));
-const CLEAN={apartment:500,service:0,villa:2000,holiday:1200,farm:1500,room:300};
+const blocked=B.BLOCKED;
 const FS=OFFERS[0];let coupon=false;
 const months=()=>innerWidth>=760?2:1;
 const ical=Cal($('#iCal'),st,{months,blocked,onChange:()=>{bcal.draw();upd()}});
@@ -447,8 +448,7 @@ $('#iClr').addEventListener('click',()=>{st.ci=st.co=null;ical.draw();bcal.draw(
 Guests($('#bGp'),st,s.g,upd,()=>hideP());
 $('#bG').addEventListener('click',e=>toggleP($('#bGp'),e.currentTarget));
 $('#disc').addEventListener('click',()=>{coupon=!coupon;if(coupon&&nightsOf(st)&&nightsOf(st)<FS.min){coupon=false;toast(`${FS.code} needs at least ${FS.min} nights.`)}else toast(coupon?`${FS.code} applied: 10% off, up to ₹1,000.`:`${FS.code} removed.`);upd()});
-function calc(){const n=nightsOf(st);if(!n)return null;const base=n*s.p,clean=CLEAN[s.t],disc=coupon&&n>=FS.min?Math.min(Math.round(base*FS.pct/100),FS.cap):0,
-  taxable=base+clean-disc,rate=s.p<=7500?5:18,gst=Math.round(taxable*rate/100);return {n,base,clean,disc,rate,gst,total:taxable+gst}}
+function calc(){const n=nightsOf(st);return B.quote(s,n,coupon&&n>=FS.min?FS:null)}
 const sumHTML=c=>`<div><span>${c.n} night${c.n>1?'s':''} × ${inr(s.p)}</span><span>${inr(c.base)}</span></div>${c.clean?`<div><span>Cleaning fee</span><span>${inr(c.clean)}</span></div>`:''}${c.disc?`<div class="dc"><span>${FS.code} discount</span><span>−${inr(c.disc)}</span></div>`:''}<div><span>Taxes (GST ${c.rate}%)</span><span>${inr(c.gst)}</span></div><div class="tot"><span>Total (INR)</span><span>${inr(c.total)}</span></div>`;
 function upd(){
   const c=calc();
@@ -472,35 +472,10 @@ $('#hmini').addEventListener('click',()=>$('#host').scrollIntoView());
 $('#feat').innerHTML=[['shield','BROOPI Verified','This property is verified by our team'],s.self?['key','Self check-in','Check in on your own with a smart lock']:['user','Host-assisted check-in','The host or caretaker meets you on arrival'],['cal','Free cancellation','Cancel up to 24 hours before check-in']].map(([i,b,t])=>`<div>${ic(i,24,1.8)}<span><b>${b}</b><small>${t}</small></span></div>`).join('');
 $('#repBtn').innerHTML=`${ic('flag',16,2)}Report this listing`;$('#repBtn').addEventListener('click',()=>B.requireSignIn(()=>toast('Thanks. Our trust and safety team will review this listing.')));
 
-/* request to book */
-const rtb=$('#rtb');
-function openRTB(instant){
-  const c=calc();if(!c){toast('Choose your check-in and check-out dates first.');openCal($('#bIn'));return}
-  B.requireSignIn(()=>{
-   rtb.innerHTML=`<div class="rtbh"><button class="dx" type="button" id="rX" aria-label="Back to the stay">${ic('back',22,2.2)}</button><div><h3 id="rtbT">${instant?'Confirm and pay':'Request to book'}</h3><p>${instant?'This stay confirms instantly once you pay.':'Send a message to the host and confirm your stay.'}</p></div></div>
-   <div class="rtbg"><div><div class="card2"><div class="wm2"><i>${ic('chat',22,2)}</i><div><b>Write a message to the host</b><small>Introduce yourself, share the purpose of your trip and any special requests.</small></div></div>
-     <div class="hrow"><span class="av" style="width:46px;height:46px;font-size:18px">${host.n[0]}</span><span><b>${host.n}</b>${host.sh?` <span class="shb" style="margin:0 0 0 6px;font-size:12.5px;padding:4px 10px">${ic('award',14,2)}Superhost</span>`:''}<small>Hosting since 2026 · ${ic('star',13)} ${host.r} (${host.rv} reviews)</small></span></div>
-     <div class="msg"><textarea id="rMsg" maxlength="500" placeholder="Hi ${host.n}, I'm planning a trip to Bengaluru. Can you please confirm the place is available and share check-in details?" aria-label="Message to the host"></textarea><small id="rCnt">0 / 500</small></div></div>
-    <div class="card2 gtk"><h4>${ic('info',20,2)}Good to know before you pay</h4><div class="gtk3"><div>${ic('bolt',22,1.8)}${instant?'Confirmed as soon as you pay':'Host will respond within 24 hours'}</div><div>${ic('shield',22,1.8)}Full refund if the booking isn't confirmed</div><div>${ic('card',22,1.8)}Secure payment by UPI, card or netbanking</div></div></div>
-    <label class="agr2"><input type="checkbox" id="rOk"><span>I agree to the <a href="#">Booking Terms</a>, <a href="#">Cancellation Policy</a> and <a href="#">House Rules</a>.</span></label>
-    <button class="btn pay" type="button" id="rPay">${ic('shield',20,2)}Continue to payment</button></div>
-   <div><p class="urg">${ic('timer',22,2)}${s.c>20?'Popular stay: booked often for these dates':'Only a few dates left this month'}</p>
-    <div class="card2 sumc"><div class="sh2">${pic(s.img,s.n)}<div><b>${esc(s.n)}</b><small>${ic('star',14)}${s.c?rnum(s)+` (${s.c})`:'New'} <span class="vb" style="padding:4px 10px">${ic('shield',14,2.2)}BROOPI Verified</span></small></div></div>
-     <p class="pol">Free cancellation up to 24 hours before check-in. <a href="#rules" id="rPol">Full policy</a></p>
-     <div class="srow">${ic('cal',22,1.8)}<span><b>Dates</b><span>${range(st)} ${st.co.getFullYear()}</span></span><button type="button" id="rCD">Change</button></div>
-     <div class="srow">${ic('users',22,1.8)}<span><b>Guests</b><span>${guestText(st)}</span></span><button type="button" id="rCG">Change</button></div>
-     <h4>Price details</h4><div class="sum">${sumHTML(c)}</div></div></div></div>`;
-   rtb.showModal();
-   $('#rX').addEventListener('click',()=>rtb.close());
-   $('#rMsg').addEventListener('input',e=>$('#rCnt').textContent=`${e.target.value.length} / 500`);
-   const back=f=>{rtb.close();$('#book').scrollIntoView({block:'center'});setTimeout(f,350)};
-   $('#rCD').addEventListener('click',()=>back(()=>openCal($('#bIn'))));$('#rCG').addEventListener('click',()=>back(()=>showP($('#bGp'),$('#bG'))));
-   $('#rPol').addEventListener('click',e=>{e.preventDefault();rtb.close();$('#rules').scrollIntoView()});
-   $('#rPay').addEventListener('click',()=>{if(!$('#rOk').checked){toast('Please agree to the booking terms to continue.');return}if(!instant&&!$('#rMsg').value.trim()){toast('Add a short message so the host knows about your trip.');$('#rMsg').focus();return}
-     rtb.close();toast(`${instant?'Payment':'Request'} ready for ${inr(c.total)}. The live site opens the secure payment gateway here.`)});
-  });
-}
-rtb.addEventListener('click',e=>{if(e.target===rtb)rtb.close()});
+/* book: go to the checkout page */
+function openRTB(){const c=calc();if(!c){toast('Choose your check-in and check-out dates first.');openCal($('#bIn'));return}
+  const q=new URLSearchParams({s:s.id,checkin:B.iso(st.ci),checkout:B.iso(st.co),adults:st.ad});if(st.ch)q.set('children',st.ch);if(st.inf)q.set('infants',st.inf);if(st.pets)q.set('pets',1);if(c.disc)q.set('offer',FS.code);
+  location.href='book.html?'+q}
 $('#bookBtn').addEventListener('click',()=>calc()?openRTB(false):openCal($('#bIn')));
 $('#instBtn').addEventListener('click',()=>openRTB(true));
 $('#mbBtn').addEventListener('click',()=>{if(calc())openRTB(!!s.inst);else{$('#book').scrollIntoView({block:'start'});openCal($('#bIn'))}});

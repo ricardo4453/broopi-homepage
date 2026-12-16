@@ -102,7 +102,7 @@ const P={
  yt:'<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.5 5 2.5-5 2.5z"/>'
 };
 const ic=(n,s=22,w=1.9)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]||''}</svg>`;
-const logo=(v='')=>`<a class="logo" href="index.html" aria-label="Broopi home"><img src="img/logo-text${v==='white'?'-white':''}.svg?v=16" alt="Broopi" width="2323" height="442"></a>`;
+const logo=(v='')=>`<a class="logo" href="index.html" aria-label="Broopi home"><img src="img/logo-text${v==='white'?'-white':''}.svg?v=17" alt="Broopi" width="2323" height="442"></a>`;
 
 /* ---------- sample data ---------- */
 const CATS=[
@@ -260,7 +260,7 @@ let afterSign=null;
 /* ---------- header ---------- */
 const NAV=[['allstays','All Stays','home','index.html#stays','all'],['homes','Homes','house','index.html#stays','homes'],['villas','Villas','villa','index.html#stays','villa']];
 function headerHTML(o){
-  const mid=o.mini?`<a class="mini" href="index.html" aria-label="Change your search"><span>${ic('house',18,2)}<span id="mW">${esc(o.mini.where)}</span></span><span id="mD">${esc(o.mini.when)}</span><span id="mG">${esc(o.mini.who)}</span><i>${ic('search',18,2.6)}</i></a>`
+  const mid=o.mid!=null?o.mid:o.mini?`<a class="mini" href="index.html" aria-label="Change your search"><span>${ic('house',18,2)}<span id="mW">${esc(o.mini.where)}</span></span><span id="mD">${esc(o.mini.when)}</span><span id="mG">${esc(o.mini.who)}</span><i>${ic('search',18,2.6)}</i></a>`
    :`<nav class="nav" aria-label="Main">${NAV.map(([k,t,i,h,c],j)=>`<a class="nl" href="${h}" ${c&&c!=='exp'?`data-cat="${c}"`:''} ${j===0?'aria-current="page"':''}>${ic(i,20,1.9)}<span data-i="${k}">${t}</span></a>`).join('')}</nav>`;
   return `<div class="wrap bar">${logo()}${mid}
    <div class="acts"><a class="lyp" href="list-your-property.html">${ic('plus',18,2.4)}<span data-i="list">List Your Property</span></a>
@@ -449,7 +449,23 @@ function authInit(){
   B.requireSignIn=cb=>{if(user){cb();return}afterSign=cb;openAuth()};
 }
 
+/* ---------- pricing, offers, trips (shared by stay page and checkout) ---------- */
+const CLEAN={apartment:500,service:0,villa:2000,holiday:1200,farm:1500,room:300};
+const BLOCKED=new Set([12,13,19,20,21,27,28,38,39,45].map(o=>addDays(today,o).getTime()));
+const isFree=st=>{for(let d=new Date(st.ci);d<st.co;d=addDays(d,1))if(BLOCKED.has(d.getTime()))return false;return true};
+function quote(s,n,o){if(!n)return null;const base=n*s.p,clean=CLEAN[s.t]||0,disc=o?Math.min(Math.round(base*o.pct/100),o.cap):0,taxable=base+clean-disc,rate=s.p<=7500?5:18,gst=Math.round(taxable*rate/100);
+  return {n,base,clean,disc,rate,gst,taxable,total:taxable+gst,offer:o||null}}
+const trips=()=>{try{return JSON.parse(localStorage.getItem('broopi-trips')||'[]')}catch(_){return []}};
+function offerFor(code,s,st){const o=OFFERS.find(x=>x.code===String(code||'').trim().toUpperCase()),n=nightsOf(st);
+  if(!o)return {err:"That code isn't valid. Check the spelling and try again."};
+  if(n<o.min)return {err:`${o.code} needs a stay of at least ${o.min} nights.`};
+  if(o.code==='WEEKEND15'&&(!['villa','holiday','farm'].includes(s.t)||![5,6].includes(st.ci.getDay())))return {err:'WEEKEND15 works for Friday or Saturday check-ins at villas, cottages and farm stays.'};
+  if(o.code==='STAY7'&&!['apartment','service'].includes(s.t))return {err:'STAY7 works for homes and service apartments.'};
+  if(o.code==='FIRSTSTAY'&&trips().length)return {err:'FIRSTSTAY is only for your first Broopi booking.'};
+  return {o}}
+const hostOf=s=>{const i=Math.max(0,STAYS.indexOf(s));return {n:HOSTS[i%HOSTS.length],sh:!!s.sh,rv:s.c+9+i*3,r:s.c?Math.min(5,s.r+.06).toFixed(1):'5.0'}};
+
 window.B={$,$$,esc,inr,U,pic,ic,logo,CATS,TYPES,NEAR,TRENDING,GETAWAYS,AREAS,LOCS,NORTH,STAYS,GAL,AMEN,AM_IC,HOSTS,OFFERS,
  toast,showP,hideP,toggleP,place,Cal,Guests,guestText,guestN,today,addDays,addMonths,iso,fmt,fmtL,range,nightsOf,card,title,rating,rnum,beds,initHeader,applyLang,
- wished:id=>W.has(id),user:()=>user,openAuth,authFlow,logOut:()=>saveUser(null)};
+ wished:id=>W.has(id),user:()=>user,CLEAN,BLOCKED,isFree,quote,trips,offerFor,hostOf,openAuth,authFlow,logOut:()=>saveUser(null)};
 }
