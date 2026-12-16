@@ -200,6 +200,12 @@ h2{font-size:clamp(22px,2.2vw,27px);font-weight:800;color:#1e1446}
 /* dialogs */
 dialog{border:0;border-radius:28px;padding:0;width:min(460px,calc(100vw - 32px));background:#fff;color:var(--ink);box-shadow:0 30px 80px -20px rgba(20,0,60,.55)}
 dialog::backdrop{background:rgba(30,15,60,.55);backdrop-filter:blur(2px)}
+/* dialogs stay still on phones: no sideways panning, no page scrolling behind */
+dialog[open]{overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;max-height:calc(100dvh - 24px)}
+html:has(dialog[open]){overflow:hidden}
+dialog input,dialog select,dialog textarea{min-width:0;max-width:100%}
+input[type=date]{-webkit-appearance:none;appearance:none;min-width:0;display:block;width:100%;text-align:left}
+input[type=date]::-webkit-date-and-time-value{text-align:left}
 .dx{width:42px;height:42px;border-radius:50%;border:0;background:none;display:grid;place-items:center;color:var(--ink)}
 .dx:hover{background:var(--tint)}
 .dx[hidden]{display:none}

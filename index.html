@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=23">
+<link rel="stylesheet" href="site.css?v=24">
 <style>
 /* hero */
 .hero{position:relative;background:linear-gradient(180deg,#f6e4ff 0%,#fbe6f4 38%,#f7e2fd 100%);border-bottom:1px solid var(--line)}
@@ -119,6 +119,24 @@
  .search .pop::before{content:"";display:block;grid-column:1/-1;width:44px;height:5px;border-radius:5px;background:#e6d4f1;margin:-4px auto 10px}
 }
 @keyframes sheetUp{from{transform:translateY(40px);opacity:.5}}
+/* phones: one search flow - a 3-step strip on top of every search sheet */
+.stp,.gpop .sgo{display:none}
+@media(max-width:760px){
+ .stp{display:grid;grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:0 0 14px;padding:4px;border-radius:16px;background:var(--tint)}
+ .stp button{display:flex;align-items:center;gap:6px;min-width:0;padding:8px 6px;border-radius:12px;border:0;background:none;text-align:left;color:inherit}
+ .stp i{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:800;background:#fff;color:var(--muted);border:1.5px solid var(--line2)}
+ .stp .ok i{background:var(--grad);color:#fff;border-color:transparent}
+ .stp span{min-width:0}
+ .stp small{display:block;font-size:10.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+ .stp b{display:block;font-size:12.5px;letter-spacing:-.01em;font-weight:700;color:#1e1446;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .stp [aria-current=step]{background:#fff;box-shadow:0 4px 12px -6px rgba(80,18,150,.35)}
+ .stp [aria-current=step] i{border-color:var(--brand);color:var(--brand)}
+ .stp .ok[aria-current=step] i{color:#fff}
+ .gpop .gdone{display:none}
+ .gpop .sgo{display:flex;gap:14px;align-items:center;position:sticky;bottom:calc(-1*var(--sb));z-index:3;margin:20px -22px 0;padding:16px 22px var(--sb);background:#fff;border-top:1px solid var(--line);box-shadow:0 -10px 20px -16px rgba(60,10,120,.35)}
+ .gpop .sgo .btn{flex:1;min-height:52px;border-radius:999px}
+ .gpop .sgo .link{white-space:nowrap}
+}
 @media(max-width:520px){.ctabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}.ctabs button{justify-content:center;padding:0 6px;font-size:13.5px}.ctabs button svg{display:none}}
 
 /* welcome back */
@@ -385,7 +403,7 @@ details p{margin:0 0 22px;color:var(--muted);max-width:66ch}
 <footer id="foot"></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="site.js?v=23"></script>
+<script src="site.js?v=24"></script>
 <script>
 {
 const {$,$$,esc,inr,pic,ic,CATS,TYPES,NEAR,TRENDING,GETAWAYS,AREAS,LOCS,NORTH,STAYS,OFFERS,toast,showP,hideP,toggleP,Cal,Guests,guestText,guestN,today,addMonths,iso,fmt,fmtL,range,nightsOf,card,title}=B;
@@ -412,6 +430,7 @@ function fields(){
   if(mode==='flex'&&flex.mon.size){caretIfSet($('#vIn'),{weekend:'A weekend',week:'A week',month:'A month'}[flex.len],true);caretIfSet($('#vOut'),[...flex.mon].map(m=>MS[m]).join(', '),true)}
   else{caretIfSet($('#vIn'),st.ci?fmt(st.ci):'Add dates',!!st.ci);caretIfSet($('#vOut'),st.co?fmt(st.co):'Add dates',!!st.co)}
   caretIfSet($('#vWho'),touchedG?guestText(st):'Add guests',touchedG);
+  if(typeof drawStp==='function')drawStp();
   if($('#mpW')){$('#mpW').textContent=where||'Where are you going?';$('#mpD').textContent=(st.ci&&st.co?range(st):'Any dates')+' · '+(touchedG?guestText(st):'Add guests')}
 }
 const MS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -486,6 +505,18 @@ $('#clearD').addEventListener('click',()=>{st.ci=st.co=null;flex.mon.clear();$$(
 /* guests popover */
 Guests($('#pWho'),st,0,()=>{touchedG=true;fields()},()=>{touchedG=true;fields();hideP()});
 $('#fWho').addEventListener('click',e=>toggleP($('#pWho'),e.currentTarget));
+
+/* phones: step strip (Where - When - Who) on top of each search sheet, tap a step to jump to it */
+const STP=[['pWhere','Where'],['pCal','When'],['pWho','Who']];
+STP.forEach(([id])=>{const p=$('#'+id);p.insertAdjacentHTML('afterbegin',`<nav class="stp" aria-label="Search steps">${STP.map(([k,l],i)=>`<button type="button" data-step="${k}"${k===id?' aria-current="step"':''}><i>${i+1}</i><span><small>${l}</small><b></b></span></button>`).join('')}</nav>`)});
+$('#pWho').insertAdjacentHTML('beforeend',`<div class="sgo"><button type="button" class="link" id="whoBack">Back</button><button type="button" class="btn" id="whoGo">${ic('search',18,2.6)}Search stays</button></div>`);
+function drawStp(){const v={pWhere:where||'Anywhere',pCal:mode==='flex'&&flex.mon.size?'Flexible':st.ci&&st.co?range(st):'Any',pWho:touchedG?guestText(st):'Add'},ok={pWhere:!!where,pCal:!!(st.ci&&st.co)||(mode==='flex'&&flex.mon.size>0),pWho:touchedG};
+  $$('.stp button').forEach(b=>{$('b',b).textContent=v[b.dataset.step];b.classList.toggle('ok',ok[b.dataset.step]);if(ok[b.dataset.step])$('i',b).innerHTML=ic('check',11,3.4);else $('i',b).textContent=STP.findIndex(s=>s[0]===b.dataset.step)+1})}
+document.addEventListener('click',e=>{const b=e.target.closest('.stp [data-step]');if(!b||b.getAttribute('aria-current'))return;const k=b.dataset.step;
+  if(k==='pCal')openCal();else showP($('#'+k),$(k==='pWhere'?'#fWhere':'#fWho'))});
+$('#whoGo').addEventListener('click',()=>{touchedG=true;fields();$('#search').requestSubmit()});
+$('#whoBack').addEventListener('click',()=>openCal());
+drawStp();
 
 /* find */
 $('#search').addEventListener('submit',e=>{e.preventDefault();hideP();
