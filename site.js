@@ -6,6 +6,7 @@ const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
 const U=id=>`img/${id}.jpg`;
 const pic=(id,alt,extra='')=>`<img src="${U(id)}" alt="${esc(alt)}" loading="lazy" decoding="async"${extra}>`;
 const P={
+ pause:'<path d="M9 5v14M15 5v14"/>',play:'<path d="M8 5.5v13l10.5-6.5z"/>',
  home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/>',
  house:'<path d="M4 11 12 4l8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/>',
  villa:'<path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9.5 21v-4a2.5 2.5 0 0 1 5 0v4"/><path d="M8.5 11.5h.01M15.5 11.5h.01"/>',
@@ -102,7 +103,7 @@ const P={
  yt:'<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.5 5 2.5-5 2.5z"/>'
 };
 const ic=(n,s=22,w=1.9)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]||''}</svg>`;
-const logo=(v='')=>`<a class="logo" href="index.html" aria-label="Broopi home"><img src="img/logo-text${v==='white'?'-white':''}.svg?v=26" alt="Broopi" width="2323" height="442"></a>`;
+const logo=(v='')=>`<a class="logo" href="index.html" aria-label="Broopi home"><img src="img/logo-text${v==='white'?'-white':''}.svg?v=27" alt="Broopi" width="2323" height="442"></a>`;
 
 /* ---------- sample data ---------- */
 const CATS=[
@@ -158,8 +159,8 @@ const OFFERS=[
  {code:'WEEKEND15',v:'15% off',h:'Weekend villa escapes',p:'Friday to Sunday stays at villas, cottages and farm stays.',till:'Valid till 28 Feb 2027',pct:15,cap:3000,min:2},
  {code:'STAY7',v:'20% off',h:'Long stays for work',p:'Homes and service apartments booked for 7 nights or more.',till:'Valid till 31 Mar 2027',pct:20,cap:6000,min:7}];
 const KN={allstays:'ಎಲ್ಲಾ ವಾಸ್ತವ್ಯಗಳು',homes:'ಮನೆಗಳು',villas:'ವಿಲ್ಲಾಗಳು',exp:'ಅನುಭವಗಳು',offers:'ಆಫರ್‌ಗಳು',list:'ನಿಮ್ಮ ಆಸ್ತಿಯನ್ನು ಸೇರಿಸಿ',
- h1a:'ನಿಮ್ಮ ಮುಂದಿನ ವಾಸ್ತವ್ಯ ಆರಂಭವಾಗುವುದು ಒಂದು',hsub:'ಅದ್ಭುತ ಮನೆಗಳು, ವಿಲ್ಲಾಗಳು ಮತ್ತು ವಾಸ್ತವ್ಯಗಳನ್ನು ಅನ್ವೇಷಿಸಿ. ನಿಮ್ಮ ಮುಂದಿನ ಪ್ರವಾಸಕ್ಕೆ ನಾವಿದ್ದೇವೆ.',
- where:'ಎಲ್ಲಿಗೆ ಹೋಗುತ್ತಿದ್ದೀರಿ?',cin:'ಚೆಕ್-ಇನ್',cout:'ಚೆಕ್-ಔಟ್',who:'ಯಾರು ಬರುತ್ತಿದ್ದಾರೆ?',find:'ನನ್ನ ವಾಸ್ತವ್ಯ ಹುಡುಕಿ',book:'ಈಗ ಬುಕ್ ಮಾಡಿ'};
+ h1a:'ಬೆಂಗಳೂರಿನಲ್ಲಿ',hsubm:'ಪ್ರತಿ ಬ್ರೂಪಿ ಮನೆಯನ್ನು ನಮ್ಮ ಸ್ಥಳೀಯ ತಂಡ ಖುದ್ದಾಗಿ ಭೇಟಿ ನೀಡಿ ಪರಿಶೀಲಿಸುತ್ತದೆ.',hsub:'ಪ್ರತಿ ಬ್ರೂಪಿ ಮನೆಯನ್ನು ನಮ್ಮ ಸ್ಥಳೀಯ ತಂಡ ಖುದ್ದಾಗಿ ಭೇಟಿ ನೀಡಿ ಪರಿಶೀಲಿಸುತ್ತದೆ. ಬುಕ್ ಮಾಡುವ ಮೊದಲು ದೃಢಪಡಿಸಿದ ಸೌಲಭ್ಯಗಳು, ಅನುಮೋದಿತ ಫೋಟೋಗಳು ಮತ್ತು ಪೂರ್ಣ ಬೆಲೆಯನ್ನು ಹೋಲಿಸಿ.',
+ where:'ಎಲ್ಲಿ',cin:'ಚೆಕ್-ಇನ್',cout:'ಚೆಕ್-ಔಟ್',who:'ಯಾರು',find:'ವಾಸ್ತವ್ಯ ಹುಡುಕಿ',h1b:'ಪರಿಶೀಲಿಸಿದ ವಾಸ್ತವ್ಯಗಳು',eyebrow:'ಬ್ರೂಪಿ ಪರಿಶೀಲಿತ · ಬೆಂಗಳೂರು',t1:'ಖುದ್ದಾಗಿ ಭೇಟಿ ನೀಡಿ ಪರಿಶೀಲನೆ',t2:'ಮಾಲೀಕರ ದಾಖಲೆಗಳ ಪರಿಶೀಲನೆ',t3:'ಸುರಕ್ಷಿತ UPI ಮತ್ತು ಕಾರ್ಡ್ ಪಾವತಿ',support:'ಸಹಾಯ',signin:'ಸೈನ್ ಇನ್',book:'ಈಗ ಬುಕ್ ಮಾಡಿ'};
 
 /* ---------- toast ---------- */
 let tT;
@@ -251,12 +252,21 @@ function Guests(el,st,max,onChange,onDone){
 
 /* ---------- wishlist + cards ---------- */
 let W=new Set(); try{W=new Set(JSON.parse(localStorage.getItem('broopi-wish')||'[]'))}catch(_){}
+/* listing status, read from the Broopi admin (this preview keeps it in localStorage).
+   Same rules as propStatus() in admin.js: only Published listings have passed verification and are live. */
+function adminState(){try{return JSON.parse(localStorage.getItem('broopi-admin')||'{}')||{}}catch(_){return {}}}
+function listingStatus(id){const A=adminState(),o=(A.prop||{})[id];if(o&&o.st)return o.st;
+  if(id==='garden-room-jakkur')return ((A.onb||{})['ONB-2612-031']||{}).stage==='Approved'?'Published':'In verification';
+  return id==='nandi-hills-weekend-home'?'Paused':'Published'}
+const isVerified=s=>listingStatus(s.id)==='Published';
+/* home page picks: listings the admin marked "Featured on home page"; until any are set, the Broopi Picks. Live listings only. */
+function featuredStays(){const F=adminState().feat||{},set=STAYS.filter(s=>F[s.id]);return (set.length?set:STAYS.filter(s=>s.fav)).filter(isVerified)}
 const beds=s=>s.b?`${s.b} bedroom${s.b>1?'s':''}`:'Studio';
 const title=s=>`${s.kind} in ${s.a}`;
 const rnum=s=>String(+s.r.toFixed(2));
 const rating=s=>s.c?`${ic('star',14)}<b>${rnum(s)}</b> (${s.c} reviews)`:`${ic('star',14)}<b>New</b>`;
 function card(s,n=0){return `<article class="card"><a class="cph" href="listing.html?s=${s.id}" tabindex="-1" aria-hidden="true">${pic(s.img,'')}</a>${s.fav?`<span class="fav">${ic('sparkle',13,2.4)}Broopi Pick</span>`:''}<button class="hrt" type="button" data-w="${s.id}" aria-pressed="${W.has(s.id)}" aria-label="Save ${esc(s.n)} to wishlist">${ic('heart',24,2)}</button>
- <h3><a href="listing.html?s=${s.id}">${esc(title(s))}</a><span class="vf" title="Broopi Verified">${ic('shield',15,2.2)}</span></h3><p class="cn2">${esc(s.n)}</p>
+ <h3><a href="listing.html?s=${s.id}">${esc(title(s))}</a>${isVerified(s)?`<span class="vf" title="Broopi Verified">${ic('shield',15,2.2)}</span>`:''}</h3><p class="cn2">${esc(s.n)}</p>
  <p class="crt">${rating(s)}${n?` <span>·</span> ${n} night${n>1?'s':''}`:''}</p><p class="cpr"><b>${inr(n?s.p*n:s.p)}</b> ${n?'total':'night'}</p></article>`}
 const wishCb=[];
 function setWish(id,on){on?W.add(id):W.delete(id);$$(`[data-w="${id}"]`).forEach(b=>b.setAttribute('aria-pressed',W.has(id)));try{localStorage.setItem('broopi-wish',JSON.stringify([...W]))}catch(_){}wishCb.forEach(f=>f())}
@@ -276,7 +286,8 @@ function headerHTML(o){
   return `<div class="wrap bar">${logo()}${mid}
    <div class="acts"><a class="lyp" href="list-your-property.html">${ic('plus',18,2.4)}<span data-i="list">List Your Property</span></a>
     <button class="ib" type="button" id="wishBtn" data-pop="wishPop" aria-label="Wishlist" aria-expanded="false">${ic('heart',23,1.9)}<span class="cnt" id="wishCnt" hidden></span></button>
-    <button class="ib" type="button" id="bellBtn" data-pop="bellPop" aria-label="Notifications" aria-expanded="false">${ic('bell',23,1.9)}<span class="dot"></span></button>
+    <button class="ib" type="button" id="bellBtn" data-pop="bellPop" aria-label="Notifications" aria-expanded="false">${ic('bell',23,1.9)}<span class="dot" hidden></span></button>
+    ${o.ext?`<button class="sib" type="button" id="signBtn" data-act="login" hidden>${ic('user',18,2.2)}<span data-i="signin">Sign in</span></button>`:''}
     <button class="me" type="button" id="meBtn" data-pop="mePop" aria-label="Account menu" aria-expanded="false"><span class="av" id="meAv"></span>${ic('down',16,2.6)}</button></div></div>
    <div class="pop mpop" id="mePop" data-align="right" hidden></div><div class="pop npop" id="bellPop" data-align="right" hidden></div><div class="pop npop" id="wishPop" data-align="right" hidden></div>`}
 function tabsHTML(){const pg=(location.pathname.split('/').pop()||'index.html'),here=/^(index|search)\.html$|^$/.test(pg),cur=f=>pg===f?' aria-current="page"':'';
@@ -284,22 +295,24 @@ function tabsHTML(){const pg=(location.pathname.split('/').pop()||'index.html'),
   return `<nav class="tabs" id="tabs" aria-label="Quick links"><a class="tab" href="index.html"${here?' aria-current="page"':''}>${ic('search',24,2)}<span>Explore</span></a>`
    +T('heart','Wishlists','id="tWish" data-pop="wishPop" aria-label="Wishlists"','<span class="cnt" id="tWishCnt" hidden></span>')
    +`<a class="tab" href="trips.html"${cur('trips.html')}>${ic('bag',24,1.9)}<span>Trips</span></a><a class="tab" href="messages.html"${cur('messages.html')}>${ic('chat',24,1.9)}<span class="cnt" id="tMsgCnt" hidden></span><span>Messages</span></a>`
-   +`<button type="button" class="tab" id="tMe" data-pop="mePop" aria-label="Account menu"><span class="tav" id="tAv"></span><span id="tMeL">Log in</span></button></nav>`}
-function drawTabs(){const a=$('#tAv');if(!a)return;a.className='tav'+(user?' av':'');a.innerHTML=user?esc(user.first[0].toUpperCase()):ic('user',24,1.9);$('#tMeL').textContent=user?'Profile':'Log in'}
+   +`<button type="button" class="tab" id="tMe" data-pop="mePop" aria-label="Account menu"><span class="tav" id="tAv"></span><span id="tMeL">Profile</span></button></nav>`}
+function drawTabs(){const a=$('#tAv');if(!a)return;a.className='tav'+(user?' av':'');a.innerHTML=user?esc(user.first[0].toUpperCase()):ic('user',24,1.9);$('#tMeL').textContent='Profile';$('#tMe').setAttribute('aria-label',user?'Profile and account menu':'Profile: log in or sign up')}
 function drawMe(){
+  const sb=$('#signBtn');if(sb){sb.hidden=!!user;$('#meBtn').hidden=!user}
   const av=$('#meAv'); av.className='av'+(user?'':' anon'); av.innerHTML=user?esc(user.first[0].toUpperCase()):ic('user',20,2);
   const L=(i,t,a,b='')=>`<button type="button" class="mi" data-act="${a}">${ic(i,21,1.8)}<span>${t}</span>${b?`<span class="b">${b}</span>`:''}</button>`;
   const lang=`<div class="mlang"><span>${ic('globe',21,1.8)}Language</span><div class="lang" role="group" aria-label="Language"><button type="button" class="lEn" aria-pressed="true">EN</button><button type="button" class="lKn" aria-pressed="false" lang="kn">ಕನ್ನಡ</button></div></div>`;
-  const lcard=`<div class="mcard"><b>List your property on BROOPI</b><p>It's easy to start hosting and earn extra income.</p><a class="btn" href="list-your-property.html">List Your Property ${ic('arrow',16,2.4)}</a><svg class="hs" viewBox="0 0 120 90" aria-hidden="true"><ellipse cx="62" cy="80" rx="54" ry="8" fill="#f1d6fb"/><path d="M28 44 62 16l34 28v34H28z" fill="#fff"/><path d="M22 47 62 13l40 34" fill="none" stroke="#9512cf" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><rect x="54" y="56" width="16" height="22" rx="2" fill="#9512cf"/><rect x="36" y="50" width="11" height="10" rx="1.5" fill="#f5c34b"/><rect x="77" y="50" width="11" height="10" rx="1.5" fill="#f5c34b"/><circle cx="16" cy="74" r="9" fill="#4a2c96"/><circle cx="104" cy="72" r="11" fill="#4a2c96"/></svg></div>`;
+  const lcard=`<div class="mcard"><b>List your property on BROOPI</b><p>We verify your home in person and help you set up your listing.</p><a class="btn" href="list-your-property.html">List Your Property ${ic('arrow',16,2.4)}</a><svg class="hs" viewBox="0 0 120 90" aria-hidden="true"><ellipse cx="62" cy="80" rx="54" ry="8" fill="#f1d6fb"/><path d="M28 44 62 16l34 28v34H28z" fill="#fff"/><path d="M22 47 62 13l40 34" fill="none" stroke="#9512cf" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><rect x="54" y="56" width="16" height="22" rx="2" fill="#9512cf"/><rect x="36" y="50" width="11" height="10" rx="1.5" fill="#f5c34b"/><rect x="77" y="50" width="11" height="10" rx="1.5" fill="#f5c34b"/><circle cx="16" cy="74" r="9" fill="#4a2c96"/><circle cx="104" cy="72" r="11" fill="#4a2c96"/></svg></div>`;
   $('#mePop').innerHTML=user?
    `<div class="mhi"><span class="av">${esc(user.first[0].toUpperCase())}</span><span><b>Hi, ${esc(user.first)}</b><small>Broopi Verified guest</small></span></div>`+L('heart','Wishlists','wish')+L('bag','Trips','trips','1')+L('chat','Messages','msgs','2')+L('user','Profile','profile')+L('building','Owner dashboard','owner')+'<div class="msep"></div>'+L('bell','Notifications','notes','2')+L('gear','Account Settings','settings')+lang+L('help','Help Centre','help')+'<div class="msep"></div>'+lcard+'<div class="msep"></div>'+L('users','Refer a Host','refer')+L('gift','Refer a Friend','refer')+'<div class="msep"></div>'+L('logout','Log Out','logout')
    :L('user','<b>Log in or sign up</b>','login')+L('heart','Wishlists','wish')+L('help','Help Centre','help')+'<div class="msep"></div>'+lang+'<div class="msep"></div>'+lcard+L('gift','Refer a Friend','refer');
   drawTabs();applyLang();
 }
 function drawBell(){
+  const dt=$('#bellBtn .dot');if(dt)dt.hidden=!user;
   $('#bellPop').innerHTML=`<div class="nh"><b>Notifications</b><small>Updates about your bookings, stays and reviews</small></div>`+(user?
-   [['tag','Weekend villa escapes are back: use WEEKEND15 for 15% off.','Today'],['shield','Your account is verified. You can book instantly on Instant Book stays.','Yesterday']].map(([i,t,d],k)=>`<div class="ni${k?'':' un'}"><i>${ic(i,20)}</i><div><p>${t}</p><small>${ic('cal',14)}${d}</small></div></div>`).join('')
-   :`<div class="nempty"><i>${ic('bell',26)}</i><p>Log in to see booking updates, messages and offers.</p><button class="btn" type="button" data-act="login">Log in or sign up</button></div>`)}
+   [['shield','Welcome to Broopi. Booking confirmations, host replies and stay reminders will show up here.','Today']].map(([i,t,d],k)=>`<div class="ni${k?'':' un'}"><i>${ic(i,20)}</i><div><p>${t}</p><small>${ic('cal',14)}${d}</small></div></div>`).join('')
+   :`<div class="nempty"><i>${ic('bell',26)}</i><p>Log in to see booking updates and messages.</p><button class="btn" type="button" data-act="login">Log in or sign up</button></div>`)}
 function drawWish(){
   const l=STAYS.filter(s=>W.has(s.id)),c=$('#wishCnt'); c.hidden=!l.length; c.textContent=l.length; const tc=$('#tWishCnt'); if(tc){tc.hidden=!l.length;tc.textContent=l.length}
   $('#wishPop').innerHTML=`<div class="nh"><b>Wishlist</b><small>Your favourite stays, all in one place</small></div>`+(l.length?l.map(s=>`<a class="wi" href="listing.html?s=${s.id}">${pic(s.img,'')}<span><b>${esc(title(s))}</b><small>${esc(s.n)} · ${inr(s.p)} night</small></span></a>`).join('')
@@ -326,20 +339,29 @@ function initHeader(o={}){
     if(k==='login')openAuth();else if(k==='logout'){saveUser(null);drawMe();drawBell();toast('You have logged out.')}
     else if(k==='wish')setTimeout(()=>showP($('#wishPop'),$('#wishBtn')));
     else if(k==='notes')setTimeout(()=>showP($('#bellPop'),$('#bellBtn')));
+    else if(k==='help')location.href='index.html#faq';
     else if({trips:1,msgs:1,profile:1,settings:1,owner:1}[k])location.href={trips:'trips.html',msgs:'messages.html',profile:'profile.html',settings:'profile.html#notify',owner:'owner.html'}[k];
-    else toast({trips:'Your trips and booking history open here in the live site.',msgs:'Your chats with hosts and Broopi Support open here.',profile:'Your profile page opens here in the live site.',settings:'Account settings open here in the live site.',help:'The Help Centre opens here in the live site.',refer:'Referral rewards open here in the live site.'}[k]||'Coming soon.')});
+    else toast({trips:'Your trips and booking history open here in the live site.',msgs:'Your chats with hosts and Broopi Support open here.',profile:'Your profile page opens here in the live site.',settings:'Account settings open here in the live site.',help:'The Help Centre opens here in the live site.',refer:'Referrals are not part of this design preview yet.'}[k]||'Coming soon.')});
   $$('a.nl[href="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toast('City tours and experiences are coming soon to Broopi.')}));
   if($('#foot'))$('#foot').innerHTML=footerHTML();
   authInit();
 }
-function footerHTML(){return `<div class="wrap"><div class="fgd"><div>${logo('white')}<p class="lead">Verified stays across Bengaluru. Every listing is checked by our team before it goes live.</p>
-  <div class="lang" role="group" aria-label="Language"><button type="button" class="lEn" aria-pressed="true">English</button><button type="button" class="lKn" aria-pressed="false" lang="kn">ಕನ್ನಡ</button></div>
-  <div class="soc">${[['ig','Instagram'],['fb','Facebook'],['li','LinkedIn'],['yt','YouTube']].map(([k,n])=>`<a href="#" aria-label="Broopi on ${n}">${ic(k,20)}</a>`).join('')}</div></div>
-  <div><h4>Stays</h4><ul><li><a href="index.html#stays" data-cat="all">All stays</a></li><li><a href="index.html#stays" data-cat="homes">Homes and flats</a></li><li><a href="index.html#stays" data-cat="villa">Villas</a></li><li><a href="index.html#stays" data-cat="cottage">Cottages</a></li><li><a href="index.html#stays" data-cat="farm">Farm stays</a></li></ul></div>
-  <div><h4>Areas</h4><ul><li><a href="index.html#areas">Koramangala</a></li><li><a href="index.html#areas">HSR Layout</a></li><li><a href="index.html#areas">Whitefield</a></li><li><a href="index.html#areas">Indiranagar</a></li><li><a href="index.html#areas">Yelahanka</a></li></ul></div>
-  <div><h4>Broopi</h4><ul><li><a href="index.html#why">About us</a></li><li><a href="index.html#why">How verification works</a></li><li><a href="list-your-property.html">List your property</a></li><li><a href="login.html?role=owner">Owner login</a></li><li><a href="login.html?next=admin.html">Broopi staff</a></li></ul></div>
-  <div><h4>Help and policies</h4><ul><li><a href="index.html#faq">Help centre</a></li><li><a href="index.html#faq">Cancellations and refunds</a></li><li><a href="index.html#faq">Terms of use</a></li><li><a href="index.html#faq">Privacy policy</a></li><li><a href="index.html#faq">Grievance redressal</a></li></ul></div></div>
-  <div class="fb"><span>© 2026 Broopi. All rights reserved.</span><span>Design preview: stays, prices, reviews and offers are sample content.</span></div></div>`}
+/* Social accounts: add [icon, name, url] here once Broopi's official profiles exist. Empty = no icons shown. */
+const SOCIAL=[];
+function footerHTML(){
+  const L=(h,t,x='')=>`<li><a href="${h}"${x}>${t}</a></li>`,soon=t=>`<li><span class="fsoon">${t}<small>Coming soon</small></span></li>`;
+  const col=(t,items)=>`<div><h4>${t}</h4><ul>${items.join('')}</ul></div>`;
+  return `<div class="wrap"><div class="fgd"><div class="fbr">${logo('white')}<p class="lead">Verified stays across Bengaluru. Every listing is checked by our team before it goes live.</p>
+  <p class="flab" id="flang">Language</p><div class="lang" role="group" aria-labelledby="flang"><button type="button" class="lEn" aria-pressed="true">English</button><button type="button" class="lKn" aria-pressed="false" lang="kn">ಕನ್ನಡ</button></div>
+  ${SOCIAL.length?`<div class="soc">${SOCIAL.map(([k,n,u])=>`<a href="${u}" target="_blank" rel="noopener" aria-label="Broopi on ${n}">${ic(k,20)}</a>`).join('')}</div>`:''}</div>
+  <nav class="fcols" aria-label="Footer">
+  ${col('Explore',[L('index.html?cat=all#stays','All stays',' data-cat="all"'),L('index.html?cat=homes#stays','Homes',' data-cat="homes"'),L('index.html?cat=villa#stays','Villas',' data-cat="villa"'),L('index.html#areas','Bengaluru areas'),L('search.html?where=Bengaluru','Search all stays')])}
+  ${col('For owners',[L('list-your-property.html','List your property'),L('owner.html','Owner dashboard'),L('index.html#faq-verification','How verification works'),L('index.html#faq-owners','Owner questions')])}
+  ${col('Support',[L('index.html#faq','Help centre'),L('index.html#faq-cancellations','Cancellations and refunds'),L('trips.html','Your trips'),L('messages.html','Message support')])}
+  ${col('Company',[L('index.html#why','About Broopi'),L('index.html#how','How Broopi works'),L('login.html?next=admin.html','Broopi staff login')])}
+  ${col('Legal',[soon('Terms of use'),soon('Privacy policy'),soon('Cancellation policy'),soon('Grievance redressal')])}
+  </nav></div>
+  <div class="fb"><span>© 2026 Broopi. All rights reserved.</span><span>Design preview: stays, prices and reviews are sample content.</span></div></div>`}
 
 /* ---------- log in / sign up (shared flow: popup + login.html) ---------- */
 const G_LOGO='<svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
@@ -488,5 +510,5 @@ const hostOf=s=>{const i=Math.max(0,STAYS.indexOf(s));return {n:HOSTS[i%HOSTS.le
 
 window.B={$,$$,esc,inr,U,pic,ic,logo,CATS,TYPES,NEAR,TRENDING,GETAWAYS,AREAS,LOCS,NORTH,STAYS,GAL,AMEN,AM_IC,HOSTS,OFFERS,
  toast,showP,hideP,toggleP,place,Cal,Guests,guestText,guestN,today,addDays,addMonths,iso,fmt,fmtL,range,nightsOf,card,title,rating,rnum,beds,initHeader,applyLang,
- wished:id=>W.has(id),user:()=>user,setUser:u=>{saveUser(u);drawMe()},gate,allTrips,saveTrip,CLEAN,BLOCKED,isFree,quote,trips,offerFor,hostOf,openAuth,authFlow,logOut:()=>saveUser(null)};
+ wished:id=>W.has(id),listingStatus,isVerified,featuredStays,user:()=>user,setUser:u=>{saveUser(u);drawMe()},gate,allTrips,saveTrip,CLEAN,BLOCKED,isFree,quote,trips,offerFor,hostOf,openAuth,authFlow,logOut:()=>saveUser(null)};
 }
