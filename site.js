@@ -102,7 +102,7 @@ const P={
  yt:'<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.5 5 2.5-5 2.5z"/>'
 };
 const ic=(n,s=22,w=1.9)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]||''}</svg>`;
-const logo=(v='')=>`<a class="logo" href="index.html" aria-label="Broopi home"><img src="img/logo-text${v==='white'?'-white':''}.svg?v=15" alt="Broopi" width="2323" height="442"></a>`;
+const logo=(v='')=>`<a class="logo" href="index.html" aria-label="Broopi home"><img src="img/logo-text${v==='white'?'-white':''}.svg?v=16" alt="Broopi" width="2323" height="442"></a>`;
 
 /* ---------- sample data ---------- */
 const CATS=[
@@ -326,53 +326,130 @@ function footerHTML(){return `<div class="wrap"><div class="fgd"><div>${logo('wh
   <div class="soc">${[['ig','Instagram'],['fb','Facebook'],['li','LinkedIn'],['yt','YouTube']].map(([k,n])=>`<a href="#" aria-label="Broopi on ${n}">${ic(k,20)}</a>`).join('')}</div></div>
   <div><h4>Stays</h4><ul><li><a href="index.html#stays" data-cat="all">All stays</a></li><li><a href="index.html#stays" data-cat="homes">Homes and flats</a></li><li><a href="index.html#stays" data-cat="villa">Villas</a></li><li><a href="index.html#stays" data-cat="cottage">Cottages</a></li><li><a href="index.html#stays" data-cat="farm">Farm stays</a></li></ul></div>
   <div><h4>Areas</h4><ul><li><a href="index.html#areas">Koramangala</a></li><li><a href="index.html#areas">HSR Layout</a></li><li><a href="index.html#areas">Whitefield</a></li><li><a href="index.html#areas">Indiranagar</a></li><li><a href="index.html#areas">Yelahanka</a></li></ul></div>
-  <div><h4>Broopi</h4><ul><li><a href="index.html#why">About us</a></li><li><a href="index.html#why">How verification works</a></li><li><a href="list-your-property.html">List your property</a></li><li><a href="list-your-property.html">Owner login</a></li></ul></div>
+  <div><h4>Broopi</h4><ul><li><a href="index.html#why">About us</a></li><li><a href="index.html#why">How verification works</a></li><li><a href="list-your-property.html">List your property</a></li><li><a href="login.html?role=owner">Owner login</a></li></ul></div>
   <div><h4>Help and policies</h4><ul><li><a href="index.html#faq">Help centre</a></li><li><a href="index.html#faq">Cancellations and refunds</a></li><li><a href="index.html#faq">Terms of use</a></li><li><a href="index.html#faq">Privacy policy</a></li><li><a href="index.html#faq">Grievance redressal</a></li></ul></div></div>
   <div class="fb"><span>© 2026 Broopi. All rights reserved.</span><span>Design preview: stays, prices, reviews and offers are sample content.</span></div></div>`}
 
-/* ---------- log in / sign up ---------- */
+/* ---------- log in / sign up (shared flow: popup + login.html) ---------- */
 const G_LOGO='<svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
 const A_LOGO='<svg width="20" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.3.8 1.4 0 2.3-1.2 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.8-1.1-2.8-4.1zM13.9 5.1c.7-.9 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg>';
-let authDlg;
-function openAuth(){authStep(1);authDlg.showModal();setTimeout(()=>$('#aId').focus(),50)}
-function authStep(n){$$('.ast',authDlg).forEach((s,i)=>s.hidden=i!==n-1);$('#aBack').hidden=n===1}
+const CC=[['+91','India'],['+971','UAE'],['+1','USA / Canada'],['+44','UK'],['+65','Singapore'],['+61','Australia']];
+const DEMO_OTP='123456',MAIL_RX=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const accts=()=>{try{return JSON.parse(localStorage.getItem('broopi-accounts')||'{}')}catch(_){return {}}};
+const saveAcct=(keys,u)=>{try{const a=accts();keys.filter(Boolean).forEach(k=>a[k]=u);localStorage.setItem('broopi-accounts',JSON.stringify(a))}catch(_){}};
+const phoneKey=(cc,n)=>{const d=String(n).replace(/\D/g,'').replace(cc==='+91'?/^(91|0)(?=\d{10}$)/:/^$/,'');return (cc==='+91'?/^[6-9]\d{9}$/:/^\d{6,12}$/).test(d)?cc+d:null};
+const maskPh=k=>{const cc=(CC.find(c=>k.startsWith(c[0]))||['+'])[0],d=k.slice(cc.length);return `${cc} ${d.slice(0,2)}${'•'.repeat(Math.max(2,d.length-4))}${d.slice(-2)}`};
+const ccSel=(id,lbl)=>`<select ${id?`id="${id}"`:''} aria-label="${lbl}">${CC.map(([c,n])=>`<option value="${c}" title="${n}">${c}</option>`).join('')}</select>`;
+
+function authFlow(root,o={}){
+  const otpBoxes=Array.from({length:6},(_,i)=>`<input inputmode="numeric" maxlength="1" aria-label="Digit ${i+1}" autocomplete="${i?'off':'one-time-code'}">`).join('');
+  root.innerHTML=`
+  <form class="ast" data-s="1" novalidate>
+   <div class="alogo"><img src="img/logo-icon.svg" alt="" width="56" height="56"></div>
+   <h3>${o.owner?'Owner <span>login</span>':'Welcome to <span>Broopi</span>'}</h3>
+   <p>${o.owner?'Use the mobile number or email you registered your property with.':'Log in or create your account in seconds. No password needed.'}</p>
+   <div class="atab" role="tablist" aria-label="Sign in with"><button type="button" role="tab" aria-selected="true" data-m="phone">${ic('phone',18,2)}Mobile</button><button type="button" role="tab" aria-selected="false" data-m="email">${ic('mail',18,2)}Email</button><i aria-hidden="true"></i></div>
+   <div class="inp ph">${ccSel('','Country code')}<span class="vs"></span><input class="aPh" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="Mobile number" aria-label="Mobile number" maxlength="16"></div>
+   <label class="inp em" hidden>${ic('mail',20,1.8)}<input class="aEm" type="email" autocomplete="email" placeholder="you@example.com" aria-label="Email address"></label>
+   <p class="err" role="alert"></p>
+   <button class="btn wide" type="submit">Send code ${ic('arrow',18,2.4)}</button>
+   <p class="fine">${ic('shield',15,2)}<span>We'll send a one-time code to sign you in. Hosts only see your contact details after you book.</span></p>
+   ${o.owner?'':`<div class="or"><span>or continue with</span></div><div class="soc2"><button type="button" data-sso="Google">${G_LOGO}Google</button><button type="button" data-sso="Apple">${A_LOGO}Apple</button></div>`}
+  </form>
+  <form class="ast" data-s="2" novalidate hidden>
+   <div class="aic"></div>
+   <h3>Check your <span class="via">phone</span></h3>
+   <p class="to">Enter the 6-digit code sent to <b></b> <button type="button" class="link chg">Change</button></p>
+   <div class="otp">${otpBoxes}</div>
+   <p class="err" role="alert"></p>
+   <button class="btn wide" type="submit">Verify code</button>
+   <div class="rs"><span class="exp"></span><button type="button" class="rsd" disabled></button></div>
+   <p class="demo">${ic('info',15,2.2)}<span>Design preview: use code <b>${DEMO_OTP}</b></span></p>
+  </form>
+  <form class="ast" data-s="3" novalidate hidden>
+   <span class="vchip">${ic('check',14,3)}<span></span> verified</span>
+   <h3>Nice to meet <span>you</span></h3><p>A few details to finish creating your account.</p>
+   <div class="fr"><div class="fl"><label class="lb"><span>First name <em>*</em></span><input class="aF" autocomplete="given-name" placeholder="As on your ID"></label></div><div class="fl"><label class="lb"><span>Last name <em>*</em></span><input class="aL" autocomplete="family-name" placeholder="As on your ID"></label></div></div>
+   <div class="fl"><label class="lb"><span>Date of birth <em>*</em></span><input class="aD" type="date"></label><small>You must be 18 or older to book a stay.</small></div>
+   <div class="fl oe"><label class="lb"><span>Email <em>*</em></span><input class="aE" type="email" autocomplete="email" placeholder="you@example.com"></label><small>For booking confirmations and invoices. We'll send a link to verify it.</small></div>
+   <div class="fl op" hidden><label class="lb"><span>Mobile number <small>(optional)</small></span><span class="inp ph sm">${ccSel('','Country code')}<span class="vs"></span><input class="aM" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="For booking updates by SMS"></span></label><small>We'll verify it with a code before your first booking.</small></div>
+   <label class="upd"><i>${ic('bell',20)}</i><span><b>Deals and new stays</b><small>Occasional offers from Broopi. Turn off any time.</small></span><input type="checkbox" class="sw aU" checked></label>
+   <label class="agr"><input type="checkbox" class="aOk"><span>I agree to Broopi's <a href="index.html#faq">Terms of Use</a>, <a href="index.html#faq">Cancellation Policy</a> and <a href="index.html#faq">Privacy Policy</a>.</span></label>
+   <p class="err" role="alert"></p>
+   <button class="btn wide" type="submit">Create account ${ic('arrow',18,2.4)}</button>
+  </form>
+  <div class="ast" data-s="4" hidden>
+   <div class="okc">${ic('check',40,3)}</div><h3></h3><p class="okp"></p>
+   <button class="btn wide okb" type="button">Continue ${ic('arrow',18,2.4)}</button>
+  </div>`;
+  const q=s=>root.querySelector(s),qa=s=>[...root.querySelectorAll(s)],S=n=>q(`[data-s="${n}"]`);
+  const digits=qa('.otp input');let mode='phone',key='',shown='',left=5,rT,eT,step=1,isNew=false;
+  const go=n=>{step=n;qa('.ast').forEach(s=>s.hidden=s.dataset.s!=n);o.onStep&&o.onStep(n);
+    setTimeout(()=>{const f=n===1?q(mode==='phone'?'.aPh':'.aEm'):n===2?digits[0]:n===3?q('.aF'):q('.okb');f&&f.focus({preventScroll:true})},40)};
+  const setMode=m=>{mode=m;qa('.atab button').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===m));q('.atab').classList.toggle('mail',m==='email');
+    q('.ph').hidden=m!=='phone';q('.em').hidden=m!=='email';S(1).querySelector('.err').textContent='';(m==='phone'?q('.aPh'):q('.aEm')).focus()};
+  q('.atab').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)setMode(b.dataset.m)});
+  const fmtT=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+  const stop=()=>{clearInterval(rT);clearInterval(eT)};
+  const timers=()=>{stop();let r=30,x=300;const b=q('.rsd'),e=q('.exp');b.disabled=true;b.textContent=`Resend in ${r}s`;e.textContent=`Code expires in ${fmtT(x)}`;e.classList.remove('bad');
+    rT=setInterval(()=>{r--;if(r<=0){clearInterval(rT);b.disabled=false;b.textContent='Resend code'}else b.textContent=`Resend in ${r}s`},1000);
+    eT=setInterval(()=>{x--;if(x<=0){clearInterval(eT);e.textContent='Code expired';e.classList.add('bad')}else e.textContent=`Code expires in ${fmtT(x)}`},1000)};
+  const sendCode=()=>{left=5;digits.forEach(d=>{d.value='';d.disabled=false});q('.otp').classList.remove('bad');S(2).querySelector('.err').textContent='';S(2).querySelector('button[type=submit]').disabled=false;timers()};
+  S(1).addEventListener('submit',e=>{e.preventDefault();const er=S(1).querySelector('.err');
+    if(mode==='phone'){const cc=q('.ph select').value;key=phoneKey(cc,q('.aPh').value);if(!key){er.textContent=cc==='+91'?'Enter a valid 10-digit Indian mobile number.':'Enter a valid mobile number.';return}shown=maskPh(key)}
+    else{const v=q('.aEm').value.trim().toLowerCase();if(!MAIL_RX.test(v)){er.textContent='Enter a valid email address, like name@example.com.';return}key=v;shown=v}
+    er.textContent='';q('.aic').innerHTML=ic(mode==='phone'?'phone':'mail',30,1.9);q('.via').textContent=mode==='phone'?'phone':'inbox';q('.to b').textContent=shown;
+    sendCode();go(2)});
+  q('.chg').addEventListener('click',()=>{stop();go(1)});
+  q('.rsd').addEventListener('click',()=>{sendCode();toast(`A new code is on its way to ${shown}.`);digits[0].focus()});
+  digits.forEach((d,i)=>{d.addEventListener('input',()=>{d.value=d.value.replace(/\D/g,'').slice(-1);q('.otp').classList.remove('bad');if(d.value&&digits[i+1])digits[i+1].focus();if(digits.every(x=>x.value))S(2).requestSubmit()});
+    d.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!d.value&&digits[i-1])digits[i-1].focus()})});
+  q('.otp').addEventListener('paste',e=>{const t=(e.clipboardData.getData('text')||'').replace(/\D/g,'').slice(0,6);if(!t)return;e.preventDefault();digits.forEach((d,i)=>d.value=t[i]||'');if(t.length===6)S(2).requestSubmit();else digits[t.length].focus()});
+  S(2).addEventListener('submit',e=>{e.preventDefault();const er=S(2).querySelector('.err'),code=digits.map(d=>d.value).join('');
+    if(q('.exp').classList.contains('bad')){er.textContent='This code has expired. Tap Resend code to get a new one.';return}
+    if(left<=0)return;
+    if(code.length<6){er.textContent='Enter all 6 digits of the code.';return}
+    if(code!==DEMO_OTP){left--;q('.otp').classList.remove('bad');void q('.otp').offsetWidth;q('.otp').classList.add('bad');digits.forEach(d=>d.value='');
+      if(left<=0){er.textContent='Too many wrong tries. Request a new code to try again.';digits.forEach(d=>d.disabled=true);S(2).querySelector('button[type=submit]').disabled=true;clearInterval(rT);const b=q('.rsd');b.disabled=false;b.textContent='Resend code'}
+      else{er.textContent=`That code isn't right. ${left} ${left>1?'tries':'try'} left.`;digits[0].focus()}return}
+    stop();er.textContent='';const acct=accts()[key];
+    if(acct){finish(acct,false);return}
+    isNew=true;q('.vchip>span').textContent=shown;q('.oe').hidden=mode==='email';q('.op').hidden=mode!=='email';go(3)});
+  S(3).addEventListener('submit',e=>{e.preventDefault();const er=S(3).querySelector('.err'),f=q('.aF').value.trim(),l=q('.aL').value.trim(),d=q('.aD').value;
+    const em=mode==='email'?key:q('.aE').value.trim().toLowerCase(),mRaw=q('.aM').value.trim(),mk=mode==='phone'?key:(mRaw?phoneKey(q('.op select').value,mRaw):'');
+    qa('[data-s="3"] .fl').forEach(x=>x.classList.remove('bad'));const bad=s=>{q(s).closest('.fl').classList.add('bad');q(s).focus()};
+    let msg='';
+    if(!f){msg='Please enter your first name.';bad('.aF')}else if(!l){msg='Please enter your last name.';bad('.aL')}
+    else if(!d){msg='Please add your date of birth.';bad('.aD')}else if(new Date(d)>addMonths(today,-216)){msg='You must be 18 or older to create an account.';bad('.aD')}
+    else if(mode==='phone'&&!MAIL_RX.test(em)){msg='Enter a valid email address.';bad('.aE')}
+    else if(mode==='email'&&mRaw&&!mk){msg='Enter a valid mobile number, or leave it empty.';bad('.aM')}
+    else if(!q('.aOk').checked)msg='Please agree to the terms to create your account.';
+    er.textContent=msg;if(msg)return;
+    const u={first:f,last:l,email:em,phone:mk||'',via:mode,offers:q('.aU').checked,since:Date.now()};
+    saveAcct([key,mode==='phone'?em:mk],u);finish(u,true)});
+  function finish(u,nu){saveUser(u);isNew=nu;const s=S(4);
+    s.querySelector('h3').innerHTML=nu?`You're all set, <span>${esc(u.first)}</span>!`:`Welcome back, <span>${esc(u.first)}</span>!`;
+    s.querySelector('.okp').textContent=nu?'Your Broopi account is ready. Save stays, book and chat with hosts.':`You're logged in${o.nextLabel?`. Taking you back to ${o.nextLabel}.`:'.'}`;
+    go(4);if(o.auto!==false)setTimeout(()=>{if(step===4)o.onDone&&o.onDone(u,nu)},nu?1800:1100)}
+  q('.okb').addEventListener('click',()=>o.onDone&&o.onDone(user,isNew));
+  qa('[data-sso]').forEach(b=>b.addEventListener('click',()=>{toast(`${b.dataset.sso} sign-in connects in the live site. Signed you in for this preview.`);finish({first:'Guest',last:'',email:'',phone:'',via:b.dataset.sso.toLowerCase()},false)}));
+  return {reset(){stop();isNew=false;qa('form.ast').forEach(f=>f.reset());qa('.err').forEach(x=>x.textContent='');setMode('phone');go(1)},back(){if(step===2){stop();go(1)}else if(step===3)go(1)},stop,get step(){return step}};
+}
+let authDlg,authF;
+function openAuth(){if(!authDlg)return;authF.reset();authDlg.showModal()}
 function authInit(){
-  document.body.insertAdjacentHTML('beforeend',`<dialog class="auth" id="authDlg" aria-label="Log in or sign up"><div class="ahd"><button class="dx" type="button" id="aBack" aria-label="Back" hidden>${ic('back',20,2.2)}</button><button class="dx" type="button" id="aX" aria-label="Close">${ic('x',20,2.2)}</button></div>
-  <form class="ast" id="a1" novalidate><div class="alogo"><img src="img/logo-icon.svg" alt="Broopi" width="56" height="56"></div><h3>Log in or Sign up</h3><p>Book stays, manage homes and more.</p>
-   <label class="inp">${ic('mail',20,1.8)}<input id="aId" placeholder="Phone number or email" autocomplete="username" aria-label="Phone number or email"></label><p class="err" id="aErr"></p>
-   <button class="btn wide" type="submit">Continue ${ic('arrow',18,2.4)}</button><div class="or"><span>or continue with</span></div>
-   <div class="soc2"><button type="button" data-sso="Google">${G_LOGO}Google</button><button type="button" data-sso="Apple">${A_LOGO}Apple</button></div>
-   <svg class="aill" viewBox="0 0 220 60" aria-hidden="true"><path d="M0 52h220" stroke="#f1d6fb" stroke-width="3"/><path d="M120 50V28l22-16 22 16v22z" fill="#f6e6fd"/><path d="M116 30l26-19 26 19" fill="none" stroke="#b213ec" stroke-width="4" stroke-linejoin="round"/><rect x="136" y="36" width="12" height="14" fill="#b213ec"/><path d="M60 50c0-12 6-20 6-20s6 8 6 20M190 50c0-10 5-16 5-16s5 6 5 16" fill="#e2b3f3"/></svg></form>
-  <form class="ast" id="a2" novalidate hidden><div class="alogo"><img src="img/logo-icon.svg" alt="Broopi" width="56" height="56"></div><h3>Enter your code</h3><p id="a2p">We sent a 6-digit code.</p>
-   <div class="otp" id="otp">${Array.from({length:6},(_,i)=>`<input inputmode="numeric" maxlength="1" aria-label="Digit ${i+1}" autocomplete="${i?'off':'one-time-code'}">`).join('')}</div>
-   <button class="btn wide" type="submit">Verify and continue</button><div class="rs"><span>Demo: any 6 digits work</span><button type="button" id="resend" disabled>Resend in 30s</button></div></form>
-  <form class="ast" id="a3" novalidate hidden><div class="alogo"><img src="img/logo-icon.svg" alt="Broopi" width="56" height="56"></div><h3>Let's create your <span>account</span></h3><p>Just a few details to get started</p>
-   <div class="fr"><div class="fl"><label for="aF">First name <em>*</em></label><input id="aF" autocomplete="given-name" placeholder="Enter first name"></div><div class="fl"><label for="aL">Last name <em>*</em></label><input id="aL" autocomplete="family-name" placeholder="Enter last name"></div></div>
-   <div class="fl"><label for="aD">Date of birth <em>*</em></label><input id="aD" type="date"></div>
-   <div class="fl"><label for="aE">Email <em>*</em></label><input id="aE" type="email" autocomplete="email" placeholder="Enter your email"><small>We'll email you confirmations and receipts.</small></div>
-   <label class="upd"><i>${ic('tag',20)}</i><span><b>Get updates and offers</b><small>Deals, new stays and product updates from Broopi.</small></span><input type="checkbox" class="sw" checked></label>
-   <label class="agr"><input type="checkbox" id="aOk"><span>I agree to Broopi's Terms of Service, Payments Terms, Non-discrimination Policy and Privacy Policy.</span></label><p class="err" id="a3Err"></p>
-   <button class="btn wide" type="submit">Agree and continue ${ic('arrow',18,2.4)}</button></form></dialog>`);
-  authDlg=$('#authDlg');let contact='',rT;const digits=$$('#otp input');
+  document.body.insertAdjacentHTML('beforeend',`<dialog class="auth" id="authDlg" aria-label="Log in or sign up"><div class="ahd"><button class="dx" type="button" id="aBack" aria-label="Back" hidden>${ic('back',20,2.2)}</button><a class="link afull" href="login.html">Open full page</a><button class="dx" type="button" id="aX" aria-label="Close">${ic('x',20,2.2)}</button></div><div id="authRoot"></div></dialog>`);
+  authDlg=$('#authDlg');
+  authF=authFlow($('#authRoot'),{onStep:n=>{$('#aBack').hidden=n!==2&&n!==3;$('.afull',authDlg).hidden=n!==1},
+    onDone:()=>authDlg.close()});
+  $('#aBack').addEventListener('click',()=>authF.back());
   $('#aX').addEventListener('click',()=>authDlg.close());authDlg.addEventListener('click',e=>{if(e.target===authDlg)authDlg.close()});
-  $('#aBack').addEventListener('click',()=>authStep(1));
-  const timer=()=>{let s=30;const b=$('#resend');b.disabled=true;clearInterval(rT);b.textContent=`Resend in ${s}s`;rT=setInterval(()=>{s--;if(s<=0){clearInterval(rT);b.disabled=false;b.textContent='Resend code'}else b.textContent=`Resend in ${s}s`},1000)};
-  $('#resend').addEventListener('click',()=>{toast('A new code is on its way.');timer()});
-  $('#a1').addEventListener('submit',e=>{e.preventDefault();const v=$('#aId').value.trim(),ph=v.replace(/[\s-]/g,'').replace(/^\+?91/,'');
-    if(/^[6-9]\d{9}$/.test(ph))contact='+91 '+ph.slice(0,2)+'••••••'+ph.slice(-2);else if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))contact=v;else{$('#aErr').textContent='Enter a 10-digit mobile number or a valid email.';return}
-    $('#aErr').textContent='';$('#a2p').textContent=`We sent a 6-digit code to ${contact}.`;authStep(2);digits.forEach(d=>d.value='');digits[0].focus();timer()});
-  digits.forEach((d,i)=>{d.addEventListener('input',()=>{d.value=d.value.replace(/\D/g,'').slice(-1);if(d.value&&digits[i+1])digits[i+1].focus()});d.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!d.value&&digits[i-1])digits[i-1].focus()})});
-  $('#otp').addEventListener('paste',e=>{const t=(e.clipboardData.getData('text')||'').replace(/\D/g,'').slice(0,6);if(!t)return;e.preventDefault();digits.forEach((d,i)=>d.value=t[i]||'');digits[Math.min(t.length,5)].focus()});
-  $('#a2').addEventListener('submit',e=>{e.preventDefault();if(digits.some(d=>!d.value)){toast('Enter all 6 digits of the code.');return}clearInterval(rT);if(contact.includes('@'))$('#aE').value=contact;authStep(3);$('#aF').focus()});
-  $('#a3').addEventListener('submit',e=>{e.preventDefault();const f=$('#aF').value.trim(),l=$('#aL').value.trim(),d=$('#aD').value,m=$('#aE').value.trim();
-    const er=!f||!l?'Please enter your first and last name.':!d?'Please add your date of birth.':(new Date(d)>addMonths(today,-216))?'You must be 18 or older to book.':!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)?'Enter a valid email address.':!$('#aOk').checked?'Please agree to the terms to continue.':'';
-    $('#a3Err').textContent=er;if(er)return;done({first:f,last:l})});
-  $$('[data-sso]').forEach(b=>b.addEventListener('click',()=>{toast(`${b.dataset.sso} sign-in connects in the live site. Signed you in for this preview.`);done({first:'Guest',last:''})}));
-  function done(u){saveUser(u);authDlg.close();drawMe();drawBell();if(afterSign){const f=afterSign;afterSign=null;f()}else toast(`Welcome to Broopi, ${u.first}!`)}
+  authDlg.addEventListener('close',()=>{authF.stop();if(authF.step===4&&user){drawMe();drawBell();if(afterSign){const f=afterSign;afterSign=null;f()}}else afterSign=null});
+  $('.afull',authDlg).addEventListener('click',e=>{e.currentTarget.href='login.html?next='+encodeURIComponent(location.pathname.split('/').pop()+location.search)});
   B.requireSignIn=cb=>{if(user){cb();return}afterSign=cb;openAuth()};
 }
 
 window.B={$,$$,esc,inr,U,pic,ic,logo,CATS,TYPES,NEAR,TRENDING,GETAWAYS,AREAS,LOCS,NORTH,STAYS,GAL,AMEN,AM_IC,HOSTS,OFFERS,
  toast,showP,hideP,toggleP,place,Cal,Guests,guestText,guestN,today,addDays,addMonths,iso,fmt,fmtL,range,nightsOf,card,title,rating,rnum,beds,initHeader,applyLang,
- wished:id=>W.has(id),user:()=>user,openAuth};
+ wished:id=>W.has(id),user:()=>user,openAuth,authFlow,logOut:()=>saveUser(null)};
 }
