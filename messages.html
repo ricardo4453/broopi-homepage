@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=36">
+<link rel="stylesheet" href="site.css?v=37">
 <style>
 body{background:var(--tint)}
 .inbox{display:grid;grid-template-columns:360px minmax(0,1fr);height:clamp(540px,calc(100dvh - 230px),820px);border-radius:28px;background:#fff;border:1px solid var(--line);box-shadow:var(--sh);overflow:hidden;margin-bottom:60px}
@@ -106,6 +106,80 @@ body{background:var(--tint)}
 .ifl button .uc{display:inline-grid;place-items:center;min-width:20px;height:20px;margin-left:6px;padding:0 6px;border-radius:10px;background:var(--tint2);color:var(--brand);font-size:11.5px}
 .ifl button[aria-pressed=true] .uc{background:#fff}
 .ifl button .uc:empty{display:none}
+/* design PDF page 24: support chat details panel */
+.inbox{position:relative}
+.inbox.sd{grid-template-columns:330px minmax(0,1fr) 310px}
+.cdp{display:none;flex-direction:column;gap:0;min-height:0;overflow:auto;border-left:1px solid var(--line);background:#fff;padding:16px 18px 20px}
+.inbox.sd .cdp{display:flex}
+.cdp .cdh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.cdp .cdh h2{font-size:19px;color:#1e1446;margin:0}
+.cdp .cdx{display:none}
+.cdp .cdh h2:focus{outline:none}
+.cdp .ec2{display:none;margin-top:14px;min-height:46px}
+.ifl button{display:inline-flex;align-items:center;white-space:nowrap}
+.cdp .who2{display:flex;gap:12px;align-items:flex-start;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.cdp .who2>i{width:56px;height:56px;border-radius:16px;background:var(--tint2);color:var(--brand);display:grid;place-items:center;flex:none}
+.cdp .who2 b{display:flex;align-items:center;gap:6px;color:#1e1446;font-size:16px}
+.cdp .who2 small{display:block;color:var(--ink2);font-size:13.5px}
+.cdp .who2 em{display:flex;align-items:center;gap:6px;font-style:normal;font-size:12.5px;color:var(--muted);margin-top:4px}
+.cdp .who2 em::before{content:"";width:8px;height:8px;border-radius:50%;background:#16a34a}
+.vb{color:var(--brand);display:inline-grid}
+.cdp h3{font-size:14.5px;color:#1e1446;margin:16px 0 8px}
+.rel{display:flex;align-items:center;gap:10px;width:100%;padding:8px;border-radius:14px;border:1px solid var(--line);background:#fff;text-align:left;font:inherit;color:inherit}
+.rel:hover{border-color:var(--line2);background:var(--tint)}
+.rel img{width:56px;height:44px;border-radius:10px;object-fit:cover;flex:none}
+.rel span{flex:1;min-width:0}
+.rel b{display:block;font-size:13.5px;color:#1e1446;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rel small{color:var(--muted);font-size:12.5px}
+.rel>svg{color:var(--ink2);flex:none;transition:transform .2s}
+.rel[aria-expanded=true]>svg{transform:rotate(90deg)}
+.rlist{display:grid;gap:6px;margin-top:8px}
+.rlist[hidden]{display:none}
+.rlist button{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;border:1.5px solid var(--line);background:#fff;text-align:left;font:inherit;font-size:13px;color:var(--ink2)}
+.rlist button b{color:#1e1446;font-size:13px}
+.rlist button[aria-pressed=true]{border-color:var(--brand);background:var(--tint)}
+.qa2{display:grid;gap:8px}
+.qa2 button{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:0 12px;border-radius:12px;border:0;background:var(--tint);color:#1e1446;font:inherit;font-weight:600;font-size:14px;text-align:left}
+.qa2 button:hover{background:var(--tint2)}
+.qa2 button>svg:first-child{color:#3b2a5e;flex:none}
+.qa2 button span{flex:1}
+.qa2 button>svg:last-child{color:var(--muted)}
+.cdp .hc{margin-top:auto;padding-top:16px;font-size:13px;color:var(--muted)}
+.cdp .hc a{color:var(--brand);font-weight:700}
+.thh .ecb{min-height:36px;padding:0 14px;border-radius:999px;font-size:13.5px}
+.thh .dtb{display:none}
+.bkc{display:flex;gap:12px;align-items:center;margin:2px 0 6px;padding:10px;border-radius:14px;background:#fff;color:#1e1446;border:1px solid var(--line);text-decoration:none;min-width:min(280px,62vw)}
+.bkc img{width:84px;height:64px;border-radius:10px;object-fit:cover;flex:none}
+.bkc span{flex:1;min-width:0;display:block;white-space:normal}
+.bkc b{display:block;font-size:14px;line-height:1.3}
+.bkc small{display:block;color:var(--muted);font-size:12.5px;line-height:1.4}
+.bkc>svg{color:var(--ink2);flex:none}
+dialog.sdl{width:min(480px,calc(100vw - 24px))}
+.sdl form{display:grid;gap:14px;padding:6px 22px 22px}
+.sdl .pdh{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 0 22px}
+.sdl .pdh h2{font-size:19px;color:#1e1446}
+.sdl p{margin:0;color:var(--muted);font-size:14px}
+.sdl label{display:grid;gap:6px;font-weight:700;font-size:13.5px;color:var(--ink2)}
+.sdl select,.sdl textarea{font:inherit;font-weight:500;font-size:14.5px;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line2);background:#fff;color:#1e1446}
+.sdl textarea{min-height:100px;resize:vertical}
+.sdl select:focus,.sdl textarea:focus{outline:none;border-color:var(--brand)}
+.sdl .err{color:#be123c;font-size:13px;font-weight:600}
+.sdl .err:empty{display:none}
+.sdl .btn{min-height:50px}
+@media(max-width:1240px){
+ .inbox.sd{grid-template-columns:330px minmax(0,1fr)}
+ .inbox.sd .cdp{display:none}
+ .inbox.sd.cdo .cdp{display:flex;position:absolute;right:0;top:0;bottom:0;width:min(320px,100%);z-index:20;box-shadow:-20px 0 40px -24px rgba(40,10,90,.5)}
+ .cdp .cdx{display:grid}
+ .inbox.sd .thh .dtb{display:inline-flex}
+}
+@media(max-width:860px){
+ .inbox.sd{grid-template-columns:1fr}
+ .inbox.sd.cdo .cdp{width:100%;border-left:0}
+ .thh .ecb{display:none}
+ .cdp .ec2{display:inline-flex;justify-content:center}
+ .bkc img{width:64px;height:52px}
+}
 .safe{display:flex;align-items:center;gap:6px;justify-content:center;font-size:12px;color:var(--muted);padding:0 16px 10px}
 .safe svg{color:var(--brand);flex:none}
 .warn{margin:0 16px;padding:9px 12px;border-radius:12px;background:#fff3d6;color:#7a4500;font-size:12.5px;font-weight:600}
@@ -141,9 +215,10 @@ body{background:var(--tint)}
 <header class="top" id="top"></header>
 <main class="wrap" id="pg"></main>
 <footer id="foot"></footer>
+<dialog class="sdl" id="sdl" aria-labelledby="sdlT"></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="site.js?v=36"></script>
+<script src="site.js?v=37"></script>
 <script>
 {
 const {$,$$,esc,inr,pic,ic,toast,addDays,today,hostOf,allTrips}=B;
@@ -158,7 +233,7 @@ let F='all',Q='',cur=null,TH=[];
 
 /* threads: support + one per booking. Seed messages are built from the booking, your messages are stored */
 function build(){const u=B.user()||{},me=u.first||'there',st=LS('broopi-msgs',{}),since=u.since?new Date(u.since).getTime():Date.now()-2*864e5;
-  const out=[{id:'support',kind:'sup',name:'Broopi Support',sub:'Kavya · replies in about 30 min',seed:[{from:'them',who:'Kavya',t:since+6e4,text:`Hi ${me}! Welcome to Broopi 👋\nI'm Kavya from guest support. Every home on Broopi is checked in person by our team before it goes live.\nIf anything about a booking, payment or refund is unclear, message us here. We're online 7 AM – 11 PM, every day.`}]}];
+  const out=[{id:'support',kind:'sup',name:'Broopi Support',sub:'Official support · usually replies in a few minutes',seed:[{from:'them',who:'Kavya',t:since+6e4,text:`Hi ${me}! Welcome to Broopi 👋\nI'm Kavya from guest support. Every home on Broopi is checked in person by our team before it goes live.\nIf anything about a booking, payment or refund is unclear, message us here. We're online 7 AM – 11 PM, every day.`}]}];
   allTrips().forEach(t=>{const s=t.stay,h=hostOf(s),at=new Date(t.at||Date.now()).getTime(),dates=`${sd(t.ciD)} – ${sd(t.coD)}`,seed=[];
     if(t.status==='Waiting for host'){seed.push({sys:1,t:at,text:`Booking request sent for ${dates}. ${h.n} replies within 24 hours.`},{from:'them',t:at+4*6e4,text:`Hi ${me}, thanks for your request for ${s.n}! I'm checking the dates and will confirm very soon.`})}
     else if(t.status==='Payment pending'){seed.push({sys:1,t:at,text:'Payment pending. We hold the dates while your bank confirms.'})}
@@ -176,8 +251,8 @@ const avatar=x=>x.kind==='sup'?`<span class="mav sup">${ic('help',26,2)}</span>`
 function render(){TH=build();
   $('#pg').innerHTML=`<div class="ahero"><div><h1>Messages</h1><p>Chat with hosts and Broopi support. Keep all payments on Broopi.</p></div></div>
    <div class="inbox" id="ib"><section class="il" aria-label="Conversations"><div class="ilh"><label class="isr">${ic('search',18,2.2)}<input id="iq" type="search" placeholder="Search messages" aria-label="Search messages"></label>
-     <div class="ifl" role="group" aria-label="Filter">${[['all','All'],['host','Hosts'],['sup','Support'],['un','Unread']].map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${F===k}">${l}${k==='un'?'<span class="uc" id="ucN"></span>':''}</button>`).join('')}</div></div><div class="its" id="its"></div></section>
-    <section class="th" id="th" aria-live="polite"></section></div>`;
+     <div class="ifl" role="group" aria-label="Filter">${[['all','All'],['host','Bookings'],['sup','Support'],['un','Unread']].map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${F===k}">${l}${k==='un'?'<span class="uc" id="ucN"></span>':''}</button>`).join('')}</div></div><div class="its" id="its"></div></section>
+    <section class="th" id="th" aria-live="polite"></section><aside class="cdp" id="cd" aria-label="Chat details"></aside></div>`;
   $('#iq').addEventListener('input',e=>{Q=e.target.value.trim().toLowerCase();list()});
   $('.ifl').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;F=b.dataset.f;$$('.ifl button').forEach(x=>x.setAttribute('aria-pressed',x===b));list()});
   $('#its').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)open(b.dataset.id,true)});
@@ -195,18 +270,20 @@ function empty(){$('#th').innerHTML=`<div class="none"><div><i>${ic('chat',30,1.
 const QA=[['avail','calchk','Check availability'],['offer','tag','Request an offer'],['det','doc','Share details']];
 const EMO=['😊','👍','🙏','👋','😀','🎉','❤️','🙂','✨','🏡','🚗','🧳'];
 let PEND=[];
-const snip=m=>m.text?m.text.split('\n')[0]:m.att&&m.att.length?(m.att.every(a=>a.k==='img')?`📷 ${m.att.length>1?m.att.length+' photos':'Photo'}`:`📎 ${m.att[0].n}`):'';
+const snip=m=>m.text?m.text.split('\n')[0]:m.bk?`📋 Booking ${m.bk}`:m.att&&m.att.length?(m.att.every(a=>a.k==='img')?`📷 ${m.att.length>1?m.att.length+' photos':'Photo'}`:`📎 ${m.att[0].n}`):'';
 const kb=n=>n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
 function shrink(f){return new Promise((ok,no)=>{const r=new FileReader();r.onerror=no;r.onload=()=>{const im=new Image();im.onerror=no;im.onload=()=>{const k=Math.min(1,480/Math.max(im.width,im.height)),c=document.createElement('canvas');
   c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.72))};im.src=r.result};r.readAsDataURL(f)})}
 const attH=m=>{if(!m.att||!m.att.length)return '';const im=m.att.filter(a=>a.k==='img'),fl=m.att.filter(a=>a.k!=='img');
   return (im.length?`<div class="ims">${im.map(a=>`<img src="${a.src}" alt="${esc(a.n)}">`).join('')}</div>`:'')+fl.map(a=>`<div class="fil">${ic('doc',18,2)}<span>${esc(a.n)}</span><small>${kb(a.sz||0)}</small></div>`).join('')};
-const bub=m=>`<div class="m ${m.from==='me'?'mine':'them'}">${attH(m)}${m.text?esc(m.text):''}<time>${tm(m.t)}</time></div>`;
+const bkH=m=>{if(!m.bk)return '';const t=allTrips().find(x=>x.id===m.bk);if(!t)return '';const n=Math.round((t.coD-t.ciD)/864e5);
+  return `<a class="bkc" href="trips.html?b=${encodeURIComponent(t.id)}">${pic(t.stay.img,'')}<span><b>${esc(t.stay.n)}</b><small>${sd(t.ciD)} – ${sd(t.coD)} ${t.coD.getFullYear()} · ${n} night${n>1?'s':''}</small><small>Booking ID: ${esc(t.id)}</small></span>${ic('right',18,2.4)}</a>`};
+const bub=m=>`<div class="m ${m.from==='me'?'mine':'them'}">${attH(m)}${bkH(m)}${m.text?esc(m.text):''}<time>${tm(m.t)}</time></div>`;
 const QR={host:['What time can I check in?','Is parking available?','Can I check in early?','How do I reach the property?'],sup:['Where is my refund?','I want to change my dates','My payment failed','Report a problem with a stay']};
 function open(id,push){const x=TH.find(t=>t.id===id);if(!x)return;cur=id;const r=readMap();r[id]=Date.now();put('broopi-read',r);
   $('#ib').classList.add('open');if(push)history.replaceState(null,'','?t='+encodeURIComponent(id));
   const t=x.trip,s=t&&t.stay;
-  $('#th').innerHTML=`<div class="thh"><button type="button" class="dx tbk" aria-label="Back to conversations">${ic('back',20,2.4)}</button>${avatar(x)}<div class="grow"><b>${esc(x.name)}${t&&hostOf(s).sh?`<span class="shb">${ic('award',12,2.4)}Star Host</span>`:''}</b><small>${x.kind==='sup'?'<i></i>Online now':esc(x.sub)}</small></div>${t?`<a class="btn ghost" href="listing.html?s=${s.id}#host">${ic('user',17,2.2)}<span>View profile</span></a><a class="btn ghost" href="trips.html?b=${encodeURIComponent(t.id)}">${ic('bag',17,2.2)}<span>Trip</span></a>`:`<a class="btn ghost" href="help.html" data-help>${ic('help',17,2.2)}<span>Help centre</span></a>`}</div>
+  $('#th').innerHTML=`<div class="thh"><button type="button" class="dx tbk" aria-label="Back to conversations">${ic('back',20,2.4)}</button>${avatar(x)}<div class="grow"><b>${esc(x.name)}${x.kind==='sup'?`<span class="vb" title="Official Broopi account" style="margin-left:6px;vertical-align:-3px">${ic('shield',17,2.4)}</span>`:''}${t&&hostOf(s).sh?`<span class="shb">${ic('award',12,2.4)}Star Host</span>`:''}</b><small>${x.kind==='sup'?'<i></i>Official support · usually replies in a few minutes':esc(x.sub)}</small></div>${t?`<a class="btn ghost" href="listing.html?s=${s.id}#host">${ic('user',17,2.2)}<span>View profile</span></a><a class="btn ghost" href="trips.html?b=${encodeURIComponent(t.id)}">${ic('bag',17,2.2)}<span>Trip</span></a>`:`<button type="button" class="btn ghost ecb" id="ecB">${ic('x',16,2.4)}<span>End chat</span></button><button type="button" class="dx dtb" id="dtB" aria-label="Chat details" aria-expanded="false">${ic('info',20,2.2)}</button>`}</div>
    <div class="msgs" id="msgs">${t?`<div class="ctx">${pic(s.img,s.n)}<div class="grow"><b>${esc(s.n)}</b><small>${sd(t.ciD)} – ${sd(t.coD)} · ${t.status} · ${t.id}</small></div><a href="listing.html?s=${s.id}">View stay</a></div>`:''}${bubbles(x)}</div>
    ${t?`<div class="qr qa" role="group" aria-label="Quick actions">${QA.map(([k,i,l])=>`<button type="button" data-qa="${k}">${ic(i,17,2)}${l}</button>`).join('')}</div>`:`<div class="qr" role="group" aria-label="Quick replies">${QR.sup.map(q=>`<button type="button">${q}</button>`).join('')}</div>`}
    <p class="warn" id="warn" hidden>For your safety, phone numbers and emails are hidden until a booking is confirmed. Keep payments on Broopi.</p>
@@ -216,13 +293,20 @@ function open(id,push){const x=TH.find(t=>t.id===id);if(!x)return;cur=id;const r
      <button type="button" class="emb" id="emB" aria-label="Add emoji" aria-expanded="false">${ic('smile',21,2)}</button><div class="emp" id="emP" hidden role="group" aria-label="Emoji">${EMO.map(e=>`<button type="button">${e}</button>`).join('')}</div></div>
     <button class="snd" type="submit" aria-label="Send" disabled>${ic('send',20,2.2)}</button></form>
    <p class="safe">${ic('shield',14,2.2)}Messages are kept on Broopi so we can help if something goes wrong.</p>`;
-  $('[data-help]',$('#th'))?.addEventListener('click',e=>{e.preventDefault();toast('The help centre is part of the full build.')});
+  $('#ib').classList.toggle('sd',x.kind==='sup');$('#ib').classList.remove('cdo');
+  if(x.kind==='sup'){details(x);
+    $('#dtB').addEventListener('click',()=>{const o=$('#ib').classList.toggle('cdo');$('#dtB').setAttribute('aria-expanded',o);if(o)$('#cd .cdh h2').focus()});
+    const endChat=()=>{const m={sys:1,t:Date.now(),text:'You ended this chat. Message us any time to start a new one.'};const st=LS('broopi-msgs',{});(st[x.id]=st[x.id]||[]).push(m);put('broopi-msgs',st);
+      x.msgs.push(m);$('#msgs').insertAdjacentHTML('beforeend',`<div class="sys">${ic('check',14,2.6)}${esc(m.text)}</div>`);scroll();toast('Chat ended. A copy stays here in Messages.')};
+    $('#ecB').addEventListener('click',endChat);$('#ecB2').addEventListener('click',()=>{$('#ib').classList.remove('cdo');endChat()})}
+  else $('#cd').innerHTML='';
   $('.tbk').addEventListener('click',()=>{$('#ib').classList.remove('open');cur=null;history.replaceState(null,'',location.pathname);list()});
   const tx=$('#tx'),snd=$('.snd');PEND=[];
   const can=()=>{snd.disabled=!tx.value.trim()&&!PEND.length};
   const grow=()=>{tx.style.height='auto';tx.style.height=Math.min(140,tx.scrollHeight)+'px'};
   tx.addEventListener('input',()=>{can();grow()});
   const go=()=>{if(tx.value.trim()||PEND.length)send(x,tx.value,PEND.splice(0))};
+  SEND=(...a)=>send(x,...a);
   tx.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();go()}});
   $('#cmp').addEventListener('submit',e=>{e.preventDefault();go()});
   $('.qr').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
@@ -249,30 +333,66 @@ function open(id,push){const x=TH.find(t=>t.id===id);if(!x)return;cur=id;const r
   $('#cmp').addEventListener('keydown',e=>{if(e.key==='Escape'&&!emP.hidden){e.stopPropagation();emShow(false);emB.focus()}});
   scroll();list();badge()}
 
+let SEND=()=>{};
+const REL=()=>{const T=allTrips(),id=LS('broopi-suprel',null);return T.find(t=>t.id===id)||T.filter(t=>t.state!=='cancelled').sort((a,b)=>b.ciD-a.ciD)[0]||T[0]||null};
+function details(x){const r=REL(),T=allTrips().sort((a,b)=>b.ciD-a.ciD).slice(0,6);
+  $('#cd').innerHTML=`<div class="cdh"><h2 tabindex="-1">Chat details</h2><button type="button" class="dx cdx" aria-label="Close chat details">${ic('x',20,2.4)}</button></div>
+   <div class="who2"><i>${ic('help',28,2)}</i><div><b>Broopi Support<span class="vb" title="Official Broopi account">${ic('shield',16,2.4)}</span></b><small>Get help from our team</small><em>Typically replies in a few minutes</em></div></div>
+   <h3>Related to</h3>${r?`<button type="button" class="rel" id="relB" aria-expanded="false" aria-controls="relL">${pic(r.stay.img,'')}<span><b>${esc(r.stay.n)}</b><small>${sd(r.ciD)} – ${sd(r.coD)} ${r.coD.getFullYear()} · ${esc(r.status)}</small></span>${ic('right',18,2.4)}</button>
+    <div class="rlist" id="relL" hidden role="group" aria-label="Choose a booking">${T.map(t=>`<button type="button" data-rel="${esc(t.id)}" aria-pressed="${t.id===r.id}"><span><b>${esc(t.stay.n)}</b><br>${sd(t.ciD)} – ${sd(t.coD)} · ${esc(t.status)}</span></button>`).join('')}</div>`:'<p style="color:var(--muted);font-size:13.5px;margin:0">No bookings yet.</p>'}
+   <h3>Quick actions</h3><div class="qa2">${[['share','cal','Share booking details'],['files','photo','Add photos or files'],['complaint','flag','Raise a complaint'],['refund','rupee','Request refund']].map(([k,i,l])=>`<button type="button" data-sa="${k}"${!r&&k!=='files'?' disabled':''}>${ic(i,20,2)}<span>${l}</span>${ic('right',16,2.4)}</button>`).join('')}</div>
+   <button type="button" class="btn ghost ec2" id="ecB2">${ic('x',16,2.4)}End chat</button>
+   <p class="hc">Feeling unsafe during a stay? Use <b>Raise a complaint</b> and choose <b>Safety concern</b>. It reaches our team as urgent.</p>`;
+  $('.cdx',$('#cd')).addEventListener('click',()=>{$('#ib').classList.remove('cdo');$('#dtB').setAttribute('aria-expanded','false');$('#dtB').focus()});
+  $('#relB')?.addEventListener('click',()=>{const l=$('#relL'),o=l.hidden;l.hidden=!o;$('#relB').setAttribute('aria-expanded',o)});
+  $('#relL')?.addEventListener('click',e=>{const b=e.target.closest('[data-rel]');if(!b)return;put('broopi-suprel',b.dataset.rel);details(x);toast('Chat linked to this booking.')});
+  $('.qa2').addEventListener('click',e=>{const b=e.target.closest('[data-sa]');if(!b)return;const a=b.dataset.sa,r=REL();$('#ib').classList.remove('cdo');
+    if(a==='share')SEND('',[],r.id);
+    else if(a==='files')$('#fF').click();
+    else form(x,r,a)})}
+function ticket(t,cat,pri,sub,text){const u=B.user()||{},who=((u.first||'')+' '+(u.last||'')).trim()||'Guest',id='TKT-'+String(Date.now()).slice(-5);
+  try{const A=LS('broopi-admin',{});A.newtk=A.newtk||[];A.newtk.push({id,src:'Customer',who,cat,sub,pri,st:'Open',at:Date.now(),as:'',bk:t.id,log:[{by:who,t:Date.now(),text}]});localStorage.setItem('broopi-admin',JSON.stringify(A))}catch(_){}
+  return id}
+function form(x,r,kind){const c=kind==='complaint',d=$('#sdl');
+  d.innerHTML=`<div class="pdh"><h2 id="sdlT">${c?'Raise a complaint':'Request a refund'}</h2><button type="button" class="dx" data-x aria-label="Close">${ic('x',20,2.4)}</button></div>
+   <form novalidate><p>About <b>${esc(r.stay.n)}</b> · ${sd(r.ciD)} – ${sd(r.coD)} · ${esc(r.id)}</p>
+    <label>${c?'What went wrong?':'Reason'}<select id="sC">${(c?['Something is broken or not working','Not clean on arrival','Not as described','Host or caretaker issue','Safety concern','Other']:['I cancelled and have not got my refund','I was charged twice','The stay was not as described','The host cancelled','Other']).map(o=>`<option>${o}</option>`).join('')}</select></label>
+    <label>${c?'Tell us more':'Anything else we should know? (optional)'}<textarea id="sD" maxlength="600" placeholder="${c?'For example: the bedroom AC is not cooling and the host has not replied.':'For example: refund of ₹4,200 was due on 2 Dec.'}"></textarea></label>
+    <p class="err" id="sE"></p><button class="btn" type="submit">${c?'Send complaint':'Send refund request'}</button>
+    <p style="font-size:12.5px">${c?'Our operations team sees this right away and replies here.':'Refunds follow the cancellation policy. Approved refunds reach your account in 5–7 working days.'}</p></form>`;
+  d.showModal();$('[data-x]',d).addEventListener('click',()=>d.close());setTimeout(()=>$('#sC',d).focus(),30);
+  $('form',d).addEventListener('submit',e=>{e.preventDefault();const cat=$('#sC').value,txt=$('#sD').value.trim();
+    if(c&&txt.length<15){$('#sE').textContent='Tell us a little more (at least 15 characters) so we can help quickly.';$('#sD').focus();return}
+    const safety=c&&/safety/i.test(cat),id=ticket(r,c?(safety?'Guest complaint':'Property issue'):'Cancellation / refund',c?(safety?'Urgent':'High'):'High',`${cat} · ${r.stay.n}`,txt||cat);
+    d.close();
+    SEND(`${c?'Complaint':'Refund request'}: ${cat}${txt?`\n${txt}`:''}`,[],r.id,{who:'Kavya',text:c?`Sorry about this. I've raised ticket ${id} (${safety?'urgent':'high priority'}) and shared it with our operations team. We'll update you here${safety?' and call you shortly':''}.`:`Your refund request is ticket ${id}. Our finance team checks it against the cancellation policy and replies here. Approved refunds reach your account in 5–7 working days.`});
+    toast(`Ticket ${id} created.`)})}
 function bubbles(x){let day='',prev='';return x.msgs.map(m=>{let h='';const d=dayOf(m.t);if(d!==day){h+=`<div class="day">${d}</div>`;day=d;prev=''}
   if(m.sys){prev='';return h+`<div class="sys">${ic('check',14,2.6)}${esc(m.text)}</div>`}
   if(m.from==='them'&&prev!=='them'&&x.kind==='sup')h+=`<div class="who">${esc(m.who||'Broopi Support')}</div>`;prev=m.from;
   return h+bub(m)}).join('')}
 const scroll=()=>{const m=$('#msgs');if(m)m.scrollTop=m.scrollHeight};
 
-function reply(x,text,att){const q=text.toLowerCase(),me=(B.user()||{}).first||'';
+function reply(x,text,att,bk){const q=text.toLowerCase(),me=(B.user()||{}).first||'';
   if(!q.trim()&&att&&att.length)return x.kind==='sup'?{who:'Kavya',text:`Thanks ${me}, we've got your file${att.length>1?'s':''}. We'll look and reply here shortly.`}:{text:'Thanks, got it! 👍'};
   if(x.kind!=='sup'&&/still available/.test(q))return {text:x.trip.status==='Confirmed'?'Yes, these dates are booked for you and confirmed. See you soon! 😊':x.trip.status==='Waiting for host'?'I\'m checking the calendar now and will confirm your request within 24 hours.':'Let me check the calendar and get back to you shortly.'};
   if(x.kind!=='sup'&&/better price|offer/.test(q))return {text:'Prices are set on Broopi, so I can\'t change them in chat. If I can do a special price, I\'ll send it as an offer on Broopi and it will show at checkout.'};
-  if(x.kind==='sup')return {who:'Kavya',text:`Thanks ${me}! I've opened ticket SUP-${Math.floor(1000+Math.random()*9000)} for you. ${/refund/.test(q)?'Refunds reach your account 5–7 working days after cancellation. I\'ll check its status with the bank now.':/date|change/.test(q)?'Tell me the new dates and I\'ll check them with the host.':/pay/.test(q)?'If money left your account, it is either confirmed or refunded automatically within 48 hours.':'Someone from the team will reply here shortly.'}`};
+  if(x.kind==='sup'&&!q.trim()&&bk)return {who:'Kavya',text:`Thanks ${me}, I can see booking ${bk}. What would you like help with?`};
+  if(x.kind==='sup')return {who:'Kavya',text:`Thanks ${me}! ${/refund/.test(q)?'Refunds reach your account 5–7 working days after cancellation. I\'ll check its status with the bank now.':/date|change/.test(q)?'Tell me the new dates and I\'ll check them with the host.':/pay/.test(q)?'If money left your account, it is either confirmed or refunded automatically within 48 hours.':'Someone from the team will reply here shortly.'}`};
   return {text:/park/.test(q)?'Yes, there is one free covered parking slot for guests.':/early|check in|check-in|time/.test(q)?'Check-in is from 2 PM. If the previous guest leaves early, I can let you in sooner. I\'ll confirm a day before.':/reach|address|direction|where/.test(q)?'I\'ll share the exact pin and directions 24 hours before check-in. It\'s easy to find by cab.':'Thanks for your message! I\'ll get back to you shortly.'}}
 
-function send(x,raw,att=[]){let text=raw.trim();const masked=text.replace(/(\+?\d[\d\s-]{8,}\d)/g,'••••••••••').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g,'••••@••••');
+function send(x,raw,att=[],bk=null,custom=null){let text=raw.trim();const masked=text.replace(/(\+?\d[\d\s-]{8,}\d)/g,'••••••••••').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g,'••••@••••');
   $('#warn').hidden=masked===text;text=masked;
-  const me={from:'me',t:Date.now(),text,...(att.length?{att}:{})},st=LS('broopi-msgs',{});(st[x.id]=st[x.id]||[]).push(me);
+  const me={from:'me',t:Date.now(),text,...(att.length?{att}:{}),...(bk?{bk}:{})},st=LS('broopi-msgs',{});(st[x.id]=st[x.id]||[]).push(me);
   try{localStorage.setItem('broopi-msgs',JSON.stringify(st))}catch(_){toast('This preview ran out of storage for photos. Try fewer or smaller photos.');st[x.id].pop();return}
   x.msgs.push(me);x.last=me;
   const tx=$('#tx');tx.value='';tx.style.height='';$('.snd').disabled=true;$('#cat').innerHTML='';
   $('#msgs').innerHTML=$('#msgs').innerHTML.replace(/<div class="typ"[\s\S]*$/,'')+bub(me)+`<div class="typ" aria-label="${esc(x.name)} is typing"><i></i><i></i><i></i></div>`;scroll();list();
-  setTimeout(()=>{const r=reply(x,raw,att),m={from:'them',t:Date.now(),...r};const st2=LS('broopi-msgs',{});(st2[x.id]=st2[x.id]||[]).push(m);put('broopi-msgs',st2);
+  setTimeout(()=>{const r=custom||reply(x,raw,att,bk),m={from:'them',t:Date.now(),...r};const st2=LS('broopi-msgs',{});(st2[x.id]=st2[x.id]||[]).push(m);put('broopi-msgs',st2);
     const rd=readMap();if(cur===x.id){rd[x.id]=Date.now()+1;put('broopi-read',rd)}
     x.msgs.push(m);x.last=m;if(cur===x.id){$('#msgs').innerHTML=($('.ctx')?$('.ctx').outerHTML:'')+bubbles(x);scroll()}list();badge()},1600)}
 
+$('#sdl').addEventListener('click',e=>{if(e.target===$('#sdl'))$('#sdl').close()});
 B.gate($('#pg'),render,'your messages');
 B.applyLang();
 }
