@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=35">
+<link rel="stylesheet" href="site.css?v=36">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <style>
 body{background:var(--tint)}
@@ -95,11 +95,6 @@ dialog.td{width:min(640px,calc(100vw - 24px));max-height:calc(100dvh - 32px);ove
 .dbtn{display:flex;gap:10px;flex-wrap:wrap}
 .dbtn .btn{flex:1;min-height:50px}
 .btn.red{background:#be123c;box-shadow:none}
-.stars{display:flex;gap:6px;justify-content:center}
-.stars button{width:48px;height:48px;border-radius:14px;border:1.5px solid var(--line2);background:#fff;color:#d6cde3;display:grid;place-items:center}
-.stars button.on{color:#f5a524;border-color:#f5d48c;background:#fff9ec}
-.rvt{width:100%;min-height:110px;border:1.5px solid var(--line2);border-radius:14px;padding:12px;font:inherit;resize:vertical}
-.rvt:focus{outline:none;border-color:var(--brand)}
 /* invoice */
 .inv{font-size:13.5px;color:#1e1446}
 .inv .ih{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;border-bottom:2px solid #1e1446;padding-bottom:12px;margin-bottom:12px}
@@ -152,7 +147,7 @@ dialog.td{width:min(640px,calc(100vw - 24px));max-height:calc(100dvh - 32px);ove
 <footer id="foot"></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="site.js?v=35"></script>
+<script src="site.js?v=36"></script>
 <script>
 {
 const {$,$$,esc,inr,pic,ic,toast,guestText,fmtL,addDays,today,hostOf,allTrips,saveTrip}=B;
@@ -175,8 +170,8 @@ function render(){
        <div class="meta"><div><span>Check-in</span><b>${wd(t.ciD)}, 2 PM</b></div><div><span>Check-out</span><b>${wd(t.coD)}, 11 AM</b></div><div><span>Guests</span><b>${esc(guestText(gst(t)))}</b></div><div><span>Total paid</span><b>${inr(t.total)}</b></div></div>
        <div class="tacts"><button type="button" class="btn" data-a="view" data-id="${t.id}">${ic('doc',18,2.2)}View booking</button><a class="btn ghost" href="messages.html?t=${encodeURIComponent(t.id)}">${ic('chat',18,2.2)}Message ${esc(h.n)}</a><button type="button" class="btn ghost" data-a="dir" data-id="${t.id}">${ic('pin',18,2.2)}Directions</button></div></div></article>`;
     const sub=t.state==='cancelled'?`<span class="rf">${ic('check',14,3)}${t.refundPct?`Refund of ${inr(Math.round(t.total*t.refundPct/100))} ${t.refundDone||t.sample?'sent to '+(t.method||'your account').split(' · ').pop():'pending, 5–7 working days'}`:'No refund under the policy'}</span>`
-      :t.state==='past'?(r?`<span class="rf" style="color:#a35c00"><span class="rated">${'★'.repeat(r.stars)}</span> You reviewed this stay</span>`:''):'';
-    const tacts=t.state==='past'?`${r?'':`<button type="button" class="btn" data-a="rev" data-id="${t.id}">${ic('star',16,2.2)}Leave a review</button>`}<a class="btn ghost" href="listing.html?s=${s.id}">${ic('arrow',16,2.2)}Book again</a>`
+      :t.state==='past'?(r?`<span class="rf" style="color:#a35c00"><span class="rated">${'★'.repeat(r.stars)}</span> You reviewed this stay · <a href="review.html?b=${encodeURIComponent(t.id)}" style="color:var(--brand)">Edit</a></span>`:''):'';
+    const tacts=t.state==='past'?`${r?'':`<a class="btn" href="review.html?b=${encodeURIComponent(t.id)}">${ic('star',16,2.2)}Leave a review</a>`}<a class="btn ghost" href="listing.html?s=${s.id}">${ic('arrow',16,2.2)}Book again</a>`
       :t.state==='cancelled'?`<button type="button" class="btn ghost" data-a="view" data-id="${t.id}">Details</button><a class="btn ghost" href="listing.html?s=${s.id}">Book again</a>`
       :`<button type="button" class="btn" data-a="view" data-id="${t.id}">View booking</button><a class="btn ghost" href="messages.html?t=${encodeURIComponent(t.id)}">Message host</a>`;
     if(t.state==='past'){const nn=Math.round((t.coD-t.ciD)/864e5);
@@ -216,7 +211,7 @@ $('#pg').addEventListener('mouseover',e=>{const c=e.target.closest('.tc2[data-ar
 $('#pg').addEventListener('mouseout',e=>{const c=e.target.closest('.tc2[data-area]');if(c&&!c.contains(e.relatedTarget))hl(c.dataset.area,false)});
 $('#pg').addEventListener('click',e=>{const tb=e.target.closest('[data-t]');if(tb){tab=tb.dataset.t;history.replaceState(null,'','#'+tab);render();return}
   const b=e.target.closest('[data-a]');if(!b)return;const t=T.find(x=>x.id===b.dataset.id);
-  if(b.dataset.a==='view')details(t);else if(b.dataset.a==='rev')review(t);else if(b.dataset.a==='dir')toast(`Exact address and map pin for ${t.stay.n} unlock 24 hours before check-in.`)});
+  if(b.dataset.a==='view')details(t);else if(b.dataset.a==='dir')toast(`Exact address and map pin for ${t.stay.n} unlock 24 hours before check-in.`)});
 
 /* ---------- booking details ---------- */
 const dt=$('#dt');
@@ -262,17 +257,6 @@ function invoice(t){const s=t.stay,q=t.q,u=B.user()||{},no=`BRP/26-27/${t.id.sli
     <p style="margin:0"><small>Paid by ${esc(t.method||'UPI')} · Ref. ${esc(t.ref||'')} · Place of supply: Karnataka. Sample invoice for the design preview. The live invoice uses the confirmed supplier, GST and numbering setup.</small></p></div>`;
   dt.close();inv.showModal();$('[data-x]',inv).addEventListener('click',()=>inv.close());$('[data-p]',inv).addEventListener('click',()=>print())}
 inv.addEventListener('click',e=>{if(e.target===inv)inv.close()});
-
-/* ---------- review ---------- */
-function review(t){let stars=0;
-  dt.innerHTML=`<div class="tdh"><h2 id="dtT">Review your stay</h2><button type="button" class="dx" data-x aria-label="Close">${ic('x',20,2.4)}</button></div>
-   <div class="tdb" style="text-align:center"><p style="margin:0;color:var(--muted)">How was ${esc(t.stay.n)}?</p><div class="stars" role="radiogroup" aria-label="Rating">${[1,2,3,4,5].map(i=>`<button type="button" role="radio" aria-checked="false" aria-label="${i} star${i>1?'s':''}" data-s="${i}">${ic('star',24)}</button>`).join('')}</div>
-    <textarea class="rvt" placeholder="What did you like? Was it clean, as shown in the photos, and easy to check in?" maxlength="1000" aria-label="Your review"></textarea>
-    <div class="dbtn"><button type="button" class="btn" data-go>Submit review</button></div><small style="color:var(--muted)">Reviews are public and help other guests. Only guests who stayed can review.</small></div>`;
-  $('[data-x]',dt).addEventListener('click',()=>dt.close());
-  $('.stars',dt).addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;stars=+b.dataset.s;$$('.stars button',dt).forEach(x=>{x.classList.toggle('on',+x.dataset.s<=stars);x.setAttribute('aria-checked',x===b)})});
-  $('[data-go]',dt).addEventListener('click',()=>{if(!stars){toast('Tap the stars to rate your stay.');return}const r=reviews();r[t.id]={stars,text:$('.rvt',dt).value.trim(),at:Date.now()};try{localStorage.setItem('broopi-reviews',JSON.stringify(r))}catch(_){}dt.close();render();toast('Thanks! Your review is published after a quick check.')});
-  dt.showModal()}
 
 B.gate($('#pg'),()=>{render();const b=new URLSearchParams(location.search).get('b'),t=b&&T.find(x=>x.id===b);if(t){tab=t.state;render();details(t)}},'your trips');
 B.applyLang();
