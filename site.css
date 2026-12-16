@@ -105,6 +105,9 @@ h2{font-size:clamp(22px,2.2vw,27px);font-weight:800;color:#1e1446}
 .nh small{color:var(--muted);font-size:13px}
 .ni{display:flex;gap:12px;padding:12px;border-radius:16px;border:1px solid var(--line);margin-top:8px}
 .ni.un{background:var(--tint)}
+a.ni{color:inherit;text-decoration:none;transition:border-color .15s}
+a.ni:hover{border-color:var(--line2)}
+.ni>img{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none}
 .ni i{width:40px;height:40px;border-radius:50%;background:var(--tint2);color:var(--brand);display:grid;place-items:center;flex:none}
 .ni p{margin:0;font-size:14px;font-weight:600}
 .ni small{display:inline-flex;gap:6px;align-items:center;color:var(--muted);font-size:12.5px;margin-top:4px}

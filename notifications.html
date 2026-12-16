@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Notifications · Broopi</title>
+<meta name="description" content="Updates about your Broopi bookings, stays and reviews.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=41">
+<style>
+/* notifications (client design PDF, page 17) */
+body{background:linear-gradient(180deg,#fbf8ff 0%,var(--tint) 100%)}
+.ntw{max-width:1000px;margin:0 auto;padding:34px 0 80px}
+.nth{display:flex;align-items:center;gap:18px;margin-bottom:24px}
+.nth>i{width:64px;height:64px;border-radius:18px;background:var(--tint2);color:var(--brand);display:grid;place-items:center;flex:none;box-shadow:0 10px 24px -16px rgba(80,18,150,.6)}
+.nth h1{margin:0;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02em;color:#1e1446;line-height:1.1}
+.nth p{margin:4px 0 0;color:var(--ink2);font-size:16px}
+.nth .grow{flex:1}
+.ntb{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.ntb .seg2{display:inline-flex;padding:4px;border-radius:999px;background:#fff;border:1px solid var(--line)}
+.ntb .seg2 button{min-height:36px;padding:0 16px;border:0;border-radius:999px;background:none;font-weight:700;font-size:14px;color:var(--ink2)}
+.ntb .seg2 button[aria-pressed=true]{background:var(--brand);color:#fff}
+.ntb .grow{flex:1}
+.ntb .mk{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:0;background:none;font-weight:700;font-size:14px;color:var(--brand)}
+.ntb .mk:hover{background:var(--tint2)}
+.ntb .mk:disabled{color:var(--muted);background:none;cursor:default}
+.ntl{display:grid;gap:12px}
+.nt{position:relative;display:grid;grid-template-columns:22px 72px minmax(0,1fr) 44px;align-items:center;gap:14px;padding:14px 18px 14px 14px;border-radius:20px;background:#fff;border:1px solid var(--line);box-shadow:0 10px 26px -24px rgba(60,20,120,.6);transition:border-color .15s,box-shadow .15s}
+.nt:hover{border-color:var(--line2);box-shadow:0 14px 30px -22px rgba(60,20,120,.6)}
+.nt.un{background:linear-gradient(90deg,#f5ecff,#faf6ff);border-color:#e6d4fb}
+.nt .ud{width:12px;height:12px;border-radius:50%;justify-self:center}
+.nt.un .ud{background:var(--brand)}
+.nt .na{width:72px;height:72px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--tint2);color:var(--brand)}
+.nt .na img{width:100%;height:100%;object-fit:cover}
+.nt a.nx{color:inherit;text-decoration:none;min-width:0}
+.nt a.nx::after{content:"";position:absolute;inset:0;border-radius:20px}
+.nt a.nx:focus-visible{outline:none}
+.nt:has(a.nx:focus-visible){outline:3px solid var(--brand);outline-offset:2px}
+.nt b{display:block;color:#1e1446;font-size:16.5px;font-weight:600;line-height:1.4}
+.nt.un b{font-weight:700}
+.nt small{display:inline-flex;align-items:center;gap:7px;margin-top:6px;color:var(--muted);font-size:14px}
+.nt small svg{color:#5b4a86}
+.nt .nxb{position:relative;z-index:1;width:40px;height:40px;border-radius:50%;border:0;background:var(--tint2);color:#3b2a5e;display:grid;place-items:center}
+.nt .nxb:hover{background:#e6d5ff;color:#1e1446}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ntc{display:grid;justify-items:center;gap:10px;padding:56px 20px;border-radius:24px;background:#fff;border:1px dashed var(--line2);text-align:center}
+.ntc i{width:64px;height:64px;border-radius:50%;background:var(--tint2);color:var(--brand);display:grid;place-items:center}
+.ntc h2{margin:6px 0 0;font-size:21px;color:#1e1446}
+.ntc p{margin:0;color:var(--ink2);max-width:44ch}
+.ntn{margin:18px 0 0;color:var(--muted);font-size:13px;text-align:center}
+.ntn a{color:var(--brand);font-weight:700}
+@media(max-width:640px){
+ .ntw{padding-top:20px}
+ .nth{gap:14px;margin-bottom:18px}
+ .nth>i{width:52px;height:52px;border-radius:15px}
+ .nth p{font-size:14.5px}
+ .nt{grid-template-columns:10px 52px minmax(0,1fr) 36px;gap:10px;padding:12px 10px 12px 8px;border-radius:18px}
+ .nt a.nx::after{border-radius:18px}
+ .nt .ud{width:9px;height:9px}
+ .nt .na{width:52px;height:52px}
+ .nt b{font-size:14.5px}
+ .nt small{font-size:12.5px;margin-top:4px}
+ .nt .nxb{width:34px;height:34px}
+ .ntb .seg2 button{padding:0 12px;font-size:13.5px}
+ .ntb .mk span{display:none}
+}
+</style>
+</head>
+<body>
+<div class="pv">Broopi design preview<span class="pvl"> · stays, prices, reviews and offers are</span><span class="pvs"> ·</span> sample content</div>
+<header class="top" id="top"></header>
+<main class="wrap" id="pg"></main>
+<footer id="foot"></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="site.js?v=41"></script>
+<script>
+{
+const {$,$$,esc,pic,ic,toast}=B;
+B.initHeader({});
+let F='all';
+function render(){const pg=$('#pg'),all=B.notifs(),un=all.filter(n=>n.un),L=F==='un'?un:all;
+  pg.innerHTML=`<div class="ntw"><div class="nth"><i>${ic('bell',30,2)}</i><div><h1>Notifications</h1><p>Updates about your bookings, stays and reviews.</p></div></div>
+   ${all.length?`<div class="ntb"><div class="seg2" role="group" aria-label="Show"><button type="button" data-f="all" aria-pressed="${F==='all'}">All (${all.length})</button><button type="button" data-f="un" aria-pressed="${F==='un'}">Unread (${un.length})</button></div><span class="grow"></span>
+    <button type="button" class="mk" id="mkA" aria-label="Mark all as read"${un.length?'':' disabled'}>${ic('check',17,2.6)}<span>Mark all as read</span></button></div>`:''}
+   ${L.length?`<div class="ntl" role="list">${L.map(n=>`<article class="nt${n.un?' un':''}" role="listitem"><span class="ud" aria-hidden="true"></span><span class="na" aria-hidden="true">${n.img?pic(n.img,''):ic(n.i,28,2)}</span>
+     <a class="nx" href="${n.h}" data-nt="${n.id}">${n.un?'<span class="vh">Unread: </span>':''}<b>${n.t}</b><small>${ic('cal',16,2)}${B.ntfDate(n.at)}</small></a>
+     <button type="button" class="nxb" data-x="${n.id}" aria-label="Remove this notification">${ic('x',18,2.4)}</button></article>`).join('')}</div>`
+    :`<div class="ntc"><i>${ic('bell',30,1.9)}</i><h2>${all.length?'No unread notifications':'You\'re all caught up'}</h2><p>${all.length?'Everything here has been read.':'Booking updates, host replies and stay reminders will show up here.'}</p></div>`}
+   <p class="ntn">Choose which updates reach you by email, SMS or WhatsApp in <a href="profile.html#notify">Account settings</a>.</p></div>`;
+  $$('[data-f]').forEach(b=>b.addEventListener('click',()=>{F=b.dataset.f;render()}));
+  $('#mkA')?.addEventListener('click',()=>{B.ntfMark(un.map(n=>n.id));render();toast('All notifications marked as read')});
+  $$('[data-x]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.x,row=b.closest('.nt'),nx=row.nextElementSibling||row.previousElementSibling;
+    B.ntfMark([id],'x');render();toast('Notification removed');
+    const t=nx&&$(`[data-x="${nx.querySelector('[data-x]').dataset.x}"]`);(t||$('h1')).focus?.()}));
+  B.applyLang()}
+B.gate($('#pg'),render,'your notifications');
+B.applyLang();
+}
+</script>
+</body>
+</html>

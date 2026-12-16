@@ -108,7 +108,7 @@ const P={
  yt:'<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.5 5 2.5-5 2.5z"/>'
 };
 const ic=(n,s=22,w=1.9)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]||''}</svg>`;
-const logo=(v='')=>`<a class="logo" href="index.html" aria-label="Broopi home"><img src="img/logo-text${v==='white'?'-white':''}.svg?v=40" alt="Broopi" width="2323" height="442"></a>`;
+const logo=(v='')=>`<a class="logo" href="index.html" aria-label="Broopi home"><img src="img/logo-text${v==='white'?'-white':''}.svg?v=41" alt="Broopi" width="2323" height="442"></a>`;
 
 /* ---------- sample data ---------- */
 const CATS=[
@@ -309,14 +309,34 @@ function drawMe(){
   const lang=`<div class="mlang"><span>${ic('globe',21,1.8)}Language</span><div class="lang" role="group" aria-label="Language"><button type="button" class="lEn" aria-pressed="true">EN</button><button type="button" class="lKn" aria-pressed="false" lang="kn">ಕನ್ನಡ</button></div></div>`;
   const lcard=`<div class="mcard"><b>List your property on BROOPI</b><p>We verify your home in person and help you set up your listing.</p><a class="btn" href="list-your-property.html">List Your Property ${ic('arrow',16,2.4)}</a><svg class="hs" viewBox="0 0 120 90" aria-hidden="true"><ellipse cx="62" cy="80" rx="54" ry="8" fill="#f1d6fb"/><path d="M28 44 62 16l34 28v34H28z" fill="#fff"/><path d="M22 47 62 13l40 34" fill="none" stroke="#9512cf" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><rect x="54" y="56" width="16" height="22" rx="2" fill="#9512cf"/><rect x="36" y="50" width="11" height="10" rx="1.5" fill="#f5c34b"/><rect x="77" y="50" width="11" height="10" rx="1.5" fill="#f5c34b"/><circle cx="16" cy="74" r="9" fill="#4a2c96"/><circle cx="104" cy="72" r="11" fill="#4a2c96"/></svg></div>`;
   $('#mePop').innerHTML=user?
-   `<div class="mhi"><span class="av">${esc(user.first[0].toUpperCase())}</span><span><b>Hi, ${esc(user.first)}</b><small>Broopi Verified guest</small></span></div>`+L('heart','Wishlists','wish')+L('bag','Trips','trips','1')+L('chat','Messages','msgs','2')+L('user','Profile','profile')+L('building','Owner dashboard','owner')+'<div class="msep"></div>'+L('bell','Notifications','notes','2')+L('gear','Account Settings','settings')+lang+L('help','Help Centre','help')+'<div class="msep"></div>'+lcard+'<div class="msep"></div>'+L('users','Refer a Host','refer')+L('gift','Refer a Friend','refer')+'<div class="msep"></div>'+L('logout','Log Out','logout')
+   `<div class="mhi"><span class="av">${esc(user.first[0].toUpperCase())}</span><span><b>Hi, ${esc(user.first)}</b><small>Broopi Verified guest</small></span></div>`+L('heart','Wishlists','wish')+L('bag','Trips','trips','1')+L('chat','Messages','msgs','2')+L('user','Profile','profile')+L('building','Owner dashboard','owner')+'<div class="msep"></div>'+L('bell','Notifications','notes',String(ntfUnread()||''))+L('gear','Account Settings','settings')+lang+L('help','Help Centre','help')+'<div class="msep"></div>'+lcard+'<div class="msep"></div>'+L('users','Refer a Host','refer')+L('gift','Refer a Friend','refer')+'<div class="msep"></div>'+L('logout','Log Out','logout')
    :L('user','<b>Log in or sign up</b>','login')+L('heart','Wishlists','wish')+L('help','Help Centre','help')+'<div class="msep"></div>'+lang+'<div class="msep"></div>'+lcard+L('gift','Refer a Friend','refer');
   drawTabs();applyLang();
 }
+/* notifications: built from the guest's own bookings, reviews and profile; read and dismissed state lives in broopi-ntf */
+const NTF=()=>{try{return Object.assign({r:{},x:{}},JSON.parse(localStorage.getItem('broopi-ntf')||'{}'))}catch(_){return {r:{},x:{}}}};
+function notifs(){if(!user)return [];const S=NTF(),L=[],day=864e5,dd=d=>d.toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+  const push=(id,at,o)=>{if(!S.x[id])L.push({id,at:+new Date(at),un:!S.r[id],...o})};
+  push('welcome',user.since||Date.now(),{i:'shield',t:`Welcome to Broopi, ${esc(user.first)}. Booking updates, host replies and stay reminders show up here.`,h:'index.html'});
+  if(user.idk)push('idv',user.idAt||user.since||Date.now(),{i:'check',t:'Your identity is verified. Hosts now see the Identity verified badge on your profile.',h:'me.html'});
+  let rv={};try{rv=JSON.parse(localStorage.getItem('broopi-reviews')||'{}')}catch(_){}
+  allTrips().forEach(t=>{const s=t.stay,h=hostOf(s).n,img=s.img,ds=`${dd(t.ciD)} – ${dd(t.coD)}`,made=t.at||Date.now();
+    if(t.state==='cancelled'){push('cx-'+t.id,t.cancelAt||made,{img,t:`Your booking at ${esc(s.n)} was cancelled.${t.refundPct?` A ${t.refundPct}% refund is on its way to your original payment method.`:''}`,h:'trips.html#cancelled'});return}
+    if(t.state==='past'){if(!rv[t.id])push('rv-'+t.id,+t.coD+11*36e5,{img,t:`Review your stay at ${esc(h)}'s place and tell us how it went.`,h:`review.html?b=${encodeURIComponent(t.id)}`});return}
+    if(t.status==='Waiting for host'){push('req-'+t.id,made,{img,t:`Your request for ${esc(s.n)} (${ds}) is with ${esc(h)}, who replies within 24 hours.`,h:'trips.html'});return}
+    if(t.status==='Payment pending'){push('pay-'+t.id,made,{img,t:`Finish paying for ${esc(s.n)} to hold ${ds}.`,h:'trips.html'});return}
+    push('ok-'+t.id,made,{img,t:`Your stay at ${esc(h)}'s place is confirmed for ${ds}.`,h:'trips.html'});
+    const lead=(t.ciD-today)/day;if(lead>=0&&lead<=3)push('soon-'+t.id,Math.max(+new Date(made),+t.ciD-3*day),{i:'key',t:`Your stay at ${esc(h)}'s place starts ${t.ciD.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'})}. Check-in details are in My trips.`,h:'trips.html'})});
+  return L.sort((a,b)=>b.at-a.at)}
+const ntfDate=at=>{const d=new Date(at),n=Math.round((+today-new Date(d).setHours(0,0,0,0))/864e5);return n===0?'Today':n===1?'Yesterday':d.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})};
+const ntfUnread=()=>notifs().filter(n=>n.un).length;
+function ntfMark(ids,key='r'){const S=NTF();ids.forEach(id=>S[key][id]=1);try{localStorage.setItem('broopi-ntf',JSON.stringify(S))}catch(_){}drawMe();drawBell()}
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-nt]');if(a)ntfMark([a.dataset.nt])});
 function drawBell(){
-  const dt=$('#bellBtn .dot');if(dt)dt.hidden=!user;
+  const L=notifs(),un=L.filter(n=>n.un).length,dt=$('#bellBtn .dot');if(dt)dt.hidden=!un;
+  const bb=$('#bellBtn');if(bb)bb.setAttribute('aria-label',un?`Notifications, ${un} unread`:'Notifications');
   $('#bellPop').innerHTML=`<div class="nh"><b>Notifications</b><small>Updates about your bookings, stays and reviews</small></div>`+(user?
-   [['shield','Welcome to Broopi. Booking confirmations, host replies and stay reminders will show up here.','Today']].map(([i,t,d],k)=>`<div class="ni${k?'':' un'}"><i>${ic(i,20)}</i><div><p>${t}</p><small>${ic('cal',14)}${d}</small></div></div>`).join('')
+   (L.length?L.slice(0,4).map(n=>`<a class="ni${n.un?' un':''}" href="${n.h}" data-nt="${n.id}">${n.img?pic(n.img,''):`<i>${ic(n.i,20)}</i>`}<div><p>${n.t}</p><small>${ic('cal',14)}${ntfDate(n.at)}</small></div></a>`).join(''):`<div class="nempty"><i>${ic('bell',26)}</i><p>You're all caught up.</p></div>`)+`<a class="wall" href="notifications.html">View all notifications ${ic('arrow',16,2.4)}</a>`
    :`<div class="nempty"><i>${ic('bell',26)}</i><p>Log in to see booking updates and messages.</p><button class="btn" type="button" data-act="login">Log in or sign up</button></div>`)}
 function drawWish(){
   const l=STAYS.filter(s=>W.has(s.id)),c=$('#wishCnt'); c.hidden=!l.length; c.textContent=l.length; const tc=$('#tWishCnt'); if(tc){tc.hidden=!l.length;tc.textContent=l.length}
@@ -343,7 +363,7 @@ function initHeader(o={}){
   document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;const k=a.dataset.act;hideP();
     if(k==='login')openAuth();else if(k==='logout'){saveUser(null);drawMe();drawBell();toast('You have logged out.')}
     else if(k==='wish')location.href='wish.html';
-    else if(k==='notes')setTimeout(()=>showP($('#bellPop'),$('#bellBtn')));
+    else if(k==='notes')location.href='notifications.html';
     else if(k==='help')location.href='index.html#help';
     else if({trips:1,msgs:1,profile:1,settings:1,owner:1}[k])location.href={trips:'trips.html',msgs:'messages.html',profile:'me.html',settings:'profile.html',owner:'owner.html'}[k];
     else toast({trips:'Your trips and booking history open here in the live site.',msgs:'Your chats with hosts and Broopi Support open here.',profile:'Your profile page opens here in the live site.',settings:'Account settings open here in the live site.',help:'The Help Centre opens here in the live site.',refer:'Referrals are not part of this design preview yet.'}[k]||'Coming soon.')});
@@ -533,5 +553,5 @@ function dashPop(btn,pop,render){btn.setAttribute('aria-haspopup','true');btn.se
 
 window.B={$,$$,esc,inr,U,pic,ic,logo,dashMenu,dashPop,CATS,TYPES,NEAR,TRENDING,GETAWAYS,AREAS,LOCS,NORTH,STAYS,GAL,AMEN,AM_IC,HOSTS,OFFERS,
  toast,showP,hideP,toggleP,place,Cal,Guests,guestText,guestN,today,addDays,addMonths,iso,fmt,fmtL,range,nightsOf,card,title,rating,rnum,beds,initHeader,applyLang,
- wished:id=>W.has(id),setWish,listingStatus,isVerified,featuredStays,user:()=>user,setUser:u=>{saveUser(u);drawMe()},gate,allTrips,saveTrip,CLEAN,BLOCKED,isFree,quote,trips,offerFor,hostOf,openAuth,authFlow,logOut:()=>saveUser(null)};
+ wished:id=>W.has(id),setWish,notifs,ntfMark,ntfDate,listingStatus,isVerified,featuredStays,user:()=>user,setUser:u=>{saveUser(u);drawMe()},gate,allTrips,saveTrip,CLEAN,BLOCKED,isFree,quote,trips,offerFor,hostOf,openAuth,authFlow,logOut:()=>saveUser(null)};
 }
