@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wishlists · Broopi</title>
+<meta name="description" content="Your saved Broopi stays in one place: recently viewed homes, everything you've saved and the wishlists you create.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=40">
+<style>
+/* wishlists (client design PDF, page 16) */
+body{background:var(--tint)}
+.wl{padding-top:28px;padding-bottom:80px}
+.wlh{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:22px}
+.wlh h1{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02em;color:#1e1446;margin:0}
+.wlh p{margin:6px 0 0;color:var(--ink2);font-size:16px}
+.wlh .bk{display:inline-flex;align-items:center;gap:6px;min-height:36px;font-weight:700;color:var(--ink2);margin-bottom:4px}
+.wlh .bk:hover{color:var(--brand)}
+.wca{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--tint2);color:var(--brand);font-weight:700;font-size:15px}
+.wca:hover{background:#e6d5ff}
+.wtb{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.wch{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;padding:2px}
+.wch::-webkit-scrollbar{display:none}
+.wch button{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:#fff;font-weight:600;font-size:14px;color:#1e1446}
+.wch button svg{color:#3b2a5e}
+.wch button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.wch button[aria-pressed=true] svg{color:#fff}
+.wsr{position:relative;flex:0 1 300px;min-width:0}
+.wsr svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.wsr input{width:100%;min-height:44px;padding:0 14px 0 42px;border-radius:999px;border:1px solid var(--line2);background:#fff;font:inherit;font-size:14px;color:#1e1446}
+.wsr input:focus,.wso select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(124,58,237,.14)}
+.wso{position:relative;flex:none}
+.wso>svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:#1e1446;pointer-events:none}
+.wso select{min-height:44px;padding:0 38px 0 42px;border-radius:999px;border:1px solid var(--line2);font:inherit;font-weight:600;font-size:14px;color:#1e1446;appearance:none;cursor:pointer;
+ background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%231e1446' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") right 14px center no-repeat}
+.wbg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.wbd{position:relative;border-radius:22px;background:#fff;border:1px solid var(--line);box-shadow:0 12px 28px -24px rgba(60,20,120,.55);transition:box-shadow .2s,transform .2s}
+.wbd:hover{box-shadow:0 18px 36px -22px rgba(60,20,120,.6);transform:translateY(-2px)}
+.wbd>a{display:block;color:inherit;border-radius:22px}
+.wcv{position:relative;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);aspect-ratio:1.38;margin:8px 8px 0;border-radius:16px;overflow:hidden;background:var(--tint2)}
+.wcv.q{grid-template:repeat(2,minmax(0,1fr))/repeat(2,minmax(0,1fr));gap:3px}
+.wcv img{width:100%;height:100%;object-fit:cover;display:block;min-height:0}
+.wcv .none{display:grid;place-items:center;color:var(--brand);opacity:.55}
+.wbd .bdg{position:absolute;top:18px;right:18px;width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center;color:#e11d74;box-shadow:0 6px 16px -8px rgba(0,0,0,.45);pointer-events:none}
+.wbd .bdg.h svg{fill:currentColor}
+.wbd .bdg.c{color:var(--brand)}
+.wnm{display:block;padding:12px 52px 14px 16px}
+.wnm b{display:block;color:#1e1446;font-size:16px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wnm small{color:var(--muted);font-size:13.5px}
+.wmn{position:absolute;right:8px;bottom:12px;width:40px;height:40px;border-radius:50%;border:0;background:none;color:#1e1446;display:grid;place-items:center}
+.wmn:hover,.wmn[aria-expanded=true]{background:var(--tint)}
+.wpm{position:absolute;right:8px;bottom:54px;z-index:5;min-width:190px;padding:6px;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:0 18px 40px -16px rgba(30,10,70,.45)}
+.wpm[hidden]{display:none}
+.wpm button,.wpm a{display:flex;align-items:center;gap:10px;width:100%;min-height:42px;padding:0 12px;border:0;border-radius:10px;background:none;font:inherit;font-weight:600;font-size:14px;color:#1e1446;text-align:left}
+.wpm button:hover,.wpm a:hover{background:var(--tint)}
+.wpm .dn{color:#be123c}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:28px 20px}
+.wgrid .wlb{display:inline-flex;align-items:center;gap:6px;margin-top:8px;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:#fff;font-weight:700;font-size:13px;color:var(--brand)}
+.wgrid .wlb:hover{border-color:var(--brand)}
+.wgrid .wlb.in{background:var(--tint2);border-color:transparent}
+.wsec{margin:0 0 14px;font-size:20px;color:#1e1446}
+.wemp{display:grid;justify-items:center;gap:10px;padding:56px 20px;border-radius:24px;background:#fff;border:1px dashed var(--line2);text-align:center}
+.wemp i{width:64px;height:64px;border-radius:50%;background:var(--tint2);color:var(--brand);display:grid;place-items:center}
+.wemp h2{margin:6px 0 0;font-size:21px;color:#1e1446}
+.wemp p{margin:0;color:var(--ink2);max-width:46ch}
+.wemp .btn{margin-top:8px}
+dialog.wdl{width:min(520px,calc(100vw - 24px))}
+.wdl .pdh{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px 22px;background:#fff;border-bottom:1px solid var(--line)}
+.wdl .pdh h2{font-size:19px;color:#1e1446}
+.wdl form{display:grid;gap:14px;padding:16px 22px 22px}
+.wdl label.f{display:grid;gap:6px;font-weight:700;font-size:13.5px;color:var(--ink2)}
+.wdl input[type=text]{font:inherit;font-weight:500;font-size:15px;padding:12px;border-radius:12px;border:1.5px solid var(--line2);color:#1e1446}
+.wdl input[type=text]:focus{outline:none;border-color:var(--brand)}
+.wdl .cc{justify-self:end;font-size:12.5px;color:var(--muted);margin-top:-8px}
+.wdl .lgd{font-weight:700;font-size:13.5px;color:var(--ink2)}
+.wpk{display:grid;gap:8px;max-height:min(46vh,380px);overflow:auto;padding:2px}
+.wpk label{display:grid;grid-template-columns:auto 52px minmax(0,1fr);gap:12px;align-items:center;padding:8px 10px;border-radius:14px;border:1.5px solid var(--line);cursor:pointer}
+.wpk label:has(input:checked){border-color:var(--brand);background:var(--tint)}
+.wpk input{width:18px;height:18px;accent-color:var(--brand)}
+.wpk img,.wpk .ph{width:52px;height:42px;border-radius:10px;object-fit:cover;background:var(--tint2);display:grid;place-items:center;color:var(--brand)}
+.wpk b{display:block;color:#1e1446;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wpk small{color:var(--muted);font-size:12.5px}
+.wdl .err{color:#be123c;font-size:13px;font-weight:600;margin:0}
+.wdl .err:empty{display:none}
+.wdl .btn{min-height:50px}
+.wdl .dlt{color:var(--ink2);margin:0;line-height:1.55}
+.wdl .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wdl .ghost2{min-height:50px;border-radius:14px;border:1.5px solid var(--line2);background:#fff;font-weight:700;color:#1e1446}
+.wdl .red{background:#be123c;color:#fff;border:0;border-radius:14px;min-height:50px;font-weight:700}
+@media(max-width:1100px){.wbg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:860px){
+ .wtb{flex-wrap:wrap}
+ .wch{flex:1 1 100%;order:1}
+ .wsr{flex:1 1 0;min-width:0}
+ .wbg{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+}
+@media(max-width:560px){
+ .wl{padding-top:18px}
+ .wlh{align-items:center}
+ .wlh p{font-size:14.5px}
+ .wca{min-height:44px;padding:0 16px;font-size:14px}
+ .wca span{display:none}
+ .wca{width:44px;padding:0;justify-content:center}
+ .wbg{grid-template-columns:1fr 1fr;gap:12px}
+ .wbd,.wbd>a{border-radius:18px}
+ .wcv{margin:6px 6px 0;border-radius:13px}
+ .wbd .bdg{top:12px;right:12px;width:32px;height:32px}
+ .wnm{padding:10px 40px 12px 12px}
+ .wnm b{font-size:14.5px}.wnm small{font-size:12.5px}
+ .wmn{right:2px;bottom:8px}
+ .wso select{width:44px;padding:0;color:transparent;background-image:none}
+ .wso option{color:#1e1446}
+ .wso>svg{left:13px}
+ .wgrid{grid-template-columns:1fr 1fr;gap:22px 12px}
+}
+</style>
+</head>
+<body>
+<div class="pv">Broopi design preview<span class="pvl"> · stays, prices, reviews and offers are</span><span class="pvs"> ·</span> sample content</div>
+<header class="top" id="top"></header>
+<main class="wrap wl" id="pg"></main>
+<dialog class="wdl" id="wdl" aria-labelledby="wdT"></dialog>
+<footer id="foot"></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="site.js?v=40"></script>
+<script>
+{
+const {$,$$,esc,pic,ic,toast,STAYS}=B;
+B.initHeader({});
+const LS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')??d}catch(_){return d}};
+const SV=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(_){toast('Could not save. Your browser storage is full.');return false}};
+const DOTS='<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>';
+const TYPES=[['villa','Villas','villa'],['apartment','Apartments','building'],['holiday','Holiday homes','house'],['room','Rooms','bed']];
+const stay=id=>STAYS.find(s=>s.id===id);
+const saved=()=>LS('broopi-wish',[]).map(stay).filter(Boolean);
+const seen=()=>LS('broopi-seen',[]).map(x=>stay(x.id)).filter(Boolean);
+/* lists keep stay ids; a stay that is no longer saved drops out of every list */
+const lists=()=>{const W=new Set(LS('broopi-wish',[]));return LS('broopi-lists',[]).map(l=>({...l,ids:l.ids.filter(id=>W.has(id)&&stay(id))}))};
+const saveLists=L=>SV('broopi-lists',L.map(({id,name,ids,at,c})=>({id,name,ids,at,c})));
+const qs=new URLSearchParams(location.search);
+let view=qs.get('l')||'',type='all',q='',sort='upd';
+
+function boards(){const S=saved(),R=seen(),L=lists(),out=[];
+  if(R.length)out.push({id:'seen',name:'Recently viewed',stays:R,unit:R.length===1?'stay viewed':'stays viewed',sys:1,badge:'c'});
+  if(S.length)out.push({id:'all',name:'All saved',stays:S.slice().reverse(),unit:'saved',sys:1,badge:'h'});
+  L.forEach(l=>out.push({id:l.id,name:l.name,stays:l.ids.map(stay).reverse(),unit:'saved',at:l.at,badge:'h'}));
+  return out}
+
+const eg=h=>h.replace('loading="lazy"','loading="eager"');
+function cover(b){const s=b.stays;
+  if(!s.length)return `<div class="wcv"><span class="none">${ic('heart',42,1.6)}</span></div>`;
+  if(b.sys&&s.length>=4)return `<div class="wcv q">${s.slice(0,4).map(x=>eg(pic(x.img,''))).join('')}</div>`;
+  return `<div class="wcv">${eg(pic(s[0].img,''))}</div>`}
+
+function menu(b){const m=b.id==='seen'?[['clear','x','Clear history',1]]:b.sys?[]:[['rename','pen','Rename'],['add','plus','Add saved stays'],['del','x','Delete wishlist',1]];
+  return m.length?`<button type="button" class="wmn" aria-label="More options for ${esc(b.name)}" aria-expanded="false" data-m="${b.id}">${DOTS}</button><div class="wpm" hidden>${m.map(([k,i,t,dn])=>`<button type="button" data-a="${k}" data-b="${b.id}"${dn?' class="dn"':''}>${ic(i,17,2.2)}${t}</button>`).join('')}</div>`:''}
+
+function render(){const pg=$('#pg');
+  if(view){detail();return}
+  const S=saved(),B0=boards();
+  const cnt=Object.fromEntries(TYPES.map(([t])=>[t,S.filter(s=>s.t===t).length]));
+  if(type!=='all'&&!cnt[type])type='all';
+  pg.innerHTML=`<div class="wlh"><div><h1>Wishlists</h1><p>Your favourite stays, all in one place.</p></div><button type="button" class="wca" id="crB" aria-label="Create wishlist">${ic('plus',19,2.4)}<span>Create wishlist</span></button></div>
+   ${B0.length?`<div class="wtb"><div class="wch" role="group" aria-label="Filter by stay type"><button type="button" data-t="all" aria-pressed="${type==='all'}">All (${B0.length})</button>${TYPES.filter(([t])=>cnt[t]).map(([t,l,i])=>`<button type="button" data-t="${t}" aria-pressed="${type===t}">${ic(i,17,2)}${l} (${cnt[t]})</button>`).join('')}</div>
+    <label class="wsr">${ic('search',18,2.2)}<input type="search" id="wq" placeholder="Search your wishlists…" aria-label="Search your wishlists" value="${esc(q)}"></label>
+    <label class="wso">${ic('sliders',17,2.2)}<select id="wso" aria-label="Sort by"><option value="upd">Recently updated</option><option value="name">Name A–Z</option><option value="most">Most saved</option></select></label></div>`:''}
+   <div id="wres"></div>`;
+  if($('#wso'))$('#wso').value=sort;
+  results();
+  $('#crB').addEventListener('click',()=>create());
+  $$('.wch button').forEach(b=>b.addEventListener('click',()=>{type=b.dataset.t;$$('.wch button').forEach(x=>x.setAttribute('aria-pressed',x===b));results()}));
+  $('#wq')?.addEventListener('input',e=>{q=e.target.value.trim();results()});
+  $('#wso')?.addEventListener('change',e=>{sort=e.target.value;results()});
+  B.applyLang()}
+
+function results(){const r=$('#wres'),S=saved(),k=q.toLowerCase(),hit=s=>!k||[s.n,s.a,s.kind].some(x=>x.toLowerCase().includes(k));
+  let B0=boards();
+  if(!B0.length){r.innerHTML=`<div class="wemp"><i>${ic('heart',30,1.9)}</i><h2>No saved stays yet</h2><p>Tap the heart on any stay to save it. Group your favourites into wishlists for each trip.</p><a class="btn" href="index.html">Explore stays ${ic('arrow',18,2.4)}</a></div>`;return}
+  if(type!=='all'){const l=S.filter(s=>s.t===type&&hit(s)),T=TYPES.find(x=>x[0]===type);
+    r.innerHTML=l.length?`<h2 class="wsec">Saved ${T[1].toLowerCase()}</h2><div class="wgrid">${l.map(cardX).join('')}</div>`:`<div class="wemp"><h2>No matches</h2><p>No saved ${T[1].toLowerCase()} match “${esc(q)}”.</p></div>`;bindCards(r);return}
+  const sys=B0.filter(b=>b.sys),own=B0.filter(b=>!b.sys);
+  own.sort(sort==='name'?(a,b)=>a.name.localeCompare(b.name):sort==='most'?(a,b)=>b.stays.length-a.stays.length:(a,b)=>(b.at||0)-(a.at||0));
+  B0=sys.concat(own).filter(b=>!k||b.name.toLowerCase().includes(k)||b.stays.some(hit));
+  r.innerHTML=B0.length?`<div class="wbg">${B0.map(b=>`<article class="wbd"><a href="wish.html?l=${encodeURIComponent(b.id)}">${cover(b)}<span class="bdg ${b.badge}" aria-hidden="true">${ic(b.badge==='c'?'clock':'heart',19,2.2)}</span><span class="wnm"><b>${esc(b.name)}</b><small>${b.stays.length} ${b.unit}</small></span></a>${menu(b)}</article>`).join('')}</div>`
+    :`<div class="wemp"><h2>No matches</h2><p>Nothing in your wishlists matches “${esc(q)}”.</p></div>`;
+  bindMenus(r)}
+
+function bindMenus(r){
+  $$('.wmn',r).forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const m=b.nextElementSibling,o=m.hidden;closeMenus();m.hidden=!o;b.setAttribute('aria-expanded',o);if(o)$('button',m).focus()}));
+  $$('.wpm [data-a]',r).forEach(b=>b.addEventListener('click',()=>{closeMenus();act(b.dataset.a,b.dataset.b)}))}
+const closeMenus=()=>{$$('.wpm').forEach(m=>m.hidden=true);$$('.wmn').forEach(b=>b.setAttribute('aria-expanded','false'))};
+document.addEventListener('click',e=>{if(!e.target.closest('.wpm'))closeMenus()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$$('.wpm').some(m=>!m.hidden)){const b=$$('.wmn').find(x=>x.getAttribute('aria-expanded')==='true');closeMenus();b&&b.focus()}});
+
+function act(a,id){const L=LS('broopi-lists',[]),l=L.find(x=>x.id===id);
+  if(a==='clear'){confirmDlg('Clear recently viewed?','This removes the stays you looked at from this list. Your saved stays stay saved.','Clear history',()=>{SV('broopi-seen',[]);if(view)go('');else render();toast('History cleared')});return}
+  if(!l)return;
+  if(a==='rename')create(l);
+  if(a==='add')pick(l);
+  if(a==='del')confirmDlg(`Delete “${esc(l.name)}”?`,'The wishlist is removed. The stays in it stay in All saved.','Delete',()=>{saveLists(lists().filter(x=>x.id!==id));if(view)go('');else render();toast('Wishlist deleted')})}
+
+/* card with an "add to list" button under it */
+function cardX(s){const L=lists(),n=L.filter(l=>l.ids.includes(s.id)).length;
+  return B.card(s).replace(/<\/article>$/,`<button type="button" class="wlb${n?' in':''}" data-pk="${s.id}">${ic(n?'check':'plus',15,2.6)}${n?`In ${n} wishlist${n>1?'s':''}`:'Add to a wishlist'}</button></article>`)}
+function bindCards(r){$$('[data-pk]',r).forEach(b=>b.addEventListener('click',()=>pickFor(b.dataset.pk)));
+  if(r.dataset.hb)return;r.dataset.hb=1;r.addEventListener('click',e=>{if(e.target.closest('[data-w]'))setTimeout(()=>view?detail():render())})}
+
+function detail(){const pg=$('#pg'),b=boards().find(x=>x.id===view);
+  if(!b){pg.innerHTML=`<div class="wlh"><div><a class="bk" href="wish.html">${ic('back',18,2.4)}Wishlists</a><h1>Wishlist not found</h1><p>It may have been deleted or emptied.</p></div></div>`;return}
+  const own=!b.sys;
+  pg.innerHTML=`<div class="wlh"><div><a class="bk" href="wish.html">${ic('back',18,2.4)}Wishlists</a><h1>${esc(b.name)}</h1><p>${b.stays.length} ${b.unit}</p></div>
+    <div style="position:relative;display:flex;gap:8px;align-items:center">${own?`<button type="button" class="wca" data-a="add" data-b="${b.id}">${ic('plus',19,2.4)}<span>Add stays</span></button>`:''}${menu(b).replace('class="wmn"','class="wmn" style="position:static"').replace('class="wpm"','class="wpm" style="top:48px;bottom:auto;right:0"')}</div></div>
+   <div id="wres">${b.stays.length?`<div class="wgrid">${b.stays.map(cardX).join('')}</div>`
+     :`<div class="wemp"><i>${ic('heart',30,1.9)}</i><h2>Nothing here yet</h2><p>${own?'Add stays you\'ve saved, or tap the heart on any stay.':'Stays show up here as you browse and save.'}</p>${own&&saved().length?`<button type="button" class="btn" data-a="add" data-b="${b.id}">Add saved stays</button>`:`<a class="btn" href="index.html">Explore stays ${ic('arrow',18,2.4)}</a>`}</div>`}</div>`;
+  document.title=`${b.name} · Wishlists · Broopi`;
+  bindMenus(pg);$$('.wlh .wca,.wemp [data-a]',pg).forEach(x=>x.addEventListener('click',()=>act(x.dataset.a,x.dataset.b)));
+  bindCards($('#wres'));B.applyLang()}
+function go(l){view=l;history.replaceState(null,'',l?`wish.html?l=${encodeURIComponent(l)}`:'wish.html');document.title='Wishlists · Broopi';render();scrollTo(0,0)}
+
+/* dialogs */
+const D=$('#wdl');
+function shell(title,body,btn,onOk){D.innerHTML=`<div class="pdh"><h2 id="wdT">${title}</h2><button type="button" class="dx" data-x aria-label="Close">${ic('x',20,2.4)}</button></div><form novalidate>${body}<p class="err" id="wE"></p>${btn}</form>`;
+  D.showModal();$('[data-x]',D).addEventListener('click',()=>D.close());
+  $('form',D).addEventListener('submit',e=>{e.preventDefault();const m=onOk();if(m){$('#wE').textContent=m}else D.close()})}
+D.addEventListener('click',e=>{if(e.target===D)D.close()});
+const stayRow=(s,on)=>`<label><input type="checkbox" value="${s.id}"${on?' checked':''}>${pic(s.img,'')}<span><b>${esc(s.n)}</b><small>${esc(s.kind)} · ${esc(s.a)}</small></span></label>`;
+
+function create(edit){const S=saved();
+  shell(edit?'Rename wishlist':'Create wishlist',`<label class="f">Name<input type="text" id="wn" maxlength="40" value="${edit?esc(edit.name):''}" placeholder="e.g. Coorg weekend, Work trips" autocomplete="off"></label><span class="cc" id="wc"></span>
+    ${!edit&&S.length?`<span class="lgd">Add saved stays (optional)</span><div class="wpk">${S.slice().reverse().map(s=>stayRow(s,false)).join('')}</div>`:''}`,
+    `<button class="btn" type="submit">${edit?'Save name':'Create'}</button>`,()=>{
+    const n=$('#wn').value.trim().replace(/\s+/g,' ');if(!n)return 'Give your wishlist a name.';
+    const L=lists();if(L.some(l=>l.id!==(edit&&edit.id)&&l.name.toLowerCase()===n.toLowerCase())||['all saved','recently viewed'].includes(n.toLowerCase()))return 'You already have a wishlist with that name.';
+    if(edit){const l=L.find(x=>x.id===edit.id);l.name=n;l.at=Date.now();if(!saveLists(L))return ' ';toast('Wishlist renamed')}
+    else{const ids=$$('.wpk input:checked',D).map(i=>i.value),id='w'+Date.now().toString(36);L.push({id,name:n,ids,at:Date.now(),c:Date.now()});if(!saveLists(L))return ' ';toast(`Created “${n}”`)}
+    render()});
+  const wn=$('#wn'),cc=()=>{$('#wc').textContent=`${wn.value.length}/40`};cc();wn.addEventListener('input',cc);wn.focus()}
+
+function pick(l){const S=saved();
+  if(!S.length){toast('Save a stay with the heart first.');return}
+  shell(`Add to “${esc(l.name)}”`,`<p class="dlt">Choose from the stays you've saved.</p><div class="wpk">${S.slice().reverse().map(s=>stayRow(s,l.ids.includes(s.id))).join('')}</div>`,
+    `<button class="btn" type="submit">Save</button>`,()=>{const L=lists(),x=L.find(y=>y.id===l.id);x.ids=$$('.wpk input:checked',D).map(i=>i.value);x.at=Date.now();if(!saveLists(L))return ' ';toast('Wishlist updated');render()})}
+
+function pickFor(sid){const s=stay(sid),L=lists();
+  shell('Save to a wishlist',`<p class="dlt">${esc(s.n)} · ${esc(s.a)}</p>
+    ${L.length?`<div class="wpk">${L.map(l=>{const c=l.ids.map(stay)[l.ids.length-1];return `<label><input type="checkbox" value="${l.id}"${l.ids.includes(sid)?' checked':''}>${c?pic(c.img,''):`<span class="ph">${ic('heart',18,2)}</span>`}<span><b>${esc(l.name)}</b><small>${l.ids.length} saved</small></span></label>`}).join('')}</div>`:''}
+    <label class="f">${L.length?'Or create a new wishlist':'Create a wishlist'}<input type="text" id="wn" maxlength="40" placeholder="e.g. Coorg weekend" autocomplete="off"></label>`,
+    `<button class="btn" type="submit">Save</button>`,()=>{const on=new Set($$('.wpk input:checked',D).map(i=>i.value)),n=$('#wn').value.trim().replace(/\s+/g,' '),X=lists();
+      if(n&&(X.some(l=>l.name.toLowerCase()===n.toLowerCase())||['all saved','recently viewed'].includes(n.toLowerCase())))return 'You already have a wishlist with that name.';
+      X.forEach(l=>{const has=l.ids.includes(sid);if(on.has(l.id)&&!has){l.ids.push(sid);l.at=Date.now()}if(!on.has(l.id)&&has){l.ids=l.ids.filter(x=>x!==sid);l.at=Date.now()}});
+      if(n)X.push({id:'w'+Date.now().toString(36),name:n,ids:[sid],at:Date.now(),c:Date.now()});
+      if(!B.wished(sid))B.setWish(sid,true);
+      if(!saveLists(X))return ' ';toast(n?`Saved to “${n}”`:'Wishlists updated');view?detail():render()})}
+
+function confirmDlg(title,text,ok,fn){shell(title,`<p class="dlt">${text}</p>`,`<div class="row2"><button type="button" class="ghost2" data-c>Cancel</button><button type="submit" class="red">${ok}</button></div>`,()=>{fn()});$('[data-c]',D).addEventListener('click',()=>D.close())}
+
+render();
+}
+</script>
+</body>
+</html>

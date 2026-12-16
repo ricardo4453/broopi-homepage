@@ -108,7 +108,7 @@ const P={
  yt:'<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.5 5 2.5-5 2.5z"/>'
 };
 const ic=(n,s=22,w=1.9)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]||''}</svg>`;
-const logo=(v='')=>`<a class="logo" href="index.html" aria-label="Broopi home"><img src="img/logo-text${v==='white'?'-white':''}.svg?v=39" alt="Broopi" width="2323" height="442"></a>`;
+const logo=(v='')=>`<a class="logo" href="index.html" aria-label="Broopi home"><img src="img/logo-text${v==='white'?'-white':''}.svg?v=40" alt="Broopi" width="2323" height="442"></a>`;
 
 /* ---------- sample data ---------- */
 const CATS=[
@@ -321,7 +321,7 @@ function drawBell(){
 function drawWish(){
   const l=STAYS.filter(s=>W.has(s.id)),c=$('#wishCnt'); c.hidden=!l.length; c.textContent=l.length; const tc=$('#tWishCnt'); if(tc){tc.hidden=!l.length;tc.textContent=l.length}
   $('#wishPop').innerHTML=`<div class="nh"><b>Wishlist</b><small>Your favourite stays, all in one place</small></div>`+(l.length?l.map(s=>`<a class="wi" href="listing.html?s=${s.id}">${pic(s.img,'')}<span><b>${esc(title(s))}</b><small>${esc(s.n)} · ${inr(s.p)} night</small></span></a>`).join('')
-   :`<div class="nempty"><i>${ic('heart',26)}</i><p>Tap the heart on any stay to save it here.</p></div>`)}
+   :`<div class="nempty"><i>${ic('heart',26)}</i><p>Tap the heart on any stay to save it here.</p></div>`)+`<a class="wall" href="wish.html">View all wishlists ${ic('arrow',16,2.4)}</a>`}
 const EN={};let lang='en';
 function applyLang(){$$('[data-i]').forEach(el=>{const k=el.dataset.i;if(!(k in EN))EN[k]=el.textContent;el.textContent=(lang==='kn'&&KN[k])||EN[k]});document.documentElement.lang=lang==='kn'?'kn':'en';
   $$('.lEn').forEach(b=>b.setAttribute('aria-pressed',lang!=='kn'));$$('.lKn').forEach(b=>b.setAttribute('aria-pressed',lang==='kn'))}
@@ -342,7 +342,7 @@ function initHeader(o={}){
   $('#wishBtn').addEventListener('click',e=>toggleP($('#wishPop'),e.currentTarget));
   document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;const k=a.dataset.act;hideP();
     if(k==='login')openAuth();else if(k==='logout'){saveUser(null);drawMe();drawBell();toast('You have logged out.')}
-    else if(k==='wish')setTimeout(()=>showP($('#wishPop'),$('#wishBtn')));
+    else if(k==='wish')location.href='wish.html';
     else if(k==='notes')setTimeout(()=>showP($('#bellPop'),$('#bellBtn')));
     else if(k==='help')location.href='index.html#help';
     else if({trips:1,msgs:1,profile:1,settings:1,owner:1}[k])location.href={trips:'trips.html',msgs:'messages.html',profile:'me.html',settings:'profile.html',owner:'owner.html'}[k];
@@ -533,5 +533,5 @@ function dashPop(btn,pop,render){btn.setAttribute('aria-haspopup','true');btn.se
 
 window.B={$,$$,esc,inr,U,pic,ic,logo,dashMenu,dashPop,CATS,TYPES,NEAR,TRENDING,GETAWAYS,AREAS,LOCS,NORTH,STAYS,GAL,AMEN,AM_IC,HOSTS,OFFERS,
  toast,showP,hideP,toggleP,place,Cal,Guests,guestText,guestN,today,addDays,addMonths,iso,fmt,fmtL,range,nightsOf,card,title,rating,rnum,beds,initHeader,applyLang,
- wished:id=>W.has(id),listingStatus,isVerified,featuredStays,user:()=>user,setUser:u=>{saveUser(u);drawMe()},gate,allTrips,saveTrip,CLEAN,BLOCKED,isFree,quote,trips,offerFor,hostOf,openAuth,authFlow,logOut:()=>saveUser(null)};
+ wished:id=>W.has(id),setWish,listingStatus,isVerified,featuredStays,user:()=>user,setUser:u=>{saveUser(u);drawMe()},gate,allTrips,saveTrip,CLEAN,BLOCKED,isFree,quote,trips,offerFor,hostOf,openAuth,authFlow,logOut:()=>saveUser(null)};
 }

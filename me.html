@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=39">
+<link rel="stylesheet" href="site.css?v=40">
 <style>
 /* about me profile (client design PDF, page 13) */
 body{background:var(--tint)}
@@ -184,7 +184,7 @@ dialog.idp{width:min(580px,calc(100vw - 24px));padding:26px 30px 28px}
 <footer id="foot"></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="site.js?v=39"></script>
+<script src="site.js?v=40"></script>
 <script>
 {
 const {$,$$,esc,pic,ic,toast,allTrips,hostOf,STAYS}=B;
@@ -224,7 +224,7 @@ function render(){const u=B.user(),T=allTrips(),mine=T.filter(t=>!t.sample),past
       :`<div class="emp3">No reviews yet. ${past.length?'<a href="trips.html#past">Review a past stay</a>':'After a stay, you can review it from My trips.'}</div>`}</section>
     <section class="sec2" id="cnx" aria-labelledby="cxT"><div class="mhd"><h2 id="cxT">Hosts I've stayed with</h2></div>
      ${hosts.length?`<div class="hosts">${hosts.map(h=>`<a href="messages.html?t=${encodeURIComponent(h.trip.id)}"><span class="av">${esc(h.n[0])}</span><span><b>${esc(h.n)}</b><small>${esc(h.stay.n)}</small></span></a>`).join('')}</div>`:'<div class="emp3">Hosts you book with show here.</div>'}</section>
-    <section class="sec2" id="saved" aria-labelledby="svT"><div class="mhd"><h2 id="svT">Saved homes</h2></div>
+    <section class="sec2" id="saved" aria-labelledby="svT"><div class="mhd"><h2 id="svT">Saved homes</h2><a href="wish.html">See all wishlists ${ic('arrow',16,2.4)}</a></div>
      ${saved.length?`<div class="car"><div class="wb">${saved.map(s=>`<a class="pc2" href="listing.html?s=${s.id}">${pic(s.img,'')}<span><b>${esc(s.n)}</b><small>${ic('pin',13,2.4)}${esc(s.a)}</small></span></a>`).join('')}</div></div>`:'<div class="emp3">Tap the heart on any stay to save it here. <a href="index.html">Explore stays</a></div>'}</section>
    </div></div>`;
   $('#edB').addEventListener('click',edit);$$('[data-id]').forEach(b=>b.addEventListener('click',idPop));$$('[data-ed]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();edit()}));

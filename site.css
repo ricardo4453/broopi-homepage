@@ -112,6 +112,8 @@ h2{font-size:clamp(22px,2.2vw,27px);font-weight:800;color:#1e1446}
 .nempty i{width:56px;height:56px;border-radius:50%;background:var(--tint2);color:var(--brand);display:grid;place-items:center;margin:0 auto 10px}
 .nempty p{margin:0 0 14px;color:var(--muted);font-size:14px}
 .wi{display:flex;gap:12px;align-items:center;padding:8px;border-radius:14px}
+.wall{display:flex;justify-content:center;align-items:center;gap:6px;margin:8px 4px 4px;min-height:42px;border-radius:12px;background:var(--tint);font-weight:700;font-size:14px;color:var(--brand)}
+.wall:hover{background:var(--tint2)}
 .wi:hover{background:var(--tint)}
 .wi img{width:64px;height:52px;border-radius:10px;object-fit:cover;flex:none}
 .wi b{display:block;font-size:14.5px}

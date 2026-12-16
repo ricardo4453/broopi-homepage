@@ -199,7 +199,7 @@ VIEWS.home=()=>{const up=BK.filter(b=>b.status==='Upcoming'||b.status==='In stay
       <td data-l="Property & Guest" class="nol"><span class="pg">${pic(b.s.img,b.s.n)}<span><b>${esc(b.s.n)}</b><small>${esc(b.s.a)}</small><span class="gl">${ic('user',13,2.2)}<b>${esc(b.g)}</b></span><small>${gtxt(b)}</small></span></span></td>
       <td data-l="Stay Dates"><span class="sdt">${ic('cal',14,2)}<span>${sd(b.ci)} – ${sd(b.co)}<small>(${b.n} night${b.n>1?'s':''})</small></span></span></td>
       <td data-l="Amount" class="num"><b>${inr(b.m.host)}</b></td><td data-l="Status">${chip2(b)}</td>
-      <td class="nol act">${b.status==='Request'?`<button type="button" class="tbtn p" data-ok="${b.id}">${ic('check',14,2.8)}Confirm Booking</button><button type="button" class="tbtn" data-no="${b.id}">${ic('x',14,2.6)}Decline</button>`:`<button type="button" class="tbtn" data-sel2="${b.id}">View Details</button>`}</td></tr>`).join('')}</tbody></table></div>
+      <td class="nol act">${b.status==='Request'?`<button type="button" class="tbtn p" data-ok="${b.id}">${ic('check',14,2.8)}Confirm<span class="cbk">&nbsp;Booking</span></button><button type="button" class="tbtn" data-no="${b.id}">${ic('x',14,2.6)}Decline</button>`:`<button type="button" class="tbtn" data-sel2="${b.id}">View Details</button>`}</td></tr>`).join('')}</tbody></table></div>
      <p class="tfoot"><a href="#bookings${BT==='all'?'':'/'+BT}">View all ${L.length} booking${L.length>1?'s':''}${ic('arrow',14,2.4)}</a></p>`:`<p class="empty2">No ${f[1].toLowerCase()} bookings right now.</p>`};
   const pick=id=>{SEL=id;if(innerWidth<=1360){openB(id);return}drawT();detail()};
   drawT();detail();

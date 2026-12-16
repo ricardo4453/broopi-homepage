@@ -485,7 +485,7 @@ a.kp:hover{box-shadow:var(--sh);transform:translateY(-1px)}
 .sdt{display:inline-flex;gap:6px;align-items:flex-start;white-space:nowrap}
 .sdt svg{margin-top:2px;color:var(--brand);flex:none}
 .sdt small{display:block;color:var(--muted);font-size:12px}
-.obt .act{display:grid;gap:6px;min-width:146px}
+@media(min-width:961px){.obt td.act{white-space:nowrap}.obt td.act .tbtn{display:flex;width:100%}.obt td.act .tbtn+.tbtn{margin-top:6px}}
 .obt .act .tbtn{display:inline-flex;align-items:center;justify-content:center;gap:5px}
 .tfoot{text-align:right;margin-top:12px}
 .tfoot a{display:inline-flex;align-items:center;gap:6px;color:var(--brand);font-weight:700;font-size:13.5px}
@@ -565,9 +565,11 @@ a.kp:hover{box-shadow:var(--sh);transform:translateY(-1px)}
 .obt .sdt svg{display:none}
 .obt .chip2{white-space:normal;text-align:center;justify-content:center;line-height:1.25;font-size:11.5px;padding:4px 9px;max-width:112px}
 .obt .tbtn{height:30px;font-size:12px;padding:0 9px}
-.obt .act{min-width:116px}
 .pg{min-width:180px}
 .pg img{width:56px;height:44px}
+.obt .pg{min-width:150px}
+@media(max-width:1200px){.obt .pg img{display:none}.obt .pg{min-width:120px}}
+@media(min-width:961px) and (max-width:1100px){.obt .cbk{display:none}.obt .sdt{white-space:normal}.obt th,.obt td{padding-left:5px;padding-right:5px}}
 .kp{padding:16px 18px}
 .kp .ki{width:40px;height:40px;margin-bottom:10px}
 .kp b{font-size:26px}

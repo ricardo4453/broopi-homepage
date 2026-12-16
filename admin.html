@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=39">
-<link rel="stylesheet" href="dash.css?v=39">
+<link rel="stylesheet" href="site.css?v=40">
+<link rel="stylesheet" href="dash.css?v=40">
 <style>
 /* admin look: deeper, cooler sidebar so staff never confuse it with the owner app */
 .side.adm .stag{background:#f5a524;color:#2e1065}
@@ -161,6 +161,9 @@
 /* header */
 .tctl{display:flex;gap:8px;flex:none}
 .otop .ttl{flex:0 1 auto}
+@media(min-width:1401px){.otop .ttl p{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.3;max-width:440px}.otop .gs{flex-shrink:0}}
+@media(max-width:1400px){.otop .ttl p{display:none}}
+@media(max-width:760px){.otop .wv{display:none}}
 .otop .bw,.otop #ohelp,.otop .uw,.otop .mb{flex:none}
 .tsel{position:relative;display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 10px;border:1.5px solid var(--line2);border-radius:12px;background:#fff;color:var(--ink2)}
 .tsel>svg:first-child{color:var(--brand);flex:none}
@@ -258,6 +261,8 @@ kbd{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 
 .covl svg{color:var(--brand)}
 .cvp b.m{width:30px;height:30px;margin:-2px;background:#4c1d95}
 .cvp b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#7a1fc9;border:2px solid #fff;box-shadow:0 3px 8px -2px rgba(30,20,70,.5);font:800 11px/1 'Plus Jakarta Sans',system-ui,sans-serif;color:#fff}
+.cvp .cvn{position:absolute;left:50%;bottom:calc(100% + 3px);transform:translateX(-50%);white-space:nowrap;padding:3px 7px;border-radius:7px;background:#fff;font:700 11px/1.2 'Plus Jakarta Sans',system-ui,sans-serif;color:#1e1446;box-shadow:0 3px 10px -4px rgba(30,20,70,.45);pointer-events:none}
+.cvp .cvn.hid{display:none}
 .covm .leaflet-tooltip{font:700 12px/1.3 'Plus Jakarta Sans',system-ui,sans-serif;color:#1e1446;border-radius:8px;border:0;box-shadow:0 4px 14px -4px rgba(30,20,70,.4)}
 .covm .leaflet-control-attribution{font-size:9px}
 .rvt{display:grid;gap:10px}
@@ -330,7 +335,7 @@ kbd{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 
 <div class="drw" id="drw" hidden><div class="dpan" id="dpan" role="dialog" aria-modal="true" aria-labelledby="dpT"></div></div>
 <dialog class="od" id="od" aria-labelledby="odT"></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="site.js?v=39"></script>
-<script src="admin.js?v=39"></script>
+<script src="site.js?v=40"></script>
+<script src="admin.js?v=40"></script>
 </body>
 </html>
