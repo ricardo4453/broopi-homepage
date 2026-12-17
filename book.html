@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=49">
+<link rel="stylesheet" href="site.css?v=50">
 <style>
 @view-transition{navigation:auto}
 body{background:#fff}
@@ -65,6 +65,13 @@ body{background:#fff}
 .pay{min-height:56px!important;font-size:17px!important;border-radius:16px!important}
 .pnote{display:flex;gap:8px;align-items:center;justify-content:center;color:var(--muted);font-size:13px;margin:12px 0 0;text-align:center}
 .pnote svg{color:#16a34a;flex:none}
+.tmb{margin:14px auto 0;padding:12px 16px;border-radius:16px;background:#fff4de;color:#7a4800;font-size:13.5px;line-height:1.5;text-align:center}
+.tmb>b{display:flex;gap:8px;align-items:center;justify-content:center}
+.tmb p{margin:4px 0 0}
+.tmb button{border:0;border-bottom:1.5px dashed currentColor;background:none;padding:0;font:inherit;font-weight:700;color:inherit;white-space:nowrap;cursor:copy}
+.dh .pok{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 10px;max-width:100%;margin:0 auto 12px;padding:8px 16px;border-radius:18px;background:#fff;color:#15803d;font-weight:700;font-size:14.5px;opacity:1;position:relative;z-index:1}
+.pok span{display:inline-flex;align-items:center;gap:6px}
+.pok code{font:600 13px/1.4 ui-monospace,Consolas,monospace;color:#3b3355;overflow-wrap:anywhere}
 .tmd{display:flex;gap:8px;align-items:center;justify-content:center;width:fit-content;margin:10px auto 0;padding:6px 14px;border-radius:999px;background:#fff4de;color:#8a5200;font-size:13px;font-weight:600}
 .prm{display:none}
 /* summary */
@@ -285,6 +292,96 @@ body{background:#fff}
  .ckm{font-size:12.5px;padding:7px 12px}
  .ckm .ckx{display:none}
 }
+/* phones: compact checkout and confirmation */
+@media(max-width:350px){.ckm{display:none}}
+@media(max-width:640px){
+ .ck{padding-top:12px;padding-bottom:28px}
+ body:has(#mpay:not([hidden]))>footer{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+ .ckm{font-size:12px;padding:6px 10px;gap:5px}
+ .ckh{margin-bottom:10px;gap:8px}
+ .ckh a{width:40px;height:40px;background:none;margin-left:-10px}
+ .ck h1{font-size:20px}
+ .ckg,.ckl{gap:12px}
+ .hbn{margin-bottom:8px;padding:6px 12px;border-radius:12px;font-size:13px;gap:7px}
+ .hbn svg{width:16px;height:16px}
+ .sumc,.cs,.prm,.dcard{border-radius:16px}
+ .sumc{padding:12px 14px;box-shadow:none}
+ .sch{gap:12px}
+ .sch img{width:64px;height:56px;border-radius:10px}
+ .sch b{font-size:15px}
+ .sch small{font-size:12.5px;margin-top:3px}
+ .smt{min-height:44px;margin:10px 0 -4px;padding:8px 0 0}
+ .smt b{font-size:15px;line-height:1.35}
+ .smt small{font-size:12.5px}
+ .smt em{font-size:13px}
+ .scpol,.sct,.pr{font-size:13.5px}
+ .srow b,.sumc h3,.prm h3{font-size:14px}
+ .srow small{font-size:13px}
+ .stp{min-height:56px;padding:8px 10px 8px 14px;border-radius:16px}
+ .stp b{font-size:14.5px}
+ .stp .btn{min-height:42px;padding:0 18px;font-size:14px}
+ .cs{padding:14px}
+ .cs.go{padding:4px 0 0}
+ .cs>h2{font-size:16px}
+ .cs>h2 small{font-size:13px}
+ .cs>h2+p{font-size:13px;line-height:1.45;margin-top:2px}
+ .hhost .hav2{width:36px;height:36px;font-size:16px}
+ .hhost b{font-size:14.5px}
+ .hhost small{font-size:12.5px;margin-top:0}
+ .shb{font-size:11.5px;padding:2px 8px;margin-left:6px}
+ .mbx,.fl .mbx textarea{border-radius:14px}
+ .fl .mbx textarea{padding:10px 12px 4px}
+ .mbt{padding:0 4px 4px}
+ .pms{gap:8px;margin-top:10px}
+ .pms button{min-height:58px;padding:6px 4px;gap:3px;font-size:12px;line-height:1.2;border-radius:12px}
+ .pms button svg{width:19px;height:19px}
+ .who{margin-top:10px;padding-bottom:10px}
+ .who b{display:block;font-size:13.5px;margin:0}
+ .who small{font-size:12.5px;line-height:1.45}
+ .chg2{min-height:40px;padding:0 14px;font-size:13px;border-radius:10px}
+ .prm{margin-top:12px;padding:12px 14px}
+ .prm .pr{gap:5px;margin-top:6px}
+ .pr .tot{font-size:15px;padding-top:8px}
+ .trm{font-size:12.5px}
+ .tmb{margin-top:10px;padding:10px 12px;border-radius:12px;font-size:12.5px}
+ .mpay{padding:8px 16px max(8px,env(safe-area-inset-bottom))}
+ .mpay b{font-size:15.5px;line-height:1.3}
+ .mpay .lkb{font-size:12.5px}
+ .mpay .btn{min-height:44px;padding:0 16px;font-size:14px;border-radius:12px}
+ /* booking completed */
+ .dn{padding-block:12px 28px}
+ .dh{padding:18px 16px 16px;border-radius:18px}
+ .dh::before{width:170px;height:170px}.dh::after{width:120px;height:120px}
+ .dok{width:44px;height:44px;margin-bottom:12px;box-shadow:0 0 0 6px rgba(255,255,255,.18)}
+ .dok svg{width:24px;height:24px}
+ .dh h1{font-size:21px;line-height:1.25}
+ .dh p{font-size:13px;line-height:1.5;margin-top:4px}
+ .dh .pok{margin-bottom:8px;padding:6px 14px;border-radius:12px;font-size:13px;gap:0 8px}
+ .pok code{font-size:11.5px}
+ .bid{flex-wrap:nowrap;white-space:nowrap;max-width:100%;gap:8px;margin-top:12px;padding:5px 5px 5px 12px;border-radius:12px;font-size:12.5px}
+ .bid code{font-size:clamp(12.5px,3.6vw,14px);letter-spacing:0}
+ .bid button{min-height:32px;padding:0 12px;border-radius:8px;font-size:12.5px}
+ .dgr{gap:12px;margin-top:12px}
+ .dcard{padding:14px;box-shadow:none}
+ .dcard h2{font-size:15.5px;margin-bottom:10px;gap:8px}
+ .tl li{gap:10px;padding-bottom:10px}
+ .tl i{width:26px;height:26px}
+ .tl i svg{width:14px;height:14px}
+ .tl li::before{left:12px;top:26px;bottom:0}
+ .tl b{font-size:13.5px;line-height:1.35}
+ .tl small{display:block;font-size:12.5px;line-height:1.4}
+ .dstay{gap:12px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+ .dstay img{width:60px;height:52px;border-radius:10px}
+ .dstay b{font-size:14.5px;line-height:1.3}
+ .dstay small{font-size:12.5px}
+ .kv{gap:6px;font-size:13px}
+ .kv div{align-items:center}
+ .chip{font-size:12px;padding:2px 9px}
+ .dact{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+ .dact .btn{min-height:44px;padding:0 8px;font-size:13px;gap:6px;border-radius:12px;min-width:0}
+ .dact .btn svg{width:16px;height:16px;flex:none}
+ .dact .btn:last-child:nth-child(odd){grid-column:1/-1}
+}
 @media(prefers-reduced-motion:reduce){.enter>*,.gwx,.upd2 .pr{animation:none}.rvb,.rvw{transition:none}}
 @media print{
  .pv,header,.dact,.bid button,footer,.toast,.mpay{display:none!important}
@@ -309,7 +406,7 @@ body{background:#fff}
 <footer id="foot"></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="site.js?v=49"></script>
+<script src="site.js?v=50"></script>
 <script>
 {
 const {$,$$,esc,inr2,pic,ic,STAYS,toast,guestText,nightsOf,iso,addDays,today,quote,offerFor,isFree,hostOf,trips,sheet,notice}=B;
@@ -390,15 +487,18 @@ function drawLeft(anim){const u=B.user(),L=$('#left');
    <div class="who" id="sWho"></div>
    <div class="prm" id="prm"></div>
    <p class="trm">By selecting the button, I agree to the <button type="button" data-do="terms">booking terms</button>.</p>
-   <button type="button" class="btn wide pay" id="payBtn">Continue to payment</button><p class="pnote">${ic('shield',16,2.4)}${instant?'Your stay is confirmed as soon as the payment goes through.':`${esc(host.n)} has 24 hours to confirm. If they decline, you get a full refund.`}</p>${WEB&&TESTK?`<p class="tmd">${ic('info',16,2.2)}Razorpay test mode: no real money is taken.</p>`:''}</section>`;if(WEB)loadRzp().catch(()=>{});
-  drawWho();bindMsg();
-  $('.pms').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;method=b.dataset.m;$$('.pms button').forEach(x=>x.setAttribute('aria-checked',x===b))});
+   <button type="button" class="btn wide pay" id="payBtn">Continue to payment</button><p class="pnote">${ic('shield',16,2.4)}${instant?'Your stay is confirmed as soon as the payment goes through.':`${esc(host.n)} has 24 hours to confirm. If they decline, you get a full refund.`}</p>${WEB&&TESTK?`<div class="tmb"><b>${ic('info',17,2.2)}Razorpay test mode: no real money is taken</b><p id="tmT"></p></div>`:''}</section>`;if(WEB)loadRzp().catch(()=>{});
+  drawWho();bindMsg();tmTip();
+  $('.pms').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;method=b.dataset.m;$$('.pms button').forEach(x=>x.setAttribute('aria-checked',x===b));tmTip()});
+  $('.tmb')?.addEventListener('click',e=>{if(e.target.closest('[data-tcp]'))navigator.clipboard?.writeText('4100280000001007').then(()=>toast('Test card number copied.'),()=>{})});
   $('#payBtn').addEventListener('click',pay)}
 function login(){B.requireSignIn(()=>{const L=$('#left'),u=B.user(),f=$('.stp',L);notice('ok',`Hi${u.first&&u.first!=='Guest'?' '+u.first:''}, you're logged in`);
   f.className='stp ok';f.innerHTML=`<i>${ic('check',16,3)}</i><b>Logged in</b>`;
   setTimeout(()=>L.classList.add('leave'),420);
   setTimeout(()=>{L.classList.remove('leave');drawLeft(true);drawPay();if(L.getBoundingClientRect().top<0)L.scrollIntoView({block:'start'})},660)},{quick:true})}
 
+/* test mode only: how to finish a test payment with the chosen method */
+function tmTip(){const t=$('#tmT');if(t)t.innerHTML={nb:'Pick any bank, then press <b>Success</b> on the demo bank page.',card:'Card <button type="button" data-tcp aria-label="Copy the test card number">4100 2800 0000 1007</button>, any future date and any CVV. Then press <b>Success</b> on the demo bank page.',upi:'On a computer UPI shows a QR code, which can\'t be paid in test mode. The quickest test is <b>Netbanking</b>.'}[method]}
 /* who is booking: filled in from the account, so there is nothing to type unless something is missing */
 const okPh=v=>/^[6-9]\d{9}$/.test(v),okMl=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),miss=()=>[[guest.first,'name'],[okPh(guest.phone),'mobile number'],[okMl(guest.email),'email']].filter(x=>!x[0]).map(x=>x[1]);
 const andL=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
@@ -451,7 +551,7 @@ const holdT=setInterval(()=>{hold--;if(hold<=0){hold=15*60;toast('Your hold was 
 /* ---------- payment ---------- */
 const zz=ms=>new Promise(r=>setTimeout(r,ms)),rv=$('#rvw'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* the 3D picture plays once, so each try loads it under a new name */
-const ART=n=>calm?'img/pay-3d-still.webp?v=49':`img/pay-3d.webp?v=49&n=${n}`,load=n=>{new Image().src=ART(n)};load(0);
+const ART=n=>calm?'img/pay-3d-still.webp?v=50':`img/pay-3d.webp?v=50&n=${n}`,load=n=>{new Image().src=ART(n)};load(0);
 function view(k,t){$$('.rvs',rv).forEach(x=>x.classList.toggle('on',x.dataset.v===k));if(t)$('#rvT').textContent=t;$('#rvA').textContent=$(`.rvs[data-v="${k}"] h3`,rv).textContent}
 async function cover(on){const bg=[$('#ck'),$('#mpay'),$('#top')];
   if(on){rv.hidden=false;document.body.style.overflow='hidden';bg.forEach(x=>x.inert=true);void rv.offsetWidth;rv.classList.add('in');$('.rvb',rv).focus({preventScroll:true})}
@@ -478,7 +578,8 @@ async function pay(){if(busy)return;$$('.ntc').forEach(x=>x.remove());$$('.cs').
   finish(r)}
 
 /* Razorpay Checkout. With a test key no real money moves. The order and the signature check need a server, so they come with the real build */
-const WEB=/^http/.test(location.protocol),TESTK=/^rzp_test_/.test(B.RZP.key);let payId='',rzpL=null;
+const WEB=/^http/.test(location.protocol),TESTK=/^rzp_test_/.test(B.RZP.key);if(WEB&&TESTK)method='nb'; /* UPI can't be finished with a test key (QR code only), so test mode starts on netbanking; a live key starts on UPI */
+let payId='',rzpL=null;
 const loadRzp=()=>rzpL||(rzpL=new Promise((ok,no)=>{if(window.Razorpay)return ok();const x=document.createElement('script'),t=setTimeout(()=>x.onerror(),12000);x.src=B.RZP.src;x.onload=()=>{clearTimeout(t);window.Razorpay?ok():x.onerror()};x.onerror=()=>{clearTimeout(t);x.remove();rzpL=null;no(new Error('offline'))};document.head.appendChild(x)}));
 async function gateway(){if(!WEB)return standIn();
   try{await loadRzp()}catch(_){return 'offline'}
@@ -491,7 +592,7 @@ async function gateway(){if(!WEB)return standIn();
       x.on('payment.failed',()=>{r='fail'});x.open()}catch(_){fin('offline')}})}
 /* used only when the page is opened from a computer folder, where Razorpay can't run */
 function standIn(){return new Promise(res=>{const m=PM.find(x=>x[0]===method),d=document.createElement('dialog');d.className='shd gwy';d.setAttribute('aria-label','Payment window preview');let r='cancel';
-  d.innerHTML=`<div class="gwp">Preview only: Razorpay's secure payment window opens here in the live site. No money is taken.</div><div class="gwg"><div class="gwl"><img src="img/logo-text-white.svg?v=49" alt="Broopi" width="2323" height="442"><div><small>Amount to pay</small><b id="gwA">${total()}</b></div><p>Booking ${orderId}</p></div>
+  d.innerHTML=`<div class="gwp">Preview only: Razorpay's secure payment window opens here in the live site. No money is taken.</div><div class="gwg"><div class="gwl"><img src="img/logo-text-white.svg?v=50" alt="Broopi" width="2323" height="442"><div><small>Amount to pay</small><b id="gwA">${total()}</b></div><p>Booking ${orderId}</p></div>
    <div class="gwr"><button type="button" class="dx" id="gwX" aria-label="Close payment window">${ic('x',20,2.2)}</button><h3>Pay by ${m[0]==='upi'?'UPI':m[2].toLowerCase()}</h3><p>Choose a result to see the next screen.</p>
     <div class="gwo"><button type="button" data-r="ok">${ic('check',24,2.6)}<span>Payment succeeds<small>The booking is ${instant?'confirmed':'sent to the host'}</small></span></button><button type="button" data-r="fail">${ic('x',24,2.6)}<span>Payment fails<small>Go back and try again</small></span></button><button type="button" data-r="pend">${ic('clock',24,2.2)}<span>Bank is still checking<small>The booking waits for the bank</small></span></button></div></div></div>
    <div class="gwx" id="gwC" hidden><h3>Leave the payment?</h3><p>You'll go back to your booking details.</p><button type="button" class="btn wide" id="gwK">Continue payment</button><button type="button" class="btn ghost wide" id="gwL">Yes, leave</button></div>`;
@@ -505,13 +606,14 @@ function newId(){const n=new Date();return `BRP-${String(n.getFullYear()).slice(
 function finish(state){clearInterval(holdT);$$('.ntc').forEach(x=>x.remove());
   const c=Q(),now=new Date(),id=orderId,ref=payId||'pay_'+Math.random().toString(36).slice(2,12).toUpperCase(),g={...guest,phone:'+91'+guest.phone};
   const status=state==='pend'?'Payment pending':instant?'Confirmed':'Waiting for host';
-  const mLabel=PM.find(x=>x[0]===method)[2];
+  const mLabel=WEB&&TESTK?'Razorpay':PM.find(x=>x[0]===method)[2];
   try{const t=trips().filter(x=>x.id!==id);t.unshift({id,s:s.id,np:s.p,ci:iso(st.ci),co:iso(st.co),ad:st.ad,ch:st.ch,inf:st.inf,pets:st.pets,total:c.total,rule:c.R,gst,status,ref,method:mLabel,offer:offer&&offer.code,msg:msg.trim(),files:files.map(f=>f.name),at:now.toISOString()});localStorage.setItem('broopi-trips',JSON.stringify(t.slice(0,20)));if(status==='Confirmed')B.invNo(id)}catch(_){}
   const reply=new Date(now.getTime()+24*36e5);
   const draw=state=>{const pend=state==='pend',req=!instant&&!pend;
    $('#dn').innerHTML=`<div class="dh${pend?' pend':''}"><div class="dok">${ic(pend?'clock':req?'send':'check',40,2.8)}</div>
+    ${pend?'':`<p class="pok"><span>${ic('check',17,3)}Payment successful</span><code>Transaction ID: ${ref}</code></p>`}
     <h1>${pend?'Payment pending':req?'Request sent!':`You're going to ${esc(s.a)}!`}</h1>
-    <p>${pend?'We are waiting for your bank to confirm. Your dates stay held for 15 minutes, and we will email you as soon as it’s done. Please don’t pay again.':req?`${esc(host.n)} will reply by ${reply.toLocaleString('en-IN',{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}. If they decline, your full payment is refunded automatically.`:`Your booking is confirmed. We've sent the voucher to ${esc(g.email)} and an SMS to ${esc(g.phone.replace(/(\+91)(\d{2})\d{6}(\d{2})/,'$1 $2••••••$3'))}.`}</p>
+    <p>${pend?'We are waiting for your bank to confirm. Your dates stay held for 15 minutes, and we will email you as soon as it’s done. Please don’t pay again.':req?`${esc(host.n)} will reply by ${reply.toLocaleString('en-IN',{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}. If they decline, your full payment is refunded automatically.`:`Your booking is confirmed. We've sent the voucher to ${esc(g.email)} and an SMS to ${esc(g.phone.replace(/(\+91)(\d{2})\d{6}(\d{2})/,'$1\u00a0$2••••••$3'))}.`}</p>
     <div class="bid">Booking ID <code>${id}</code><button type="button" id="cpy">Copy</button></div></div>
    <div class="dgr"><div class="dcard"><h2>${ic('timer',20,2)}What happens next</h2><ol class="tl">
      <li class="ok"><i>${ic('check',16,3)}</i><span><b>${pend?'Payment started':'Payment received'}</b><small>${now.toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})} · ${B.inr2(c.total)}</small></span></li>
@@ -523,7 +625,7 @@ function finish(state){clearInterval(holdT);$$('.ntc').forEach(x=>x.remove());
      <li><i>${ic('star',16,2.4)}</i><span><b>Check out and review</b><small>${dtl(st.co)}, before 11:00 AM</small></span></li></ol></div>
     <div class="dcard"><div class="dstay">${pic(s.img,s.n)}<span><b>${esc(s.n)}</b><small>${esc(s.kind)} in ${esc(s.a)}, Bengaluru</small></span></div>
      <div class="kv"><div><span>Status</span><b><span class="chip ${pend||req?'a':'g'}">${status}</span></b></div><div><span>Dates</span><b>${wd(st.ci)} – ${wd(st.co)}</b></div><div><span>Guests</span><b>${esc(guestText(st))}</b></div><div><span>Lead guest</span><b>${esc(g.first)} ${esc(g.last)}</b></div>
-      <div><span>Total paid</span><b>${B.inr2(c.total)}</b></div><div><span>Paid with</span><b>${esc(mLabel)}</b></div><div><span>Payment ref.</span><b>${ref}</b></div><div><span>Free cancellation</span><b>${freeOpen()?`Until ${wd(freeUntil())}, 2 PM`:'Not available'}</b></div></div></div></div>
+      <div><span>Total paid</span><b>${B.inr2(c.total)}</b></div><div><span>Paid with</span><b>${esc(mLabel)}</b></div><div><span>Transaction ID</span><b>${ref}</b></div><div><span>Free cancellation</span><b>${freeOpen()?`Until ${wd(freeUntil())}, 2 PM`:'Not available'}</b></div></div></div></div>
    <div class="dact">${pend?`<button type="button" class="btn" id="chk">${ic('timer',18,2.2)}Check payment status</button>`:`<button type="button" class="btn" id="rcpt">${ic('doc',18,2.2)}Download receipt</button>`}<button type="button" class="btn ghost" id="ics">${ic('calplus',18,2.2)}Add to calendar</button><button type="button" class="btn ghost" id="msg">${ic('chat',18,2.2)}Message ${esc(host.n)}</button><button type="button" class="btn ghost" id="trp">${ic('bag',18,2.2)}View my trips</button></div>`;
    $('#ck').hidden=true;$('#mpay').hidden=true;$('#dn').hidden=false;scrollTo({top:0});
    $('#cpy').addEventListener('click',()=>{navigator.clipboard?.writeText(id);toast('Booking ID copied.')});

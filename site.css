@@ -439,3 +439,8 @@ dialog.auth[open]::backdrop,dialog.shd[open]::backdrop{animation:fdin .25s ease}
 @media print{.newv{display:none}}
 .pbk div[hidden]{display:none}
 .pbk .txb{border:0;background:none;padding:6px 0;margin:-6px 0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:4px}
+
+/* phones: header icons sit on the right when the small search bar is hidden */
+@media(max-width:760px){.mini+.acts{margin-left:auto}}
+/* iPhone zooms the whole page in when a field's text is under 16px, so fields stay at 16px on touch phones */
+@media(max-width:760px) and (pointer:coarse){input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea,.fl .mbx textarea{font-size:16px!important}}
