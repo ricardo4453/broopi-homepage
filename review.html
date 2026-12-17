@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=47">
+<link rel="stylesheet" href="site.css?v=48">
 <style>
 /* write a review (client design PDF, page 22) */
 body{background:linear-gradient(180deg,#f7f0ff 0%,#fbf8ff 360px,var(--tint) 100%)}
@@ -107,7 +107,7 @@ body{background:linear-gradient(180deg,#f7f0ff 0%,#fbf8ff 360px,var(--tint) 100%
 <footer id="foot"></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="site.js?v=47"></script>
+<script src="site.js?v=48"></script>
 <script>
 {
 const {$,$$,esc,pic,ic,toast,allTrips,hostOf}=B;
@@ -154,7 +154,7 @@ function render(){
     if(rt.value.trim().length<20){$('#tE').textContent='Write at least 20 characters so other guests get a useful picture.';$('#tb').classList.add('bad');bad=bad||rt}
     if(bad){bad.focus();bad.scrollIntoView({behavior:'smooth',block:'center'});return}
     const asp={};ASP.forEach(([k])=>{if(V[k])asp[k]=V[k]});
-    const all=LS('broopi-reviews',{});all[t.id]={stars:V.o,text:rt.value.trim(),asp,priv:$('#pv').checked,at:Date.now(),stay:s.id};
+    const all=LS('broopi-reviews',{});all[t.id]={stars:V.o,text:rt.value.trim(),asp,priv:$('#pv').checked,at:Date.now(),stay:s.id,by:(u=>u?`${u.pref||u.first||'Guest'}${u.last?' '+u.last[0]+'.':''}`:'Broopi guest')(B.user()),n:t.n,co:t.co};
     try{localStorage.setItem('broopi-reviews',JSON.stringify(all))}catch(_){toast('Could not save your review. Try again.');return}
     done(t,all[t.id],!!R0)});
 }
@@ -162,8 +162,8 @@ function render(){
 function done(t,r,edited){const h=hostOf(t.stay);
   $('.rvw>div').innerHTML=`<div class="rvb rvok" role="status"><i>${ic('check',38,3)}</i><h2>${edited?'Review updated':'Thanks for your review!'}</h2>
     <div style="margin:10px 0 2px">${stars('x',r.stars,`Your rating: ${r.stars} of 5`,1)}</div>
-    <p>${r.priv?`Your review was sent privately to ${esc(h.n)}. It won't appear on the stay page.`:'It goes live on the stay page after a quick check, usually within 24 hours.'}</p>
-    <div class="acts"><a class="btn" href="trips.html#past">${ic('bag',18,2.2)}Back to my trips</a><a class="btn ghost" href="listing.html?s=${t.stay.id}">${ic('arrow',18,2.2)}Book again</a></div></div>`;
+    <p>${r.priv?`Your review was sent privately to ${esc(h.n)}. It won't appear on the stay page.`:'It is now on the stay page, with your first name.'}</p>
+    <div class="acts"><a class="btn" href="trips.html#past">${ic('bag',18,2.2)}Back to my trips</a><a class="btn ghost" href="listing.html?s=${t.stay.id}${r.priv?'':'#reviews'}">${ic('arrow',18,2.2)}${r.priv?'Book again':'See it on the stay page'}</a></div></div>`;
   $$('.rvok .sg button').forEach(b=>{b.disabled=true;b.removeAttribute('role')});$('.rvok .sg').removeAttribute('role');
   scrollTo({top:0,behavior:'smooth'})}
 

@@ -109,7 +109,7 @@ const P={
  yt:'<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.5 5 2.5-5 2.5z"/>'
 };
 const ic=(n,s=22,w=1.9)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]||''}</svg>`;
-const logo=(v='')=>`<a class="logo" href="index.html" aria-label="Broopi home"><img src="img/logo-text${v==='white'?'-white':''}.svg?v=47" alt="Broopi" width="2323" height="442"></a>`;
+const logo=(v='')=>`<a class="logo" href="index.html" aria-label="Broopi home"><img src="img/logo-text${v==='white'?'-white':''}.svg?v=48" alt="Broopi" width="2323" height="442"></a>`;
 
 /* ---------- sample data ---------- */
 const CATS=[
@@ -352,7 +352,7 @@ const coMiss=()=>CO_F.filter(([k])=>!payCfg().co[k]).map(x=>x[1]);
 function invNo(id){const t=trips(),i=t.findIndex(x=>x.id===id);if(i<0)return '';if(!t[i].inv){const m=Math.max(2000,...t.map(x=>+String(x.inv||'').split('/').pop()||0));t[i].inv=`BRP/26-27/${String(m+1).padStart(6,'0')}`;try{localStorage.setItem('broopi-trips',JSON.stringify(t))}catch(_){}}return t[i].inv}
 const dfull=d=>new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
 function docHead(title,no,at){const c=payCfg().co,m=coMiss();
-  return `${m.length?`<p class="pdraft"><b>Draft.</b> Not yet provided by Broopi: ${m.map(x=>x==='GSTIN'||x==='CIN'?x:x.toLowerCase()).join(', ')}.</p>`:''}<div class="pdh"><div><img src="${c.logo||'img/logo-text.svg?v=47'}" alt="Broopi">${c.name?`<p><b>${esc(c.name)}</b></p>`:''}<p>${[c.addr&&esc(c.addr),c.gstin&&'GSTIN '+esc(c.gstin),c.cin&&'CIN '+esc(c.cin),c.email&&esc(c.email)].filter(Boolean).join('<br>')}</p></div><div class="r"><h3>${title}</h3><p>${no}<br>${dfull(at)}</p></div></div>`}
+  return `${m.length?`<p class="pdraft"><b>Draft.</b> Not yet provided by Broopi: ${m.map(x=>x==='GSTIN'||x==='CIN'?x:x.toLowerCase()).join(', ')}.</p>`:''}<div class="pdh"><div><img src="${c.logo||'img/logo-text.svg?v=48'}" alt="Broopi">${c.name?`<p><b>${esc(c.name)}</b></p>`:''}<p>${[c.addr&&esc(c.addr),c.gstin&&'GSTIN '+esc(c.gstin),c.cin&&'CIN '+esc(c.cin),c.email&&esc(c.email)].filter(Boolean).join('<br>')}</p></div><div class="r"><h3>${title}</h3><p>${no}<br>${dfull(at)}</p></div></div>`}
 const docRow=(l,r,b,a,c='')=>`<tr${c?` class="${c}"`:''}><td>${l}</td><td>${r}</td><td class="num">${b}</td><td class="num">${a}</td></tr>`;
 const docKV=L=>`<div class="pdk">${L.map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('')}</div>`;
 /* d: {no,at,id,ref,method,paid,guest:{n,email,gst},stay,q,ci,co,guests,owner} ; cn: {amt,why,inv} for a credit note */
@@ -391,9 +391,15 @@ function savePDF(name){const t=document.title;document.title=name.replace(/[\\/]
    syncStays() applies their edits (admin store: list = edited fields, newst = newly published homes) and the owner's current price. */
 const STAYS0=STAYS.map(s=>({...s}));
 const photosOf=id=>{try{return JSON.parse(localStorage.getItem('broopi-ph:'+id)||'null')}catch(_){return null}};
+/* reviews written by guests after a completed stay (review.html). Private ones go to the host only */
+function stayReviews(id){let a={};try{a=JSON.parse(localStorage.getItem('broopi-reviews')||'{}')||{}}catch(_){}
+  return Object.entries(a).filter(([,r])=>r&&r.stay===id&&!r.priv&&r.stars).map(([b,r])=>({...r,b})).sort((x,y)=>y.at-x.at)}
+/* Razorpay key ID from Broopi. It is the public half and is meant to be in the page; the key secret must never be here */
+const RZP={key:'rzp_test_v0qEVktjZpZLxz',src:'https://checkout.razorpay.com/v1/checkout.js'};
 function syncStays(){const A=adminState(),L=A.list||{};let OP={};try{OP=(JSON.parse(localStorage.getItem('broopi-owner')||'{}')||{}).price||{}}catch(_){}
   const mk=s0=>{const s={...s0,...(L[s0.id]||{})},ph=photosOf(s0.id);if(ph&&ph.length){s.ph=ph;s.img=ph[0]}
-    s.p0=s0.p;s.base=s.p;if(OP[s.id])s.p=OP[s.id].wd;s.gp=face(s.p);return s};
+    s.p0=s0.p;s.base=s.p;if(OP[s.id])s.p=OP[s.id].wd;s.gp=face(s.p);
+    const rv=stayReviews(s.id);s.sc=s.c||0;s.sr=s.r||0;if(rv.length){s.c=s.sc+rv.length;s.r=(s.sr*s.sc+rv.reduce((t,r)=>t+r.stars,0))/s.c}return s};
   STAYS.length=0;STAYS0.concat(A.newst||[]).forEach(s=>STAYS.push(mk(s)))}
 syncStays();
 const liveStays=()=>STAYS.filter(isVerified);
@@ -750,10 +756,17 @@ function sheet(title,html,o={}){const d=document.createElement('dialog');d.class
   d.innerHTML=`<div class="shh"><b>${esc(title)}</b><button class="dx" type="button" data-x aria-label="Close">${ic('x',20,2.2)}</button></div><div class="shb2">${html}</div>`;
   document.body.appendChild(d);d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-x]'))d.close()});d.addEventListener('close',()=>{d.remove();o.onClose&&o.onClose()});d.showModal();return d}
 /* full price breakdown, used by the stay page and checkout */
-function priceSheet(q,st,o={}){const L=(a,b,c='')=>`<div class="${c}"><span>${a}</span><b class="amt">${inr2(b)}</b></div>`;
-  return sheet('Price breakdown',`<div class="pbk">${L(`${nt(q.n)} · ${range(st)}<small>${inr2(q.p)} a night</small>`,q.base)}${q.clean?L('Cleaning fee',q.clean):''}${q.disc?L(`${esc(o.code||q.offer.code)} discount`,-q.disc,'dc'):''}${q.com?L(`Broopi service fee<small>${q.R.com}% of the property price</small>`,q.com):''}
-   ${L('Taxes',taxOf(q),'tx')}${L(`GST on the stay (${q.rate}%)`,q.gst,'sb')}${q.com?L(`GST on the service fee (${q.R.cg}%)`,q.cgst,'sb'):''}${L('Total payable (INR)',q.total,'tot')}</div><p class="pbn">This is the full amount you pay. Nothing is added later.</p>`,{cls:'pbd'})}
+function priceSheet(q,st,o={}){const L=(a,b,c='',x='')=>`<div class="${c}"${x}><span>${a}</span><b class="amt">${inr2(b)}</b></div>`;
+  const d=sheet('Price breakdown',`<div class="pbk">${L(`${nt(q.n)} · ${range(st)}`,q.base)}${q.clean?L('Cleaning fee',q.clean):''}${q.disc?L(`${esc(o.code||q.offer.code)} discount`,-q.disc,'dc'):''}${q.com?L('Broopi service fee',q.com):''}
+   ${L('<button type="button" class="txb" aria-expanded="false" title="See what the taxes are">Taxes</button>',taxOf(q),'tx')}${L(`GST on the stay (${q.rate}%)`,q.gst,'sb',' hidden')}${q.com?L(`GST on the service fee (${q.R.cg}%)`,q.cgst,'sb',' hidden'):''}${L('Total payable (INR)',q.total,'tot')}</div>`,{cls:'pbd'});
+  const t=$('.txb',d);t.addEventListener('click',()=>{const on=t.getAttribute('aria-expanded')!=='true';t.setAttribute('aria-expanded',on);$$('.sb',d).forEach(x=>x.hidden=!on)});return d}
 /* short message at the top of the page: ok closes by itself, bad stays until closed */
+/* an old tab, or a page the browser kept, says so when a newer version is online. Asks at most every 5 minutes */
+{const mine=+(/[?&]v=(\d+)/.exec(document.currentScript&&document.currentScript.src||'')||[])[1];let last=0;
+ const look=async()=>{if(!mine||!/^http/.test(location.protocol)||document.hidden||Date.now()-last<3e5)return;last=Date.now();
+  try{const t=await(await fetch('index.html',{cache:'no-cache'})).text(),now=+(/site\.js\?v=(\d+)/.exec(t)||[])[1];
+   if(now>mine&&!$('.newv')){const d=document.createElement('div');d.className='newv';d.setAttribute('role','status');d.innerHTML='<span>A newer version of this page is ready.</span><button type="button">Refresh</button>';document.body.appendChild(d);$('button',d).addEventListener('click',()=>location.reload())}}catch(_){}};
+ addEventListener('load',()=>setTimeout(look,1200));document.addEventListener('visibilitychange',look);addEventListener('focus',look)}
 let ntT;function notice(type,title,text='',act){$$('.ntc').forEach(x=>x.remove());clearTimeout(ntT);const n=document.createElement('div');n.className='ntc '+type;n.setAttribute('role',type==='bad'?'alert':'status');
   n.innerHTML=`<i>${ic(type==='bad'?'info':'check',16,3)}</i><span><b>${esc(title)}</b>${text?`<small>${esc(text)}</small>`:''}${act?`<button type="button" class="link">${esc(act[0])}</button>`:''}</span>${type==='bad'?`<button type="button" class="dx" aria-label="Close">${ic('x',16,2.4)}</button>`:''}`;
   document.body.appendChild(n);const off=()=>{n.classList.add('off');setTimeout(()=>n.remove(),250)};n.querySelector('.dx')?.addEventListener('click',off);n.querySelector('.link')?.addEventListener('click',()=>{off();act[1]()});if(type!=='bad')ntT=setTimeout(off,3800);return n}
@@ -775,7 +788,7 @@ function sideDrag(){const sh=$('.osh'),sd=$('#side');if(!sh||!sd||$('.sgrip'))re
   g.addEventListener('keydown',e=>{const w=clamp(want),n={ArrowLeft:w-10,ArrowRight:w+10,Home:MIN,End:max(),Enter:DEF}[e.key];if(n===undefined)return;e.preventDefault();to(n);keep()});
   addEventListener('resize',show);show()}
 
-window.B={partyRule,$,$$,esc,inr,inr2,payCfg,savePay,payRule,face,add2,ownShare,payLines,ownLines,lineHTML,sumLines,taxOf,sheet,priceSheet,notice,wait,DOTS,PAYST,RFST,XFER,POLICY,ownSt,payoutOf,cxAt,rfNo,rfSum,refundOf,otherRefunds,tripRefund,rfText,batchDoc,dOf,CO_F,coMiss,invNo,invoiceDoc,statementDoc,savePDF,U,pic,ic,logo,dashMenu,dashPop,sideDrag,CATS,TYPES,NEAR,TRENDING,GETAWAYS,AREAS,LOCS,NORTH,STAYS,GAL,AMEN,AM_IC,HOSTS,OFFERS,
+window.B={partyRule,stayReviews,RZP,$,$$,esc,inr,inr2,payCfg,savePay,payRule,face,add2,ownShare,payLines,ownLines,lineHTML,sumLines,taxOf,sheet,priceSheet,notice,wait,DOTS,PAYST,RFST,XFER,POLICY,ownSt,payoutOf,cxAt,rfNo,rfSum,refundOf,otherRefunds,tripRefund,rfText,batchDoc,dOf,CO_F,coMiss,invNo,invoiceDoc,statementDoc,savePDF,U,pic,ic,logo,dashMenu,dashPop,sideDrag,CATS,TYPES,NEAR,TRENDING,GETAWAYS,AREAS,LOCS,NORTH,STAYS,GAL,AMEN,AM_IC,HOSTS,OFFERS,
  toast,showP,hideP,toggleP,place,Cal,Guests,guestText,guestN,today,addDays,addMonths,iso,fmt,fmtL,range,nightsOf,card,title,rating,rnum,beds,initHeader,applyLang,
  wished:id=>W.has(id),setWish,notifs,ntfMark,ntfDate,listingStatus,isVerified,featuredStays,user:()=>user,setUser:u=>{saveUser(u);drawMe()},gate,allTrips,saveTrip,CLEAN,BLOCKED,isFree,quote,trips,offerFor,hostOf,openAuth,authFlow,ownerFlow,owners,saveOwner,addOwner,issueLogin,ownerUser,ownerOut,pwHash,pwBad,syncStays,liveStays,photosOf,DEMO_OWN,logOut:()=>saveUser(null)};
 }

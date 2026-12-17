@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=47">
+<link rel="stylesheet" href="site.css?v=48">
 <style>
 body{background:var(--tint)}
 .lh{background:transparent}
@@ -81,22 +81,24 @@ body{background:var(--tint)}
 <p class="lf">Need help signing in? <a href="index.html#faq">Visit the Help Centre</a> · <a href="index.html#faq">Privacy Policy</a></p>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="site.js?v=47"></script>
+<script src="site.js?v=48"></script>
 <script>
 {
 const {$,ic,esc,logo,toast,authFlow,ownerFlow,user}=B;
-const qp=new URLSearchParams(location.search),owner=qp.get('role')==='owner'||/^owner\.html/.test(qp.get('next')||'');
-const nx=qp.get('next')||'',safe=/^[a-z-]+\.html(\?[^<>"']*)?$/i.test(nx)?nx:'',target=safe||(owner?'owner.html':'index.html');
-const label={'search.html':'your search','listing.html':'the stay','index.html':'the home page','list-your-property.html':'your property','owner.html':'your owner dashboard','admin.html':'the admin dashboard'}[target.split('?')[0]]||'where you were';
+const qp=new URLSearchParams(location.search),owner=qp.get('role')==='owner'||/^owner\.html/.test(qp.get('next')||''),staff=!owner&&/^admin\.html/.test(qp.get('next')||'');
+const nx=qp.get('next')||'',safe=/^[a-z-]+\.html(\?[^<>"'#]*)?(#[a-z0-9/-]*)?$/i.test(nx)?nx:'',target=safe||(owner?'owner.html':'index.html');
+const label={'search.html':'your search','listing.html':'the stay','index.html':'the home page','list-your-property.html':'your property','owner.html':'your owner dashboard','admin.html':'the admin dashboard'}[target.split(/[?#]/)[0]]||'where you were';
 
 $('#lgo').innerHTML=logo();
-$('#lBack').innerHTML=`${ic('back',18,2.4)}${safe?'Back':'Back to stays'}`;$('#lBack').href=safe||'index.html';
-$('#lTag').innerHTML=`${ic('shield',16,2.4)}${owner?'Broopi for property owners':'Verified stays · Bengaluru'}`;
-$('#lH').innerHTML=owner?'Manage your home, <em>bookings</em> and earnings':'Your next stay is already <em>verified</em>';
-$('#lP').textContent=owner?'One login for your owner dashboard: prices, calendar, guest messages and payouts.':'Every Broopi home is checked in person by our team before you can book it.';
-$('#lPts').innerHTML=(owner?[['cal','Your calendar','Block dates, set prices'],['chat','Guest messages','Before and during stays'],['wallet','Payouts','Clear statements']]:[['shield','Checked in person','Documents and visit'],['wallet','Clear prices','Total shown before you pay'],['chat','Real help','Host and Broopi Support']])
+$('#lBack').innerHTML=`${ic('back',18,2.4)}${safe&&!staff&&!owner?'Back':'Back to stays'}`;$('#lBack').href=staff||owner?'index.html':safe||'index.html';
+$('#lTag').innerHTML=`${ic('shield',16,2.4)}${staff?'Broopi staff':owner?'Broopi for property owners':'Verified stays · Bengaluru'}`;
+$('#lH').innerHTML=staff?'Run Broopi from <em>one place</em>':owner?'Manage your home, <em>bookings</em> and earnings':'Your next stay is already <em>verified</em>';
+$('#lP').textContent=staff?'Log in to open the admin dashboard: payments, owner settlements, refunds and reports.':owner?'One login for your owner dashboard: prices, calendar, guest messages and payouts.':'Every Broopi home is checked in person by our team before you can book it.';
+$('#lPts').innerHTML=(staff?[['wallet','Payments','Every booking and fee'],['cal','Settlements','Payouts and refunds'],['doc','Reports','Downloads and audit']]:owner?[['cal','Your calendar','Block dates, set prices'],['chat','Guest messages','Before and during stays'],['wallet','Payouts','Clear statements']]:[['shield','Checked in person','Documents and visit'],['wallet','Clear prices','Total shown before you pay'],['chat','Real help','Host and Broopi Support']])
   .map(([i,b,s])=>`<li><i>${ic(i,20,2)}</i><b>${b}<small>${s}</small></b></li>`).join('');
-$('#onote').innerHTML=owner
+$('#onote').innerHTML=staff
+  ?`<i>${ic('key',20,2)}</i><span><b>Broopi staff login</b>Design preview: use any 10-digit mobile number and the code 123456.</span>`
+  :owner
   ?`<i>${ic('home',20,2)}</i><span><b>No owner login yet?</b>Owner accounts are created only by the Broopi team after verification. <a href="list-your-property.html">Send an enquiry</a></span>`
   :`<i>${ic('key',20,2)}</i><span><b>Property owner?</b>Log in with the login ID from Broopi. <a href="login.html?role=owner">Owner login</a></span>`;
 $('#lbk').innerHTML=ic('back',20,2.2);
