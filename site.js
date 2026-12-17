@@ -40,6 +40,9 @@ const P={
  calweek:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M7 14h10M7 17.5h6"/>',
  moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',
  send:'<path d="M21 3 3 10.5l7.5 3L14 21z"/><path d="m10.5 13.5 4-4"/>',
+ train:'<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8.5 17 6 21M15.5 17l2.5 4M9 14h.01M15 14h.01"/>',
+ plane:'<path d="M10.5 13.5 3 11l1.5-1.5 7 .5L16 5.5c1-1 2.600-1.300 3.300-.8.600.7.200 2.300-.8 3.300L14 12.500l.5 7L13 21z"/><path d="m7.500 14.500-2 .3 3.700 3.700.3-2"/>',
+ cross:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.500v7M8.500 12h7"/>',
  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
  trend:'<path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
  target:'<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
@@ -109,7 +112,7 @@ const P={
  yt:'<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.5 5 2.5-5 2.5z"/>'
 };
 const ic=(n,s=22,w=1.9)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]||''}</svg>`;
-const logo=(v='')=>`<a class="logo" href="index.html" aria-label="Broopi home"><img src="img/logo-text${v==='white'?'-white':''}.svg?v=48" alt="Broopi" width="2323" height="442"></a>`;
+const logo=(v='')=>`<a class="logo" href="index.html" aria-label="Broopi home"><img src="img/logo-text${v==='white'?'-white':''}.svg?v=49" alt="Broopi" width="2323" height="442"></a>`;
 
 /* ---------- sample data ---------- */
 const CATS=[
@@ -126,6 +129,20 @@ const AREAS=[
  {n:'Whitefield',d:'Near ITPL and the eastern tech parks',p:3200,img:'1522708323590-d24dbb6b0267',near:['ITPL and nearby tech parks','Malls and hospitals in the area','Metro connections to the city']},
  {n:'Indiranagar',d:'100 Feet Road food, shopping and nightlife',p:2900,img:'1615874959474-d609969a20ed',near:['Restaurants and shops on 100 Feet Road','Metro station nearby','Short ride to MG Road']}];
 const LOCS=['Bengaluru','Koramangala','HSR Layout','Whitefield','Indiranagar','Yelahanka','Jakkur','Hebbal','Thanisandra','Manyata Tech Park','RT Nagar','Hennur','Kogilu','Devanahalli','Kanakapura Road','Electronic City','Marathahalli','JP Nagar','Jayanagar'];
+/* what is near a stay: real positions from OpenStreetMap. Distances are worked out in a straight line from the centre of the area, because the exact address stays private until booking */
+const APOS={'Koramangala':[12.9357,77.6241],'HSR Layout':[12.9116,77.6389],'Whitefield':[12.9705,77.75],'Indiranagar':[12.9733,77.6405],'Yelahanka':[13.1007,77.5963],'Devanahalli':[13.2484,77.7134],'Hebbal':[13.0382,77.5919],'Jakkur':[13.0785,77.6069],'Hennur':[13.0371,77.6414],'Kogilu':[13.1067,77.6174],'Thanisandra':[13.0522,77.6316],'Kanakapura Road':[12.8972,77.5712],'Manyata Tech Park':[13.0483,77.6211],'RT Nagar':[13.0227,77.5957],'Electronic City':[12.8497,77.665],'Marathahalli':[12.9553,77.6984],'JP Nagar':[12.9097,77.5866],'Jayanagar':[12.9293,77.5824]};
+const PLACES={
+ metro:[['Yeshwanthpur metro station',13.0233,77.5499],['Mantri Square Sampige Road metro station',12.9905,77.5707],['Jalahalli metro station',13.0394,77.5197],['Peenya metro station',13.0331,77.5332],['Sandal Soap Factory metro station',13.0147,77.554],['Benniganahalli metro station',12.9965,77.6685],['Krishnarajapura metro station',12.9999,77.6777],['Swami Vivekananda Road metro station',12.9859,77.6449],['Trinity metro station',12.973,77.617],['Halasuru metro station',12.9765,77.6267],['Cubbon Park metro station',12.981,77.5976],['BTM Layout metro station',12.9166,77.6081],['Hongasandra metro station',12.9021,77.6317],['Garudacharpalya metro station',12.9935,77.7037],['Nallurhalli metro station',12.9766,77.7249],['Hoodi metro station',12.9888,77.7113],['Indiranagar metro station',12.9783,77.6387],['MG Road metro station',12.9755,77.6068],['Central Silk Board metro station',12.9164,77.6219],['Kadugodi Tree Park metro station',12.9857,77.747],['Hopefarm Channasandra metro station',12.9873,77.7539],['Kundalahalli metro station',12.9776,77.7156],['Baiyappanahalli metro station',12.9908,77.6524],['Jayanagar metro station',12.9288,77.5803],['Yelachenahalli metro station',12.8974,77.5714],['Vajarahalli metro station',12.8771,77.5445],['Nagasandra metro station',13.048,77.5005],['Electronic City metro station',12.8565,77.6636],['Jayadeva Hospital metro station',12.9167,77.6]],
+ rail:[['KSR Bengaluru railway station',12.9759,77.5654],['Yesvantpur Junction',13.0238,77.5508],['SMVT Bengaluru railway station',12.9997,77.6412],['Yelahanka Junction',13.105,77.5919],['Whitefield railway station',12.9957,77.7579],['Devanahalli railway station',13.2475,77.7054],['Krishnarajapuram railway station',13.0006,77.6743]],
+ air:[['Kempegowda International Airport',13.1976,77.7075]],
+ shop:[['Nexus Koramangala',12.9348,77.6113],['Phoenix Marketcity',12.9977,77.6966],['Phoenix Mall of Asia',13.0709,77.5903],['The Galleria Mall, Yelahanka',13.0943,77.5951],['MSR Elements Mall',13.0448,77.6265],['Nexus Shantiniketan',12.9897,77.7281],['Nexus Whitefield',12.9597,77.748],['Forum South Bengaluru',12.888,77.5629],['Orion Mall',13.011,77.5552],['1 MG Mall',12.9736,77.6204]],
+ care:[["St. John's Medical College Hospital",12.9297,77.6184],['Manipal Hospital, Old Airport Road',12.9597,77.6492],['Manipal Hospital, Whitefield',12.9582,77.7454],['Manipal Hospital, Hebbal',13.051,77.5939],['Aster CMI Hospital',13.0546,77.5916],['Bangalore Baptist Hospital',13.0358,77.5895],['Apollo Hospital, Bannerghatta Road',12.8963,77.5983],['Cytecare Hospital',13.1186,77.6079],['Narayana Multispeciality Hospital, HSR',12.9082,77.6435],['Akash Hospital, Devanahalli',13.2328,77.7091],['Regal Hospital',13.083,77.6347],['Chinmaya Mission Hospital',12.9779,77.6462],['Vydehi Hospital',12.9769,77.7268]],
+ work:[['Manyata Tech Park',13.0483,77.6211],['ITPL, Whitefield',12.9878,77.7372],['Bagmane Tech Park',12.9788,77.6589],['Electronic City Phase 1',12.8497,77.665],['Ecospace, Bellandur',12.9283,77.6812],['Embassy GolfLinks',12.9534,77.6443],['Aerospace Park',13.181,77.7241]],
+ see:[['Cubbon Park',12.9743,77.5922],['Lalbagh',12.9483,77.58],['Hebbal Lake',13.0472,77.5867],['Jakkur Lake',13.0867,77.6117],['Yelahanka Lake',13.1121,77.5955],['Agara Lake',12.9202,77.6418],['Ulsoor Lake',12.9824,77.6192],['Nandi Hills',13.3701,77.6842],['Varthur Lake',12.9484,77.7393],['Rachenahalli Lake',13.0625,77.6124],['Turahalli Forest',12.8827,77.5257],['Bangalore Palace',12.9986,77.592],['Nagawara Lake',13.0448,77.6069],['Hennur Biodiversity Park',13.0355,77.6266],['Bannerghatta Zoo',12.8008,77.5745]]};
+/* nearest n places of a kind: [name, km]. The first one always shows, the others only when they are within max km */
+function nearest(area,kind,n=1,max=12){const p=APOS[area];if(!p)return [];const r=Math.PI/180,km=(a,b)=>{const x=(b[1]-a[1])*r*Math.cos((a[0]+b[0])/2*r),y=(b[0]-a[0])*r;return Math.hypot(x,y)*6371};
+  return PLACES[kind].map(x=>[x[0],km(p,[x[1],x[2]])]).filter(x=>x[0]!==area).sort((a,b)=>a[1]-b[1]).slice(0,n).filter((x,i)=>i?x[1]<=max:kind!=='metro'||x[1]<=20)}
+const kmText=k=>k<.95?`${Math.max(100,Math.round(k*10)*100)} m`:k<9.95?`${k.toFixed(1)} km`:`${Math.round(k)} km`;
 const NORTH=['Yelahanka','Jakkur','Hebbal','Hennur','Kogilu','Thanisandra','Devanahalli'];
 const S=(id,kind,t,n,a,g,b,ba,p,r,c,img,tags,x={})=>({id,kind,t,n,a,g,b,ba,p,r,c,img,tags,...x});
 const STAYS=[
@@ -352,7 +369,7 @@ const coMiss=()=>CO_F.filter(([k])=>!payCfg().co[k]).map(x=>x[1]);
 function invNo(id){const t=trips(),i=t.findIndex(x=>x.id===id);if(i<0)return '';if(!t[i].inv){const m=Math.max(2000,...t.map(x=>+String(x.inv||'').split('/').pop()||0));t[i].inv=`BRP/26-27/${String(m+1).padStart(6,'0')}`;try{localStorage.setItem('broopi-trips',JSON.stringify(t))}catch(_){}}return t[i].inv}
 const dfull=d=>new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
 function docHead(title,no,at){const c=payCfg().co,m=coMiss();
-  return `${m.length?`<p class="pdraft"><b>Draft.</b> Not yet provided by Broopi: ${m.map(x=>x==='GSTIN'||x==='CIN'?x:x.toLowerCase()).join(', ')}.</p>`:''}<div class="pdh"><div><img src="${c.logo||'img/logo-text.svg?v=48'}" alt="Broopi">${c.name?`<p><b>${esc(c.name)}</b></p>`:''}<p>${[c.addr&&esc(c.addr),c.gstin&&'GSTIN '+esc(c.gstin),c.cin&&'CIN '+esc(c.cin),c.email&&esc(c.email)].filter(Boolean).join('<br>')}</p></div><div class="r"><h3>${title}</h3><p>${no}<br>${dfull(at)}</p></div></div>`}
+  return `${m.length?`<p class="pdraft"><b>Draft.</b> Not yet provided by Broopi: ${m.map(x=>x==='GSTIN'||x==='CIN'?x:x.toLowerCase()).join(', ')}.</p>`:''}<div class="pdh"><div><img src="${c.logo||'img/logo-text.svg?v=49'}" alt="Broopi">${c.name?`<p><b>${esc(c.name)}</b></p>`:''}<p>${[c.addr&&esc(c.addr),c.gstin&&'GSTIN '+esc(c.gstin),c.cin&&'CIN '+esc(c.cin),c.email&&esc(c.email)].filter(Boolean).join('<br>')}</p></div><div class="r"><h3>${title}</h3><p>${no}<br>${dfull(at)}</p></div></div>`}
 const docRow=(l,r,b,a,c='')=>`<tr${c?` class="${c}"`:''}><td>${l}</td><td>${r}</td><td class="num">${b}</td><td class="num">${a}</td></tr>`;
 const docKV=L=>`<div class="pdk">${L.map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('')}</div>`;
 /* d: {no,at,id,ref,method,paid,guest:{n,email,gst},stay,q,ci,co,guests,owner} ; cn: {amt,why,inv} for a credit note */
@@ -459,8 +476,10 @@ function notifs(){if(!user)return [];const S=NTF(),L=[],day=864e5,dd=d=>d.toLoca
   const push=(id,at,o)=>{if(!S.x[id])L.push({id,at:+new Date(at),un:!S.r[id],...o})};
   push('welcome',user.since||Date.now(),{i:'shield',t:`Welcome to Broopi, ${esc(user.first)}. Booking updates, host replies and stay reminders show up here.`,h:'index.html'});
   if(user.idk)push('idv',user.idAt||user.since||Date.now(),{i:'check',t:'Your identity is verified. Hosts now see the Identity verified badge on your profile.',h:'me.html'});
-  let rv={};try{rv=JSON.parse(localStorage.getItem('broopi-reviews')||'{}')}catch(_){}
+  let rv={},ms={},rd={};try{rv=JSON.parse(localStorage.getItem('broopi-reviews')||'{}')}catch(_){}
+  try{ms=JSON.parse(localStorage.getItem('broopi-msgs')||'{}')||{};rd=JSON.parse(localStorage.getItem('broopi-read')||'{}')||{}}catch(_){}
   allTrips().forEach(t=>{const s=t.stay,h=hostOf(s).n,img=s.img,ds=`${dd(t.ciD)} – ${dd(t.coD)}`,made=t.at||Date.now();
+    const hm=(ms[t.id]||[]).filter(m=>m.from==='them').pop();if(hm)push('msg-'+t.id+'-'+hm.t,hm.t,{img,t:`${esc(h)} sent you a message about ${esc(s.n)}.`,h:`messages.html?t=${encodeURIComponent(t.id)}`,...((rd[t.id]||0)>=hm.t?{un:false}:{})});
     if(t.state==='cancelled'){push('cx-'+t.id,t.cancelAt||made,{img,t:`Your booking at ${esc(s.n)} was cancelled.${t.refundPct?` ${esc(rfText(tripRefund(t)))}.`:''}`,h:'trips.html#cancelled'});return}
     if(t.state==='past'){if(!rv[t.id])push('rv-'+t.id,+t.coD+11*36e5,{img,t:`Review your stay at ${esc(h)}'s place and tell us how it went.`,h:`review.html?b=${encodeURIComponent(t.id)}`});return}
     if(t.status==='Waiting for host'){push('req-'+t.id,made,{img,t:`Your request for ${esc(s.n)} (${ds}) is with ${esc(h)}, who replies within 24 hours.`,h:'trips.html'});return}
@@ -714,6 +733,11 @@ function authInit(){
 const BLOCKED=new Set([12,13,19,20,21,27,28,38,39,45].map(o=>addDays(today,o).getTime()));
 const isFree=st=>{for(let d=new Date(st.ci);d<st.co;d=addDays(d,1))if(BLOCKED.has(d.getTime()))return false;return true};
 const trips=()=>{try{return JSON.parse(localStorage.getItem('broopi-trips')||'[]')}catch(_){return []}};
+/* phone numbers and emails are hidden in chats */
+const maskC=t=>String(t||'').replace(/(\+?\d[\d\s-]{8,}\d)/g,'••••••••••').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g,'••••@••••');
+/* only the owner writes as the host: remove host replies that earlier previews made up by themselves (runs once) */
+try{if(!localStorage.getItem('broopi-msgs-v')){const st=JSON.parse(localStorage.getItem('broopi-msgs')||'{}'),old=/^(Thanks, got it! 👍|Yes, these dates are booked for you and confirmed|I'm checking the calendar now and will confirm|Let me check the calendar and get back|Prices are set on Broopi, so I can't|Yes, there is one free covered parking slot|Check-in is from 2 PM\. If the previous guest|I'll share the exact pin and directions|Thanks for your message! I'll get back to you shortly)/;
+  Object.keys(st).filter(k=>/^BRP-/.test(k)).forEach(k=>{st[k]=st[k].filter(m=>!(m.from==='them'&&old.test(m.text||'')));if(!st[k].length)delete st[k]});localStorage.setItem('broopi-msgs',JSON.stringify(st));localStorage.setItem('broopi-msgs-v','1')}}catch(_){}
 function offerFor(code,s,st){const o=OFFERS.find(x=>x.code===String(code||'').trim().toUpperCase()),n=nightsOf(st);
   if(!o)return {err:"That code isn't valid. Check the spelling and try again."};
   if(n<o.min)return {err:`${o.code} needs a stay of at least ${o.min} nights.`};
@@ -788,7 +812,7 @@ function sideDrag(){const sh=$('.osh'),sd=$('#side');if(!sh||!sd||$('.sgrip'))re
   g.addEventListener('keydown',e=>{const w=clamp(want),n={ArrowLeft:w-10,ArrowRight:w+10,Home:MIN,End:max(),Enter:DEF}[e.key];if(n===undefined)return;e.preventDefault();to(n);keep()});
   addEventListener('resize',show);show()}
 
-window.B={partyRule,stayReviews,RZP,$,$$,esc,inr,inr2,payCfg,savePay,payRule,face,add2,ownShare,payLines,ownLines,lineHTML,sumLines,taxOf,sheet,priceSheet,notice,wait,DOTS,PAYST,RFST,XFER,POLICY,ownSt,payoutOf,cxAt,rfNo,rfSum,refundOf,otherRefunds,tripRefund,rfText,batchDoc,dOf,CO_F,coMiss,invNo,invoiceDoc,statementDoc,savePDF,U,pic,ic,logo,dashMenu,dashPop,sideDrag,CATS,TYPES,NEAR,TRENDING,GETAWAYS,AREAS,LOCS,NORTH,STAYS,GAL,AMEN,AM_IC,HOSTS,OFFERS,
+window.B={nearest,kmText,maskC,partyRule,stayReviews,RZP,$,$$,esc,inr,inr2,payCfg,savePay,payRule,face,add2,ownShare,payLines,ownLines,lineHTML,sumLines,taxOf,sheet,priceSheet,notice,wait,DOTS,PAYST,RFST,XFER,POLICY,ownSt,payoutOf,cxAt,rfNo,rfSum,refundOf,otherRefunds,tripRefund,rfText,batchDoc,dOf,CO_F,coMiss,invNo,invoiceDoc,statementDoc,savePDF,U,pic,ic,logo,dashMenu,dashPop,sideDrag,CATS,TYPES,NEAR,TRENDING,GETAWAYS,AREAS,LOCS,NORTH,STAYS,GAL,AMEN,AM_IC,HOSTS,OFFERS,
  toast,showP,hideP,toggleP,place,Cal,Guests,guestText,guestN,today,addDays,addMonths,iso,fmt,fmtL,range,nightsOf,card,title,rating,rnum,beds,initHeader,applyLang,
  wished:id=>W.has(id),setWish,notifs,ntfMark,ntfDate,listingStatus,isVerified,featuredStays,user:()=>user,setUser:u=>{saveUser(u);drawMe()},gate,allTrips,saveTrip,CLEAN,BLOCKED,isFree,quote,trips,offerFor,hostOf,openAuth,authFlow,ownerFlow,owners,saveOwner,addOwner,issueLogin,ownerUser,ownerOut,pwHash,pwBad,syncStays,liveStays,photosOf,DEMO_OWN,logOut:()=>saveUser(null)};
 }

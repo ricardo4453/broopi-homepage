@@ -101,10 +101,21 @@ const TL={book:'Booked',req:'Request pending',owner:'Blocked by you',maint:'Main
 
 /* ---------- messages (shared store with the guest Messages page) ---------- */
 const MS=()=>LS('broopi-msgs',{});
+/* ready-made texts for the owner. They only fill the message box: nothing reaches the guest until the owner presses Send */
+const tplOf=b=>{const n=first(b.g),s=P(b.p).s;
+  return b.status==='Upcoming'?['Welcome message',`Hi ${n}, thanks for booking ${s.n}! 😊\nCheck-in is from 2 PM. The exact address and ${s.self?'self check-in steps':'caretaker contact'} unlock 24 hours before you arrive.\nLet me know your arrival time or if you need anything.`]
+   :b.status==='Request'?['Request received',`Hi ${n}, thanks for your request for ${s.n}! I'm checking the dates and will confirm soon.`]
+   :b.status==='In stay'?['Hope all is well',`Hi ${n}, I hope you have settled in well. Message me here if you need anything.`]
+   :b.status==='Completed'?['Thank you',`Hi ${n}, thanks for staying with us! We'd be glad if you left a review on Broopi.`]:null};
+const noReply=x=>x.b&&active(x.b)&&tplOf(x.b)&&!x.msgs.some(m=>m.from==='h');
+const tplCard=x=>noReply(x)?`<div class="otp"><i>${ic('chat',19,2)}</i><span><b>${esc(first(x.name))} is waiting to hear from you</b><small>Reply within an hour if you can, 24 hours at most. Nothing is sent until you press Send.</small></span><button type="button" class="btn ghost" data-tpl>Use template</button></div>`:'';
+const fillT=(el,b)=>{const c=$('.otp',el.closest('.oth,.obm'));if(c)c.hidden=true;el.value=tplOf(b)[1];growT(el);el.focus();el.setSelectionRange(el.value.length,el.value.length);el.scrollTop=0};
+const growT=el=>{el.style.height='auto';el.style.height=Math.min(140,el.scrollHeight+3)+'px'};
 function threads(BK){const st=MS(),out=[];
   out.push({id:'osupport',sup:1,name:'Broopi Owner Success',sub:'Ravi · replies within 1 hour',seed:[{from:'g',who:'Ravi',t:Date.now()-5*864e5,text:`Hi ${u.first}, I'm Ravi, your owner success manager at Broopi. Message me here about payouts, verification, pricing approvals or any guest issue.`}]});
   BK.filter(b=>b.status!=='Expired'&&(active(b)||b.co>=D(-10))).forEach(b=>{
     const key=b.own?b.id:'o:'+b.id,seed=[{sys:1,t:b.created,text:b.status==='Request'?`Booking request · ${sd(b.ci)} – ${sd(b.co)}`:`Booking ${b.id} · ${sd(b.ci)} – ${sd(b.co)}`}];
+    if(b.own&&b.msg)seed.push({from:'g',t:b.created+1,text:B.maskC(b.msg)});
     if(!b.own){if(b.msg)seed.push({from:'g',t:b.created+6e4,text:b.msg});
       if(b.status==='Upcoming'&&b.id==='BRP-2612-7954')seed.push({from:'h',t:b.created+30*6e4,text:`Hi ${first(b.g)}, you're all set! Late check-in is fine, the smart lock code comes 24 hours before.`},{from:'g',t:Date.now()-50*6e4,text:'Thank you! Is there a place nearby to grab dinner that late?'});
       if(b.status==='In stay')seed.push({from:'g',t:Date.now()-25*6e4,text:"Hi, the geyser in the second bathroom isn't heating. Could someone take a look?"})}
@@ -143,7 +154,7 @@ function shell(){const name=`${u.first} ${u.last||''}`.trim();
   addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#drw').hidden)closeB()});
   B.sideDrag()}
 const side=o=>{$('#side').classList.toggle('open',o);$('#scrim').classList.toggle('open',o)};
-let BK=[],TH=[],goThread=null;
+let BK=[],TH=[],goThread=null,lastTh=null;
 function counts(){BK=bookings();TH=threads(BK);
   const rq=BK.filter(b=>b.status==='Request').length,um=TH.filter(unr).length,tk=O.tickets.filter(t=>t.st!=='Resolved'&&t.st!=='Closed').length;
   [['bookings',rq],['messages',um],['support',tk]].forEach(([k,n])=>{const e=$('#nb-'+k);e.textContent=n;e.hidden=!n});
@@ -161,6 +172,7 @@ function alerts(){const A=[];
   BK.filter(b=>b.status==='Request').sort((a,b)=>a.deadline-b.deadline).forEach(b=>{const h=(b.deadline-Date.now())/36e5;A.push({c:h<6?'r':'u',i:'timer',t:`<b>${esc(first(b.g))}</b> wants to book ${esc(P(b.p).s.n)}`,s:`Reply · ${left(b)}`,go:`bk:${b.id}`})});
   BK.filter(b=>b.status==='Upcoming'&&b.ci<=D(3)).forEach(b=>A.push({i:'key',t:`<b>${esc(first(b.g))}</b> checks in ${b.ci.getTime()===D(1).getTime()?'tomorrow':wd(b.ci)} at 2 PM`,s:esc(P(b.p).s.n.split(' ').slice(0,2).join(' ')),go:`bk:${b.id}`}));
   BK.filter(b=>b.status==='In stay').forEach(b=>A.push({i:'home',t:`<b>${esc(first(b.g))}</b> is staying now, checks out ${b.co.getTime()===D(1).getTime()?'tomorrow':wd(b.co)}`,s:'In stay',go:`bk:${b.id}`}));
+  TH.filter(x=>x.b&&x.b.own&&x.b.status==='Upcoming'&&noReply(x)&&!unr(x)).forEach(x=>A.push({c:'u',i:'chat',t:`<b>${esc(first(x.name))}</b> booked ${esc(P(x.b.p).s.n)}. Send a welcome message`,s:'Within 24 hours',go:`bk:${x.b.id}`}));
   const um=TH.filter(unr).length;if(um)A.push({c:'u',i:'chat',t:`<b>${um} unread guest message${um>1?'s':''}</b>`,s:'Reply fast',go:'#messages'});
   const nx=payouts().filter(p=>p.st==='Pending').pop();if(nx)A.push({i:'wallet',t:`Payout of <b>${inr(nx.amt)}</b> is due next`,s:sd(nx.date),go:'#earnings'});
   O.docs.filter(d=>d.st==='Expiring').forEach(d=>A.push({c:'r',i:'doc',t:`<b>${esc(d.n)}</b> expires in ${nights(today,new Date(d.exp+'T00:00'))} days`,s:'Contact Broopi',go:'#settings'}));
@@ -184,7 +196,7 @@ function openSS(id){const p=payouts().find(x=>x.b.id===id);if(!p)return toast('T
   openDoc('Settlement statement',B.statementDoc({id:b.id,stay:b.s,owner:O.bank.holder,q:b.m.q,k:p.k,ci:b.ci,co:b.co,p,bank:`${O.bank.bank} •••• ${O.bank.last}`}),'Broopi-settlement-'+b.id)}
 function openBatch(bt){const L=payouts().filter(p=>p.pays.some(t=>t.batch===bt)),t=L[0].pays.find(x=>x.batch===bt);openDoc('Batch settlement statement',B.batchDoc({no:bt,date:t.date,method:t.method,ref:t.ref,owner:O.bank.holder,bank:`${O.bank.bank} •••• ${O.bank.last}`,items:L.map(p=>({id:p.b.id,stay:p.b.s.n,list:p.d.list,ded:B.add2(p.amt,-p.d.adj,-p.d.list),adj:p.d.adj,amt:p.pays.find(x=>x.batch===bt).amt}))}),bt)}
 function monthDoc(M,L){const t=k=>B.add2(...L.map(p=>p.d[k])),n=M.toLocaleDateString('en-IN',{month:'long',year:'numeric'}),c=(l,v,x='')=>`<tr class="${x}"><td>${l}</td><td class="num">${i2(v)}</td></tr>`;
-  return `<div class="pdoc"><div class="pdh"><div><img src="${B.payCfg().co.logo||'img/logo-text.svg?v=48'}" alt="Broopi"><p>${esc(O.bank.holder)}<br>${esc(O.bank.bank)} •••• ${esc(O.bank.last)}</p></div><div class="r"><h3>Monthly payout report</h3><p>${n}<br>${L.length} booking${L.length===1?'':'s'}</p></div></div>
+  return `<div class="pdoc"><div class="pdh"><div><img src="${B.payCfg().co.logo||'img/logo-text.svg?v=49'}" alt="Broopi"><p>${esc(O.bank.holder)}<br>${esc(O.bank.bank)} •••• ${esc(O.bank.last)}</p></div><div class="r"><h3>Monthly payout report</h3><p>${n}<br>${L.length} booking${L.length===1?'':'s'}</p></div></div>
    <table><tbody>${c('Owner-listed price',t('list'))}${t('od')?c('Less owner-funded discounts',-t('od')):''}${c('Less GST deduction',-t('gst'))}${c('Less TDS',-t('tds'))}${c('Less Broopi commission',-t('com'))}${t('adj')?c('Adjustments',t('adj')):''}${c('Net payout',t('net'),'tot')}</tbody></table>
    <table><thead><tr><th>Booking</th><th>Payout</th><th>Method and reference</th><th class="num">Listed price</th><th class="num">Net payout</th></tr></thead><tbody>${L.map(p=>`<tr><td>${p.b.id}<small>${esc(p.b.s.n)}</small></td><td>${payN(p)}<small>${sd(p.date)}</small></td><td>${p.method?esc(short(p.method)):'Not yet'}<small>${esc(p.ref||'')}</small></td><td class="num">${i2(p.d.list)}</td><td class="num">${i2(p.d.net)}</td></tr>`).join('')}</tbody></table>
    <p class="pdn">For payout transparency. It does not replace a tax invoice or a TDS certificate. The GST and TDS treatment is waiting for approval by Broopi's chartered accountant.</p></div>`}
@@ -247,8 +259,8 @@ function detail(){const el=$('#obd'),b=BK.find(x=>x.id===SEL);if(!el)return;
    <div class="obs"><h3>Booking Summary</h3>${B.lineHTML(B.ownLines(q,kOf(b),{adj:(payouts().find(x=>x.b.id===b.id)||{adj:[]}).adj}),'b','tt')}<p class="fhint">Sample figures. GST and TDS treatment is waiting for approval by Broopi's CA.</p></div>
    ${b.status==='Request'?`<div class="oba"><button type="button" class="btn" data-ok="${b.id}">${ic('check',16,2.6)}Confirm Booking</button><button type="button" class="btn ghost" data-no="${b.id}">${ic('x',16,2.4)}Decline</button></div>`:''}
    <div class="obm"><h3>${ic('chat',17,2)}Message with Guest</h3>
-    ${th?`<div class="obms" id="obms">${msgs.length?msgs.map(x=>`<div class="obb2 ${x.from==='g'?'g':'h'}">${x.from==='g'?`<span class="gi">${ini(b.g)}</span>`:''}<p>${esc(x.text)}<time>${tm(x.t)}${x.from==='h'?' · You':''}</time></p></div>`).join(''):`<p class="empty2">No messages yet. Say hello to ${esc(first(b.g))}.</p>`}</div>
-    <form class="obf" id="obf"><label class="att" title="Attach a photo or PDF (up to 5 MB)">${ic('clip',18,2)}<input type="file" id="obfile" accept="image/jpeg,image/png,image/webp,application/pdf" aria-label="Attach a photo or PDF"></label><input id="obt" placeholder="Type a message..." aria-label="Message ${esc(first(b.g))}" maxlength="1000" autocomplete="off"><button type="submit" class="sndb" aria-label="Send">${ic('send',17,2.2)}</button></form>
+    ${th?`<div class="obms" id="obms">${msgs.length?msgs.map(x=>`<div class="obb2 ${x.from==='g'?'g':'h'}">${x.from==='g'?`<span class="gi">${ini(b.g)}</span>`:''}<p>${esc(x.text)}<time>${tm(x.t)}${x.from==='h'?' · You':''}</time></p></div>`).join(''):`<p class="empty2">No messages yet.</p>`}</div>${tplCard(th)}
+    <form class="obf" id="obf"><label class="att" title="Attach a photo or PDF (up to 5 MB)">${ic('clip',18,2)}<input type="file" id="obfile" accept="image/jpeg,image/png,image/webp,application/pdf" aria-label="Attach a photo or PDF"></label><textarea id="obt" rows="1" placeholder="Type a message..." aria-label="Message ${esc(first(b.g))}" maxlength="1000"></textarea><button type="submit" class="sndb" aria-label="Send">${ic('send',17,2.2)}</button></form>
     <a class="oball" href="#messages" data-th="${key}">Open full chat${ic('arrow',14,2.4)}</a>`:`<p class="empty2">Chat closes 10 days after check-out. Raise a ticket if you need help with this stay.</p>`}</div>`;
   const ms=$('#obms');if(ms)ms.scrollTop=ms.scrollHeight;
   $('[data-th]',el)?.addEventListener('click',e=>{goThread=e.currentTarget.dataset.th});
@@ -258,6 +270,8 @@ function detail(){const el=$('#obd'),b=BK.find(x=>x.id===SEL);if(!el)return;
     TH=threads(BK);detail();$('#obt')?.focus();
     if(!b.own)setTimeout(()=>{const s2=MS();(s2[key]=s2[key]||[]).push({from:'me',t:Date.now(),text:'Thank you! 🙏'});put('broopi-msgs',s2);TH=threads(BK);if(SEL===b.id&&$('#obd'))detail();counts()},1500)};
   $('#obf')?.addEventListener('submit',e=>{e.preventDefault();post($('#obt').value)});
+  $('#obt')?.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();post($('#obt').value)}});$('#obt')?.addEventListener('input',e=>growT(e.target));
+  $('.obm [data-tpl]',el)?.addEventListener('click',()=>fillT($('#obt'),b));
   $('#obfile')?.addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
     if(!/^(image\/(jpeg|png|webp)|application\/pdf)$/.test(f.type)){toast('Send a JPG, PNG, WebP photo or a PDF.');return}
     if(f.size>5*1024*1024){toast('That file is over 5 MB. Try a smaller one.');return}
@@ -473,11 +487,11 @@ function chart(months,vals,sel){const el=$('#ech'),W=el.clientWidth||600,H=250,p
 VIEWS.messages=()=>{fresh().innerHTML=`<div class="obox" id="obox"><div class="otl" id="otl"></div><section class="oth" id="oth" aria-live="polite"></section></div>`;
   const list=()=>{$('#otl').innerHTML=TH.map(x=>`<button type="button" class="oti${unr(x)?' unr':''}" data-t="${x.id}" aria-current="${cur===x.id}"><span class="gi${x.sup?' sup':''}">${x.sup?ic('help',22,2):ini(x.name)}</span><span><b>${esc(x.name)}</b><small>${esc(x.sub)}</small><span class="ls">${x.last.from==='h'?'You: ':''}${esc(x.last.text.split('\n')[0])}</span></span><span><time>${ago(x.last.t)}</time>${unr(x)?'<i class="ud"></i>':''}</span></button>`).join('')};
   let cur=null;
-  const open=id=>{const x=TH.find(t=>t.id===id);if(!x)return;cur=id;O.read[id]=Date.now();saveO();$('#obox').classList.add('open');
+  const open=id=>{const x=TH.find(t=>t.id===id);if(!x)return;cur=lastTh=id;O.read[id]=Date.now();saveO();$('#obox').classList.add('open');
     const b=x.b;
     $('#oth').innerHTML=`<div class="othh"><button type="button" class="dx tbk2" aria-label="Back">${ic('back',20,2.4)}</button><span class="gi${x.sup?' sup':''}">${x.sup?ic('help',20,2):ini(x.name)}</span><div class="grow"><b>${esc(x.name)}</b><small>${esc(x.sub)}</small></div></div>
      <div class="oms" id="oms">${b?`<div class="obk">${chip(b)}<span class="grow"><b>${b.id}</b> · ${b.ad+b.ch} guests · you earn ${inr(b.m.net)}</span><button type="button" data-go="bk:${b.id}">Booking</button></div>`:''}${x.msgs.map(m=>m.sys?`<div class="osys">${esc(m.text)}</div>`:`<div class="obb ${m.from}">${esc(m.text)}<time>${m.from==='h'?'You · ':m.who?esc(m.who)+' · ':''}${tm(m.t)}</time></div>`).join('')}</div>
-     <div class="oqr">${(x.sup?['When is my next payout?','Please approve my special price','A guest damaged something']:['Check-in is from 2 PM. The smart lock code comes 24 hours before.','Yes, that works for us!','Sending someone to check right away.','Free parking is in the basement.']).map(q=>`<button type="button">${esc(q)}</button>`).join('')}</div>
+     ${tplCard(x)}<div class="oqr">${b&&tplOf(b)&&!noReply(x)?`<button type="button" class="tp" data-tpl>${ic('doc',14,2.2)}${tplOf(b)[0]}</button>`:''}${(x.sup?['When is my next payout?','Please approve my special price','A guest damaged something']:[b&&!P(b.p).s.self?'Check-in is from 2 PM. The caretaker meets you there.':'Check-in is from 2 PM. The smart lock code comes 24 hours before.','Yes, that works for us!','Sending someone to check right away.','Free parking is in the basement.']).map(q=>`<button type="button">${esc(q)}</button>`).join('')}</div>
      <form class="ocmp" id="ocmp"><textarea id="otx" rows="1" placeholder="Message ${esc(first(x.name))}" aria-label="Write a message" maxlength="1000"></textarea><button type="submit" aria-label="Send">${ic('send',19,2.2)}</button></form>`;
     const ms=$('#oms');ms.scrollTop=ms.scrollHeight;list();counts();
     $('.tbk2').addEventListener('click',()=>{$('#obox').classList.remove('open');cur=null;list()});
@@ -489,7 +503,9 @@ VIEWS.messages=()=>{fresh().innerHTML=`<div class="obox" id="obox"><div class="o
       if(reply)setTimeout(()=>{const s2=MS();(s2[k]=s2[k]||[]).push(x.sup?{from:'them',who:'Ravi',t:Date.now(),text:reply}:{from:'me',t:Date.now(),text:reply});put('broopi-msgs',s2);O.read[k]=Date.now()+1;saveO();TH=threads(BK);if(cur===k)open(k)},1500)};
     $('#ocmp').addEventListener('submit',e=>{e.preventDefault();send($('#otx').value)});
     $('#otx').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send($('#otx').value)}});
-    $('.oqr').addEventListener('click',e=>{const q=e.target.closest('button');if(q)send(q.textContent)})};
+    $('#otx').addEventListener('input',e=>growT(e.target));
+    $('#oth').querySelectorAll('[data-tpl]').forEach(t=>t.addEventListener('click',()=>fillT($('#otx'),b)));
+    $('.oqr').addEventListener('click',e=>{const q=e.target.closest('button');if(q&&!('tpl' in q.dataset))send(q.textContent)})};
   list();$('#otl').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)open(b.dataset.t)});
   if(goThread&&TH.some(t=>t.id===goThread))open(goThread);else if(innerWidth>960)open((TH.find(unr)||TH[0]).id);goThread=null};
 
@@ -590,8 +606,8 @@ function dlg(title,body,onOk,btn='Save',cls=''){od.innerHTML=`<div class="odh"><
 od.addEventListener('click',e=>{if(e.target===od)od.close()});
 
 /* Broopi saved a change in another tab: show it here without a manual refresh */
-addEventListener('storage',e=>{if(!['broopi-admin','broopi-trips'].includes(e.key))return;counts();const k=(location.hash.slice(1)||'home').split('/')[0];
-  if(['home','bookings','earnings','reports'].includes(k)&&!od.open&&$('#drw').hidden&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){const y=scrollY;route();scrollTo(0,y)}});
+addEventListener('storage',e=>{if(!['broopi-admin','broopi-trips','broopi-msgs'].includes(e.key))return;counts();const k=(location.hash.slice(1)||'home').split('/')[0];
+  if(['home','bookings','earnings','reports','messages'].includes(k)&&!od.open&&$('#drw').hidden&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){const y=scrollY;if(k==='messages')goThread=lastTh;route();scrollTo(0,y)}});
 shell();route();
 }
 }

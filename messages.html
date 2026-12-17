@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=48">
+<link rel="stylesheet" href="site.css?v=49">
 <style>
 body{background:var(--tint)}
 .inbox{display:grid;grid-template-columns:360px minmax(0,1fr);height:clamp(540px,calc(100dvh - 230px),820px);border-radius:28px;background:#fff;border:1px solid var(--line);box-shadow:var(--sh);overflow:hidden;margin-bottom:60px}
@@ -61,6 +61,10 @@ body{background:var(--tint)}
 .m.mine{align-self:flex-end;background:var(--grad);color:#fff;border-bottom-right-radius:6px}
 .m.mine time{text-align:right}
 .who{font-size:12px;font-weight:700;color:var(--muted);margin:8px 0 0 4px}
+.wtn{align-self:stretch;display:flex;gap:12px;align-items:center;margin-top:10px;padding:13px 15px;border-radius:18px;background:var(--tint);border:1px dashed var(--line2)}
+.wtn i{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#fff;color:var(--brand)}
+.wtn b{display:block;color:#1e1446;font-size:14.5px}
+.wtn small{display:block;color:var(--muted);font-size:13px;line-height:1.45;margin-top:2px}
 .typ{align-self:flex-start;display:inline-flex;gap:4px;padding:14px 16px;border-radius:20px;background:#f3eff8}
 .typ i{width:7px;height:7px;border-radius:50%;background:#a99bbf;animation:tp 1s infinite}
 .typ i:nth-child(2){animation-delay:.15s}.typ i:nth-child(3){animation-delay:.3s}
@@ -218,7 +222,7 @@ dialog.sdl{width:min(480px,calc(100vw - 24px))}
 <dialog class="sdl" id="sdl" aria-labelledby="sdlT"></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="site.js?v=48"></script>
+<script src="site.js?v=49"></script>
 <script>
 {
 const {$,$$,esc,inr,pic,ic,toast,addDays,today,hostOf,allTrips}=B;
@@ -231,14 +235,15 @@ const when=ts=>{const d=new Date(ts),t0=new Date();t0.setHours(0,0,0,0);return d
 const dayOf=ts=>{const d=new Date(ts),t0=new Date();t0.setHours(0,0,0,0);return d>=t0?'Today':d>=addDays(t0,-1)?'Yesterday':d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'})};
 let F='all',Q='',cur=null,TH=[];
 
-/* threads: support + one per booking. Seed messages are built from the booking, your messages are stored */
+/* threads: support + one per booking. The host side holds only what the owner really sent from the owner dashboard */
+const mine=(t,at)=>t.msg||(t.files||[]).length?[{from:'me',t:at+1,text:B.maskC(t.msg),att:(t.files||[]).map(n=>({k:'file',n}))}]:[];
 function build(){const u=B.user()||{},me=u.first||'there',st=LS('broopi-msgs',{}),since=u.since?new Date(u.since).getTime():Date.now()-2*864e5;
   const out=[{id:'support',kind:'sup',name:'Broopi Support',sub:'Official support · usually replies in a few minutes',seed:[{from:'them',who:'Kavya',t:since+6e4,text:`Hi ${me}! Welcome to Broopi 👋\nI'm Kavya from guest support. Every home on Broopi is checked in person by our team before it goes live.\nIf anything about a booking, payment or refund is unclear, message us here. We're online 7 AM – 11 PM, every day.`}]}];
   allTrips().forEach(t=>{const s=t.stay,h=hostOf(s),at=new Date(t.at||Date.now()).getTime(),dates=`${sd(t.ciD)} – ${sd(t.coD)}`,seed=[];
-    if(t.status==='Waiting for host'){seed.push({sys:1,t:at,text:`Booking request sent for ${dates}. ${h.n} replies within 24 hours.`},{from:'them',t:at+4*6e4,text:`Hi ${me}, thanks for your request for ${s.n}! I'm checking the dates and will confirm very soon.`})}
+    if(t.status==='Waiting for host'){seed.push({sys:1,t:at,text:`Booking request sent for ${dates}. ${h.n} has 24 hours to confirm.`},...mine(t,at))}
     else if(t.status==='Payment pending'){seed.push({sys:1,t:at,text:'Payment pending. We hold the dates while your bank confirms.'})}
-    else{seed.push({sys:1,t:at,text:`Booking confirmed for ${dates} · ${t.id}`},{from:'them',t:at+3*6e4,text:`Hi ${me}, thanks for booking ${s.n}! 😊\nCheck-in is from 2 PM. The exact address and self check-in steps unlock 24 hours before you arrive.\nLet me know your arrival time or if you need anything.`})}
-    if(t.sample&&t.state==='past')seed.push({from:'me',t:t.ciD.getTime()-864e5+10*36e5,text:'Hi! Could we check in around 1 PM?'},{from:'them',t:t.ciD.getTime()-864e5+10.5*36e5,text:'Sure, the flat will be ready by 1 PM. Parking is in the basement, slot B-12.'},{from:'them',t:t.coD.getTime()+14*36e5,text:'Thanks for staying with us! Hope you enjoyed the lake view. A review would really help 🙏'});
+    else{seed.push({sys:1,t:at,text:`Booking confirmed for ${dates} · ${t.id}`},...mine(t,at))}
+    if(t.sample&&t.state==='past')seed.push({from:'me',t:t.ciD.getTime()-864e5+10*36e5,text:'Hi! Could we check in around 1 PM?'},{from:'them',t:t.ciD.getTime()-864e5+10.5*36e5,text:'Sure, the flat will be ready by 1 PM. Parking is in the basement, slot B-12.'});
     if(t.state==='cancelled')seed.push({sys:1,t:new Date(t.cancelAt||at).getTime(),text:`Booking cancelled${t.refundPct?` · ${inr(Math.round(t.total*t.refundPct/100))} refund ${t.sample?'sent':'started'}`:''}`});
     out.push({id:t.id,kind:'host',name:h.n,sub:`Host · ${s.n}`,trip:t,seed})});
   out.forEach(x=>{x.msgs=x.seed.concat(st[x.id]||[]).sort((a,b)=>a.t-b.t);x.last=x.msgs[x.msgs.length-1]});
@@ -275,7 +280,7 @@ const kb=n=>n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024)
 function shrink(f){return new Promise((ok,no)=>{const r=new FileReader();r.onerror=no;r.onload=()=>{const im=new Image();im.onerror=no;im.onload=()=>{const k=Math.min(1,480/Math.max(im.width,im.height)),c=document.createElement('canvas');
   c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.72))};im.src=r.result};r.readAsDataURL(f)})}
 const attH=m=>{if(!m.att||!m.att.length)return '';const im=m.att.filter(a=>a.k==='img'),fl=m.att.filter(a=>a.k!=='img');
-  return (im.length?`<div class="ims">${im.map(a=>`<img src="${a.src}" alt="${esc(a.n)}">`).join('')}</div>`:'')+fl.map(a=>`<div class="fil">${ic('doc',18,2)}<span>${esc(a.n)}</span><small>${kb(a.sz||0)}</small></div>`).join('')};
+  return (im.length?`<div class="ims">${im.map(a=>`<img src="${a.src}" alt="${esc(a.n)}">`).join('')}</div>`:'')+fl.map(a=>`<div class="fil">${ic('doc',18,2)}<span>${esc(a.n)}</span>${a.sz?`<small>${kb(a.sz)}</small>`:''}</div>`).join('')};
 const bkH=m=>{if(!m.bk)return '';const t=allTrips().find(x=>x.id===m.bk);if(!t)return '';const n=Math.round((t.coD-t.ciD)/864e5);
   return `<a class="bkc" href="trips.html?b=${encodeURIComponent(t.id)}">${pic(t.stay.img,'')}<span><b>${esc(t.stay.n)}</b><small>${sd(t.ciD)} – ${sd(t.coD)} ${t.coD.getFullYear()} · ${n} night${n>1?'s':''}</small><small>Booking ID: ${esc(t.id)}</small></span>${ic('right',18,2.4)}</a>`};
 const bub=m=>`<div class="m ${m.from==='me'?'mine':'them'}">${attH(m)}${bkH(m)}${m.text?esc(m.text):''}<time>${tm(m.t)}</time></div>`;
@@ -284,7 +289,7 @@ function open(id,push){const x=TH.find(t=>t.id===id);if(!x)return;cur=id;const r
   $('#ib').classList.add('open');if(push)history.replaceState(null,'','?t='+encodeURIComponent(id));
   const t=x.trip,s=t&&t.stay;
   $('#th').innerHTML=`<div class="thh"><button type="button" class="dx tbk" aria-label="Back to conversations">${ic('back',20,2.4)}</button>${avatar(x)}<div class="grow"><b>${esc(x.name)}${x.kind==='sup'?`<span class="vb" title="Official Broopi account" style="margin-left:6px;vertical-align:-3px">${ic('shield',17,2.4)}</span>`:''}${t&&hostOf(s).sh?`<span class="shb">${ic('award',12,2.4)}Star Host</span>`:''}</b><small>${x.kind==='sup'?'<i></i>Official support · usually replies in a few minutes':esc(x.sub)}</small></div>${t?`<a class="btn ghost" href="listing.html?s=${s.id}#host">${ic('user',17,2.2)}<span>View profile</span></a><a class="btn ghost" href="trips.html?b=${encodeURIComponent(t.id)}">${ic('bag',17,2.2)}<span>Trip</span></a>`:`<button type="button" class="btn ghost ecb" id="ecB">${ic('x',16,2.4)}<span>End chat</span></button><button type="button" class="dx dtb" id="dtB" aria-label="Chat details" aria-expanded="false">${ic('info',20,2.2)}</button>`}</div>
-   <div class="msgs" id="msgs">${t?`<div class="ctx">${pic(s.img,s.n)}<div class="grow"><b>${esc(s.n)}</b><small>${sd(t.ciD)} – ${sd(t.coD)} · ${t.status} · ${t.id}</small></div><a href="listing.html?s=${s.id}">View stay</a></div>`:''}${bubbles(x)}</div>
+   <div class="msgs" id="msgs">${talk(x)}</div>
    ${t?`<div class="qr qa" role="group" aria-label="Quick actions">${QA.map(([k,i,l])=>`<button type="button" data-qa="${k}">${ic(i,17,2)}${l}</button>`).join('')}</div>`:`<div class="qr" role="group" aria-label="Quick replies">${QR.sup.map(q=>`<button type="button">${q}</button>`).join('')}</div>`}
    <p class="warn" id="warn" hidden>For your safety, phone numbers and emails are hidden until a booking is confirmed. Keep payments on Broopi.</p>
    <form class="cmp" id="cmp"><button type="button" class="cbt" id="atF" aria-label="Attach a file (PDF or photo)" title="Attach a file">${ic('plus',20,2.2)}</button><button type="button" class="cbt" id="atI" aria-label="Send photos" title="Send photos">${ic('photo',19,2)}</button>
@@ -371,15 +376,18 @@ function bubbles(x){let day='',prev='';return x.msgs.map(m=>{let h='';const d=da
   if(m.sys){prev='';return h+`<div class="sys">${ic('check',14,2.6)}${esc(m.text)}</div>`}
   if(m.from==='them'&&prev!=='them'&&x.kind==='sup')h+=`<div class="who">${esc(m.who||'Broopi Support')}</div>`;prev=m.from;
   return h+bub(m)}).join('')}
+/* the chat as the guest sees it: the stay, the messages, and a note while the host has not answered yet */
+function waits(x){const t=x.trip;if(!t||t.state==='cancelled'||t.status==='Payment pending')return false;const M=x.msgs.filter(m=>!m.sys),l=M[M.length-1];return l?l.from==='me':t.state!=='past'}
+function talk(x){const t=x.trip,s=t&&t.stay;
+  return (t?`<div class="ctx">${pic(s.img,s.n)}<div class="grow"><b>${esc(s.n)}</b><small>${sd(t.ciD)} – ${sd(t.coD)} · ${t.status} · ${t.id}</small></div><a href="listing.html?s=${s.id}">View stay</a></div>`:'')+bubbles(x)
+   +(waits(x)?`<div class="wtn"><i>${ic('clock',19,2.2)}</i><span><b>Waiting for ${esc(x.name)} to reply</b><small>Hosts usually reply within an hour. It can take up to 24 hours. We'll notify you here.</small></span></div>`:'')}
 const scroll=()=>{const m=$('#msgs');if(m)m.scrollTop=m.scrollHeight};
 
+/* Broopi Support only: hosts answer by themselves from the owner dashboard */
 function reply(x,text,att,bk){const q=text.toLowerCase(),me=(B.user()||{}).first||'';
-  if(!q.trim()&&att&&att.length)return x.kind==='sup'?{who:'Kavya',text:`Thanks ${me}, we've got your file${att.length>1?'s':''}. We'll look and reply here shortly.`}:{text:'Thanks, got it! 👍'};
-  if(x.kind!=='sup'&&/still available/.test(q))return {text:x.trip.status==='Confirmed'?'Yes, these dates are booked for you and confirmed. See you soon! 😊':x.trip.status==='Waiting for host'?'I\'m checking the calendar now and will confirm your request within 24 hours.':'Let me check the calendar and get back to you shortly.'};
-  if(x.kind!=='sup'&&/better price|offer/.test(q))return {text:'Prices are set on Broopi, so I can\'t change them in chat. If I can do a special price, I\'ll send it as an offer on Broopi and it will show at checkout.'};
-  if(x.kind==='sup'&&!q.trim()&&bk)return {who:'Kavya',text:`Thanks ${me}, I can see booking ${bk}. What would you like help with?`};
-  if(x.kind==='sup')return {who:'Kavya',text:`Thanks ${me}! ${/refund/.test(q)?'Refunds reach your account 5–7 working days after cancellation. I\'ll check its status with the bank now.':/date|change/.test(q)?'Tell me the new dates and I\'ll check them with the host.':/pay/.test(q)?'If money left your account, it is either confirmed or refunded automatically within 48 hours.':'Someone from the team will reply here shortly.'}`};
-  return {text:/park/.test(q)?'Yes, there is one free covered parking slot for guests.':/early|check in|check-in|time/.test(q)?'Check-in is from 2 PM. If the previous guest leaves early, I can let you in sooner. I\'ll confirm a day before.':/reach|address|direction|where/.test(q)?'I\'ll share the exact pin and directions 24 hours before check-in. It\'s easy to find by cab.':'Thanks for your message! I\'ll get back to you shortly.'}}
+  if(!q.trim()&&att&&att.length)return {who:'Kavya',text:`Thanks ${me}, we've got your file${att.length>1?'s':''}. We'll look and reply here shortly.`};
+  if(!q.trim()&&bk)return {who:'Kavya',text:`Thanks ${me}, I can see booking ${bk}. What would you like help with?`};
+  return {who:'Kavya',text:`Thanks ${me}! ${/refund/.test(q)?'Refunds reach your account 5–7 working days after cancellation. I\'ll check its status with the bank now.':/date|change/.test(q)?'Tell me the new dates and I\'ll check them with the host.':/pay/.test(q)?'If money left your account, it is either confirmed or refunded automatically within 48 hours.':'Someone from the team will reply here shortly.'}`}}
 
 function send(x,raw,att=[],bk=null,custom=null){let text=raw.trim();const masked=text.replace(/(\+?\d[\d\s-]{8,}\d)/g,'••••••••••').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g,'••••@••••');
   $('#warn').hidden=masked===text;text=masked;
@@ -387,10 +395,17 @@ function send(x,raw,att=[],bk=null,custom=null){let text=raw.trim();const masked
   try{localStorage.setItem('broopi-msgs',JSON.stringify(st))}catch(_){toast('This preview ran out of storage for photos. Try fewer or smaller photos.');st[x.id].pop();return}
   x.msgs.push(me);x.last=me;
   const tx=$('#tx');tx.value='';tx.style.height='';$('.snd').disabled=true;$('#cat').innerHTML='';
+  if(x.kind!=='sup'){$('#msgs').innerHTML=talk(x);scroll();list();return}
   $('#msgs').innerHTML=$('#msgs').innerHTML.replace(/<div class="typ"[\s\S]*$/,'')+bub(me)+`<div class="typ" aria-label="${esc(x.name)} is typing"><i></i><i></i><i></i></div>`;scroll();list();
   setTimeout(()=>{const r=custom||reply(x,raw,att,bk),m={from:'them',t:Date.now(),...r};const st2=LS('broopi-msgs',{});(st2[x.id]=st2[x.id]||[]).push(m);put('broopi-msgs',st2);
     const rd=readMap();if(cur===x.id){rd[x.id]=Date.now()+1;put('broopi-read',rd)}
-    x.msgs.push(m);x.last=m;if(cur===x.id){$('#msgs').innerHTML=($('.ctx')?$('.ctx').outerHTML:'')+bubbles(x);scroll()}list();badge()},1600)}
+    x.msgs.push(m);x.last=m;if(cur===x.id){$('#msgs').innerHTML=talk(x);scroll()}list();badge()},1600)}
+
+/* the owner replied in another tab: show it without a refresh */
+const seen=x=>{if(!document.hidden){const r=readMap();r[x.id]=Date.now();put('broopi-read',r)}};
+addEventListener('storage',e=>{if(!['broopi-msgs','broopi-trips'].includes(e.key)||!$('#its'))return;const old=TH;TH=build().map(n=>{const o=old.find(x=>x.id===n.id);return o?Object.assign(o,n):n});
+  const x=TH.find(t=>t.id===cur);if(x&&$('#msgs')){seen(x);$('#msgs').innerHTML=talk(x);scroll()}list();badge()});
+document.addEventListener('visibilitychange',()=>{const x=TH.find(t=>t.id===cur);if(x&&$('#its')){seen(x);list();badge()}});
 
 $('#sdl').addEventListener('click',e=>{if(e.target===$('#sdl'))$('#sdl').close()});
 B.gate($('#pg'),render,'your messages');

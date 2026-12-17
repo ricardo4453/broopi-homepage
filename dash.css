@@ -270,6 +270,16 @@ body.oa{background:#f7f3fb}
 .ocmp textarea{flex:1;min-height:46px;max-height:140px;padding:12px 15px;border-radius:22px;border:1.5px solid var(--line2);font:inherit;font-size:14.5px;resize:none}
 .ocmp textarea:focus{outline:none;border-color:var(--brand)}
 .ocmp button{width:46px;height:46px;border-radius:50%;border:0;background:var(--grad);color:#fff;display:grid;place-items:center;flex:none}
+.otp{display:flex;gap:12px;align-items:center;margin:10px 16px 0;padding:12px 14px;border-radius:16px;background:var(--tint);border:1px dashed var(--line2)}
+.otp[hidden]{display:none}
+.otp i{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#fff;color:var(--brand)}
+.otp span{flex:1;min-width:0}
+.otp b{display:block;font-size:14px;color:#1e1446}
+.otp small{display:block;font-size:12.5px;line-height:1.45;color:var(--muted);margin-top:2px}
+.otp .btn{flex:none;min-height:38px;padding:0 14px;font-size:13.5px;background:#fff}
+.obm .otp{margin:8px 0 0;flex-wrap:wrap}.obm .otp span{flex-basis:calc(100% - 60px)}.obm .otp .btn{width:100%}
+@media(max-width:560px){.otp{flex-wrap:wrap}.otp span{flex-basis:calc(100% - 60px)}.otp .btn{width:100%}}
+.oqr .tp{display:inline-flex;align-items:center;gap:6px;background:var(--tint2)}
 .oqr{display:flex;gap:8px;overflow-x:auto;padding:10px 16px 0;scrollbar-width:none}
 .oqr button{flex:none;height:32px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line2);background:#fff;color:var(--brand);font-weight:700;font-size:12.5px}
 /* support + settings */
@@ -550,6 +560,7 @@ a.kp:hover{box-shadow:var(--sh);transform:translateY(-1px)}
 .obb2 time{display:block;font-size:11px;color:var(--muted);margin-top:4px;text-align:right}
 .obb2 .gi{width:30px;height:30px;font-size:11px}
 .obf{display:grid;grid-template-columns:42px minmax(0,1fr) 44px;gap:8px;align-items:center;margin-top:8px}
+.obf textarea#obt{padding:11px 12px;line-height:1.4;resize:none;max-height:140px}
 .obf #obt,.obf .mi{height:44px;border-radius:12px;border:1.5px solid var(--line2);padding:0 12px;font:inherit;font-size:14px;min-width:0;background:#fff}
 .att{position:relative;width:42px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--muted);cursor:pointer}
 .att:hover{background:var(--tint);color:var(--brand)}

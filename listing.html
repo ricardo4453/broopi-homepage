@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=48">
+<link rel="stylesheet" href="site.css?v=49">
 <style>
 @view-transition{navigation:auto}
 .lw{max-width:1240px}
@@ -129,6 +129,23 @@
 .locx p{margin:0 0 10px;display:flex;gap:8px;align-items:flex-start}
 .locx svg{color:var(--brand);flex:none;margin-top:2px}
 .locx ul{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px;color:#3b3355;font-size:14.5px}
+.nph{margin:26px 0 12px;font-size:18px;color:#1e1446}
+.npg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.npc{padding:16px 16px 8px;border:1px solid var(--line);border-radius:20px;background:#fff}
+.locx .npc{margin-top:16px}
+.npc h3{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:15px;color:#1e1446}
+.npc h3 svg{color:var(--brand);margin:0}
+.npc ul,.locx .npc ul{list-style:none;margin:0;padding:0;display:block}
+.npc li+li{border-top:1px solid var(--line)}
+.npc a{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 0;color:var(--ink2);font-size:14px;line-height:1.35}
+.npc a:hover span{color:var(--brand);text-decoration:underline}
+.npc a i{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--tint2);color:var(--brand)}
+.npc a i svg{margin:0}
+.npc a span{flex:1;min-width:0}
+.npc a b{flex:none;color:#1e1446;font-size:13.5px;white-space:nowrap}
+.npn{margin:12px 0 0;color:var(--muted);font-size:12.5px;line-height:1.5}
+.npn a{text-decoration:underline}
+@media(max-width:860px){.npg{grid-template-columns:1fr}}
 @media(max-width:700px){.loc{grid-template-columns:1fr}}
 
 .hbox{margin-top:16px;border:1px solid var(--line);border-radius:24px;padding:22px;background:linear-gradient(180deg,#fff,#fdf8ff);box-shadow:var(--sh)}
@@ -339,7 +356,7 @@ dialog.rtb{width:min(1080px,calc(100vw - 24px));max-width:none;max-height:calc(1
       <section class="amen" id="amen"></section>
       <section id="dates"><h2 id="dT">Select your dates</h2><p class="sub" id="dS">Add your travel dates for exact pricing</p><div class="ical"><div id="iCal"></div><div class="icf"><span>Struck-through dates are already booked</span><button class="link" type="button" id="iClr">Clear dates</button></div></div></section>
       <section id="reviews"></section>
-      <section id="where"><h2>Location and neighbourhood</h2><div class="loc"><div class="map" id="map"></div><div class="locx" id="locx"></div></div></section>
+      <section id="where"><h2>Location and neighbourhood</h2><div class="loc"><div class="map" id="map"></div><div class="locx" id="locx"></div></div><div id="nearX"></div></section>
       <section class="host" id="host"></section>
       <section id="rules"><h2>Before you book</h2><div class="rules" id="rulesL"></div></section>
     </div>
@@ -379,7 +396,7 @@ dialog.rtb{width:min(1080px,calc(100vw - 24px));max-width:none;max-height:calc(1
 <dialog class="lb" id="lb" aria-labelledby="lbC"><div class="lbh"><span id="lbC"></span><button class="dx" type="button" id="lbX" aria-label="Close photos"></button></div><div class="lbs"><img id="lbImg" src="" alt=""><button class="gn p" type="button" id="lbP" aria-label="Previous photo"></button><button class="gn n" type="button" id="lbN" aria-label="Next photo"></button></div><div class="lbt" id="lbT"></div></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="site.js?v=48"></script>
+<script src="site.js?v=49"></script>
 <script>
 {
 const {$,$$,esc,inr,pic,ic,U,AREAS,STAYS,GAL,AMEN,AM_IC,HOSTS,OFFERS,toast,showP,hideP,toggleP,Cal,Guests,guestText,guestN,today,addDays,fmt,fmtL,range,nightsOf,card,title,rnum,beds}=B;
@@ -473,8 +490,11 @@ if(location.hash==='#reviews')addEventListener('load',()=>setTimeout(()=>$('#rev
 
 /* location */
 $('#map').innerHTML=`<iframe title="Map of ${esc(s.a)}, Bengaluru" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=${encodeURIComponent(s.a+', Bengaluru, Karnataka')}&z=13&output=embed"></iframe>`;
-$('#locx').innerHTML=`<p>${ic('pin',18,2)}<span><b>${esc(s.a)}, Bengaluru</b><br><span style="color:var(--muted)">Excellent location · 4.8/5</span></span></p><a class="link" href="https://maps.google.com/?q=${encodeURIComponent(s.a+', Bengaluru')}" target="_blank" rel="noopener">Show on map ${ic('arrow',16,2.2)}</a>
- <ul>${(area?area.near:['Easy road access from the city','Shops and restaurants nearby','Exact directions shared after booking']).map(x=>`<li>${ic('check',16,2.4)} ${esc(x)}</li>`).join('')}</ul><p style="margin-top:14px;color:var(--muted);font-size:14px">The exact address is shared after you book.</p>`;
+/* nearest places, see nearest() in site.js */
+const NP=B.nearest(s.a,'air').length>0,npCard=(i,h,G)=>`<div class="npc"><h3>${ic(i,19,2)}${h}</h3><ul>${G.flatMap(([g,k,n])=>B.nearest(s.a,k,n).map(([p,km])=>`<li><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p+', Bengaluru')}" target="_blank" rel="noopener"><i>${ic(g,17,2)}</i><span>${esc(p)}</span><b>${B.kmText(km)}</b></a></li>`)).join('')}</ul></div>`;
+$('#nearX').innerHTML=NP?`<h3 class="nph">What's nearby</h3><div class="npg">${npCard('bag','Shopping',[['bag','shop',2]])}${npCard('cross','Hospitals',[['cross','care',2]])}${npCard('trees','Work and sights',[['building','work',1],['trees','see',2]])}</div><p class="npn">Straight-line distance from the centre of ${esc(s.a)}, so the road is a little longer. Place data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors.</p>`:'';
+$('#locx').innerHTML=`<p>${ic('pin',18,2)}<span><b>${esc(s.a)}, Bengaluru</b>${s.sc?'<br><span style="color:var(--muted)">Excellent location · 4.8/5</span>':''}</span></p><a class="link" href="https://maps.google.com/?q=${encodeURIComponent(s.a+', Bengaluru')}" target="_blank" rel="noopener">Show on map ${ic('arrow',16,2.2)}</a>
+ ${NP?npCard('train','Getting around',[['train','metro',1],['train','rail',1],['plane','air',1]]):`<ul>${(area?area.near:['Easy road access from the city','Shops and restaurants nearby','Exact directions shared after booking']).map(x=>`<li>${ic('check',16,2.4)} ${esc(x)}</li>`).join('')}</ul>`}<p style="margin-top:14px;color:var(--muted);font-size:14px">The exact address is shared after you book.</p>`;
 
 /* host */
 const since=['Jan','Mar','Apr','Jun'][idx%4]+' 2026';
