@@ -367,3 +367,28 @@ footer .lang button[aria-pressed=true]{background:#fff;color:var(--p-700)}
 :root{--sb:max(34px,calc(env(safe-area-inset-bottom) + 22px))}
 .pop.swap{animation:sheetSwap .18s ease-out!important}
 @keyframes sheetSwap{from{opacity:.4}}
+
+/* price lines, invoice and settlement statement */
+.psub{border-top:1px dashed var(--line2);padding-top:8px;font-weight:700}
+.pdoc{font-size:13.5px;color:#1e1446;display:grid;gap:14px}
+.pdoc p{margin:0}
+.pdoc .pdraft{padding:10px 12px;border-radius:12px;background:#fff6e0;color:#7a4b00;font-size:12.5px;line-height:1.5}
+.pdh{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;border-bottom:2px solid #1e1446;padding-bottom:12px}
+.pdh img{height:24px;width:auto;max-width:170px;display:block;margin-bottom:8px}
+.pdh p{font-size:12.5px;color:var(--muted);line-height:1.5;overflow-wrap:anywhere}
+.pdh h3{font-size:18px;margin:0 0 4px}
+.pdh .r{text-align:right;flex:none;max-width:55%}
+.pdk{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.pdk small,.pdoc td small{display:block;color:var(--muted);font-size:12px}
+.pdk b{overflow-wrap:anywhere}
+.pdk i{display:block;font-style:normal;font-weight:500;font-size:12.5px;color:var(--muted)}
+.pdoc table{width:100%;border-collapse:collapse}
+.pdoc th,.pdoc td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.pdoc th{font-size:11.5px;color:var(--muted)}
+.pdoc .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pdoc .sec td{font-weight:700;background:#fbf7ff;padding:8px}
+.pdoc .tot td{font-weight:800;font-size:15px;border-bottom:0;border-top:2px solid #1e1446}
+.pdn{font-size:12px;color:var(--muted);line-height:1.5}
+@media(max-width:520px){.pdoc{font-size:12.5px}.pdoc .tot td{font-size:13.5px}.pdoc th,.pdoc td{padding:7px 3px}}
+.amt{flex:none;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.btn[hidden]{display:none}

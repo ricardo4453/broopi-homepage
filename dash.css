@@ -632,3 +632,15 @@ dialog.od.wide{width:min(760px,calc(100vw - 24px))}
 .dpf .btn{flex:1 1 auto;white-space:nowrap;padding-inline:16px}
 @media(max-width:560px){.dpf .btn{flex-basis:calc(50% - 5px);padding-inline:10px;font-size:14px}}
 .tbl td .tbtn+.tbtn{margin-top:4px}
+
+/* finance documents and price lines */
+.prv .neg b{color:#be123c}
+.kv3 .neg b,.obs .neg b{color:#be123c}
+.pnl .ph2 .lnk+.lnk{margin-left:10px}
+@media print{.dpan{box-shadow:none;overflow:visible}.drw{inset:auto;overflow:visible}.dph{border:0}.toast,.mnav{display:none!important}}
+.tbl .mono{white-space:nowrap}
+.brk b{flex:none}
+@media(max-width:640px){.otop h1{white-space:normal;line-height:1.15}}
+.tbl .w2{display:block;min-width:130px}
+.nav2 .gi2 a{height:auto;min-height:34px;line-height:1.2}
+@media print{html,body,.ow,.omain{background:#fff!important}}

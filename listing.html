@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=44">
+<link rel="stylesheet" href="site.css?v=45">
 <style>
 .lw{max-width:1240px}
 .crumbs{display:flex;flex-wrap:wrap;gap:0 6px;align-items:center;font-size:13.5px;color:var(--muted);padding-top:12px}
@@ -329,7 +329,7 @@ dialog.rtb{width:min(1080px,calc(100vw - 24px));max-width:none;max-height:calc(1
 <dialog class="lb" id="lb" aria-labelledby="lbC"><div class="lbh"><span id="lbC"></span><button class="dx" type="button" id="lbX" aria-label="Close photos"></button></div><div class="lbs"><img id="lbImg" src="" alt=""><button class="gn p" type="button" id="lbP" aria-label="Previous photo"></button><button class="gn n" type="button" id="lbN" aria-label="Next photo"></button></div><div class="lbt" id="lbT"></div></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="site.js?v=44"></script>
+<script src="site.js?v=45"></script>
 <script>
 {
 const {$,$$,esc,inr,pic,ic,U,AREAS,STAYS,GAL,AMEN,AM_IC,HOSTS,OFFERS,toast,showP,hideP,toggleP,Cal,Guests,guestText,guestN,today,addDays,fmt,fmtL,range,nightsOf,card,title,rnum,beds}=B;
@@ -452,10 +452,10 @@ Guests($('#bGp'),st,s.g,upd,()=>hideP());
 $('#bG').addEventListener('click',e=>toggleP($('#bGp'),e.currentTarget));
 $('#disc').addEventListener('click',()=>{coupon=!coupon;if(coupon&&nightsOf(st)&&nightsOf(st)<FS.min){coupon=false;toast(`${FS.code} needs at least ${FS.min} nights.`)}else toast(coupon?`${FS.code} applied: 10% off, up to ₹1,000.`:`${FS.code} removed.`);upd()});
 function calc(){const n=nightsOf(st);return B.quote(s,n,coupon&&n>=FS.min?FS:null)}
-const sumHTML=c=>`<div><span>${c.n} night${c.n>1?'s':''} × ${inr(s.p)}</span><span>${inr(c.base)}</span></div>${c.clean?`<div><span>Cleaning fee</span><span>${inr(c.clean)}</span></div>`:''}${c.disc?`<div class="dc"><span>${FS.code} discount</span><span>−${inr(c.disc)}</span></div>`:''}<div><span>Taxes (GST ${c.rate}%)</span><span>${inr(c.gst)}</span></div><div class="tot"><span>Total (INR)</span><span>${inr(c.total)}</span></div>`;
+const sumHTML=c=>B.lineHTML(B.payLines(c));
 function upd(){
   const c=calc();
-  $('#bT').innerHTML=c?`${inr(c.total)} <small>for ${c.n} night${c.n>1?'s':''}</small>`:`${inr(s.p)} <small>for 1 night</small>`;
+  $('#bT').innerHTML=c?`${B.inr2(c.total)} <small>for ${c.n} night${c.n>1?'s':''}</small>`:`${inr(s.gp)} <small>for 1 night, plus GST</small>`;
   $('#disc').innerHTML=`${ic('tag',16,2.2)}${coupon?`${FS.code} applied · tap to remove`:`Use ${FS.code} for 10% off your first stay`}`;$('#disc').setAttribute('aria-pressed',coupon);
   $('#bIn').innerHTML=`${ic('cal',22,1.8)}<span><small>Check-in</small><span class="${st.ci?'set':''}">${st.ci?st.ci.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'}):'Add date'}</span></span>`;
   $('#bOut').innerHTML=`${ic('cal',22,1.8)}<span><small>Check-out</small><span class="${st.co?'set':''}">${st.co?st.co.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'}):'Add date'}</span></span>`;
@@ -466,7 +466,7 @@ function upd(){
   $('#sum').innerHTML=c?sumHTML(c):'';
   $('#dT').textContent=c?`${c.n} night${c.n>1?'s':''} in ${s.a}`:'Select your dates';
   $('#dS').textContent=c?`${fmtL(st.ci)} – ${fmtL(st.co)}`:'Add your travel dates for exact pricing';
-  $('#mbP').textContent=c?inr(c.total):inr(s.p)+' night';$('#mbD').textContent=c?`${range(st)} · ${guestText(st)}`:'Add dates for the total';$('#mbBtn').textContent=c?'Book Now':'Check availability';
+  $('#mbP').textContent=c?B.inr2(c.total):inr(s.gp)+' night';$('#mbD').textContent=c?`${range(st)} · ${guestText(st)}`:'Add dates for the total';$('#mbBtn').textContent=c?'Book Now':'Check availability';
   const mD=$('#mD'),mG=$('#mG');if(mD)mD.textContent=c?range(st):'Add dates';if(mG)mG.textContent=guestText(st);
   B.applyLang();
 }

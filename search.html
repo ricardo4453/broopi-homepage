@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-<link rel="stylesheet" href="site.css?v=44">
+<link rel="stylesheet" href="site.css?v=45">
 <style>
 /* toolbar */
 .sbar{position:sticky;top:81px;z-index:40;background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
@@ -242,7 +242,7 @@ dialog.fd[open]{animation:drawerIn .35s cubic-bezier(.2,.8,.2,1)}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-<script src="site.js?v=44"></script>
+<script src="site.js?v=45"></script>
 <script>
 {
 const {$,$$,esc,inr,pic,ic,AMEN,toast,guestText,range,nightsOf,card}=B;
@@ -268,7 +268,7 @@ const center=CO[where]||CO.Bengaluru,inCity=where==='Bengaluru'||!CO[where];
 
 /* ---------- filters ---------- */
 const amOf=s=>{const h=s.am||AMEN[s.t].has;return h.includes('Kitchenette')?h.concat('Kitchen'):h};
-const PR=STAYS.map(s=>s.p),LO=Math.floor(Math.min(...PR)/500)*500,HI=Math.ceil(Math.max(...PR)/500)*500;
+const PR=STAYS.map(s=>s.gp),LO=Math.floor(Math.min(...PR)/500)*500,HI=Math.ceil(Math.max(...PR)/500)*500;
 const AMS=['Wi-Fi','Air conditioning','Kitchen','Free parking','Pool','Dedicated workspace','Washing machine','Power backup','TV','Garden','Barbecue grill','Caretaker','Gym','Daily housekeeping','Lift','Pets allowed','Bonfire area','Hot water'];
 const AMI={'Wi-Fi':'wifi','Air conditioning':'snow','Kitchen':'kitchen','Free parking':'car','Pool':'pool','Dedicated workspace':'desk','Washing machine':'washer','Power backup':'bolt','TV':'tv','Garden':'trees','Barbecue grill':'grill','Caretaker':'user','Gym':'gym','Daily housekeeping':'sparkle','Lift':'lift','Pets allowed':'paw','Bonfire area':'fire','Hot water':'water'};
 const BK=[['inst','Instant Book','bolt',s=>s.inst],['self','Self check-in','key',s=>s.self],['fav','Broopi Pick','sparkle',s=>s.fav],['sh','Star Host','award',s=>s.sh],['new','Newly added','calspark',s=>!s.c]];
@@ -282,7 +282,7 @@ let F={type:qp.get('type')||'any',min:+qp.get('min')||LO,max:+qp.get('max')||HI,
 let pm=n&&qp.get('pm')!=='night'?'trip':'night';const N=()=>pm==='trip'?n:0;
 const clone=f=>({...f,am:new Set(f.am),bk:new Set(f.bk),kinds:new Set(f.kinds)});
 const base=s=>s.g>=gN&&(!st.pets||amOf(s).includes('Pets allowed'));
-const ok=(s,f)=>base(s)&&(f.type==='any'||(f.type==='room')===(s.t==='room'))&&s.p>=f.min&&(f.max>=HI||s.p<=f.max)&&s.b>=f.bed&&bedsOf(s)>=f.bd&&s.ba>=f.bath
+const ok=(s,f)=>base(s)&&(f.type==='any'||(f.type==='room')===(s.t==='room'))&&s.gp>=f.min&&(f.max>=HI||s.gp<=f.max)&&s.b>=f.bed&&bedsOf(s)>=f.bd&&s.ba>=f.bath
   &&[...f.am].every(a=>amOf(s).includes(a))&&[...f.bk].every(k=>BK.find(b=>b[0]===k)?.[3](s))&&(!f.kinds.size||f.kinds.has(s.kind));
 const activeN=f=>(f.type!=='any')+(f.min>LO||f.max<HI)+(f.bed>0)+(f.bd>0)+(f.bath>0)+f.am.size+f.bk.size+f.kinds.size;
 const money=v=>inr(N()?v*N():v),nf=v=>(N()?v*N():v).toLocaleString('en-IN');
@@ -311,7 +311,7 @@ $('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 
 /* ---------- results ---------- */
 let map=null,layer=null,marks={},order=[],fitPts=[];
-const SRT={rec:(a,b)=>(b.r*Math.log(b.c+2))-(a.r*Math.log(a.c+2)),lo:(a,b)=>a.p-b.p||b.r-a.r,hi:(a,b)=>b.p-a.p||b.r-a.r,top:(a,b)=>b.r-a.r||b.c-a.c};
+const SRT={rec:(a,b)=>(b.r*Math.log(b.c+2))-(a.r*Math.log(a.c+2)),lo:(a,b)=>a.gp-b.gp||b.r-a.r,hi:(a,b)=>b.gp-a.gp||b.r-a.r,top:(a,b)=>b.r-a.r||b.c-a.c};
 const SORTS=[['rec','Recommended'],['lo','Price: low to high'],['hi','Price: high to low'],['top','Top rated']];
 function results(){
   const all=STAYS.filter(s=>ok(s,F)),srt=SRT[F.sort];
@@ -349,8 +349,8 @@ function drawMap(list,fitList){
     L.tileLayer(E+'Reference/MapServer/tile/{z}/{y}/{x}',{maxZoom:16}).addTo(map);
     map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');layer=L.layerGroup().addTo(map);map.on('zoomend moveend',declutter)}
   layer.clearLayers();marks={};order=list.map(s=>s.id);
-  list.forEach(s=>{const m=L.marker(pos(s),{icon:L.divIcon({className:'pin',html:`<span>${money(s.p)}</span>`,iconSize:[0,0]}),keyboard:true,title:s.n});
-    m.bindPopup(`<a class="mp" href="listing.html?s=${s.id}">${pic(s.img,'')}<span><b>${esc(s.kind)} in ${esc(s.a)}</b><em>${esc(s.n)}</em><br><b>${money(s.p)}</b> ${N()?`for ${n} night${n>1?'s':''}`:'night'}</span></a>`,{closeButton:false,offset:[0,-10]});
+  list.forEach(s=>{const m=L.marker(pos(s),{icon:L.divIcon({className:'pin',html:`<span>${money(s.gp)}</span>`,iconSize:[0,0]}),keyboard:true,title:s.n});
+    m.bindPopup(`<a class="mp" href="listing.html?s=${s.id}">${pic(s.img,'')}<span><b>${esc(s.kind)} in ${esc(s.a)}</b><em>${esc(s.n)}</em><br><b>${money(s.gp)}</b> ${N()?`for ${n} night${n>1?'s':''}`:'night'}</span></a>`,{closeButton:false,offset:[0,-10]});
     m.on('mouseover',()=>hl(s.id,true));m.on('mouseout',()=>hl(s.id,false));m.addTo(layer);marks[s.id]=m});
   fitPts=fitList.map(pos).concat([center]);fit();
 }
@@ -385,7 +385,7 @@ const stepper=([k,i,t])=>`<div class="stp"><span>${ic(i,20,1.9)}${t}</span><div 
 const sec=(id,i,t,sub,body,link='')=>`<section class="fs" id="f-${id}" aria-labelledby="h-${id}"><h3 id="h-${id}"><i>${ic(i,18,2.2)}</i>${t}${link}</h3>${sub?`<p class="sub">${sub}</p>`:''}${body}</section>`;
 /* price histogram from the real list of stays (guest count and pets respected) */
 const HB=24,hstep=(HI-LO)/HB;
-const hist=()=>{const c=Array(HB).fill(0);STAYS.filter(base).forEach(s=>c[Math.min(HB-1,Math.floor((s.p-LO)/hstep))]++);const m=Math.max(1,...c);
+const hist=()=>{const c=Array(HB).fill(0);STAYS.filter(base).forEach(s=>c[Math.min(HB-1,Math.floor((s.gp-LO)/hstep))]++);const m=Math.max(1,...c);
   return c.map((v,i)=>`<i data-lo="${LO+i*hstep}" style="height:${v?12+88*v/m:4}%"></i>`).join('')};
 function drawFD(){
   const moreOpen=!!fb.querySelector('.fcs.more:not([hidden])');

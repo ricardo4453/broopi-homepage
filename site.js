@@ -3,6 +3,7 @@
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const inr2=n=>{const v=Math.round(n*100)/100;return (v<0?'−':'')+'₹'+Math.abs(v).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})}; /* money with paise */
 const U=id=>String(id).startsWith('data:')?id:`img/${id}.jpg`;
 const pic=(id,alt,extra='')=>`<img src="${U(id)}" alt="${esc(alt)}" loading="lazy" decoding="async"${extra}>`;
 const P={
@@ -108,7 +109,7 @@ const P={
  yt:'<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.5 5 2.5-5 2.5z"/>'
 };
 const ic=(n,s=22,w=1.9)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]||''}</svg>`;
-const logo=(v='')=>`<a class="logo" href="index.html" aria-label="Broopi home"><img src="img/logo-text${v==='white'?'-white':''}.svg?v=44" alt="Broopi" width="2323" height="442"></a>`;
+const logo=(v='')=>`<a class="logo" href="index.html" aria-label="Broopi home"><img src="img/logo-text${v==='white'?'-white':''}.svg?v=45" alt="Broopi" width="2323" height="442"></a>`;
 
 /* ---------- sample data ---------- */
 const CATS=[
@@ -160,9 +161,9 @@ const AMEN={
  room:{has:['Wi-Fi','Air conditioning','TV','Hot water','Refrigerator','Dedicated workspace','Power backup','Smoke alarm','First-aid kit'],not:['Kitchen','Free parking','Pool']}};
 const HOSTS=['Ananya','Rahul','Meera','Karthik','Divya','Suresh','Priya','Arjun'];
 const OFFERS=[
- {code:'FIRSTSTAY',v:'10% off',h:'Your first Broopi stay',p:'New customers. Up to ₹1,000 off, minimum 2 nights.',till:'Valid till 31 Jan 2027',pct:10,cap:1000,min:2},
- {code:'WEEKEND15',v:'15% off',h:'Weekend villa escapes',p:'Friday to Sunday stays at villas, cottages and farm stays.',till:'Valid till 28 Feb 2027',pct:15,cap:3000,min:2},
- {code:'STAY7',v:'20% off',h:'Long stays for work',p:'Homes and service apartments booked for 7 nights or more.',till:'Valid till 31 Mar 2027',pct:20,cap:6000,min:7}];
+ {code:'FIRSTSTAY',v:'10% off',h:'Your first Broopi stay',p:'New customers. Up to ₹1,000 off, minimum 2 nights.',till:'Valid till 31 Jan 2027',pct:10,cap:1000,min:2,fund:'Broopi'},
+ {code:'WEEKEND15',v:'15% off',h:'Weekend villa escapes',p:'Friday to Sunday stays at villas, cottages and farm stays.',till:'Valid till 28 Feb 2027',pct:15,cap:3000,min:2,fund:'Shared 50/50'},
+ {code:'STAY7',v:'20% off',h:'Long stays for work',p:'Homes and service apartments booked for 7 nights or more.',till:'Valid till 31 Mar 2027',pct:20,cap:6000,min:7,fund:'Owner'}];
 const KN={allstays:'ಎಲ್ಲಾ ವಾಸ್ತವ್ಯಗಳು',homes:'ಮನೆಗಳು',villas:'ವಿಲ್ಲಾಗಳು',exp:'ಅನುಭವಗಳು',offers:'ಆಫರ್‌ಗಳು',list:'ನಿಮ್ಮ ಆಸ್ತಿಯನ್ನು ಸೇರಿಸಿ',
  h1a:'ಬೆಂಗಳೂರಿನಲ್ಲಿ',hsubm:'ಪ್ರತಿ ಬ್ರೂಪಿ ಮನೆಯನ್ನು ನಮ್ಮ ಸ್ಥಳೀಯ ತಂಡ ಖುದ್ದಾಗಿ ಭೇಟಿ ನೀಡಿ ಪರಿಶೀಲಿಸುತ್ತದೆ.',hsub:'ಪ್ರತಿ ಬ್ರೂಪಿ ಮನೆಯನ್ನು ನಮ್ಮ ಸ್ಥಳೀಯ ತಂಡ ಖುದ್ದಾಗಿ ಭೇಟಿ ನೀಡಿ ಪರಿಶೀಲಿಸುತ್ತದೆ. ಬುಕ್ ಮಾಡುವ ಮೊದಲು ದೃಢಪಡಿಸಿದ ಸೌಲಭ್ಯಗಳು, ಅನುಮೋದಿತ ಫೋಟೋಗಳು ಮತ್ತು ಪೂರ್ಣ ಬೆಲೆಯನ್ನು ಹೋಲಿಸಿ.',
  where:'ಎಲ್ಲಿ',cin:'ಚೆಕ್-ಇನ್',cout:'ಚೆಕ್-ಔಟ್',who:'ಯಾರು',find:'ವಾಸ್ತವ್ಯ ಹುಡುಕಿ',h1b:'ಪರಿಶೀಲಿಸಿದ ವಾಸ್ತವ್ಯಗಳು',eyebrow:'ಬ್ರೂಪಿ ಪರಿಶೀಲಿತ · ಬೆಂಗಳೂರು',t1:'ಖುದ್ದಾಗಿ ಭೇಟಿ ನೀಡಿ ಪರಿಶೀಲನೆ',t2:'ಮಾಲೀಕರ ದಾಖಲೆಗಳ ಪರಿಶೀಲನೆ',t3:'ಸುರಕ್ಷಿತ UPI ಮತ್ತು ಕಾರ್ಡ್ ಪಾವತಿ',support:'ಸಹಾಯ',signin:'ಸೈನ್ ಇನ್',book:'ಈಗ ಬುಕ್ ಮಾಡಿ'};
@@ -264,13 +265,89 @@ function listingStatus(id){const A=adminState(),o=(A.prop||{})[id];if(o&&o.st)re
   if(id==='garden-room-jakkur')return ((A.onb||{})['ONB-2612-031']||{}).stage==='Approved'?'Published':'In verification';
   return id==='nandi-hills-weekend-home'?'Paused':'Published'}
 const isVerified=s=>listingStatus(s.id)==='Published';
+/* ---------- payment rules (Broopi Payment, Payout and Invoice Specification) ----------
+   Two separate calculations from the owner's listed price:
+   customer pays  = listed price + Broopi commission + GST on the stay + GST on the commission
+   owner receives = listed price - GST deduction - TDS - Broopi commission
+   Rates live in versioned rules that an authorised admin edits (store: broopi-pay). Each booking keeps the rule it was made with.
+   All sums are done in paise and rounded once per line. The tax treatment is waiting for approval by Broopi's CA. */
+const PAY0={tax:[{v:'T1',at:0,thr:7500,lo:5,hi:18,cg:18,og:1,tds:2,sec:'',by:'Broopi payment specification'}],com:[{v:'C1',at:0,rate:10,cust:1,own:1,by:'Broopi payment specification'}],co:{},ca:{}};
+let PC=null,PCR=null;
+function payCfg(){let r='';try{r=localStorage.getItem('broopi-pay')||''}catch(_){}if(PC&&r===PCR)return PC;let o={};try{o=JSON.parse(r||'{}')||{}}catch(_){}
+  PCR=r;return PC={tax:o.tax&&o.tax.length?o.tax:PAY0.tax.map(x=>({...x})),com:o.com&&o.com.length?o.com:PAY0.com.map(x=>({...x})),co:o.co||{},ca:o.ca||{}}}
+const savePay=c=>{try{localStorage.setItem('broopi-pay',JSON.stringify(c))}catch(_){}PC=null};
+const ruleAt=(L,ts)=>L.filter(r=>r.at<=ts&&!r.off).sort((a,b)=>a.at-b.at).pop()||L[0];
+function payRule(ts=Date.now()){const c=payCfg(),t=ruleAt(c.tax,ts),m=ruleAt(c.com,ts);return {tv:t.v,cv:m.v,thr:t.thr,lo:t.lo,hi:t.hi,cg:t.cg,og:t.og,tds:t.tds,sec:t.sec||'',com:m.rate,cust:m.cust,own:m.own}}
+const pz=x=>Math.round(x*100),pct=(p,r)=>Math.round(p*Math.round(r*100)/1e4),add2=(...a)=>Math.round(a.reduce((x,y)=>x+y,0)*100)/100;
+/* price a guest sees on cards and the map: listed price + Broopi commission, before GST */
+const face=p=>{const r=payRule();return r.cust?(pz(p)+pct(pz(p),r.com))/100:p};
+const CLEAN={}; /* no automatic cleaning fee: the owner's listed price covers the stay */
+function quote(s,n,o,R=payRule(),units=1){if(!n)return null;
+  const base=pz(s.p)*n*units,clean=pz(CLEAN[s.t]||0),list=base+clean,disc=o?Math.min(pct(base,o.pct),pz(o.cap)):0,rate=s.p<=R.thr?R.lo:R.hi,
+    com=R.cust?pct(list,R.com):0,cgst=pct(com,R.cg),val=list-disc,gst=pct(val,rate),sub=val+com,
+    od=!o?0:o.fund==='Owner'?disc:/50/.test(o.fund||'')?Math.round(disc/2):0,ob=list-od,ogst=R.og?pct(ob,rate):0,otds=pct(ob,R.tds),ocom=R.own?pct(list,R.com):0,r=x=>x/100;
+  return {n,units,p:s.p,base:r(base),clean:r(clean),list:r(list),disc:r(disc),com:r(com),sub:r(sub),rate,taxable:r(val),gst:r(gst),cgst:r(cgst),total:r(sub+gst+cgst),offer:o||null,R,
+    own:{list:r(list),od:r(od),base:r(ob),gst:r(ogst),tds:r(otds),com:r(ocom),net:r(ob-ogst-otds-ocom)}}}
+/* owner's part of a booking; k < 1 when a cancelled stay was only partly refunded */
+function ownShare(q,k=1){const f=x=>Math.round(x*100*k)/100,o=q.own,d={list:f(o.list),od:f(o.od),base:f(o.base),gst:f(o.gst),tds:f(o.tds),com:f(o.com)};d.net=add2(d.list,-d.od,-d.gst,-d.tds,-d.com);return d}
+const nt=n=>`${n} night${n>1?'s':''}`;
+/* [label, amount, kind] rows; every page prints these, so the same booking always shows the same lines */
+function payLines(q,o={}){const L=[[`${o.p1||'Property price'}, ${nt(q.n)} × ${inr2(q.p)}${q.units>1?` × ${q.units} units`:''}`,q.base]];
+  if(q.clean)L.push(['Cleaning fee',q.clean]);if(q.com)L.push([`Broopi commission (${q.R.com}%)`,q.com]);if(q.disc)L.push([`${o.code||(q.offer||{}).code||'Offer'} discount`,-q.disc,'dc']);
+  L.push(['Subtotal before GST',q.sub,'psub'],[`Accommodation GST (${q.rate}%${o.base?` of ${inr2(q.taxable)}`:''})`,q.gst]);if(q.com)L.push([`GST on Broopi commission (${q.R.cg}%${o.base?` of ${inr2(q.com)}`:''})`,q.cgst]);
+  L.push([o.tot||'Total (INR)',q.total,'tot']);return L}
+function ownLines(q,k=1,o={}){const d=ownShare(q,k),L=[[`Owner-listed price${k===1?`, ${nt(q.n)} × ${inr2(q.p)}`:' (share kept after refund)'}`,d.list]];
+  if(d.od)L.push(['Less owner-funded discount',-d.od,'neg']);if(q.R.og)L.push([`Less GST deduction (${q.rate}% of ${inr2(d.base)})`,-d.gst,'neg']);
+  L.push([`Less TDS (${q.R.tds}% of ${inr2(d.base)})`,-d.tds,'neg']);if(q.R.own)L.push([`Less Broopi commission (${q.R.com}%)`,-d.com,'neg']);
+  L.push([o.tot||'Net owner payout',d.net,'tot']);return L}
+const lineHTML=(L,tag='span',tot='tot')=>L.map(([l,a,c])=>`<div${c?` class="${c==='tot'?tot:c}"`:''}><span>${esc(l)}</span><${tag} class="amt">${inr2(a)}</${tag}></div>`).join('');
+
+/* payouts: the admin dashboard keeps the status of each booking's payout (store: broopi-admin.po); owners read the same record */
+const PAYST={Pending:'n',Approved:'b',Processing:'b',Paid:'g',Failed:'r',Reversed:'r','On hold':'a'};
+function payoutOf(id,ci,h={},po){const o=(po||adminState().po||{})[id],due=addDays(ci,1),st=due<today&&!h.nb?(h.fail?'Failed':'Paid'):h.hold?'On hold':+due===+today?'Processing':'Pending';
+  const d={due,st,why:st==='Failed'?h.fail:st==='On hold'?h.hold:'',at:st==='Paid'?+due:0,ref:st==='Paid'?`SAMPLE${String(id).replace(/\D/g,'').slice(0,10)}`:'',hist:[]};
+  return o?{...d,ref:'',why:'',at:0,...o}:d}
+
+/* booking invoice and owner settlement statement: one layout for guests, owners and admin */
+const CO_F=[['name','Legal company name'],['addr','Registered address'],['gstin','GSTIN'],['cin','CIN'],['email','Official email']];
+const coMiss=()=>CO_F.filter(([k])=>!payCfg().co[k]).map(x=>x[1]);
+function invNo(id){const t=trips(),i=t.findIndex(x=>x.id===id);if(i<0)return '';if(!t[i].inv){const m=Math.max(2000,...t.map(x=>+String(x.inv||'').split('/').pop()||0));t[i].inv=`BRP/26-27/${String(m+1).padStart(6,'0')}`;try{localStorage.setItem('broopi-trips',JSON.stringify(t))}catch(_){}}return t[i].inv}
+const dfull=d=>new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+function docHead(title,no,at){const c=payCfg().co,m=coMiss();
+  return `${m.length?`<p class="pdraft"><b>Draft.</b> Not yet provided by Broopi: ${m.map(x=>x==='GSTIN'||x==='CIN'?x:x.toLowerCase()).join(', ')}.</p>`:''}<div class="pdh"><div><img src="${c.logo||'img/logo-text.svg?v=45'}" alt="Broopi">${c.name?`<p><b>${esc(c.name)}</b></p>`:''}<p>${[c.addr&&esc(c.addr),c.gstin&&'GSTIN '+esc(c.gstin),c.cin&&'CIN '+esc(c.cin),c.email&&esc(c.email)].filter(Boolean).join('<br>')}</p></div><div class="r"><h3>${title}</h3><p>${no}<br>${dfull(at)}</p></div></div>`}
+const docRow=(l,r,b,a,c='')=>`<tr${c?` class="${c}"`:''}><td>${l}</td><td>${r}</td><td class="num">${b}</td><td class="num">${a}</td></tr>`;
+const docKV=L=>`<div class="pdk">${L.map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('')}</div>`;
+/* d: {no,at,id,ref,method,paid,guest:{n,email,gst},stay,q,ci,co,guests,owner} ; cn: {amt,why,inv} for a credit note */
+function invoiceDoc(d,cn){const q=d.q,R=q.R;
+  return `<div class="pdoc">${docHead(cn?'Credit note':'Booking invoice',d.no,d.at)}
+   ${docKV([['Billed to',`${esc(d.guest.gst?d.guest.gst.co:d.guest.n)}${d.guest.email?`<i>${esc(d.guest.email)}</i>`:''}${d.guest.gst?`<i>GSTIN ${esc(d.guest.gst.no)}</i>`:''}`],['Booking ID',d.id],['Property',`${esc(d.stay.n)}<i>${esc(d.stay.a)}, Bengaluru</i>`],['Stay',`${dfull(d.ci)} to ${dfull(d.co)}<i>${nt(q.n)} · ${esc(d.guests)}</i>`],['Payment reference',`${esc(d.ref||'Not available')}<i>${esc(d.method||'')}</i>`],[cn?'Against invoice':'Payment status',esc(cn?cn.inv:d.paid)]])}
+   ${cn?`<table><thead><tr><th>Description</th><th></th><th></th><th class="num">Amount</th></tr></thead><tbody>${docRow(esc(cn.why),'','',inr2(-cn.amt))}${docRow('Total refunded (INR)','','',inr2(-cn.amt),'tot')}</tbody></table>`
+   :`<table><thead><tr><th>Description</th><th>Rate</th><th class="num">Taxable value</th><th class="num">Amount</th></tr></thead><tbody>
+    <tr class="sec"><td colspan="4">Accommodation, supplied by the property owner${d.owner?`: ${esc(d.owner)}`:''}</td></tr>
+    ${docRow(`Room tariff, ${nt(q.n)} × ${inr2(q.p)}`,'','',inr2(q.base))}${q.clean?docRow('Cleaning fee','','',inr2(q.clean)):''}${q.disc?docRow(`Discount ${esc((q.offer||{}).code||'')}`,'','',inr2(-q.disc)):''}${docRow('GST on accommodation',q.rate+'%',inr2(q.taxable),inr2(q.gst))}
+    ${q.com?`<tr class="sec"><td colspan="4">Broopi platform service</td></tr>${docRow('Broopi commission',`${R.com}%`,'',inr2(q.com))}${docRow('GST on Broopi commission',R.cg+'%',inr2(q.com),inr2(q.cgst))}`:''}
+    ${docRow('Total paid (INR)','','',inr2(q.total),'tot')}</tbody></table>`}
+   <p class="pdn">Tax rule ${R.tv}, commission rule ${R.cv}. SAC/HSN codes, place of supply, the CGST/SGST split and whether the owner and Broopi issue separate tax invoices are added after approval by Broopi's chartered accountant.</p></div>`}
+/* d: {id,stay,owner,q,k,ci,co,p:{st,ref,due,at},bank} */
+function statementDoc(d){const q=d.q,R=q.R,s=ownShare(q,d.k),p=d.p;
+  return `<div class="pdoc">${docHead('Owner settlement statement','SS-'+String(d.id).slice(4),p.at||p.due)}
+   ${docKV([['Owner',esc(d.owner)],['Booking ID',d.id],['Property',`${esc(d.stay.n)}<i>${esc(d.stay.a)}, Bengaluru</i>`],['Stay',`${dfull(d.ci)} to ${dfull(d.co)}<i>${nt(q.n)}</i>`],['Payout status',`${p.st}<i>${p.st==='Paid'?'Paid on '+dfull(p.at||p.due):'Due '+dfull(p.due)}</i>`],['Bank reference',`${esc(p.ref||'Not available yet')}${d.bank?`<i>${esc(d.bank)}</i>`:''}`]])}
+   <table><thead><tr><th>Description</th><th>Rate</th><th class="num">Base</th><th class="num">Amount</th></tr></thead><tbody>
+    ${docRow(d.k<1?'Owner-listed price (share kept after refund)':`Owner-listed price, ${nt(q.n)} × ${inr2(q.p)}`,'','',inr2(s.list))}${s.od?docRow('Less owner-funded discount','','',inr2(-s.od)):''}
+    ${R.og?docRow('Less GST deduction',q.rate+'%',inr2(s.base),inr2(-s.gst)):''}${docRow(`Less TDS${R.sec?`, ${esc(R.sec)}`:'<small>Section to be confirmed by the CA</small>'}`,R.tds+'%',inr2(s.base),inr2(-s.tds))}${R.own?docRow('Less Broopi commission',R.com+'%',inr2(s.list),inr2(-s.com)):''}
+    ${docRow(`Adjustments and refunds${d.k<1?`<small>Guest was refunded ${Math.round((1-d.k)*100)}%, already reflected above</small>`:''}`,'','',inr2(0))}
+    ${docRow('Net payable to owner (INR)','','',inr2(s.net),'tot')}</tbody></table>
+   <p class="pdn">Tax rule ${R.tv}, commission rule ${R.cv}. This statement is for payout transparency. It does not replace a tax invoice or a TDS certificate. The GST and TDS treatment is waiting for approval by Broopi's chartered accountant.</p></div>`}
+/* the browser's print window saves the document as a PDF; the title becomes the file name */
+function savePDF(name){const t=document.title;document.title=name.replace(/[\\/]/g,'-');addEventListener('afterprint',()=>{document.title=t},{once:true});print()}
+
 /* Listing content is managed only by the Broopi team in the admin dashboard.
    syncStays() applies their edits (admin store: list = edited fields, newst = newly published homes) and the owner's current price. */
 const STAYS0=STAYS.map(s=>({...s}));
 const photosOf=id=>{try{return JSON.parse(localStorage.getItem('broopi-ph:'+id)||'null')}catch(_){return null}};
 function syncStays(){const A=adminState(),L=A.list||{};let OP={};try{OP=(JSON.parse(localStorage.getItem('broopi-owner')||'{}')||{}).price||{}}catch(_){}
   const mk=s0=>{const s={...s0,...(L[s0.id]||{})},ph=photosOf(s0.id);if(ph&&ph.length){s.ph=ph;s.img=ph[0]}
-    s.p0=s0.p;s.base=s.p;if(OP[s.id])s.p=OP[s.id].wd;return s};
+    s.p0=s0.p;s.base=s.p;if(OP[s.id])s.p=OP[s.id].wd;s.gp=face(s.p);return s};
   STAYS.length=0;STAYS0.concat(A.newst||[]).forEach(s=>STAYS.push(mk(s)))}
 syncStays();
 const liveStays=()=>STAYS.filter(isVerified);
@@ -282,7 +359,7 @@ const rnum=s=>String(+s.r.toFixed(2));
 const rating=s=>s.c?`${ic('star',14)}<b>${rnum(s)}</b> (${s.c} reviews)`:`${ic('star',14)}<b>New</b>`;
 function card(s,n=0){return `<article class="card"><a class="cph" href="listing.html?s=${s.id}" tabindex="-1" aria-hidden="true">${pic(s.img,'')}</a>${s.fav?`<span class="fav">${ic('sparkle',13,2.4)}Broopi Pick</span>`:''}<button class="hrt" type="button" data-w="${s.id}" aria-pressed="${W.has(s.id)}" aria-label="Save ${esc(s.n)} to wishlist">${ic('heart',24,2)}</button>
  <h3><a href="listing.html?s=${s.id}">${esc(title(s))}</a>${isVerified(s)?`<span class="vf" title="Broopi Verified">${ic('shield',15,2.2)}</span>`:''}</h3><p class="cn2">${esc(s.n)}</p>
- <p class="crt">${rating(s)}${n?` <span>·</span> ${n} night${n>1?'s':''}`:''}</p><p class="cpr"><b>${inr(n?s.p*n:s.p)}</b> ${n?'total':'night'}</p></article>`}
+ <p class="crt">${rating(s)}${n?` <span>·</span> ${n} night${n>1?'s':''}`:''}</p><p class="cpr"><b>${inr(n?s.gp*n:s.gp)}</b> ${n?'total':'night'}</p></article>`}
 const wishCb=[];
 function setWish(id,on){on?W.add(id):W.delete(id);$$(`[data-w="${id}"]`).forEach(b=>b.setAttribute('aria-pressed',W.has(id)));try{localStorage.setItem('broopi-wish',JSON.stringify([...W]))}catch(_){}wishCb.forEach(f=>f())}
 document.addEventListener('click',e=>{const h=e.target.closest('[data-w]');if(!h)return;e.preventDefault();const id=h.dataset.w,s=STAYS.find(x=>x.id===id);
@@ -350,7 +427,7 @@ function drawBell(){
    :`<div class="nempty"><i>${ic('bell',26)}</i><p>Log in to see booking updates and messages.</p><button class="btn" type="button" data-act="login">Log in or sign up</button></div>`)}
 function drawWish(){
   const l=STAYS.filter(s=>W.has(s.id)),c=$('#wishCnt'); c.hidden=!l.length; c.textContent=l.length; const tc=$('#tWishCnt'); if(tc){tc.hidden=!l.length;tc.textContent=l.length}
-  $('#wishPop').innerHTML=`<div class="nh"><b>Wishlist</b><small>Your favourite stays, all in one place</small></div>`+(l.length?l.map(s=>`<a class="wi" href="listing.html?s=${s.id}">${pic(s.img,'')}<span><b>${esc(title(s))}</b><small>${esc(s.n)} · ${inr(s.p)} night</small></span></a>`).join('')
+  $('#wishPop').innerHTML=`<div class="nh"><b>Wishlist</b><small>Your favourite stays, all in one place</small></div>`+(l.length?l.map(s=>`<a class="wi" href="listing.html?s=${s.id}">${pic(s.img,'')}<span><b>${esc(title(s))}</b><small>${esc(s.n)} · ${inr(s.gp)} night</small></span></a>`).join('')
    :`<div class="nempty"><i>${ic('heart',26)}</i><p>Tap the heart on any stay to save it here.</p></div>`)+`<a class="wall" href="wish.html">View all wishlists ${ic('arrow',16,2.4)}</a>`}
 const EN={};let lang='en';
 function applyLang(){$$('[data-i]').forEach(el=>{const k=el.dataset.i;if(!(k in EN))EN[k]=el.textContent;el.textContent=(lang==='kn'&&KN[k])||EN[k]});document.documentElement.lang=lang==='kn'?'kn':'en';
@@ -568,11 +645,8 @@ function authInit(){
 }
 
 /* ---------- pricing, offers, trips (shared by stay page and checkout) ---------- */
-const CLEAN={apartment:500,service:0,villa:2000,holiday:1200,farm:1500,room:300};
 const BLOCKED=new Set([12,13,19,20,21,27,28,38,39,45].map(o=>addDays(today,o).getTime()));
 const isFree=st=>{for(let d=new Date(st.ci);d<st.co;d=addDays(d,1))if(BLOCKED.has(d.getTime()))return false;return true};
-function quote(s,n,o){if(!n)return null;const base=n*s.p,clean=CLEAN[s.t]||0,disc=o?Math.min(Math.round(base*o.pct/100),o.cap):0,taxable=base+clean-disc,rate=s.p<=7500?5:18,gst=Math.round(taxable*rate/100);
-  return {n,base,clean,disc,rate,gst,taxable,total:taxable+gst,offer:o||null}}
 const trips=()=>{try{return JSON.parse(localStorage.getItem('broopi-trips')||'[]')}catch(_){return []}};
 function offerFor(code,s,st){const o=OFFERS.find(x=>x.code===String(code||'').trim().toUpperCase()),n=nightsOf(st);
   if(!o)return {err:"That code isn't valid. Check the spelling and try again."};
@@ -586,11 +660,11 @@ function gate(el,render,what='this page'){if(user){render();return}
   el.querySelector('.gate .btn').addEventListener('click',()=>B.requireSignIn(()=>{render();drawMe()}))}
 /* trips: your bookings plus two sample past trips so the pages are never empty */
 function allTrips(){const d=n=>iso(addDays(today,n)),mine=trips().map(t=>({...t}));
-  const sm=[{id:'BRP-2611-4821',s:'hebbal-lake-view-2bhk',ci:d(-24),co:d(-21),ad:2,ch:0,inf:0,status:'Confirmed',ref:'pay_8KD2M1QX7Z',method:'UPI · guest@okaxis',at:addDays(today,-40).toISOString(),sample:1},
-    {id:'BRP-2610-1937',s:'studio-loft-indiranagar',ci:d(-12),co:d(-10),ad:1,ch:0,inf:0,status:'Cancelled',ref:'pay_3JX9QW2LMA',method:'Card · VISA •••• 4242',at:addDays(today,-30).toISOString(),cancelAt:addDays(today,-20).toISOString(),refundPct:100,reason:'Change of plans',sample:1}];
-  return mine.concat(sm).map(t=>{const st=STAYS.find(x=>x.id===t.s)||STAYS[0],ci=new Date(t.ci+'T00:00'),co=new Date(t.co+'T00:00'),n=Math.round((co-ci)/864e5),q=quote({...st,p:t.np||st.p0},n,OFFERS.find(o=>o.code===t.offer)||null);
+  const sm=[{id:'BRP-2611-4821',inv:'BRP/26-27/001002',s:'hebbal-lake-view-2bhk',ci:d(-24),co:d(-21),ad:2,ch:0,inf:0,status:'Confirmed',ref:'pay_8KD2M1QX7Z',method:'UPI · guest@okaxis',at:addDays(today,-40).toISOString(),sample:1},
+    {id:'BRP-2610-1937',inv:'BRP/26-27/001001',s:'studio-loft-indiranagar',ci:d(-12),co:d(-10),ad:1,ch:0,inf:0,status:'Cancelled',ref:'pay_3JX9QW2LMA',method:'Card · VISA •••• 4242',at:addDays(today,-30).toISOString(),cancelAt:addDays(today,-20).toISOString(),refundPct:100,reason:'Change of plans',sample:1}];
+  return mine.concat(sm).map(t=>{const st=STAYS.find(x=>x.id===t.s)||STAYS[0],ci=new Date(t.ci+'T00:00'),co=new Date(t.co+'T00:00'),n=Math.round((co-ci)/864e5),q=quote({...st,p:t.np||st.p0},n,OFFERS.find(o=>o.code===t.offer)||null,t.rule||payRule(new Date(t.at||Date.now()).getTime()));
     const state=t.status==='Cancelled'?'cancelled':co<today?'past':'up',status=t.status==='Cancelled'?'Cancelled':state==='past'?'Completed':ci<=today?'In stay':t.status;
-    return {...t,stay:st,ciD:ci,coD:co,n,q,total:t.total||q.total,state,status}})}
+    return {...t,stay:st,ciD:ci,coD:co,n,q,total:q.total,state,status}})}
 const saveTrip=(id,patch)=>{try{const t=trips(),i=t.findIndex(x=>x.id===id);if(i>=0){Object.assign(t[i],patch);localStorage.setItem('broopi-trips',JSON.stringify(t))}}catch(_){}};
 const hostOf=s=>{const i=Math.max(0,STAYS.indexOf(s));if(s.own)return {n:(s.host||{}).n||'Broopi host',sh:false,rv:0,r:'New'};return {n:(s.host||{}).n||HOSTS[i%HOSTS.length],sh:!!s.sh,rv:s.c+9+i*3,r:s.c?Math.min(5,s.r+.06).toFixed(1):'5.0'}};
 
@@ -612,7 +686,7 @@ function dashPop(btn,pop,render){btn.setAttribute('aria-haspopup','true');btn.se
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden){set(false);btn.focus()}});
   return set}
 
-window.B={$,$$,esc,inr,U,pic,ic,logo,dashMenu,dashPop,CATS,TYPES,NEAR,TRENDING,GETAWAYS,AREAS,LOCS,NORTH,STAYS,GAL,AMEN,AM_IC,HOSTS,OFFERS,
+window.B={$,$$,esc,inr,inr2,payCfg,savePay,payRule,face,add2,ownShare,payLines,ownLines,lineHTML,PAYST,payoutOf,CO_F,coMiss,invNo,invoiceDoc,statementDoc,savePDF,U,pic,ic,logo,dashMenu,dashPop,CATS,TYPES,NEAR,TRENDING,GETAWAYS,AREAS,LOCS,NORTH,STAYS,GAL,AMEN,AM_IC,HOSTS,OFFERS,
  toast,showP,hideP,toggleP,place,Cal,Guests,guestText,guestN,today,addDays,addMonths,iso,fmt,fmtL,range,nightsOf,card,title,rating,rnum,beds,initHeader,applyLang,
  wished:id=>W.has(id),setWish,notifs,ntfMark,ntfDate,listingStatus,isVerified,featuredStays,user:()=>user,setUser:u=>{saveUser(u);drawMe()},gate,allTrips,saveTrip,CLEAN,BLOCKED,isFree,quote,trips,offerFor,hostOf,openAuth,authFlow,ownerFlow,owners,saveOwner,addOwner,issueLogin,ownerUser,ownerOut,pwHash,pwBad,syncStays,liveStays,photosOf,DEMO_OWN,logOut:()=>saveUser(null)};
 }

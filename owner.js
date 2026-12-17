@@ -11,7 +11,7 @@ function hold(){const {$,esc,ic,inr,pic,STAYS}=B,u=B.ownerUser(),off=u.st!=='Act
    :`<section class="pnl"><div class="ph2">${ic('shield',20,2)}Your owner account</div><div class="srow"><div><span class="l">Login ID</span><b>${u.id} <span class="chip2 g">Active</span></b></div><span></span></div><div class="srow"><div><span class="l">Name</span><b>${esc(u.n)}</b></div><span></span></div><p class="fhint">Broopi adds your property details, photos, amenities and rules. Bookings, calendar, prices and payouts open here when your first home goes live.${u.sample?' This sample account has no demo bookings. Log in as OWN-1001 to see the full dashboard.':''}</p></section>
     ${subs.map(step).join('')||`<section class="pnl" style="margin-top:18px"><p class="empty2">No property is being onboarded yet. The Broopi team will contact you.</p></section>`}
     ${mine.length?`<section class="pnl" style="margin-top:18px"><div class="ph2">${ic('home',20,2)}Live homes</div>${mine.map(s=>`<div class="srow"><div><span class="l">${esc(s.a)} · ${inr(s.p)} a night</span><b>${esc(s.n)}</b></div><a class="lk2" href="listing.html?s=${s.id}">View</a></div>`).join('')}</section>`:''}`}
-const {$,$$,esc,inr,pic,ic,toast,addDays,today,iso,STAYS,quote}=B;
+const {$,$$,esc,inr,pic,ic,toast,addDays,today,iso,STAYS,quote}=B,i2=B.inr2;
 const u=B.ownerUser(),guest=B.user(); /* owners have their own account, separate from any guest login */
 if(!u){location.replace('login.html?role=owner&next=owner.html')}
 else if(u.st!=='Active'||u.id!=='OWN-1001')hold();
@@ -45,9 +45,9 @@ const price=id=>O.price[id]||basePrice(id);
 const special=(id,d)=>O.reqs.find(r=>r.p===id&&r.status==='Approved'&&d>=new Date(r.from+'T00:00')&&d<=new Date(r.to+'T00:00'));
 const priceOn=(id,d)=>{const sp=special(id,d);if(sp)return sp.price;const w=d.getDay();return w===5||w===6?price(id).we:price(id).wd};
 
-/* money: sample rates until Broopi confirms commission, GST treatment and payout cycle */
-const RATE={com:.15,gst:.18,tds:.001};
-function money(s,n){const q=quote(s,n,null),host=q.base+q.clean,com=Math.round(host*RATE.com),cg=Math.round(com*RATE.gst),tds=Math.round(host*RATE.tds);return {q,guest:q.total,host,com,cg,tds,net:host-com-cg-tds}}
+/* money: same shared rules as checkout and admin (quote, ownLines in site.js) */
+function money(s,n,offer,rule){const q=quote(s,n,offer?B.OFFERS.find(o=>o.code===offer):null,rule);return {q,guest:q.total,host:q.list,net:q.own.net}}
+const kOf=b=>b.status==='Cancelled'?1-(b.refund??100)/100:1;
 
 /* ---------- bookings ---------- */
 const G=['Rohan Mehta','Priya Nair','Aditya Kulkarni','Sneha Reddy','Vikram Shetty','Fatima Khan','Karan Joshi','Divya Menon','Arjun Rao','Neha Gowda','Imran Sheikh','Lakshmi Iyer'];
@@ -73,10 +73,10 @@ function bookings(){
   B.trips().forEach(t=>{const pr=P(t.s);if(!pr||pr.st!=='live'||t.status==='Payment pending')return;
     const dec=String(t.reason||'').startsWith('Declined');
     out.push({id:t.id,p:t.s,g:guest?`${guest.first} ${guest.last||''}`.trim():'Guest',ci:new Date(t.ci+'T00:00'),co:new Date(t.co+'T00:00'),ad:t.ad,ch:t.ch||0,
-      base:t.status==='Waiting for host'?'Request':t.status==='Cancelled'?(dec?'Declined':'Cancelled'):'Confirmed',created:new Date(t.at||Date.now()).getTime(),own:1,np:t.np,msg:t.msg||'',
+      base:t.status==='Waiting for host'?'Request':t.status==='Cancelled'?(dec?'Declined':'Cancelled'):'Confirmed',created:new Date(t.at||Date.now()).getTime(),own:1,np:t.np,offer:t.offer,rule:t.rule,msg:t.msg||'',
       refund:t.refundPct,by:t.status==='Cancelled'?(dec?'You':'Guest'):'',reason:dec?t.reason.replace(/^Declined by host:\s*/,''):t.reason})});
   return out.map(b=>{const d=O.bk[b.id];if(d&&!b.own)Object.assign(b,{base:d.status,reason:d.reason,by:d.by});
-    const s0=P(b.p).s,s={...s0,p:b.np||s0.p0},n=nights(b.ci,b.co),m=money(s,n);let status=b.base;
+    const s0=P(b.p).s,s={...s0,p:b.np||s0.p0},n=nights(b.ci,b.co),m=money(s,n,b.offer,b.rule||B.payRule(b.created));let status=b.base;
     if(status==='Confirmed')status=b.co<=today?'Completed':b.ci<=today?'In stay':'Upcoming';
     const deadline=status==='Request'?b.created+24*36e5:null;
     if(status==='Request'&&deadline<Date.now())status='Expired';
@@ -159,7 +159,7 @@ function alerts(){const A=[];
   BK.filter(b=>b.status==='Upcoming'&&b.ci<=D(3)).forEach(b=>A.push({i:'key',t:`<b>${esc(first(b.g))}</b> checks in ${b.ci.getTime()===D(1).getTime()?'tomorrow':wd(b.ci)} at 2 PM`,s:esc(P(b.p).s.n.split(' ').slice(0,2).join(' ')),go:`bk:${b.id}`}));
   BK.filter(b=>b.status==='In stay').forEach(b=>A.push({i:'home',t:`<b>${esc(first(b.g))}</b> is staying now, checks out ${b.co.getTime()===D(1).getTime()?'tomorrow':wd(b.co)}`,s:'In stay',go:`bk:${b.id}`}));
   const um=TH.filter(unr).length;if(um)A.push({c:'u',i:'chat',t:`<b>${um} unread guest message${um>1?'s':''}</b>`,s:'Reply fast',go:'#messages'});
-  const nx=payouts().filter(p=>p.st==='Scheduled').pop();if(nx)A.push({i:'wallet',t:`Payout of <b>${inr(nx.amt)}</b> scheduled`,s:sd(nx.date),go:'#earnings'});
+  const nx=payouts().filter(p=>p.st==='Pending').pop();if(nx)A.push({i:'wallet',t:`Payout of <b>${inr(nx.amt)}</b> is due next`,s:sd(nx.date),go:'#earnings'});
   O.docs.filter(d=>d.st==='Expiring').forEach(d=>A.push({c:'r',i:'doc',t:`<b>${esc(d.n)}</b> expires in ${nights(today,new Date(d.exp+'T00:00'))} days`,s:'Contact Broopi',go:'#settings'}));
   PROPS.filter(p=>p.st==='review').forEach(p=>A.push({i:'shield',t:`${esc(p.s.n)}: on-site inspection`,s:`${wd(D(3))}, 11 AM`,go:'#listings'}));
   if(O.bank.st==='Verifying')A.push({c:'u',i:'card',t:'<b>New bank account</b> is being verified',s:'Payouts on hold',go:'#settings'});
@@ -168,10 +168,20 @@ const alertHTML=A=>`<div class="alr">${A.map(a=>`<a href="${a.go.startsWith('#')
 document.addEventListener('click',e=>{const a=e.target.closest('[data-go^="bk:"]');if(a){e.preventDefault();openB(a.dataset.go.slice(3))}});
 
 /* ---------- payouts ---------- */
-function payouts(){return BK.filter(b=>['Upcoming','In stay','Completed'].includes(b.status)||(b.status==='Cancelled'&&b.refund<100)).map((b,i)=>{
-  const date=addDays(b.ci,1),cx=b.status==='Cancelled',amt=cx?Math.round(b.m.net*(100-(b.refund??100))/100):b.m.net;
-  const st=date<today?'Paid':b.status==='In stay'||date.getTime()===today.getTime()?'Processing':'Scheduled';
-  return {id:`PO-${b.id.slice(4)}`,b,amt,date,st,ref:st==='Paid'?`HDFCN5${b.id.replace(/\D/g,'').slice(0,10)}`:''}}).sort((a,b)=>b.date-a.date)}
+function payouts(){let po={};try{po=(JSON.parse(localStorage.getItem('broopi-admin')||'{}')||{}).po||{}}catch(_){}
+  return BK.filter(b=>['Upcoming','In stay','Completed'].includes(b.status)||(b.status==='Cancelled'&&b.refund<100)).map(b=>{const p=B.payoutOf(b.id,b.ci,{hold:O.bank.st==='Verified'?'':'Bank details being verified'},po),k=kOf(b),d=B.ownShare(b.m.q,k);
+    return {...p,id:`PO-${b.id.slice(4)}`,b,k,d,amt:d.net,date:p.st==='Paid'&&p.at?new Date(new Date(p.at).setHours(0,0,0,0)):p.due}}).sort((a,b)=>b.date-a.date)}
+const payN=p=>p.st==='Pending'?'Pending approval':p.st;
+/* settlement statement for one booking, and the report for one month; both print to PDF */
+function openDoc(title,html,file){$('#dpan').innerHTML=`<div class="dph"><h2 id="dpT">${title}</h2><button type="button" class="dx" data-x aria-label="Close">${ic('x',20,2.4)}</button></div><div class="dpb">${html}</div><div class="dpf"><button type="button" class="btn" data-pr>${ic('doc',17,2.2)}Download PDF</button></div>`;
+  $('#drw').hidden=false;document.body.style.overflow='hidden';$('[data-x]',$('#dpan')).focus();$('[data-x]',$('#dpan')).addEventListener('click',closeB);$('[data-pr]',$('#dpan')).addEventListener('click',()=>B.savePDF(file))}
+function openSS(id){const p=payouts().find(x=>x.b.id===id);if(!p)return toast('The statement is ready once the booking is confirmed.');const b=p.b;
+  openDoc('Settlement statement',B.statementDoc({id:b.id,stay:b.s,owner:O.bank.holder,q:b.m.q,k:p.k,ci:b.ci,co:b.co,p,bank:`${O.bank.bank} •••• ${O.bank.last}`}),'Broopi-settlement-'+b.id)}
+function monthDoc(M,L){const t=k=>B.add2(...L.map(p=>p.d[k])),n=M.toLocaleDateString('en-IN',{month:'long',year:'numeric'}),c=(l,v,x='')=>`<tr class="${x}"><td>${l}</td><td class="num">${i2(v)}</td></tr>`;
+  return `<div class="pdoc"><div class="pdh"><div><img src="${B.payCfg().co.logo||'img/logo-text.svg?v=45'}" alt="Broopi"><p>${esc(O.bank.holder)}<br>${esc(O.bank.bank)} •••• ${esc(O.bank.last)}</p></div><div class="r"><h3>Monthly payout report</h3><p>${n}<br>${L.length} booking${L.length===1?'':'s'}</p></div></div>
+   <table><tbody>${c('Owner-listed price',t('list'))}${t('od')?c('Less owner-funded discounts',-t('od')):''}${c('Less GST deduction',-t('gst'))}${c('Less TDS',-t('tds'))}${c('Less Broopi commission',-t('com'))}${c('Net payout',t('net'),'tot')}</tbody></table>
+   <table><thead><tr><th>Booking</th><th>Payout</th><th class="num">Listed price</th><th class="num">Net payout</th></tr></thead><tbody>${L.map(p=>`<tr><td>${p.b.id}<small>${esc(p.b.s.n)}</small></td><td>${payN(p)}<small>${sd(p.date)}</small></td><td class="num">${i2(p.d.list)}</td><td class="num">${i2(p.d.net)}</td></tr>`).join('')}</tbody></table>
+   <p class="pdn">For payout transparency. It does not replace a tax invoice or a TDS certificate. The GST and TDS treatment is waiting for approval by Broopi's chartered accountant.</p></div>`}
 
 /* ---------- views ---------- */
 const VIEWS={};
@@ -228,7 +238,7 @@ function detail(){const el=$('#obd'),b=BK.find(x=>x.id===SEL);if(!el)return;
    ${b.status==='Request'?`<p class="obq">${ic('clock',15,2.4)}<span>Reply within <b>${left(b)}</b>. After that the request expires and the guest is not charged.</span></p>`:''}
    <div class="obg"><div><h3>Guest Details</h3><p>${ic('user',15,2)}<span>${esc(b.g)}</span></p>${okc(b)?`<p>${ic('mail',15,2)}<span>${esc(gMail(b))}</span></p><p>${ic('phone',15,2)}<span>${gPhone(b)}</span></p>`:`<p class="mut">${ic('shield',15,2)}<span>${b.status==='Request'?'Email and phone are shared after you confirm':'Contact details are no longer shared'}</span></p>`}</div>
     <div><h3>Stay Details</h3><p>${ic('cal',15,2)}<span>${sd(b.ci)} – ${dy(b.co)}</span></p><p>${ic('users',15,2)}<span>${b.ad+b.ch} Guest${b.ad+b.ch>1?'s':''} <small>(${gtxt(b)})</small></span></p><p>${ic('moon',15,2)}<span>${b.n} Night${b.n>1?'s':''}</span></p></div></div>
-   <div class="obs"><h3>Booking Summary</h3><div><span>${inr(b.s.p)} × ${b.n} night${b.n>1?'s':''}</span><b>${inr(q.base)}</b></div>${q.clean?`<div><span>Cleaning fee</span><b>${inr(q.clean)}</b></div>`:''}<div><span>Broopi fee (15% + GST)</span><b>−${inr(m.com+m.cg)}</b></div><div><span>TDS (0.1%)</span><b>−${inr(m.tds)}</b></div><div class="tt"><span>You earn</span><b>${inr(m.net)}</b></div><p class="fhint">Sample rates until Broopi confirms commission and GST.</p></div>
+   <div class="obs"><h3>Booking Summary</h3>${B.lineHTML(B.ownLines(q,kOf(b)),'b','tt')}<p class="fhint">Sample figures. GST and TDS treatment is waiting for approval by Broopi's CA.</p></div>
    ${b.status==='Request'?`<div class="oba"><button type="button" class="btn" data-ok="${b.id}">${ic('check',16,2.6)}Confirm Booking</button><button type="button" class="btn ghost" data-no="${b.id}">${ic('x',16,2.4)}Decline</button></div>`:''}
    <div class="obm"><h3>${ic('chat',17,2)}Message with Guest</h3>
     ${th?`<div class="obms" id="obms">${msgs.length?msgs.map(x=>`<div class="obb2 ${x.from==='g'?'g':'h'}">${x.from==='g'?`<span class="gi">${ini(b.g)}</span>`:''}<p>${esc(x.text)}<time>${tm(x.t)}${x.from==='h'?' · You':''}</time></p></div>`).join(''):`<p class="empty2">No messages yet. Say hello to ${esc(first(b.g))}.</p>`}</div>
@@ -251,7 +261,7 @@ function table(L,short){if(!L.length)return '<p class="empty2">No bookings match
   return `<table class="tbl rsp"><thead><tr><th>Guest</th>${short?'':'<th>Booking</th>'}<th>Property</th><th>Dates</th>${short?'':'<th>Guests</th>'}<th class="num">You earn</th><th>Status</th><th></th></tr></thead><tbody>
    ${L.map(b=>`<tr data-go="bk:${b.id}"><td class="nol"><span class="gc"><span class="gi">${ini(b.g)}</span><span><b>${esc(b.g)}</b>${short?`<small>${b.id}</small>`:''}</span></span></td>${short?'':`<td data-l="Booking"><span class="mono">${b.id}</span></td>`}
     <td data-l="Property">${esc(b.s.n)}</td><td data-l="Dates">${sd(b.ci)} – ${sd(b.co)}<small>${b.n} night${b.n>1?'s':''}</small></td>${short?'':`<td data-l="Guests">${b.ad+b.ch}</td>`}
-    <td data-l="You earn" class="num"><b>${['Cancelled','Declined','Expired'].includes(b.status)?(b.status==='Cancelled'&&b.refund<100?inr(Math.round(b.m.net*(100-b.refund)/100)):'—'):inr(b.m.net)}</b></td><td data-l="Status">${chip(b)}</td>
+    <td data-l="You earn" class="num"><b>${['Cancelled','Declined','Expired'].includes(b.status)?(b.status==='Cancelled'&&b.refund<100?inr(B.ownShare(b.m.q,kOf(b)).net):'—'):inr(b.m.net)}</b></td><td data-l="Status">${chip(b)}</td>
     <td class="nol">${b.status==='Request'?`<button type="button" class="tbtn p" data-ok="${b.id}">Confirm</button>`:`<button type="button" class="tbtn" data-go="bk:${b.id}">View</button>`}</td></tr>`).join('')}</tbody></table>`}
 
 function wireReq(root){root.addEventListener('click',e=>{const ok=e.target.closest('[data-ok]'),no=e.target.closest('[data-no]');
@@ -279,9 +289,8 @@ function openB(id){const b=BK.find(x=>x.id===id);if(!b)return;const m=b.m,q=m.q,
     <div class="gcard"><span class="gi">${ini(b.g)}</span><span><b>${esc(b.g)}</b><small>${ic('check',12,3)} Verified mobile & email · ${b.own?'Booked from this browser':`${2+parseInt(b.id.slice(-2))%7} past stays on Broopi`}</small></span></div>
     ${b.msg?`<div class="req2"><small>Message from ${esc(first(b.g))}${b.purpose?` · ${esc(b.purpose)}`:''}</small>${esc(b.msg)}</div>`:''}
     <div class="bx"><h3>${ic('cal',17,2)}Stay</h3><div class="kv3"><div><span>Property</span><b>${esc(b.s.n)}</b></div><div><span>Check-in</span><b>${wd(b.ci)}, 2 PM</b></div><div><span>Check-out</span><b>${wd(b.co)}, 11 AM</b></div><div><span>Nights</span><b>${b.n}</b></div><div><span>Guests</span><b>${b.ad} adult${b.ad>1?'s':''}${b.ch?`, ${b.ch} child${b.ch>1?'ren':''}`:''}</b></div><div><span>Phone</span><b>${phone}</b></div><div><span>Requested</span><b>${ago(b.created)}</b></div></div></div>
-    <div class="bx"><h3>${ic('wallet',17,2)}Money</h3><div class="kv3"><div><span>${b.n} nights × ${inr(b.s.p)}</span><b>${inr(q.base)}</b></div>${q.clean?`<div><span>Cleaning fee</span><b>${inr(q.clean)}</b></div>`:''}<div><span>Broopi commission (15%)</span><b>−${inr(m.com)}</b></div><div><span>GST on commission (18%)</span><b>−${inr(m.cg)}</b></div><div><span>TDS, Sec. 194-O (0.1%)</span><b>−${inr(m.tds)}</b></div>
-     <div class="tt grn"><span>You earn</span><b>${inr(m.net)}</b></div><div><span>Guest paid (incl. ${q.rate}% GST)</span><b>${inr(m.guest)}</b></div><div><span>Payment</span><b>${payState(b)}</b></div></div>
-     <p class="fhint">Sample rates. Final commission, GST treatment and payout cycle are set by Broopi.</p></div>
+    <div class="bx"><h3>${ic('wallet',17,2)}Money</h3><div class="kv3">${B.lineHTML(B.ownLines(q,kOf(b)),'b','tt')}</div>${(p=>p?`<div class="kv3" style="margin-top:10px;border-top:1px solid var(--line);padding-top:10px"><div><span>Payout status</span><b><span class="chip2 ${B.PAYST[p.st]}">${payN(p)}</span></b></div>${p.why?`<div><span>Reason</span><b>${esc(p.why)}</b></div>`:''}<div><span>${p.st==='Paid'?'Paid on':'Due date'}</span><b>${dy(p.date)}</b></div><div><span>Transaction reference</span><b class="mono">${esc(p.ref||'Not yet')}</b></div></div><button type="button" class="btn ghost" data-ss style="margin-top:12px;min-height:42px;width:100%">${ic('doc',16,2.2)}Settlement statement</button>`:`<div class="kv3"><div><span>Payment</span><b>${payState(b)}</b></div></div>`)(payouts().find(x=>x.b.id===b.id))}
+     <p class="fhint">Sample figures. GST and TDS treatment is waiting for approval by Broopi's CA.</p></div>
     <div class="bx"><h3>${ic('doc',17,2)}Cancellation terms</h3><div class="kv3"><div><span>Free cancellation</span><b>Until ${wd(addDays(b.ci,-1))}, 2 PM</b></div><div><span>Then</span><b>50% refund until check-in</b></div>${b.status==='Cancelled'||b.status==='Declined'?`<div><span>Cancelled by</span><b>${esc(b.by||'Guest')}</b></div><div><span>Reason</span><b>${esc(b.reason||'')}</b></div>`:''}</div></div></div>
    <div class="dpf">${b.status==='Request'?`<button type="button" class="btn ghost" data-no="${b.id}">Decline</button><button type="button" class="btn" data-ok="${b.id}">${ic('check',17,2.6)}Confirm booking</button>`
      :`<a class="btn ghost" href="#messages" data-th="${key}">${ic('chat',17,2.2)}Message</a>${ok?`<button type="button" class="btn ghost" data-vc>${ic('doc',17,2.2)}Voucher</button><button type="button" class="btn ghost" data-cr>Request change</button>`:''}`}</div>`;
@@ -290,7 +299,7 @@ function openB(id){const b=BK.find(x=>x.id===id);if(!b)return;const m=b.m,q=m.q,
   $('[data-ok]',$('#dpan'))?.addEventListener('click',()=>{closeB();confirmB(b.id)});
   $('[data-no]',$('#dpan'))?.addEventListener('click',()=>{closeB();declineB(b.id)});
   $('[data-th]',$('#dpan'))?.addEventListener('click',e=>{goThread=e.currentTarget.dataset.th;closeB();if(location.hash==='#messages')route()});
-  $('[data-vc]',$('#dpan'))?.addEventListener('click',()=>print());
+  $('[data-vc]',$('#dpan'))?.addEventListener('click',()=>print());$('[data-ss]',$('#dpan'))?.addEventListener('click',()=>openSS(b.id));
   $('[data-cr]',$('#dpan'))?.addEventListener('click',()=>{closeB();newTicket({cat:'Booking',bk:b.id,p:b.p,sub:`Change request for ${b.id}`})})}
 function closeB(){$('#drw').hidden=true;document.body.style.overflow=''}
 $('#drw').addEventListener('click',e=>{if(e.target.id==='drw')closeB()});
@@ -378,9 +387,9 @@ VIEWS.pricing=()=>{const pr=price(PP),s=P(PP).s,mn=Math.round(s.p*.6/100)*100,mx
       <p class="ferr" id="serr" hidden></p><button class="btn ghost" type="submit" style="margin-top:14px;min-height:48px">Send for approval</button></form></section>
     <section class="pnl"><div class="ph2">${ic('clock',20,2)}Price history</div><div class="tw">${(()=>{const H=O.hist.filter(h=>h.p===PP).concat(O.reqs.filter(r=>r.p===PP).map(r=>({at:r.at,what:`Special ${inr(r.price)}/night, ${sd(new Date(r.from+'T00:00'))} – ${sd(new Date(r.to+'T00:00'))} (${r.reason})`,st:r.status}))).sort((a,b)=>b.at-a.at);
       return H.length?`<table class="tbl rsp"><thead><tr><th>Date</th><th>Change</th><th>Status</th></tr></thead><tbody>${H.map(h=>`<tr><td data-l="Date">${sd(new Date(h.at))}</td><td data-l="Change">${esc(h.what)}</td><td data-l="Status"><span class="chip2 ${h.st==='Approved'||h.st==='Live'?'g':'a'}">${h.st}</span></td></tr>`).join('')}</tbody></table>`:`<p class="empty2">No changes yet. Prices were set with Broopi at onboarding (${inr(basePrice(PP).wd)} weekday).</p>`})()}</div></section></div>`;
-  const prev=()=>{const w=+$('#pw').value.replace(/\D/g,'')||pr.wd,e=+$('#pe').value.replace(/\D/g,'')||pr.we,s2={...s,p:w},q=quote(s2,2,null),host=q.base+q.clean,com=Math.round(host*RATE.com),cg=Math.round(com*RATE.gst),tds=Math.round(host*RATE.tds);
-    $('#prv').innerHTML=`<div><span>2 weeknights × ${inr(w)}</span><b>${inr(q.base)}</b></div>${q.clean?`<div><span>Cleaning fee (set by Broopi)</span><b>${inr(q.clean)}</b></div>`:''}<div><span>GST (${q.rate}%)${w>7500?' · above ₹7,500 a night':''}</span><b>${inr(q.gst)}</b></div><div class="tt"><span>Guest pays</span><b>${inr(q.total)}</b></div>
-     <div class="you"><span>You earn after fees</span><b>${inr(host-com-cg-tds)}</b></div><p class="fhint">A weekend night at ${inr(e)} earns you about ${inr(Math.round(e*(1-RATE.com*(1+RATE.gst)-RATE.tds)))} before cleaning.</p>`};
+  const prev=()=>{const w=+$('#pw').value.replace(/\D/g,'')||pr.wd,e=+$('#pe').value.replace(/\D/g,'')||pr.we,s2={...s,p:w},q=quote(s2,2,null),we1=quote({...s,p:e},1,null);
+    $('#prv').innerHTML=`${B.lineHTML(B.payLines(q,{p1:'Your price',tot:'Guest pays'}),'b','tt')}${B.lineHTML(B.ownLines(q).slice(1,-1),'b')}
+     <div class="you"><span>You receive for 2 weeknights</span><b>${i2(q.own.net)}</b></div><p class="fhint">A weekend night at ${inr(e)} pays you ${i2(we1.own.net)} after GST deduction, TDS and commission.</p>`};
   prev();['#pw','#pe'].forEach(s=>$(s).addEventListener('input',prev));
   $('.pchips').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){PP=b.dataset.p;VIEWS.pricing()}});
   $('#pfm').addEventListener('submit',e=>{e.preventDefault();const w=+$('#pw').value.replace(/\D/g,''),we=+$('#pe').value.replace(/\D/g,''),er=$('#perr');er.hidden=true;
@@ -403,23 +412,23 @@ VIEWS.earnings=()=>{const PO=payouts(),months=[...Array(6)].map((_,i)=>new Date(
   const inM=(p,m)=>p.date>=m&&p.date<new Date(m.getFullYear(),m.getMonth()+1,1);
   const vals=months.map(m=>PO.filter(p=>inM(p,m)));
   const sel=5+EM,M=months[sel],L=vals[sel];
-  const sum=k=>L.reduce((a,p)=>a+(p.b.status==='Cancelled'?0:p.b.m[k]),0),adj=L.filter(p=>p.b.status==='Cancelled').reduce((a,p)=>a+p.amt,0);
-  const gross=sum('guest'),host=sum('host'),com=sum('com'),cg=sum('cg'),tds=sum('tds'),net=host-com-cg-tds+adj;
-  fresh().innerHTML=`<div class="g2"><section class="pnl"><div class="ph2">${ic('trend',20,2)}Net earnings by month<span class="grow"></span><button type="button" class="lnk" id="csv">${ic('doc',15,2.2)} Download statement</button></div>
+  const sum=k=>B.add2(...L.map(p=>p.d[k])),q1=(L[0]||{b:{m:{q:quote({p:1000,t:''},1,null)}}}).b.m.q.R,gr=[...new Set(L.map(p=>p.b.m.q.rate+'%'))].join(' and ');
+  fresh().innerHTML=`<div class="g2"><section class="pnl"><div class="ph2">${ic('trend',20,2)}Net earnings by month<span class="grow"></span><button type="button" class="lnk" id="mpdf">${ic('doc',15,2.2)} Monthly report</button><button type="button" class="lnk" id="csv">${ic('doc',15,2.2)} CSV</button></div>
      <div class="ech" id="ech"><div class="tip" id="tip" hidden></div></div><p class="fhint">Tap a month to see its breakdown. Payouts are counted on the day they are released.</p></section>
     <section class="pnl"><div class="ph2">${ic('wallet',20,2)}${M.toLocaleDateString('en-IN',{month:'long',year:'numeric'})}</div><div class="brk">
-     <div><span>Gross booking value<small>What guests paid, incl. GST collected by Broopi</small></span><b>${inr(gross)}</b></div>
-     <div><span>Your booking earnings<small>Nightly price + cleaning, ${L.filter(p=>p.b.status!=='Cancelled').length} stays</small></span><b>${inr(host)}</b></div>
-     <div class="neg"><span>Broopi commission<small>15% (sample rate)</small></span><b>−${inr(com)}</b></div>
-     <div class="neg"><span>GST on commission<small>18%, claimable if you are GST-registered</small></span><b>−${inr(cg)}</b></div>
-     <div class="neg"><span>TDS, Section 194-O<small>0.1%, shows in your Form 26AS</small></span><b>−${inr(tds)}</b></div>
-     <div><span>Refunds & adjustments<small>Your share of partly refunded cancellations</small></span><b>${adj?'+':''}${inr(adj)}</b></div>
-     <div class="net"><span>Net payout</span><b>${inr(net)}</b></div></div>
+     <div><span>Owner-listed price<small>${L.length} booking${L.length===1?'':'s'} in this month</small></span><b>${i2(sum('list'))}</b></div>
+     ${sum('od')?`<div class="neg"><span>Owner-funded discounts</span><b>${i2(-sum('od'))}</b></div>`:''}
+     <div class="neg"><span>GST deduction<small>${gr||'5% or 18%'} of the listed price</small></span><b>${i2(-sum('gst'))}</b></div>
+     <div class="neg"><span>TDS<small>${q1.tds}% of the listed price${q1.sec?', '+esc(q1.sec):', section to be confirmed'}</small></span><b>${i2(-sum('tds'))}</b></div>
+     <div class="neg"><span>Broopi commission<small>${q1.com}% of the listed price</small></span><b>${i2(-sum('com'))}</b></div>
+     <div class="net"><span>Net payout</span><b>${i2(sum('net'))}</b></div></div><p class="fhint">Sample figures. GST and TDS treatment is waiting for approval by Broopi's CA. Cancelled stays show only your share after the refund.</p>
      <div class="bankc"><i>${ic('card',20,2)}</i><span><b>${esc(O.bank.bank)} •••• ${esc(O.bank.last)}</b><small>${O.bank.st==='Verified'?'Verified · payouts 24 hours after check-in':'Being verified · payouts on hold'}</small></span><a class="lk2" href="#settings" style="margin-left:auto">Change</a></div></section></div>
-   <section class="pnl" style="margin-top:18px"><div class="ph2">${ic('bag',20,2)}Payouts in ${M.toLocaleDateString('en-IN',{month:'long'})}</div><div class="tw">${L.length?`<table class="tbl rsp"><thead><tr><th>Payout ID</th><th>Guest & stay</th><th>Release date</th><th>Bank</th><th class="num">Amount</th><th>Status</th><th>Reference</th></tr></thead><tbody>
-    ${L.map(p=>`<tr data-go="bk:${p.b.id}"><td data-l="Payout ID"><span class="mono">${p.id}</span></td><td data-l="Guest & stay"><b>${esc(p.b.g)}</b><small>${esc(p.b.s.n)} · ${sd(p.b.ci)} – ${sd(p.b.co)}${p.b.status==='Cancelled'?' · cancelled, partial':''}</small></td><td data-l="Release date">${sd(p.date)}</td><td data-l="Bank">${esc(O.bank.bank.split(' ')[0])} ••${esc(O.bank.last)}</td><td data-l="Amount" class="num"><b>${inr(p.amt)}</b></td><td data-l="Status"><span class="chip2 ${p.st==='Paid'?'g':p.st==='Processing'?'b':'n'}">${p.st}</span></td><td data-l="Reference"><span class="mono">${p.ref||'—'}</span></td></tr>`).join('')}</tbody></table>`:'<p class="empty2">No payouts in this month.</p>'}</div></section>`;
+   <section class="pnl" style="margin-top:18px"><div class="ph2">${ic('bag',20,2)}Payouts in ${M.toLocaleDateString('en-IN',{month:'long'})}</div><div class="tw">${L.length?`<table class="tbl rsp"><thead><tr><th>Booking</th><th class="num">Listed price</th><th class="num">GST deduction</th><th class="num">TDS</th><th class="num">Commission</th><th class="num">Net payout</th><th>Payout</th><th>Reference</th><th></th></tr></thead><tbody>
+    ${L.map(p=>`<tr data-go="bk:${p.b.id}"><td data-l="Booking"><span class="mono">${p.b.id}</span><small>${esc(p.b.s.n)}${p.k<1?' · cancelled, partial':''}</small></td><td data-l="Listed price" class="num">${i2(p.d.list)}</td><td data-l="GST deduction" class="num">${i2(-p.d.gst)}<small>${p.b.m.q.rate}%</small></td><td data-l="TDS" class="num">${i2(-p.d.tds)}<small>${p.b.m.q.R.tds}%</small></td><td data-l="Commission" class="num">${i2(-p.d.com)}<small>${p.b.m.q.R.com}%</small></td><td data-l="Net payout" class="num"><b>${i2(p.amt)}</b></td><td data-l="Payout"><span class="chip2 ${B.PAYST[p.st]}">${payN(p)}</span><small>${sd(p.date)}</small></td><td data-l="Reference"><span class="mono">${esc(p.ref||'Not yet')}</span></td><td data-l="Statement"><button type="button" class="tbtn" data-st="${p.b.id}">Statement</button></td></tr>`).join('')}</tbody></table>`:'<p class="empty2">No payouts in this month.</p>'}</div></section>`;
   chart(months,vals,sel);
-  $('#csv').addEventListener('click',()=>{const rows=[['Payout ID','Booking','Guest','Property','Check-in','Release date','Guest paid','Your earnings','Commission','GST on commission','TDS','Net payout','Status','Reference']].concat(L.map(p=>[p.id,p.b.id,p.b.g,p.b.s.n,iso(p.b.ci),iso(p.date),p.b.m.guest,p.b.m.host,p.b.m.com,p.b.m.cg,p.b.m.tds,p.amt,p.st,p.ref]));
+  $('#mpdf').addEventListener('click',()=>L.length?openDoc('Monthly payout report',monthDoc(M,L),'Broopi-payouts-'+iso(M).slice(0,7)):toast('No payouts in this month.'));
+  $$('[data-st]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();openSS(b.dataset.st)}));
+  $('#csv').addEventListener('click',()=>{const rows=[['Booking','Guest','Property','Check-in','Listed price','Owner-funded discount','GST rate %','GST deduction','TDS rate %','TDS','Commission rate %','Commission','Net payout','Payout status','Payout date','Reference']].concat(L.map(p=>[p.b.id,p.b.g,p.b.s.n,iso(p.b.ci),p.d.list,p.d.od,p.b.m.q.rate,p.d.gst,p.b.m.q.R.tds,p.d.tds,p.b.m.q.R.com,p.d.com,p.amt,payN(p),iso(p.date),p.ref]));
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n')],{type:'text/csv'}));a.download=`broopi-statement-${iso(M).slice(0,7)}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast('Statement downloaded (CSV).')})};
 function chart(months,vals,sel){const el=$('#ech'),W=el.clientWidth||600,H=250,pl=58,pr=10,pt=26,pb=30,iw=W-pl-pr,ih=H-pt-pb;
   const tot=vals.map(L=>L.reduce((a,p)=>a+p.amt,0)),mx=Math.max(...tot,1),mag=Math.pow(10,Math.floor(Math.log10(mx*1.1))),unit=[1,2,5,10,20,50].map(k=>k*mag/10).find(u=>Math.ceil(mx*1.1/u)<=5),top=Math.ceil(mx*1.1/unit)*unit;
@@ -495,7 +504,7 @@ VIEWS.settings=()=>{const N=Object.assign({req:{wa:1,sms:1,email:1},chk:{wa:1,sm
     <div class="srow"><div><span class="l">Payout account</span><b>${esc(bk.bank)} •••• ${esc(bk.last)} <span class="chip2 ${bk.st==='Verified'?'g':'a'}">${bk.st==='Verified'?'Verified':'Verifying · ₹1 test deposit'}</span></b></div><button type="button" class="lk2" data-bank>Change</button></div>
     <div class="srow"><div><span class="l">Account holder</span><b>${esc(bk.holder)} · IFSC ${esc(bk.ifsc.slice(0,4))}•••••••</b></div><span></span></div>
     <div class="srow"><div><span class="l">PAN</span><b>ABCPR••••K <span class="chip2 g">Verified</span></b></div><span></span></div>
-    <div class="srow"><div><span class="l">GSTIN</span><b class="no">Not registered · add one to claim GST on commission</b></div><button type="button" class="lk2" data-gst>Add</button></div>
+    <div class="srow"><div><span class="l">GSTIN</span><b class="no">Not added</b></div><button type="button" class="lk2" data-gst>Add</button></div>
     <p class="fhint">${ic('shield',13,2.2)} Bank changes need a one-time code and a ₹1 test deposit. Payouts pause for up to 24 hours while we verify.</p></section>
    <section class="pnl"><div class="ph2">${ic('users',20,2)}People who help you<span class="grow"></span><button type="button" class="lnk" data-inv>${ic('plus',15,2.4)} Request access</button></div>
     ${O.team.map((t,i)=>`<div class="srow"><div><span class="l">${esc(t.role)} · ${esc(t.sc)}</span><b>${esc(t.n)} · ${esc(t.ph)}${t.st==='Waiting for Broopi'?' <span class="chip2 a">Waiting for Broopi</span>':''}</b></div><button type="button" class="lk2 red" data-rm="${i}">Remove</button></div>`).join('')||'<p class="empty2">Only you can manage these homes.</p>'}
@@ -539,7 +548,7 @@ VIEWS.reports=()=>{const el=fresh(),win=30,live=LIVE;
   el.innerHTML=`<div class="kp4">${[['bars',`${Math.round(live.reduce((a,p)=>a+occ(p.id,win),0)/Math.max(1,live.length))}%`,'Occupancy, last 30 days','k1'],['calchk',done.filter(b=>b.ci>=y0).length,`Stays in ${today.getFullYear()}`,'k2'],['rupee',inr(adr),'Average nightly price','k3'],['x',cx.length+dec,'Cancelled or declined','k4']]
      .map(([i,v,l,c])=>`<div class="kp ${c}"><span class="ki">${ic(i,22,2)}</span><b>${v}</b><span>${l}</span></div>`).join('')}</div>
    <div class="g2"><section class="pnl"><h2 class="h2s">${ic('bars',19,2)}Occupancy by property</h2><div class="rbl">${live.map(p=>bar(esc(p.s.n),occ(p.id,win),100,`${occ(p.id,win)}% · ${occ(p.id,90)}% in 90 days`)).join('')}</div><p class="fhint">Booked nights ÷ nights in the period. Your own blocks and maintenance count as not booked.</p></section>
-    <section class="pnl"><h2 class="h2s">${ic('rupee',19,2)}Earnings by property, ${today.getFullYear()}</h2><div class="rbl">${live.map(p=>bar(esc(p.s.n),earn(p.id),Math.max(...live.map(x=>earn(x.id))),`${inr(earn(p.id))} · ${nightsOf(p.id)} nights`)).join('')}</div><p class="fhint">After Broopi fees and TDS. Payout dates are on Earnings & Payouts.</p></section>
+    <section class="pnl"><h2 class="h2s">${ic('rupee',19,2)}Earnings by property, ${today.getFullYear()}</h2><div class="rbl">${live.map(p=>bar(esc(p.s.n),earn(p.id),Math.max(...live.map(x=>earn(x.id))),`${inr(earn(p.id))} · ${nightsOf(p.id)} nights`)).join('')}</div><p class="fhint">After GST deduction, TDS and commission. Payout dates are on Earnings & Payouts.</p></section>
     <section class="pnl"><h2 class="h2s">${ic('calchk',19,2)}Stays by check-in month</h2><div class="mbar">${months.map((m,i)=>`<div><i style="height:${Math.max(4,bm[i]/mx*100)}%" title="${bm[i]} stays"></i><b>${bm[i]}</b><span>${m.toLocaleDateString('en-IN',{month:'short'})}</span></div>`).join('')}</div></section>
     <section class="pnl"><h2 class="h2s">${ic('timer',19,2)}Requests and cancellations</h2><div class="brk">
       <div><span>Requests you confirmed<small>Of requests answered in time</small></span><b>${resp.length?Math.round((resp.length-dec)/resp.length*100):100}%</b></div>

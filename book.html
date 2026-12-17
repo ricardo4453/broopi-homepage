@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=44">
+<link rel="stylesheet" href="site.css?v=45">
 <style>
 body{background:var(--tint)}
 .ckm{display:inline-flex;align-items:center;gap:6px;margin:0 auto;padding:9px 16px;border-radius:999px;background:#e8f8ee;color:#15803d;font-weight:700;font-size:14px}
@@ -298,7 +298,7 @@ body{background:var(--tint)}
 <footer id="foot"></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="site.js?v=44"></script>
+<script src="site.js?v=45"></script>
 <script>
 {
 const {$,$$,esc,inr,pic,ic,STAYS,toast,guestText,fmtL,nightsOf,iso,addDays,today,quote,offerFor,isFree,hostOf,trips}=B;
@@ -388,17 +388,17 @@ function drawSum(){const c=Q();
   <div class="scb"><p class="scpol">${freeOpen?`Free cancellation before ${wd(freeUntil)}.`:'50% refund if you cancel before check-in.'} <a href="#sPol">Full policy</a></p>
    <div class="srow">${ic('cal',22,1.9)}<span><b>Dates</b><small>${wd(st.ci)} – ${wd(st.co)} · ${n} night${n>1?'s':''}</small></span><a href="${esc(back)}#book">Change</a></div>
    <div class="srow">${ic('users',22,1.9)}<span><b>Guests</b><small>${esc(guestText(st))}</small></span><a href="${esc(back)}#book">Change</a></div>
-   <h3>Price details</h3><div class="pr"><div><span>${n} night${n>1?'s':''} × ${inr(s.p)}</span><span>${inr(c.base)}</span></div>${c.clean?`<div><span>Cleaning fee</span><span>${inr(c.clean)}</span></div>`:''}${c.disc?`<div class="dc"><span>${offer.code} (${offer.v})</span><span>−${inr(c.disc)}</span></div>`:''}<div><span>GST (${c.rate}%)</span><span>${inr(c.gst)}</span></div><div class="tot"><span>Total (INR)</span><span>${inr(c.total)}</span></div></div>
+   <h3>Price details</h3><div class="pr">${B.lineHTML(B.payLines(c,{code:offer&&offer.code}))}</div>
    <button type="button" class="pbt" id="pbT" aria-expanded="${pbOpen}" aria-controls="pbL">Price breakdown ${ic('down',16,2.4)}</button>
-   <div class="pbl" id="pbL"${pbOpen?'':' hidden'}>${Array.from({length:n},(_,i)=>`<div><span>${wd(addDays(st.ci,i))}</span><span>${inr(s.p)}</span></div>`).join('')}${c.clean?`<div><span>Cleaning fee (once)</span><span>${inr(c.clean)}</span></div>`:''}<p>GST is ${c.rate}% as set by government rules for this nightly rate.${c.disc?' The coupon is taken off before GST.':''}</p></div>
-   <div class="cpn">${offer?`<div class="cpok">${ic('tag',16,2.2)}${offer.code} applied, you save ${inr(c.disc)}<button type="button" id="cpRm">Remove</button></div>`:`<button type="button" id="cpT" aria-expanded="false">${ic('tag',16,2.2)}Have a coupon code?</button><div class="cpf" id="cpF" hidden><input id="cpI" placeholder="Enter code" aria-label="Coupon code" autocomplete="off"><button type="button" class="btn" id="cpA">Apply</button></div><p class="cpe" id="cpE"></p>`}</div>
+   <div class="pbl" id="pbL"${pbOpen?'':' hidden'}>${Array.from({length:n},(_,i)=>`<div><span>${wd(addDays(st.ci,i))}</span><span>${inr(s.p)}</span></div>`).join('')}${c.clean?`<div><span>Cleaning fee (once)</span><span>${inr(c.clean)}</span></div>`:''}<p>The property price is set by the owner. Broopi adds a ${c.R.com}% commission, and GST is shown separately for the stay and for the commission.${c.disc?' The coupon is taken off before GST on the stay.':''}</p></div>
+   <div class="cpn">${offer?`<div class="cpok">${ic('tag',16,2.2)}${offer.code} applied, you save ${B.inr2(c.disc)}<button type="button" id="cpRm">Remove</button></div>`:`<button type="button" id="cpT" aria-expanded="false">${ic('tag',16,2.2)}Have a coupon code?</button><div class="cpf" id="cpF" hidden><input id="cpI" placeholder="Enter code" aria-label="Coupon code" autocomplete="off"><button type="button" class="btn" id="cpA">Apply</button></div><p class="cpe" id="cpE"></p>`}</div>
    <p class="lock">${ic('shield',16,2.2)}This price is locked for your booking. No hidden charges.</p></div>`;
   $('#pbT').addEventListener('click',()=>{pbOpen=!pbOpen;$('#pbL').hidden=!pbOpen;$('#pbT').setAttribute('aria-expanded',pbOpen)});
   if(offer)$('#cpRm').addEventListener('click',()=>{offer=null;drawSum();toast('Coupon removed.')});
   else{$('#cpT').addEventListener('click',()=>{const f=$('#cpF');f.hidden=!f.hidden;$('#cpT').setAttribute('aria-expanded',!f.hidden);if(!f.hidden)$('#cpI').focus()});
-    const ap=()=>{const r=offerFor($('#cpI').value,s,st);if(r.err){$('#cpE').textContent=r.err;return}offer=r.o;drawSum();toast(`${offer.code} applied. You save ${inr(Q().disc)}.`)};
+    const ap=()=>{const r=offerFor($('#cpI').value,s,st);if(r.err){$('#cpE').textContent=r.err;return}offer=r.o;drawSum();toast(`${offer.code} applied. You save ${B.inr2(Q().disc)}.`)};
     $('#cpA').addEventListener('click',ap);$('#cpI').addEventListener('keydown',e=>{if(e.key==='Enter')ap()})}
-  const t=inr(c.total);$('#payBtn').innerHTML=`${ic('shield',20,2.2)}${instant?`Pay ${t}`:`Pay ${t} and send request`}`;
+  const t=B.inr2(c.total);$('#payBtn').innerHTML=`${ic('shield',20,2.2)}${instant?`Pay ${t}`:`Pay ${t} and send request`}`;
   $('#mpay').innerHTML=`<span><b>${t}</b><small>${n} night${n>1?'s':''} · ${esc(guestText(st))}</small></span><button type="button" class="btn" id="mPayBtn">${instant?'Pay now':'Request'}</button>`;
   $('#mPayBtn').addEventListener('click',pay)}
 
@@ -487,7 +487,7 @@ function finish(state){clearInterval(holdT);$('#pov').hidden=true;document.body.
   const g={first:$('#gF').value.trim(),last:$('#gL').value.trim(),email:$('#gE').value.trim(),phone:'+91'+$('#gP').value.replace(/\D/g,'').slice(-10)};
   const status=state==='pend'?'Payment pending':instant?'Confirmed':'Waiting for host';
   const mLabel=method==='upi'?`UPI · ${$('#upi').value.trim()}`:method==='card'?`${$('#cBr').textContent||'Card'} •••• ${$('#cNo').value.replace(/\D/g,'').slice(-4)}`:`Netbanking · ${bank}`;
-  try{const t=trips();t.unshift({id,s:s.id,np:s.p,ci:iso(st.ci),co:iso(st.co),ad:st.ad,ch:st.ch,inf:st.inf,pets:st.pets,total:c.total,status,ref,method:mLabel,offer:offer&&offer.code,msg:$('#gM').value.trim(),files:files.map(f=>f.name),at:now.toISOString()});localStorage.setItem('broopi-trips',JSON.stringify(t.slice(0,20)))}catch(_){}
+  try{const t=trips();t.unshift({id,s:s.id,np:s.p,ci:iso(st.ci),co:iso(st.co),ad:st.ad,ch:st.ch,inf:st.inf,pets:st.pets,total:c.total,rule:c.R,gst:$('#gstOn').checked?{co:$('#gC').value.trim(),no:$('#gG').value.trim().toUpperCase()}:null,status,ref,method:mLabel,offer:offer&&offer.code,msg:$('#gM').value.trim(),files:files.map(f=>f.name),at:now.toISOString()});localStorage.setItem('broopi-trips',JSON.stringify(t.slice(0,20)));if(status==='Confirmed')B.invNo(id)}catch(_){}
   const reply=new Date(now.getTime()+24*36e5);
   const draw=state=>{const pend=state==='pend',req=!instant&&!pend;
    $('#dn').innerHTML=`<div class="dh${pend?' pend':''}"><div class="dok">${ic(pend?'clock':req?'send':'check',40,2.8)}</div>
@@ -495,7 +495,7 @@ function finish(state){clearInterval(holdT);$('#pov').hidden=true;document.body.
     <p>${pend?'We are waiting for your bank to confirm. Your dates stay held for 15 minutes, and we will email you as soon as it’s done. Please don’t pay again.':req?`${esc(host.n)} will reply by ${reply.toLocaleString('en-IN',{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}. If they decline, your full payment is refunded automatically.`:`Your booking is confirmed. We've sent the voucher to ${esc(g.email)} and an SMS to ${esc(g.phone.replace(/(\+91)(\d{2})\d{6}(\d{2})/,'$1 $2••••••$3'))}.`}</p>
     <div class="bid">Booking ID <code>${id}</code><button type="button" id="cpy">Copy</button></div></div>
    <div class="dgr"><div class="dcard"><h2>${ic('timer',20,2)}What happens next</h2><ol class="tl">
-     <li class="ok"><i>${ic('check',16,3)}</i><span><b>${pend?'Payment started':'Payment received'}</b><small>${now.toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})} · ${inr(c.total)}</small></span></li>
+     <li class="ok"><i>${ic('check',16,3)}</i><span><b>${pend?'Payment started':'Payment received'}</b><small>${now.toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})} · ${B.inr2(c.total)}</small></span></li>
      ${pend?`<li class="now"><i>${ic('clock',16,2.6)}</i><span><b>Bank confirmation</b><small>Usually within a few minutes</small></span></li>`:''}
      ${!instant?`<li class="${req?'now':''}"><i>${ic('chat',16,2.4)}</i><span><b>${esc(host.n)} confirms your stay</b><small>Within 24 hours, or a full refund</small></span></li>`:''}
      <li><i>${ic('key',16,2.4)}</i><span><b>Check-in details shared</b><small>Address, ${s.self?'smart lock code':'caretaker contact'} and directions, 24 hours before</small></span></li>
@@ -503,7 +503,7 @@ function finish(state){clearInterval(holdT);$('#pov').hidden=true;document.body.
      <li><i>${ic('star',16,2.4)}</i><span><b>Check out and review</b><small>${dtl(st.co)}, before 11:00 AM</small></span></li></ol></div>
     <div class="dcard"><div class="dstay">${pic(s.img,s.n)}<span><b>${esc(s.n)}</b><small>${esc(s.kind)} in ${esc(s.a)}, Bengaluru</small></span></div>
      <div class="kv"><div><span>Status</span><b><span class="chip ${pend||req?'a':'g'}">${status}</span></b></div><div><span>Dates</span><b>${wd(st.ci)} – ${wd(st.co)}</b></div><div><span>Guests</span><b>${esc(guestText(st))}</b></div><div><span>Lead guest</span><b>${esc(g.first)} ${esc(g.last)}</b></div>
-      <div><span>Total paid</span><b>${inr(c.total)}</b></div><div><span>Paid with</span><b>${esc(mLabel)}</b></div><div><span>Payment ref.</span><b>${ref}</b></div><div><span>Free cancellation</span><b>${freeOpen?`Until ${wd(freeUntil)}, 2 PM`:'Not available'}</b></div></div></div></div>
+      <div><span>Total paid</span><b>${B.inr2(c.total)}</b></div><div><span>Paid with</span><b>${esc(mLabel)}</b></div><div><span>Payment ref.</span><b>${ref}</b></div><div><span>Free cancellation</span><b>${freeOpen?`Until ${wd(freeUntil)}, 2 PM`:'Not available'}</b></div></div></div></div>
    <div class="dact">${pend?`<button type="button" class="btn" id="chk">${ic('timer',18,2.2)}Check payment status</button>`:`<button type="button" class="btn" id="rcpt">${ic('doc',18,2.2)}Download receipt</button>`}<button type="button" class="btn ghost" id="ics">${ic('calplus',18,2.2)}Add to calendar</button><button type="button" class="btn ghost" id="msg">${ic('chat',18,2.2)}Message ${esc(host.n)}</button><button type="button" class="btn ghost" id="trp">${ic('bag',18,2.2)}View my trips</button></div>`;
    $('#ck').hidden=true;$('#mpay').hidden=true;$('#dn').hidden=false;scrollTo({top:0});
    $('#cpy').addEventListener('click',()=>{navigator.clipboard?.writeText(id);toast('Booking ID copied.')});
