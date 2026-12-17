@@ -109,7 +109,7 @@ const P={
  yt:'<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.5 5 2.5-5 2.5z"/>'
 };
 const ic=(n,s=22,w=1.9)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]||''}</svg>`;
-const logo=(v='')=>`<a class="logo" href="index.html" aria-label="Broopi home"><img src="img/logo-text${v==='white'?'-white':''}.svg?v=45" alt="Broopi" width="2323" height="442"></a>`;
+const logo=(v='')=>`<a class="logo" href="index.html" aria-label="Broopi home"><img src="img/logo-text${v==='white'?'-white':''}.svg?v=46" alt="Broopi" width="2323" height="442"></a>`;
 
 /* ---------- sample data ---------- */
 const CATS=[
@@ -299,14 +299,46 @@ function payLines(q,o={}){const L=[[`${o.p1||'Property price'}, ${nt(q.n)} × ${
 function ownLines(q,k=1,o={}){const d=ownShare(q,k),L=[[`Owner-listed price${k===1?`, ${nt(q.n)} × ${inr2(q.p)}`:' (share kept after refund)'}`,d.list]];
   if(d.od)L.push(['Less owner-funded discount',-d.od,'neg']);if(q.R.og)L.push([`Less GST deduction (${q.rate}% of ${inr2(d.base)})`,-d.gst,'neg']);
   L.push([`Less TDS (${q.R.tds}% of ${inr2(d.base)})`,-d.tds,'neg']);if(q.R.own)L.push([`Less Broopi commission (${q.R.com}%)`,-d.com,'neg']);
-  L.push([o.tot||'Net owner payout',d.net,'tot']);return L}
+  (o.adj||[]).forEach(a=>L.push([`Adjustment: ${a.l}`,a.a,a.a<0?'neg':'']));L.push([o.tot||'Net owner payout',add2(d.net,...(o.adj||[]).map(a=>a.a)),'tot']);return L}
 const lineHTML=(L,tag='span',tot='tot')=>L.map(([l,a,c])=>`<div${c?` class="${c==='tot'?tot:c}"`:''}><span>${esc(l)}</span><${tag} class="amt">${inr2(a)}</${tag}></div>`).join('');
 
-/* payouts: the admin dashboard keeps the status of each booking's payout (store: broopi-admin.po); owners read the same record */
-const PAYST={Pending:'n',Approved:'b',Processing:'b',Paid:'g',Failed:'r',Reversed:'r','On hold':'a'};
-function payoutOf(id,ci,h={},po){const o=(po||adminState().po||{})[id],due=addDays(ci,1),st=due<today&&!h.nb?(h.fail?'Failed':'Paid'):h.hold?'On hold':+due===+today?'Processing':'Pending';
-  const d={due,st,why:st==='Failed'?h.fail:st==='On hold'?h.hold:'',at:st==='Paid'?+due:0,ref:st==='Paid'?`SAMPLE${String(id).replace(/\D/g,'').slice(0,10)}`:'',hist:[]};
-  return o?{...d,ref:'',why:'',at:0,...o}:d}
+/* ---------- settlements and refunds (Broopi Admin Payments, Settlements & Refunds Specification) ----------
+   Broopi staff enter the real transfers by hand in the admin dashboard. The records live once, in the admin store:
+   po = owner payouts by booking, rf = refunds by record number. Owner and guest pages only read them.
+   Nothing becomes Paid or Refunded by itself: a calculated payout is a Draft until staff record the transfer. */
+const PAYST={Draft:'n','Pending approval':'a',Approved:'b',Processing:'b','Partly paid':'a',Paid:'g',Failed:'r',Reversed:'r','On hold':'a',Pending:'n'};
+const RFST={'Not started':'n','Pending approval':'a',Approved:'b',Processing:'b','Partially refunded':'a',Refunded:'g',Failed:'r',Reversed:'r',Rejected:'r','On hold':'a'};
+const XFER=['UPI','Bank transfer (NEFT)','Bank transfer (IMPS)','Bank transfer (RTGS)','Other'];
+const ownSt=st=>['Draft','Pending approval','Approved'].includes(st)?'Pending':st; /* internal steps stay internal */
+const hnum=x=>{let h=0;for(const c of String(x))h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)},dOf=x=>new Date(x+'T00:00');
+/* h: {net, own (made in this browser, so never sample data), hold, nb (no bank account), fail} */
+function payoutOf(id,ci,h={},po){const o=(po||adminState().po||{})[id],due=addDays(ci,1),old=!h.own&&!h.nb&&due<addDays(today,-6);
+  const tr=(st,ref)=>({amt:h.net||0,date:iso(due),method:XFER[hnum(id)%3],ref,st}),d={no:'PO-'+String(id).slice(4),due,st:'Draft',why:'',adj:[],pays:[],hist:[],appr:null};
+  if(o&&o.pays)Object.assign(d,o);
+  else if(o)Object.assign(d,{st:o.st==='Pending'?'Pending approval':o.st,why:o.why||'',pays:o.ref?[{...tr('Paid',o.ref),date:iso(new Date(o.at||due))}]:[],hist:(o.hist||[]).map(x=>({at:x.at,st:x.st==='Pending'?'Pending approval':x.st}))});
+  else if(old)Object.assign(d,h.fail?{st:'Failed',why:h.fail,pays:[tr('Failed','')]}:{st:'Paid',sample:1,pays:[tr('Paid',`SAMPLE${String(id).replace(/\D/g,'').slice(0,10)}`)]});
+  else if(h.hold)Object.assign(d,{st:'On hold',why:h.hold});
+  const l=d.pays[d.pays.length-1]||{};d.net=add2(h.net||0,...d.adj.map(a=>a.a));d.paid=add2(...d.pays.filter(x=>x.st==='Paid').map(x=>x.amt));d.bal=add2(d.net,-d.paid);
+  d.ref=l.ref||'';d.method=l.method||'';d.date=l.date||'';d.at=d.paid&&d.date?+dOf(d.date):0;return d}
+
+/* refunds */
+const POLICY={100:'Full refund: cancelled before 2 PM the day before check-in',50:'50% refund: cancelled later, but before check-in',0:'No refund: after check-in or no-show'};
+const cxAt=b=>b.cancelAt?new Date(b.cancelAt).getTime():Math.max(b.created+6e4,Math.min(b.created+(6+hnum(b.id)%60)*36e5,Date.now()-(5+hnum(b.id)%50)*6e4,b.ci.getTime()-36e5));
+const rfNo=(id,n)=>`RF-${String(id).slice(4)}${n>1?'-'+n:''}`;
+/* amounts worked out the same way for calculated and saved records. eff = refund that counts in the accounts */
+function rfSum(r){r.sent=add2(...r.pays.filter(x=>x.st==='Refunded').map(x=>x.amt));r.init=add2(...r.pays.filter(x=>['Processing','Refunded'].includes(x.st)).map(x=>x.amt));
+  r.eff=r.appr.st==='Rejected'||(r.kind!=='Cancellation'&&r.appr.st!=='Approved')?0:r.final;r.left=add2(r.final,-r.sent);r.pct=r.paid?r.eff/r.paid*100:0;
+  r.show=['Rejected','On hold'].includes(r.appr.st)?r.appr.st:r.st;r.open=r.eff>0&&r.st!=='Refunded';const l=r.pays[r.pays.length-1]||{};r.ref=l.ref||'';r.at2=l.at||0;r.method=l.method||'';return r}
+/* refund record of a cancelled booking. b: {id,total,pct,by,at,reason,sample}. A new cancellation waits for staff to approve and send it */
+function refundOf(b,rf){const no=rfNo(b.id),o=(rf||adminState().rf||{})[no],pct=b.pct??100,at=+b.at||Date.now(),amt=Math.round(b.total*pct)/100,done=b.sample&&Date.now()-at>3*864e5;
+  const d={no,bk:b.id,kind:'Cancellation',by:{Guest:'Customer',Host:'Owner',You:'Owner',Broopi:'Broopi admin'}[b.by]||'Customer',at,reason:b.reason||'',pol:pct===100&&['Host','You','Broopi'].includes(b.by)?'Full refund: cancelled by the owner or Broopi':POLICY[pct]||`${pct}% refund`,paid:b.total,elig:amt,ded:0,final:amt,
+    appr:{st:!amt?'Not needed':done?'Approved':'Pending',by:done&&amt?'Sample record':''},st:!amt?'Not started':done?'Refunded':'Pending approval',why:'',hist:[],pays:done&&amt?[{amt,at:at+864e5,method:'Original payment method',gw:'Payment gateway',ref:`SAMPLE${String(b.id).replace(/\D/g,'').slice(0,8)}R`,st:'Refunded'}]:[]};
+  return rfSum({...d,sample:!!done&&!o,...o})}
+const otherRefunds=(id,rf)=>Object.values(rf||adminState().rf||{}).filter(r=>r.bk===id&&r.kind!=='Cancellation').map(r=>rfSum({...r}));
+const tripRefund=t=>refundOf({id:t.id,total:t.total,pct:t.refundPct||0,by:'Guest',at:new Date(t.cancelAt||t.at||Date.now()).getTime(),reason:t.reason,sample:t.sample||t.refundDone});
+/* what the guest reads about a refund: no internal notes, names or proof */
+function rfText(r){if(!r.final)return 'No refund under the policy';const a=inr2(r.final),dd=x=>dfull(new Date(x));
+  return {Rejected:`Refund not approved${r.appr.why?': '+r.appr.why:''}`,Refunded:`Refund of ${inr2(r.sent)} sent on ${dd(r.at2)}`,Processing:`Refund of ${a} is on its way`,'Partially refunded':`${inr2(r.sent)} of ${a} refunded`,Failed:`Refund of ${a} did not go through. Broopi is sending it again`,Reversed:`Refund of ${a} came back. Broopi is sending it again`,'On hold':`Refund of ${a} is being reviewed`}[r.show]||`Refund of ${a} is pending, 5–7 working days`}
 
 /* booking invoice and owner settlement statement: one layout for guests, owners and admin */
 const CO_F=[['name','Legal company name'],['addr','Registered address'],['gstin','GSTIN'],['cin','CIN'],['email','Official email']];
@@ -314,7 +346,7 @@ const coMiss=()=>CO_F.filter(([k])=>!payCfg().co[k]).map(x=>x[1]);
 function invNo(id){const t=trips(),i=t.findIndex(x=>x.id===id);if(i<0)return '';if(!t[i].inv){const m=Math.max(2000,...t.map(x=>+String(x.inv||'').split('/').pop()||0));t[i].inv=`BRP/26-27/${String(m+1).padStart(6,'0')}`;try{localStorage.setItem('broopi-trips',JSON.stringify(t))}catch(_){}}return t[i].inv}
 const dfull=d=>new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
 function docHead(title,no,at){const c=payCfg().co,m=coMiss();
-  return `${m.length?`<p class="pdraft"><b>Draft.</b> Not yet provided by Broopi: ${m.map(x=>x==='GSTIN'||x==='CIN'?x:x.toLowerCase()).join(', ')}.</p>`:''}<div class="pdh"><div><img src="${c.logo||'img/logo-text.svg?v=45'}" alt="Broopi">${c.name?`<p><b>${esc(c.name)}</b></p>`:''}<p>${[c.addr&&esc(c.addr),c.gstin&&'GSTIN '+esc(c.gstin),c.cin&&'CIN '+esc(c.cin),c.email&&esc(c.email)].filter(Boolean).join('<br>')}</p></div><div class="r"><h3>${title}</h3><p>${no}<br>${dfull(at)}</p></div></div>`}
+  return `${m.length?`<p class="pdraft"><b>Draft.</b> Not yet provided by Broopi: ${m.map(x=>x==='GSTIN'||x==='CIN'?x:x.toLowerCase()).join(', ')}.</p>`:''}<div class="pdh"><div><img src="${c.logo||'img/logo-text.svg?v=46'}" alt="Broopi">${c.name?`<p><b>${esc(c.name)}</b></p>`:''}<p>${[c.addr&&esc(c.addr),c.gstin&&'GSTIN '+esc(c.gstin),c.cin&&'CIN '+esc(c.cin),c.email&&esc(c.email)].filter(Boolean).join('<br>')}</p></div><div class="r"><h3>${title}</h3><p>${no}<br>${dfull(at)}</p></div></div>`}
 const docRow=(l,r,b,a,c='')=>`<tr${c?` class="${c}"`:''}><td>${l}</td><td>${r}</td><td class="num">${b}</td><td class="num">${a}</td></tr>`;
 const docKV=L=>`<div class="pdk">${L.map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('')}</div>`;
 /* d: {no,at,id,ref,method,paid,guest:{n,email,gst},stay,q,ci,co,guests,owner} ; cn: {amt,why,inv} for a credit note */
@@ -328,15 +360,23 @@ function invoiceDoc(d,cn){const q=d.q,R=q.R;
     ${q.com?`<tr class="sec"><td colspan="4">Broopi platform service</td></tr>${docRow('Broopi commission',`${R.com}%`,'',inr2(q.com))}${docRow('GST on Broopi commission',R.cg+'%',inr2(q.com),inr2(q.cgst))}`:''}
     ${docRow('Total paid (INR)','','',inr2(q.total),'tot')}</tbody></table>`}
    <p class="pdn">Tax rule ${R.tv}, commission rule ${R.cv}. SAC/HSN codes, place of supply, the CGST/SGST split and whether the owner and Broopi issue separate tax invoices are added after approval by Broopi's chartered accountant.</p></div>`}
-/* d: {id,stay,owner,q,k,ci,co,p:{st,ref,due,at},bank} */
+/* transfers recorded by Broopi, printed on owner documents */
+const xferDoc=L=>L.length?`<table><thead><tr><th>Transfer date</th><th>Method</th><th>Transaction reference</th><th class="num">Amount</th></tr></thead><tbody>${L.map(x=>docRow(dfull(dOf(x.date))+(x.st==='Paid'?'':`<small>${x.st}</small>`),esc(x.method),esc(x.ref||'Not available'),inr2(x.amt)).replace('<td class="num">','<td>')).join('')}</tbody></table>`:'';
+/* one transfer that covers several bookings. d: {no,date,method,ref,owner,bank,items:[{id,stay,list,ded,adj,amt}]} */
+function batchDoc(d){const t=k=>add2(...d.items.map(x=>x[k]));
+  return `<div class="pdoc">${docHead('Batch settlement statement',esc(d.no),dOf(d.date))}${docKV([['Owner',esc(d.owner)],['Bank account',esc(d.bank||'Not added')],['Payment method',esc(d.method)],['Transaction reference',esc(d.ref||'Not available')]])}
+   <table><thead><tr><th>Booking</th><th class="num">Listed price</th><th class="num">Deductions</th><th class="num">Adjustments</th><th class="num">Paid</th></tr></thead><tbody>${d.items.map(x=>`<tr><td>${x.id}<small>${esc(x.stay)}</small></td><td class="num">${inr2(x.list)}</td><td class="num">${inr2(x.ded)}</td><td class="num">${inr2(x.adj)}</td><td class="num">${inr2(x.amt)}</td></tr>`).join('')}<tr class="tot"><td>Total (INR)</td><td class="num">${inr2(t('list'))}</td><td class="num">${inr2(t('ded'))}</td><td class="num">${inr2(t('adj'))}</td><td class="num">${inr2(t('amt'))}</td></tr></tbody></table>
+   <p class="pdn">For payout transparency. It does not replace a tax invoice or a TDS certificate. The GST and TDS treatment is waiting for approval by Broopi's chartered accountant.</p></div>`}
+/* d: {id,stay,owner,q,k,ci,co,p (payoutOf record),bank} */
 function statementDoc(d){const q=d.q,R=q.R,s=ownShare(q,d.k),p=d.p;
   return `<div class="pdoc">${docHead('Owner settlement statement','SS-'+String(d.id).slice(4),p.at||p.due)}
-   ${docKV([['Owner',esc(d.owner)],['Booking ID',d.id],['Property',`${esc(d.stay.n)}<i>${esc(d.stay.a)}, Bengaluru</i>`],['Stay',`${dfull(d.ci)} to ${dfull(d.co)}<i>${nt(q.n)}</i>`],['Payout status',`${p.st}<i>${p.st==='Paid'?'Paid on '+dfull(p.at||p.due):'Due '+dfull(p.due)}</i>`],['Bank reference',`${esc(p.ref||'Not available yet')}${d.bank?`<i>${esc(d.bank)}</i>`:''}`]])}
+   ${docKV([['Owner',esc(d.owner)],['Booking ID',d.id],['Property',`${esc(d.stay.n)}<i>${esc(d.stay.a)}, Bengaluru</i>`],['Stay',`${dfull(d.ci)} to ${dfull(d.co)}<i>${nt(q.n)}</i>`],['Payout status',`${ownSt(p.st)}<i>${p.st==='Paid'?'Paid on '+dfull(p.at||p.due):'Due '+dfull(p.due)}</i>`],['Bank account',esc(d.bank||'Not added')]])}
    <table><thead><tr><th>Description</th><th>Rate</th><th class="num">Base</th><th class="num">Amount</th></tr></thead><tbody>
     ${docRow(d.k<1?'Owner-listed price (share kept after refund)':`Owner-listed price, ${nt(q.n)} × ${inr2(q.p)}`,'','',inr2(s.list))}${s.od?docRow('Less owner-funded discount','','',inr2(-s.od)):''}
     ${R.og?docRow('Less GST deduction',q.rate+'%',inr2(s.base),inr2(-s.gst)):''}${docRow(`Less TDS${R.sec?`, ${esc(R.sec)}`:'<small>Section to be confirmed by the CA</small>'}`,R.tds+'%',inr2(s.base),inr2(-s.tds))}${R.own?docRow('Less Broopi commission',R.com+'%',inr2(s.list),inr2(-s.com)):''}
-    ${docRow(`Adjustments and refunds${d.k<1?`<small>Guest was refunded ${Math.round((1-d.k)*100)}%, already reflected above</small>`:''}`,'','',inr2(0))}
-    ${docRow('Net payable to owner (INR)','','',inr2(s.net),'tot')}</tbody></table>
+    ${(p.adj||[]).length?p.adj.map(a=>docRow(`Adjustment: ${esc(a.l)}`,'','',inr2(a.a))).join(''):docRow(`Adjustments and refunds${d.k<1?`<small>Guest was refunded ${Math.round((1-d.k)*100)}%, already reflected above</small>`:''}`,'','',inr2(0))}
+    ${docRow('Net payable to owner (INR)','','',inr2(add2(s.net,...(p.adj||[]).map(a=>a.a))),'tot')}</tbody></table>
+   ${xferDoc(p.pays.filter(x=>['Paid','Reversed'].includes(x.st)))}
    <p class="pdn">Tax rule ${R.tv}, commission rule ${R.cv}. This statement is for payout transparency. It does not replace a tax invoice or a TDS certificate. The GST and TDS treatment is waiting for approval by Broopi's chartered accountant.</p></div>`}
 /* the browser's print window saves the document as a PDF; the title becomes the file name */
 function savePDF(name){const t=document.title;document.title=name.replace(/[\\/]/g,'-');addEventListener('afterprint',()=>{document.title=t},{once:true});print()}
@@ -408,7 +448,7 @@ function notifs(){if(!user)return [];const S=NTF(),L=[],day=864e5,dd=d=>d.toLoca
   if(user.idk)push('idv',user.idAt||user.since||Date.now(),{i:'check',t:'Your identity is verified. Hosts now see the Identity verified badge on your profile.',h:'me.html'});
   let rv={};try{rv=JSON.parse(localStorage.getItem('broopi-reviews')||'{}')}catch(_){}
   allTrips().forEach(t=>{const s=t.stay,h=hostOf(s).n,img=s.img,ds=`${dd(t.ciD)} – ${dd(t.coD)}`,made=t.at||Date.now();
-    if(t.state==='cancelled'){push('cx-'+t.id,t.cancelAt||made,{img,t:`Your booking at ${esc(s.n)} was cancelled.${t.refundPct?` A ${t.refundPct}% refund is on its way to your original payment method.`:''}`,h:'trips.html#cancelled'});return}
+    if(t.state==='cancelled'){push('cx-'+t.id,t.cancelAt||made,{img,t:`Your booking at ${esc(s.n)} was cancelled.${t.refundPct?` ${esc(rfText(tripRefund(t)))}.`:''}`,h:'trips.html#cancelled'});return}
     if(t.state==='past'){if(!rv[t.id])push('rv-'+t.id,+t.coD+11*36e5,{img,t:`Review your stay at ${esc(h)}'s place and tell us how it went.`,h:`review.html?b=${encodeURIComponent(t.id)}`});return}
     if(t.status==='Waiting for host'){push('req-'+t.id,made,{img,t:`Your request for ${esc(s.n)} (${ds}) is with ${esc(h)}, who replies within 24 hours.`,h:'trips.html'});return}
     if(t.status==='Payment pending'){push('pay-'+t.id,made,{img,t:`Finish paying for ${esc(s.n)} to hold ${ds}.`,h:'trips.html'});return}
@@ -686,7 +726,7 @@ function dashPop(btn,pop,render){btn.setAttribute('aria-haspopup','true');btn.se
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden){set(false);btn.focus()}});
   return set}
 
-window.B={$,$$,esc,inr,inr2,payCfg,savePay,payRule,face,add2,ownShare,payLines,ownLines,lineHTML,PAYST,payoutOf,CO_F,coMiss,invNo,invoiceDoc,statementDoc,savePDF,U,pic,ic,logo,dashMenu,dashPop,CATS,TYPES,NEAR,TRENDING,GETAWAYS,AREAS,LOCS,NORTH,STAYS,GAL,AMEN,AM_IC,HOSTS,OFFERS,
+window.B={$,$$,esc,inr,inr2,payCfg,savePay,payRule,face,add2,ownShare,payLines,ownLines,lineHTML,PAYST,RFST,XFER,POLICY,ownSt,payoutOf,cxAt,rfNo,rfSum,refundOf,otherRefunds,tripRefund,rfText,batchDoc,dOf,CO_F,coMiss,invNo,invoiceDoc,statementDoc,savePDF,U,pic,ic,logo,dashMenu,dashPop,CATS,TYPES,NEAR,TRENDING,GETAWAYS,AREAS,LOCS,NORTH,STAYS,GAL,AMEN,AM_IC,HOSTS,OFFERS,
  toast,showP,hideP,toggleP,place,Cal,Guests,guestText,guestN,today,addDays,addMonths,iso,fmt,fmtL,range,nightsOf,card,title,rating,rnum,beds,initHeader,applyLang,
  wished:id=>W.has(id),setWish,notifs,ntfMark,ntfDate,listingStatus,isVerified,featuredStays,user:()=>user,setUser:u=>{saveUser(u);drawMe()},gate,allTrips,saveTrip,CLEAN,BLOCKED,isFree,quote,trips,offerFor,hostOf,openAuth,authFlow,ownerFlow,owners,saveOwner,addOwner,issueLogin,ownerUser,ownerOut,pwHash,pwBad,syncStays,liveStays,photosOf,DEMO_OWN,logOut:()=>saveUser(null)};
 }

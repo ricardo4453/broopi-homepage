@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=45">
+<link rel="stylesheet" href="site.css?v=46">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <style>
 body{background:var(--tint)}
@@ -38,6 +38,7 @@ body{background:var(--tint)}
 .tc2 p{margin:0;color:var(--muted);font-size:14px}
 .tc2 .tacts{flex-direction:column;align-items:stretch;margin:0}
 .tc2 .tacts .btn{min-height:42px;padding:0 16px}
+.rf svg{flex:none}
 .rf{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:13px;font-weight:700;color:#15803d}
 .rated{display:inline-flex;gap:2px;color:#f5a524}
 .emp{text-align:center;padding:50px 20px;border-radius:28px;background:#fff;border:1.5px dashed var(--line2)}
@@ -138,7 +139,7 @@ dialog.td{width:min(640px,calc(100vw - 24px));max-height:calc(100dvh - 32px);ove
 <footer id="foot"></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="site.js?v=45"></script>
+<script src="site.js?v=46"></script>
 <script>
 {
 const {$,$$,esc,inr,pic,ic,toast,guestText,fmtL,addDays,today,hostOf,allTrips,saveTrip}=B;
@@ -160,7 +161,7 @@ function render(){
       <div class="bd"><small class="k">${esc(s.kind)} in ${esc(s.a)}</small><h2>${esc(s.n)}</h2><div>${chip(t)} <span class="smp" style="margin:0">${t.id}</span></div>
        <div class="meta"><div><span>Check-in</span><b>${wd(t.ciD)}, 2 PM</b></div><div><span>Check-out</span><b>${wd(t.coD)}, 11 AM</b></div><div><span>Guests</span><b>${esc(guestText(gst(t)))}</b></div><div><span>Total paid</span><b>${B.inr2(t.total)}</b></div></div>
        <div class="tacts"><button type="button" class="btn" data-a="view" data-id="${t.id}">${ic('doc',18,2.2)}View booking</button><a class="btn ghost" href="messages.html?t=${encodeURIComponent(t.id)}">${ic('chat',18,2.2)}Message ${esc(h.n)}</a><button type="button" class="btn ghost" data-a="dir" data-id="${t.id}">${ic('pin',18,2.2)}Directions</button></div></div></article>`;
-    const sub=t.state==='cancelled'?`<span class="rf">${ic('check',14,3)}${t.refundPct?`Refund of ${B.inr2(t.total*t.refundPct/100)} ${t.refundDone||t.sample?'sent to '+(t.method||'your account').split(' · ').pop():'pending, 5–7 working days'}`:'No refund under the policy'}</span>`
+    const sub=t.state==='cancelled'?`<span class="rf">${ic(B.tripRefund(t).show==='Refunded'?'check':'clock',14,2.6)}${esc(B.rfText(B.tripRefund(t)))}</span>`
       :t.state==='past'?(r?`<span class="rf" style="color:#a35c00"><span class="rated">${'★'.repeat(r.stars)}</span> You reviewed this stay · <a href="review.html?b=${encodeURIComponent(t.id)}" style="color:var(--brand)">Edit</a></span>`:''):'';
     const tacts=t.state==='past'?`${r?'':`<a class="btn" href="review.html?b=${encodeURIComponent(t.id)}">${ic('star',16,2.2)}Leave a review</a>`}<a class="btn ghost" href="listing.html?s=${s.id}">${ic('arrow',16,2.2)}Book again</a>`
       :t.state==='cancelled'?`<button type="button" class="btn ghost" data-a="view" data-id="${t.id}">Details</button><a class="btn ghost" href="listing.html?s=${s.id}">Book again</a>`
@@ -211,7 +212,7 @@ function details(t){const s=t.stay,q=t.q,h=hostOf(s),up=t.state==='up',pct=up?re
    <div class="tdb"><div style="display:flex;gap:14px;align-items:center">${pic(s.img,s.n).replace('loading="lazy"','loading="eager"').replace('<img','<img style="width:96px;height:76px;border-radius:14px;object-fit:cover"')}<div><b style="display:block;color:#1e1446">${esc(s.n)}</b><small style="color:var(--muted)">${esc(s.kind)} in ${esc(s.a)} · Host ${esc(h.n)}</small><div style="margin-top:6px">${chip(t)}</div></div></div>
     <div class="box"><h3>${ic('cal',18,2)}Stay</h3><div class="kv2"><div><span>Check-in</span><b>${fmtL(t.ciD)}, after 2 PM</b></div><div><span>Check-out</span><b>${fmtL(t.coD)}, before 11 AM</b></div><div><span>Guests</span><b>${esc(guestText(gst(t)))}</b></div><div><span>Booked on</span><b>${dy(new Date(t.at))}</b></div></div></div>
     <div class="box"><h3>${ic('wallet',18,2)}Payment</h3><div class="kv2">${B.lineHTML(B.payLines(q,{tot:'Total paid'}),'b')}<div><span>Method</span><b>${esc(t.method||'UPI')}</b></div><div><span>Payment ref.</span><b>${esc(t.ref||'')}</b></div>
-     ${t.state==='cancelled'?`<div><span>Refund</span><b>${t.refundPct?`${B.inr2(t.total*t.refundPct/100)} (${t.refundPct}%) · ${t.refundDone||t.sample?'Refunded':'Pending'}`:'Not eligible'}</b></div><div><span>Cancelled on</span><b>${dy(new Date(t.cancelAt))}</b></div><div><span>Reason</span><b>${esc(t.reason||'')}</b></div>`:''}</div></div>
+     ${t.state==='cancelled'?`${(x=>`<div><span>Refund</span><b>${esc(B.rfText(x))}</b></div>${x.ref?`<div><span>Refund reference</span><b>${esc(x.ref)}</b></div>`:''}`)(B.tripRefund(t))}<div><span>Cancelled on</span><b>${dy(new Date(t.cancelAt))}</b></div><div><span>Reason</span><b>${esc(t.reason||'')}</b></div>`:''}${B.otherRefunds(t.id).filter(x=>x.eff).map(x=>`<div><span>Refund from Broopi</span><b>${esc(B.rfText(x))}</b></div>`).join('')}</div></div>
     ${up?`<div class="box"><h3>${ic('doc',18,2)}If you cancel now</h3><div class="ref3">${[[100,'Full refund'],[50,'50% refund'],[0,'No refund']].map(([p,l])=>`<div class="${pct===p?'on':''}"><b>${l}</b>${p===100?`Before ${wd(addDays(t.ciD,-1))}, 2 PM`:p===50?'Before check-in':'After check-in'}</div>`).join('')}</div></div>`:''}
     <div class="dbtn">${t.state!=='cancelled'&&!['Payment pending','Waiting for host'].includes(t.status)?`<button type="button" class="btn ghost" data-inv>${ic('doc',18,2.2)}Invoice</button>`:''}<a class="btn ghost" href="messages.html?t=${encodeURIComponent(t.id)}">${ic('chat',18,2.2)}Message ${esc(h.n)}</a>${up&&t.status!=='In stay'?`<button type="button" class="btn ghost" data-cx style="color:#be123c;border-color:#fecdd6">${ic('x',18,2.4)}Cancel booking</button>`:''}</div></div>`;
   dt.showModal();

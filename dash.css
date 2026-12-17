@@ -644,3 +644,54 @@ dialog.od.wide{width:min(760px,calc(100vw - 24px))}
 .tbl .w2{display:block;min-width:130px}
 .nav2 .gi2 a{height:auto;min-height:34px;line-height:1.2}
 @media print{html,body,.ow,.omain{background:#fff!important}}
+
+/* settlements, refunds, finance reports and audit history */
+.fsx{border:1px solid var(--line);border-radius:16px;padding:6px 16px 16px;margin:0;display:grid;gap:12px;min-width:0}
+.fsx[hidden],.fl[hidden],.ck2[hidden]{display:none}
+.fsx legend{display:flex;align-items:center;gap:8px;font-weight:800;color:#1e1446;font-size:15px;padding:0 6px;margin-left:-6px}
+.fsx legend i{width:22px;height:22px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-style:normal;font-size:12px}
+.fsx hr{border:0;border-top:1px solid var(--line);margin:0;width:100%}
+.fsx .inp:has(:disabled),.rfl .inp:has(:disabled){background:#f4f1f9}
+.fsx :disabled,.rfl :disabled{background:none;color:#6b6480;-webkit-text-fill-color:#6b6480;cursor:not-allowed}
+.odb p.oerr{color:#be123c;font-weight:700}
+.nav2 .gi2 svg{flex:none}
+.fsx .inp select,.rfl .inp select{flex:1;max-width:none}
+.ck2{display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:600;color:var(--ink2);cursor:pointer}
+.ck2 input{width:20px;height:20px;flex:none;margin:0;accent-color:var(--brand)}
+.pkl{display:grid;gap:8px;max-height:330px;overflow:auto;padding:2px}
+.pkl label{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer}
+.pkl label:has(input:checked){border-color:var(--brand);background:var(--tint2)}
+.pkl input{width:20px;height:20px;margin:0;accent-color:var(--brand)}
+.pkl b,.trf b{color:#1e1446;font-size:14px}
+.pkl small,.trf small,.pf small{display:block;color:var(--muted);font-size:12.5px;overflow-wrap:anywhere}
+.pkl .r,.trf .r{display:grid;gap:4px;justify-items:end;text-align:right}
+.trf{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.trf:first-of-type{border-top:0}
+.trf .mono{font-size:13px;overflow-wrap:anywhere}
+.pf{display:flex;gap:10px;padding:7px 0;font-size:14px;color:var(--ink2)}
+.pf svg{flex:none;margin-top:3px;color:var(--brand)}
+.pf b{overflow-wrap:anywhere;font-size:14px;color:#1e1446}
+.in2{background:#fffcf3;border-color:#f5e2b8}
+.chg{display:block;font-size:12.5px;line-height:1.5;overflow-wrap:anywhere;color:var(--ink2)}
+.chg s{color:#9a3412}
+.rpk{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.rpk button{border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:14px;text-align:left;font:inherit;cursor:pointer;display:grid;gap:4px;align-content:start}
+.rpk button:hover{border-color:var(--line2)}
+.rpk [aria-pressed=true]{border-color:var(--brand);background:var(--tint2)}
+.rpk b{color:#1e1446;font-size:14.5px}
+.rpk small{color:var(--muted);font-size:12.5px;line-height:1.4}
+.rfl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.rfl .fl{margin:0;min-width:0}
+.rfl input,.rfl select{width:100%;min-width:0}
+.tbl .ttl td{font-weight:800;color:#1e1446;background:var(--tint2)}
+.tbl .nil{color:var(--muted)}
+.pscr{overflow:auto}
+.land table{font-size:11px}
+.land .tot td{font-size:11px}
+@media(max-width:1280px){.rpk{grid-template-columns:repeat(3,minmax(0,1fr))}.rfl{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.rpk,.rfl{grid-template-columns:1fr 1fr}.two2.t3{grid-template-columns:1fr}.fsx{padding:6px 12px 14px}}
+@page land{size:A4 landscape;margin:10mm}
+@media print{body:has(.land) .drw,body:has(.land) .dpan,body:has(.land) .dpb,body:has(.land) .omain{display:block;padding:0;margin:0}.land{page:land;display:block}.pscr{overflow:visible}.land table,.land .tot td{font-size:8.5px}.land th{font-size:8px}.land .num{white-space:nowrap}.land td,.land th{padding:4px 3px;overflow-wrap:break-word}.land thead{display:table-header-group}.land tr{break-inside:avoid}}
+.nav2 .gi2 a[data-k=payouts]{gap:9px;padding-right:8px;letter-spacing:-.015em}
+@media(max-width:560px){.tb>.grow:empty{display:none}.tb>.btn{flex:1 1 auto}}
+@media print{body:has(.land){page:land}body:has(.land) .dph{display:none}}
