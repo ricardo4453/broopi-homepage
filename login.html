@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=43">
+<link rel="stylesheet" href="site.css?v=44">
 <style>
 body{background:var(--tint)}
 .lh{background:transparent}
@@ -81,11 +81,11 @@ body{background:var(--tint)}
 <p class="lf">Need help signing in? <a href="index.html#faq">Visit the Help Centre</a> · <a href="index.html#faq">Privacy Policy</a></p>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="site.js?v=43"></script>
+<script src="site.js?v=44"></script>
 <script>
 {
-const {$,ic,esc,logo,toast,authFlow,user}=B;
-const qp=new URLSearchParams(location.search),owner=qp.get('role')==='owner';
+const {$,ic,esc,logo,toast,authFlow,ownerFlow,user}=B;
+const qp=new URLSearchParams(location.search),owner=qp.get('role')==='owner'||/^owner\.html/.test(qp.get('next')||'');
 const nx=qp.get('next')||'',safe=/^[a-z-]+\.html(\?[^<>"']*)?$/i.test(nx)?nx:'',target=safe||(owner?'owner.html':'index.html');
 const label={'search.html':'your search','listing.html':'the stay','index.html':'the home page','list-your-property.html':'your property','owner.html':'your owner dashboard','admin.html':'the admin dashboard'}[target.split('?')[0]]||'where you were';
 
@@ -97,22 +97,22 @@ $('#lP').textContent=owner?'One login for your owner dashboard: prices, calendar
 $('#lPts').innerHTML=(owner?[['cal','Your calendar','Block dates, set prices'],['chat','Guest messages','Before and during stays'],['wallet','Payouts','Clear statements']]:[['shield','Checked in person','Documents and visit'],['wallet','Clear prices','Total shown before you pay'],['chat','Real help','Host and Broopi Support']])
   .map(([i,b,s])=>`<li><i>${ic(i,20,2)}</i><b>${b}<small>${s}</small></b></li>`).join('');
 $('#onote').innerHTML=owner
-  ?`<i>${ic('home',20,2)}</i><span><b>New to hosting?</b>Your owner dashboard unlocks once our team approves your property. <a href="list-your-property.html">List your property</a></span>`
-  :`<i>${ic('key',20,2)}</i><span><b>Own a property?</b>Use this same login. <a href="login.html?role=owner">Owner login</a></span>`;
+  ?`<i>${ic('home',20,2)}</i><span><b>No owner login yet?</b>Owner accounts are created only by the Broopi team after verification. <a href="list-your-property.html">Send an enquiry</a></span>`
+  :`<i>${ic('key',20,2)}</i><span><b>Property owner?</b>Log in with the login ID from Broopi. <a href="login.html?role=owner">Owner login</a></span>`;
 $('#lbk').innerHTML=ic('back',20,2.2);
 
 const go=()=>location.href=target;
-const flow=authFlow($('#lRoot'),{owner,nextLabel:label,
+const flow=(owner?ownerFlow:authFlow)($('#lRoot'),{nextLabel:label,
   onStep:n=>{$('#lbk').hidden=n!==2&&n!==3;$('#onote').hidden=n!==1},
   onDone:go});
 $('#lbk').addEventListener('click',()=>flow.back());
 
 // already logged in
-const u=user();
+const u=owner?B.ownerUser():user();
 if(u){$('#lRoot').hidden=true;$('#onote').hidden=true;const ins=$('#ins');ins.hidden=false;
-  ins.innerHTML=`<span class="av">${esc(u.first[0].toUpperCase())}</span><h3>You're logged in, ${esc(u.first)}</h3><p>${esc(u.email||u.phone||'Broopi account')}</p>
+  ins.innerHTML=`<span class="av">${esc(u.first[0].toUpperCase())}</span><h3>You're logged in, ${esc(u.first)}</h3><p>${esc(owner?u.id:u.email||u.phone||'Broopi account')}</p>
    <div class="row"><a class="btn wide" href="${esc(target)}">Continue to ${esc(label)} ${ic('arrow',18,2.4)}</a><button type="button" class="btn ghost wide" id="lOut">Log in with another account</button></div>`;
-  $('#lOut').addEventListener('click',()=>{B.logOut();ins.hidden=true;$('#lRoot').hidden=false;flow.reset();toast('You have logged out.')});
+  $('#lOut').addEventListener('click',()=>{owner?B.ownerOut():B.logOut();ins.hidden=true;$('#lRoot').hidden=false;flow.reset();toast('You have logged out.')});
 }else flow.reset();
 }
 </script>

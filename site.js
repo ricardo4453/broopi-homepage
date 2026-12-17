@@ -3,7 +3,7 @@
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
-const U=id=>`img/${id}.jpg`;
+const U=id=>String(id).startsWith('data:')?id:`img/${id}.jpg`;
 const pic=(id,alt,extra='')=>`<img src="${U(id)}" alt="${esc(alt)}" loading="lazy" decoding="async"${extra}>`;
 const P={
  pause:'<path d="M9 5v14M15 5v14"/>',
@@ -108,7 +108,7 @@ const P={
  yt:'<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.5 5 2.5-5 2.5z"/>'
 };
 const ic=(n,s=22,w=1.9)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]||''}</svg>`;
-const logo=(v='')=>`<a class="logo" href="index.html" aria-label="Broopi home"><img src="img/logo-text${v==='white'?'-white':''}.svg?v=43" alt="Broopi" width="2323" height="442"></a>`;
+const logo=(v='')=>`<a class="logo" href="index.html" aria-label="Broopi home"><img src="img/logo-text${v==='white'?'-white':''}.svg?v=44" alt="Broopi" width="2323" height="442"></a>`;
 
 /* ---------- sample data ---------- */
 const CATS=[
@@ -264,6 +264,16 @@ function listingStatus(id){const A=adminState(),o=(A.prop||{})[id];if(o&&o.st)re
   if(id==='garden-room-jakkur')return ((A.onb||{})['ONB-2612-031']||{}).stage==='Approved'?'Published':'In verification';
   return id==='nandi-hills-weekend-home'?'Paused':'Published'}
 const isVerified=s=>listingStatus(s.id)==='Published';
+/* Listing content is managed only by the Broopi team in the admin dashboard.
+   syncStays() applies their edits (admin store: list = edited fields, newst = newly published homes) and the owner's current price. */
+const STAYS0=STAYS.map(s=>({...s}));
+const photosOf=id=>{try{return JSON.parse(localStorage.getItem('broopi-ph:'+id)||'null')}catch(_){return null}};
+function syncStays(){const A=adminState(),L=A.list||{};let OP={};try{OP=(JSON.parse(localStorage.getItem('broopi-owner')||'{}')||{}).price||{}}catch(_){}
+  const mk=s0=>{const s={...s0,...(L[s0.id]||{})},ph=photosOf(s0.id);if(ph&&ph.length){s.ph=ph;s.img=ph[0]}
+    s.p0=s0.p;s.base=s.p;if(OP[s.id])s.p=OP[s.id].wd;return s};
+  STAYS.length=0;STAYS0.concat(A.newst||[]).forEach(s=>STAYS.push(mk(s)))}
+syncStays();
+const liveStays=()=>STAYS.filter(isVerified);
 /* home page picks: listings the admin marked "Featured on home page"; until any are set, the Broopi Picks. Live listings only. */
 function featuredStays(){const F=adminState().feat||{},set=STAYS.filter(s=>F[s.id]);return (set.length?set:STAYS.filter(s=>s.fav)).filter(isVerified)}
 const beds=s=>s.b?`${s.b} bedroom${s.b>1?'s':''}`:'Studio';
@@ -403,15 +413,15 @@ function authFlow(root,o={}){
   root.innerHTML=`
   <form class="ast" data-s="1" novalidate>
    <div class="alogo"><img src="img/logo-icon.svg" alt="" width="56" height="56"></div>
-   <h3>${o.owner?'Owner <span>login</span>':'Welcome to <span>Broopi</span>'}</h3>
-   <p>${o.owner?'Use the mobile number or email you registered your property with.':'Log in or create your account in seconds. No password needed.'}</p>
+   <h3>Welcome to <span>Broopi</span></h3>
+   <p>Log in or create your account in seconds. No password needed.</p>
    <div class="atab" role="tablist" aria-label="Sign in with"><button type="button" role="tab" aria-selected="true" data-m="phone">${ic('phone',18,2)}Mobile</button><button type="button" role="tab" aria-selected="false" data-m="email">${ic('mail',18,2)}Email</button><i aria-hidden="true"></i></div>
    <div class="inp ph">${ccSel('','Country code')}<span class="vs"></span><input class="aPh" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="Mobile number" aria-label="Mobile number" maxlength="16"></div>
    <label class="inp em" hidden>${ic('mail',20,1.8)}<input class="aEm" type="email" autocomplete="email" placeholder="you@example.com" aria-label="Email address"></label>
    <p class="err" role="alert"></p>
    <button class="btn wide" type="submit">Send code ${ic('arrow',18,2.4)}</button>
    <p class="fine">${ic('shield',15,2)}<span>We'll send a one-time code to sign you in. Hosts only see your contact details after you book.</span></p>
-   ${o.owner?'':`<div class="or"><span>or</span></div><div class="soc2"><button type="button" data-sso="Google">${G_LOGO}Continue with Google</button></div>`}
+   <div class="or"><span>or</span></div><div class="soc2"><button type="button" data-sso="Google">${G_LOGO}Continue with Google</button></div>
   </form>
   <form class="ast" data-s="2" novalidate hidden>
    <div class="aic"></div>
@@ -492,6 +502,57 @@ function authFlow(root,o={}){
   qa('[data-sso]').forEach(b=>b.addEventListener('click',()=>{toast(`${b.dataset.sso} sign-in connects in the live site. Signed you in for this preview.`);finish({first:'Guest',last:'',email:'',phone:'',via:b.dataset.sso.toLowerCase()},false)}));
   return {reset(){stop();isNew=false;qa('form.ast').forEach(f=>f.reset());qa('.err').forEach(x=>x.textContent='');setMode('phone');go(1)},back(){if(step===2){stop();go(1)}else if(step===3)go(1)},stop,get step(){return step}};
 }
+/* ---------- property owner accounts ----------
+   Owners never sign up. The Broopi team registers them in the admin dashboard, which issues a login ID and a temporary password.
+   Preview only: accounts live in this browser. The live system keeps them on the server with salted password hashes. */
+const OWN0=[['OWN-1001','Vasant Kamat'],['OWN-1002','Rahul Verma'],['OWN-1003','Meera Pillai'],['OWN-1004','Karthik Gowda'],['OWN-1005','Divya Shenoy'],['OWN-1006','Suresh Hegde'],['OWN-1007','Priya Bhat'],['OWN-1008','Arjun Nair'],['OWN-1009','Ananya Iyer']];
+const DEMO_OWN={id:'OWN-1001',pw:'Owner@2026'};
+const pwHash=x=>{let a=0xdeadbeef,b=0x41c6ce57;for(const c of String(x)){const k=c.codePointAt(0);a=Math.imul(a^k,2654435761);b=Math.imul(b^k,1597334677)}a=Math.imul(a^a>>>16,2246822507)^Math.imul(b^b>>>13,3266489909);b=Math.imul(b^b>>>16,2246822507)^Math.imul(a^a>>>13,3266489909);return (4294967296*(2097151&b)+(a>>>0)).toString(36)};
+const ownStore=()=>{try{return Object.assign({add:[],ov:{}},JSON.parse(localStorage.getItem('broopi-owners')||'{}'))}catch(_){return {add:[],ov:{}}}};
+function owners(){const st=ownStore();
+  return OWN0.map(([id,n],i)=>({id,n,st:'Active',at:addDays(today,-230+i*18).getTime(),sample:1,...(i?{}:{phone:'+91 90000 01001',email:'vasant.kamat@example.com',pw:pwHash(DEMO_OWN.pw)})}))
+    .concat(st.add).map(o=>({...o,...(st.ov[o.id]||{})}))}
+function saveOwner(id,patch){const st=ownStore(),i=st.add.findIndex(o=>o.id===id);if(i>=0)Object.assign(st.add[i],patch);else st.ov[id]={...(st.ov[id]||{}),...patch};try{localStorage.setItem('broopi-owners',JSON.stringify(st));return true}catch(_){return false}}
+function addOwner(o){const st=ownStore(),id='OWN-'+(1001+OWN0.length+st.add.length);st.add.push({...o,id});try{localStorage.setItem('broopi-owners',JSON.stringify(st));return id}catch(_){return ''}}
+function tempPw(){const C='ABCDEFGHJKMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789',r=crypto.getRandomValues(new Uint32Array(10));return [...r].map(x=>C[x%C.length]).join('')}
+/* new temporary password: shown once to the admin, valid 72 hours, must be changed at first login */
+function issueLogin(id){const pw=tempPw();return saveOwner(id,{pw:pwHash(pw),must:1,exp:Date.now()+72*36e5})?pw:''}
+function ownerUser(){let id='';try{id=localStorage.getItem('broopi-owner-user')||''}catch(_){}
+  const o=id&&owners().find(x=>x.id===id);if(!o)return null;const [first,...r]=o.n.split(' ');return {...o,first,last:r.join(' ')}}
+const ownerOut=()=>{try{localStorage.removeItem('broopi-owner-user')}catch(_){}};
+function ownerFlow(root,o={}){
+  root.innerHTML=`<form class="ast" data-s="1" novalidate>
+   <div class="alogo"><img src="img/logo-icon.svg" alt="" width="56" height="56"></div>
+   <h3>Owner <span>login</span></h3><p>Use the login ID and password you received from Broopi.</p>
+   <label class="inp">${ic('key',20,1.8)}<input class="oId" autocomplete="username" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="Login ID, e.g. OWN-1001" aria-label="Login ID"></label>
+   <label class="inp" style="margin-top:12px">${ic('shield',20,1.8)}<input class="oPw" type="password" autocomplete="current-password" maxlength="64" placeholder="Password" aria-label="Password"></label>
+   <p class="err" role="alert"></p>
+   <button class="btn wide" type="submit">Log in ${ic('arrow',18,2.4)}</button>
+   <p class="fine">${ic('info',15,2)}<span>Forgot your password? Contact the Broopi team. Only Broopi can reset owner logins.</span></p>
+   <p class="demo">${ic('info',15,2.2)}<span>Design preview: <b>${DEMO_OWN.id}</b> / <b>${DEMO_OWN.pw}</b></span></p>
+  </form>
+  <form class="ast" data-s="2" novalidate hidden>
+   <div class="aic">${ic('key',30,1.9)}</div><h3>Set your <span>password</span></h3><p>This is your first login. Choose your own password to continue.</p>
+   <label class="inp">${ic('shield',20,1.8)}<input class="n1" type="password" autocomplete="new-password" maxlength="64" placeholder="New password" aria-label="New password"></label>
+   <label class="inp" style="margin-top:12px">${ic('shield',20,1.8)}<input class="n2" type="password" autocomplete="new-password" maxlength="64" placeholder="Repeat new password" aria-label="Repeat new password"></label>
+   <p class="err" role="alert"></p><button class="btn wide" type="submit">Save and continue ${ic('arrow',18,2.4)}</button>
+   <p class="fine">${ic('info',15,2)}<span>At least 8 characters, with a letter and a number.</span></p></form>`;
+  const q=x=>root.querySelector(x),S=n=>q(`[data-s="${n}"]`);let me=null,left=5;
+  const go=n=>{[1,2].forEach(k=>S(k).hidden=k!==n);o.onStep&&o.onStep(n===2?9:n);setTimeout(()=>q(n===1?'.oId':'.n1').focus({preventScroll:true}),40)};
+  const done=()=>{try{localStorage.setItem('broopi-owner-user',me.id)}catch(_){}saveOwner(me.id,{seen:Date.now()});o.onDone&&o.onDone(me)};
+  S(1).addEventListener('submit',e=>{e.preventDefault();const er=S(1).querySelector('.err'),id=q('.oId').value.trim().toUpperCase(),pw=q('.oPw').value;
+    if(!id||!pw){er.textContent='Enter your login ID and password.';return}
+    if(left<=0){er.textContent='Too many wrong tries. Contact the Broopi team to reset your login.';return}
+    const a=owners().find(x=>x.id===id);
+    if(!a||!a.pw||a.pw!==pwHash(pw)){left--;er.textContent=left?'That login ID or password is not right.':'Too many wrong tries. Contact the Broopi team to reset your login.';q('.oPw').value='';return}
+    if(a.st!=='Active'){er.textContent='This account is deactivated. Contact the Broopi team.';return}
+    if(a.must&&a.exp<Date.now()){er.textContent='This temporary password has expired. Ask the Broopi team for a new one.';return}
+    er.textContent='';me=a;if(a.must)go(2);else done()});
+  S(2).addEventListener('submit',e=>{e.preventDefault();const er=S(2).querySelector('.err'),m=pwBad(q('.n1').value,q('.n2').value)||(pwHash(q('.n1').value)===me.pw?'Choose a password that is different from the temporary one.':'');er.textContent=m;if(m)return;
+    saveOwner(me.id,{pw:pwHash(q('.n1').value),must:0,exp:0});done()});
+  return {reset(){root.querySelectorAll('form').forEach(f=>f.reset());go(1)},back(){go(1)},stop(){}}}
+const pwBad=(a,b)=>a.length<8||!/[a-z]/i.test(a)||!/\d/.test(a)?'Use at least 8 characters, with a letter and a number.':a!==b?'The two passwords do not match.':'';
+
 let authDlg,authF;
 function openAuth(){if(!authDlg)return;authF.reset();authDlg.showModal()}
 function authInit(){
@@ -527,11 +588,11 @@ function gate(el,render,what='this page'){if(user){render();return}
 function allTrips(){const d=n=>iso(addDays(today,n)),mine=trips().map(t=>({...t}));
   const sm=[{id:'BRP-2611-4821',s:'hebbal-lake-view-2bhk',ci:d(-24),co:d(-21),ad:2,ch:0,inf:0,status:'Confirmed',ref:'pay_8KD2M1QX7Z',method:'UPI · guest@okaxis',at:addDays(today,-40).toISOString(),sample:1},
     {id:'BRP-2610-1937',s:'studio-loft-indiranagar',ci:d(-12),co:d(-10),ad:1,ch:0,inf:0,status:'Cancelled',ref:'pay_3JX9QW2LMA',method:'Card · VISA •••• 4242',at:addDays(today,-30).toISOString(),cancelAt:addDays(today,-20).toISOString(),refundPct:100,reason:'Change of plans',sample:1}];
-  return mine.concat(sm).map(t=>{const st=STAYS.find(x=>x.id===t.s)||STAYS[0],ci=new Date(t.ci+'T00:00'),co=new Date(t.co+'T00:00'),n=Math.round((co-ci)/864e5),q=quote(st,n,OFFERS.find(o=>o.code===t.offer)||null);
+  return mine.concat(sm).map(t=>{const st=STAYS.find(x=>x.id===t.s)||STAYS[0],ci=new Date(t.ci+'T00:00'),co=new Date(t.co+'T00:00'),n=Math.round((co-ci)/864e5),q=quote({...st,p:t.np||st.p0},n,OFFERS.find(o=>o.code===t.offer)||null);
     const state=t.status==='Cancelled'?'cancelled':co<today?'past':'up',status=t.status==='Cancelled'?'Cancelled':state==='past'?'Completed':ci<=today?'In stay':t.status;
     return {...t,stay:st,ciD:ci,coD:co,n,q,total:t.total||q.total,state,status}})}
 const saveTrip=(id,patch)=>{try{const t=trips(),i=t.findIndex(x=>x.id===id);if(i>=0){Object.assign(t[i],patch);localStorage.setItem('broopi-trips',JSON.stringify(t))}}catch(_){}};
-const hostOf=s=>{const i=Math.max(0,STAYS.indexOf(s));return {n:HOSTS[i%HOSTS.length],sh:!!s.sh,rv:s.c+9+i*3,r:s.c?Math.min(5,s.r+.06).toFixed(1):'5.0'}};
+const hostOf=s=>{const i=Math.max(0,STAYS.indexOf(s));if(s.own)return {n:(s.host||{}).n||'Broopi host',sh:false,rv:0,r:'New'};return {n:(s.host||{}).n||HOSTS[i%HOSTS.length],sh:!!s.sh,rv:s.c+9+i*3,r:s.c?Math.min(5,s.r+.06).toFixed(1):'5.0'}};
 
 /* dashboards (owner + admin): user menu at top right and bell pop-up */
 function dashMenu(wrap,{name,role,items,onOut,extra=''}){const ini=String(name).split(' ').map(x=>x[0]||'').slice(0,2).join('').toUpperCase();
@@ -553,5 +614,5 @@ function dashPop(btn,pop,render){btn.setAttribute('aria-haspopup','true');btn.se
 
 window.B={$,$$,esc,inr,U,pic,ic,logo,dashMenu,dashPop,CATS,TYPES,NEAR,TRENDING,GETAWAYS,AREAS,LOCS,NORTH,STAYS,GAL,AMEN,AM_IC,HOSTS,OFFERS,
  toast,showP,hideP,toggleP,place,Cal,Guests,guestText,guestN,today,addDays,addMonths,iso,fmt,fmtL,range,nightsOf,card,title,rating,rnum,beds,initHeader,applyLang,
- wished:id=>W.has(id),setWish,notifs,ntfMark,ntfDate,listingStatus,isVerified,featuredStays,user:()=>user,setUser:u=>{saveUser(u);drawMe()},gate,allTrips,saveTrip,CLEAN,BLOCKED,isFree,quote,trips,offerFor,hostOf,openAuth,authFlow,logOut:()=>saveUser(null)};
+ wished:id=>W.has(id),setWish,notifs,ntfMark,ntfDate,listingStatus,isVerified,featuredStays,user:()=>user,setUser:u=>{saveUser(u);drawMe()},gate,allTrips,saveTrip,CLEAN,BLOCKED,isFree,quote,trips,offerFor,hostOf,openAuth,authFlow,ownerFlow,owners,saveOwner,addOwner,issueLogin,ownerUser,ownerOut,pwHash,pwBad,syncStays,liveStays,photosOf,DEMO_OWN,logOut:()=>saveUser(null)};
 }

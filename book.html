@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=43">
+<link rel="stylesheet" href="site.css?v=44">
 <style>
 body{background:var(--tint)}
 .ckm{display:inline-flex;align-items:center;gap:6px;margin:0 auto;padding:9px 16px;border-radius:999px;background:#e8f8ee;color:#15803d;font-weight:700;font-size:14px}
@@ -298,13 +298,14 @@ body{background:var(--tint)}
 <footer id="foot"></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="site.js?v=43"></script>
+<script src="site.js?v=44"></script>
 <script>
 {
 const {$,$$,esc,inr,pic,ic,STAYS,toast,guestText,fmtL,nightsOf,iso,addDays,today,quote,offerFor,isFree,hostOf,trips}=B;
 
 /* ---------- trip from the URL ---------- */
-const qp=new URLSearchParams(location.search),s=STAYS.find(x=>x.id===qp.get('s'))||STAYS[0],host=hostOf(s);
+const qp=new URLSearchParams(location.search),s=STAYS.find(x=>x.id===qp.get('s'))||STAYS[0],host=hostOf(s),RL=s.rl||{},PETS=RL.pets?RL.pets==='Pets allowed':(s.am||B.AMEN[s.t].has).includes('Pets allowed');
+if(!B.isVerified(s))location.replace('search.html?where=Bengaluru'); /* only approved listings can be booked */
 const pd=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(qp.get(v)||'');return m?new Date(+m[1],m[2]-1,+m[3]):null};
 const st={ci:pd('checkin'),co:pd('checkout'),ad:Math.max(1,+qp.get('adults')||1),ch:+qp.get('children')||0,inf:+qp.get('infants')||0,pets:qp.get('pets')==='1'};
 const n=nightsOf(st),instant=!!s.inst,backQ=location.search.replace(/[?&]offer=[^&]*/,'').replace(/^\?/,''),back=`listing.html?${backQ}`;
@@ -353,7 +354,7 @@ $('#ck').innerHTML=`
  <section class="cs" id="sDet"><h2><span class="no">2</span>Your details<span class="okm">${ic('check',14,3)}Done</span></h2><div id="det"></div></section>
  <section class="cs" id="sPol"><h2><span class="no">3</span>Cancellation and house rules<span class="okm">${ic('check',14,3)}Agreed</span></h2>
   <div class="ctl">${freeOpen?`<div><b>Full refund</b><small>Cancel before ${wd(freeUntil)}, 2:00 PM</small></div>`:`<div style="opacity:.55"><b>Full refund</b><small>Window has passed for these dates</small></div>`}<div><b>50% refund</b><small>Cancel before check-in, ${wd(st.ci)}, 2:00 PM</small></div><div><b>No refund</b><small>After check-in has started</small></div></div>
-  <div class="hrs">${[['clock','Check-in after 2 PM'],['clock','Check-out by 11 AM'],['users',`Up to ${s.g} guests`],['ban','No parties or events'],['nosmoke','No smoking indoors'],[B.AMEN[s.t].has.includes('Pets allowed')?'paw':'ban',B.AMEN[s.t].has.includes('Pets allowed')?'Pets allowed':'No pets']].map(([i,t])=>`<span>${ic(i,16,2)}${t}</span>`).join('')}</div>
+  <div class="hrs">${[['clock',`Check-in after ${(RL.in||'2 PM').replace(':00','')}`],['clock',`Check-out by ${(RL.out||'11 AM').replace(':00','')}`],['users',`Up to ${s.g} guests`],['ban',/^Small/.test(RL.party||'')?'Small get-togethers only with the host\'s OK':'No parties or events'],['nosmoke',RL.smoke||'No smoking indoors'],[PETS?'paw':'ban',PETS?'Pets allowed':'No pets']].map(([i,t])=>`<span>${ic(i,16,2)}${t}</span>`).join('')}</div>
   <label class="agr3"><input type="checkbox" id="agree"><span>I agree to the <a href="${esc(back)}#rules">House Rules</a>, <a href="${esc(back)}#rules">Cancellation Policy</a>, <a href="index.html#faq">Booking Terms</a> and <a href="index.html#faq">Privacy Policy</a>. ${instant?'':`I understand my booking is confirmed only after ${esc(host.n)} accepts.`}</span></label>
  </section>
  <section class="cs" id="sPay"><h2><span class="no">4</span>Payment<span class="okm">${ic('check',14,3)}Ready</span></h2>
@@ -486,7 +487,7 @@ function finish(state){clearInterval(holdT);$('#pov').hidden=true;document.body.
   const g={first:$('#gF').value.trim(),last:$('#gL').value.trim(),email:$('#gE').value.trim(),phone:'+91'+$('#gP').value.replace(/\D/g,'').slice(-10)};
   const status=state==='pend'?'Payment pending':instant?'Confirmed':'Waiting for host';
   const mLabel=method==='upi'?`UPI · ${$('#upi').value.trim()}`:method==='card'?`${$('#cBr').textContent||'Card'} •••• ${$('#cNo').value.replace(/\D/g,'').slice(-4)}`:`Netbanking · ${bank}`;
-  try{const t=trips();t.unshift({id,s:s.id,ci:iso(st.ci),co:iso(st.co),ad:st.ad,ch:st.ch,inf:st.inf,pets:st.pets,total:c.total,status,ref,method:mLabel,offer:offer&&offer.code,msg:$('#gM').value.trim(),files:files.map(f=>f.name),at:now.toISOString()});localStorage.setItem('broopi-trips',JSON.stringify(t.slice(0,20)))}catch(_){}
+  try{const t=trips();t.unshift({id,s:s.id,np:s.p,ci:iso(st.ci),co:iso(st.co),ad:st.ad,ch:st.ch,inf:st.inf,pets:st.pets,total:c.total,status,ref,method:mLabel,offer:offer&&offer.code,msg:$('#gM').value.trim(),files:files.map(f=>f.name),at:now.toISOString()});localStorage.setItem('broopi-trips',JSON.stringify(t.slice(0,20)))}catch(_){}
   const reply=new Date(now.getTime()+24*36e5);
   const draw=state=>{const pend=state==='pend',req=!instant&&!pend;
    $('#dn').innerHTML=`<div class="dh${pend?' pend':''}"><div class="dok">${ic(pend?'clock':req?'send':'check',40,2.8)}</div>

@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=43">
+<link rel="stylesheet" href="site.css?v=44">
 <style>
 .lw{max-width:1240px}
 .crumbs{display:flex;flex-wrap:wrap;gap:0 6px;align-items:center;font-size:13.5px;color:var(--muted);padding-top:12px}
@@ -329,11 +329,12 @@ dialog.rtb{width:min(1080px,calc(100vw - 24px));max-width:none;max-height:calc(1
 <dialog class="lb" id="lb" aria-labelledby="lbC"><div class="lbh"><span id="lbC"></span><button class="dx" type="button" id="lbX" aria-label="Close photos"></button></div><div class="lbs"><img id="lbImg" src="" alt=""><button class="gn p" type="button" id="lbP" aria-label="Previous photo"></button><button class="gn n" type="button" id="lbN" aria-label="Next photo"></button></div><div class="lbt" id="lbT"></div></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="site.js?v=43"></script>
+<script src="site.js?v=44"></script>
 <script>
 {
 const {$,$$,esc,inr,pic,ic,U,AREAS,STAYS,GAL,AMEN,AM_IC,HOSTS,OFFERS,toast,showP,hideP,toggleP,Cal,Guests,guestText,guestN,today,addDays,fmt,fmtL,range,nightsOf,card,title,rnum,beds}=B;
 const idx=Math.max(0,STAYS.findIndex(x=>x.id===new URLSearchParams(location.search).get('s'))),s=STAYS[idx];
+if(!B.isVerified(s))location.replace('search.html?where=Bengaluru'); /* only approved listings are public */
 /* recently viewed (shown on the wishlists page) */
 try{const v=JSON.parse(localStorage.getItem('broopi-seen')||'[]').filter(x=>x.id!==s.id);v.unshift({id:s.id,at:Date.now()});localStorage.setItem('broopi-seen',JSON.stringify(v.slice(0,20)))}catch(_){}
 try{const vw=JSON.parse(localStorage.getItem('broopi-viewed')||'[]').filter(x=>x!==s.id);vw.unshift(s.id);localStorage.setItem('broopi-viewed',JSON.stringify(vw.slice(0,12)))}catch(_){}
@@ -343,12 +344,12 @@ const st={ci:null,co:null,ad:Math.min(2,s.g),ch:0,inf:0,pets:false};
  const ad=+q.get('adults'),ch=+q.get('children')||0;if(ad>=1&&ad+ch<=s.g){st.ad=ad;st.ch=ch}st.inf=Math.min(5,+q.get('infants')||0);st.pets=q.get('pets')==='1'}
 B.initHeader({noTabs:true,mini:{where:s.a,when:'Add dates',who:guestText(st)}});
 document.title=`${s.n} · ${s.a} · Broopi`;
-const host={n:HOSTS[idx%HOSTS.length],sh:!!s.sh,rv:s.c+9+idx*3,r:s.c?Math.min(5,s.r+.06).toFixed(1):'5.0',mo:6+idx%7,rate:s.sh?'100%':'98%'};
+const host=s.own?{n:esc((s.host||{}).n||'Broopi host'),sh:false,rv:0,r:'New',mo:0,rate:'New'}:{n:esc((s.host||{}).n||HOSTS[idx%HOSTS.length]),sh:!!s.sh,rv:s.c+9+idx*3,r:s.c?Math.min(5,s.r+.06).toFixed(1):'5.0',mo:6+idx%7,rate:s.sh?'100%':'98%'};
 const area=AREAS.find(a=>a.n===s.a);
-const photos=[s.img,...GAL[s.t].filter(x=>x!==s.img)].slice(0,6);
-const am=JSON.parse(JSON.stringify(AMEN[s.t]));
-if(s.tags.includes('pool')&&!am.has.includes('Pool')){am.has.unshift('Pool');am.not=am.not.filter(x=>x!=='Pool')}
-if(s.tags.includes('work')&&!am.has.includes('Dedicated workspace')){am.has.splice(3,0,'Dedicated workspace');am.not=am.not.filter(x=>x!=='Dedicated workspace')}
+const photos=s.ph||[s.img,...GAL[s.t].filter(x=>x!==s.img)].slice(0,6);
+const am=s.am?{has:[...s.am],not:AMEN[s.t].not.concat(AMEN[s.t].has).filter(x=>!s.am.includes(x)).slice(0,6)}:JSON.parse(JSON.stringify(AMEN[s.t])),R=s.rl||{};
+if(!s.am&&s.tags.includes('pool')&&!am.has.includes('Pool')){am.has.unshift('Pool');am.not=am.not.filter(x=>x!=='Pool')}
+if(!s.am&&s.tags.includes('work')&&!am.has.includes('Dedicated workspace')){am.has.splice(3,0,'Dedicated workspace');am.not=am.not.filter(x=>x!=='Dedicated workspace')}
 const sep=ic('right',14,2.2);
 
 /* title */
@@ -426,14 +427,14 @@ $('#host').innerHTML=`<h2>Your host</h2><div class="hbox">
   <div class="hid"><div class="hn"><b>${host.n}</b>${host.sh?`<span class="shb">${ic('award',15,2.2)}Star Host</span>`:`<span class="shb">${ic('shield',15,2.2)}Verified host</span>`}</div>
    <p>ID checked by Broopi · Hosting since ${since} · Speaks English, Kannada and Hindi</p></div>
   <button class="btn" type="button" id="msgHost">${ic('chat',20,2)}Message ${host.n}</button></div>
- <div class="hst">${[['staro',host.rv,'Reviews'],['star',host.r,'Host rating'],['bolt',host.rate,'Response rate'],['clock','1 hour','Typical reply']].map(([i,v,t])=>`<div><i>${ic(i,19,2)}</i><span><b>${v}</b><small>${t}</small></span></div>`).join('')}</div>
+ <div class="hst">${[['staro',host.rv,'Reviews'],['star',host.r,'Host rating'],['bolt',host.rate,'Response rate'],['clock',s.own?'New':'1 hour','Typical reply']].map(([i,v,t])=>`<div><i>${ic(i,19,2)}</i><span><b>${v}</b><small>${t}</small></span></div>`).join('')}</div>
  ${host.sh?`<p class="hnote">${ic('award',18,2)}<span><b>Star Hosts</b> keep a 4.8+ rating, reply within an hour and have had no host cancellations in the last 6 months.</span></p>`:''}
  <p class="prot">${ic('shieldo',22,2)}<span>Pay and chat only on Broopi. Your payment stays protected and our support team can step in if anything goes wrong.</span></p></div>`;
 $('#msgHost').addEventListener('click',()=>B.requireSignIn(()=>toast(`Chat with ${host.n} opens here in the live site. Messages stay inside Broopi.`)));
 
 /* rules */
 const party=['villa','holiday','farm'].includes(s.t)?'Small get-togethers with the host\'s OK. Quiet hours 10 PM to 7 AM.':'No parties. Quiet hours after 10 PM.';
-$('#rulesL').innerHTML=[['clock','House rules',['Check-in after 2:00 PM','Checkout before 11:00 AM',`Maximum ${s.g} guests`,'No smoking indoors',party]],
+$('#rulesL').innerHTML=[['clock','House rules',[`Check-in after ${R.in||'2:00 PM'}`,`Checkout before ${R.out||'11:00 AM'}`,`Maximum ${s.g} guests`,R.smoke||'No smoking indoors',R.party||party,R.pets||'',...(R.more||'').split('\n')]],
  ['shield','Safety and ID',['Valid government ID for every adult guest','Couples welcome with valid ID',s.has?'':(AMEN[s.t].has.includes('Smoke alarm')?'Smoke alarm installed':'Fire extinguisher on site'),'First-aid kit available']],
  ['doc','Cancellation policy',['Free cancellation up to 24 hours before check-in','50% refund until check-in','No refund after check-in','Sample policy for this preview']]].map(([i,h,l])=>`<div class="rule"><h3>${ic(i,20,2)}${h}</h3><ul>${l.filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
 
@@ -485,7 +486,7 @@ upd();
 
 /* more stays */
 const score=x=>(x.a===s.a?3:0)+x.tags.filter(k=>s.tags.includes(k)).length+(x.t===s.t?1:0);
-$('#moreRail').innerHTML=STAYS.filter(x=>x.id!==s.id).sort((a,b)=>score(b)-score(a)).slice(0,8).map(x=>card(x)).join('');
+$('#moreRail').innerHTML=B.liveStays().filter(x=>x.id!==s.id).sort((a,b)=>score(b)-score(a)).slice(0,8).map(x=>card(x)).join('');
 B.applyLang();
 }
 </script>

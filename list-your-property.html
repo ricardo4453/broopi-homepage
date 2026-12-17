@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=43">
+<link rel="stylesheet" href="site.css?v=44">
 <style>
 .crumbs{display:flex;flex-wrap:wrap;gap:0 6px;align-items:center;font-size:13.5px;color:var(--muted);padding-top:12px}
 .crumbs a{display:inline-flex;align-items:center;min-height:40px}
@@ -61,7 +61,7 @@
   <div class="wrap own">
     <div>
       <h1 class="h2xl">Own a home in Bengaluru? List it with Broopi.</h1>
-      <p>Send us a few details. Our onboarding team takes care of the rest: documents, a site visit, photos and your listing. Once you're live, you manage prices, availability and bookings from your owner dashboard.</p>
+      <p>Send us a few details. The Broopi team takes care of the rest: your registration, documents, a site visit, photos and your listing. We then give you a login to manage prices, availability and bookings.</p>
       <ul class="ol" id="ol"></ul>
       <img class="shot" src="img/1512917774080-9991f1c4c750.jpg" alt="White modern villa with a private pool and palm trees">
     </div>
@@ -99,7 +99,7 @@
 <footer id="foot"></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="site.js?v=43"></script>
+<script src="site.js?v=44"></script>
 <script>
 {
 const {$,$$,ic,LOCS,toast}=B;
@@ -116,11 +116,12 @@ own.addEventListener('submit',e=>{e.preventDefault();
   Object.entries(errs).forEach(([k,m])=>{$('#'+k).textContent=m;$('#'+k).closest('.fl').classList.toggle('bad',!!m)});
   if(Object.values(errs).some(Boolean)){own.querySelector('.bad input,.bad select')?.focus();return}
   if(!$('#oOk').checked){toast('Please tick the box so our team can contact you.');return}
+  try{const L=JSON.parse(localStorage.getItem('broopi-leads')||'[]');L.unshift({id:'ENQ-'+(101+L.length),n:v.name,phone:v.phone,email:$('#oEmail').value.trim(),area:v.area,type:v.type,count:$('#oCount').value,msg:$('#oMsg').value.trim().slice(0,600),at:Date.now(),st:'New'});localStorage.setItem('broopi-leads',JSON.stringify(L))}catch(_){}
   $('#okT').textContent=`Thanks, ${v.name.split(' ')[0]}!`;$('#okP').textContent=`Our onboarding team will contact you on +91 ${v.phone} about your ${v.type.toLowerCase()} in ${v.area}.`;
   own.hidden=true;$('#ownOk').hidden=false});
 $('#okAgain').addEventListener('click',()=>{own.reset();own.hidden=false;$('#ownOk').hidden=true});
 
-$('#osteps').innerHTML=[['mail','Send an enquiry','Share a few details about your property. It takes about a minute.'],['shield','Documents and site visit','We check ownership documents and inspect the property in person.'],['photo','Photos and listing','We confirm amenities, take photos and set up your listing with you.'],['cal','Go live','Manage prices, your calendar and bookings from the owner dashboard.']].map(([i,h,p])=>`<li><i>${ic(i,24,2)}</i><b>${h}</b><p>${p}</p></li>`).join('');
+$('#osteps').innerHTML=[['mail','Send an enquiry','Share a few details about your property. It takes about a minute.'],['shield','Registration and site visit','Our team registers you, checks your ID and ownership documents, and inspects the property in person.'],['photo','Photos and listing','Broopi adds the photos, amenities, house rules and prices, then approves the listing.'],['cal','Go live','You get a login ID from Broopi to manage prices, your calendar and bookings.']].map(([i,h,p])=>`<li><i>${ic(i,24,2)}</i><b>${h}</b><p>${p}</p></li>`).join('');
 B.applyLang();
 }
 </script>

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-<link rel="stylesheet" href="site.css?v=43">
+<link rel="stylesheet" href="site.css?v=44">
 <style>
 /* toolbar */
 .sbar{position:sticky;top:81px;z-index:40;background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
@@ -242,10 +242,11 @@ dialog.fd[open]{animation:drawerIn .35s cubic-bezier(.2,.8,.2,1)}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-<script src="site.js?v=43"></script>
+<script src="site.js?v=44"></script>
 <script>
 {
-const {$,$$,esc,inr,pic,ic,STAYS,AMEN,toast,guestText,range,nightsOf,card}=B;
+const {$,$$,esc,inr,pic,ic,AMEN,toast,guestText,range,nightsOf,card}=B;
+const STAYS=B.liveStays();
 
 /* ---------- search from the URL ---------- */
 const qp=new URLSearchParams(location.search);
@@ -266,7 +267,7 @@ const km=(a,b)=>{const R=6371,r=x=>x*Math.PI/180,dl=r(b[0]-a[0]),dn=r(b[1]-a[1])
 const center=CO[where]||CO.Bengaluru,inCity=where==='Bengaluru'||!CO[where];
 
 /* ---------- filters ---------- */
-const amOf=s=>{const h=AMEN[s.t].has;return h.includes('Kitchenette')?h.concat('Kitchen'):h};
+const amOf=s=>{const h=s.am||AMEN[s.t].has;return h.includes('Kitchenette')?h.concat('Kitchen'):h};
 const PR=STAYS.map(s=>s.p),LO=Math.floor(Math.min(...PR)/500)*500,HI=Math.ceil(Math.max(...PR)/500)*500;
 const AMS=['Wi-Fi','Air conditioning','Kitchen','Free parking','Pool','Dedicated workspace','Washing machine','Power backup','TV','Garden','Barbecue grill','Caretaker','Gym','Daily housekeeping','Lift','Pets allowed','Bonfire area','Hot water'];
 const AMI={'Wi-Fi':'wifi','Air conditioning':'snow','Kitchen':'kitchen','Free parking':'car','Pool':'pool','Dedicated workspace':'desk','Washing machine':'washer','Power backup':'bolt','TV':'tv','Garden':'trees','Barbecue grill':'grill','Caretaker':'user','Gym':'gym','Daily housekeeping':'sparkle','Lift':'lift','Pets allowed':'paw','Bonfire area':'fire','Hot water':'water'};
