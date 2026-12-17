@@ -109,7 +109,7 @@ const P={
  yt:'<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.5 5 2.5-5 2.5z"/>'
 };
 const ic=(n,s=22,w=1.9)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]||''}</svg>`;
-const logo=(v='')=>`<a class="logo" href="index.html" aria-label="Broopi home"><img src="img/logo-text${v==='white'?'-white':''}.svg?v=46" alt="Broopi" width="2323" height="442"></a>`;
+const logo=(v='')=>`<a class="logo" href="index.html" aria-label="Broopi home"><img src="img/logo-text${v==='white'?'-white':''}.svg?v=47" alt="Broopi" width="2323" height="442"></a>`;
 
 /* ---------- sample data ---------- */
 const CATS=[
@@ -237,6 +237,8 @@ function Cal(el,st,o={}){
 
 /* ---------- guests ---------- */
 const guestN=st=>st.ad+st.ch;
+/* [parties, quiet hours]: one wording for the listing and the checkout */
+const partyRule=s=>{const t=(s.rl&&s.rl.party)||(['villa','holiday','farm'].includes(s.t)?'Small get-togethers with the host\'s OK. Quiet hours 10 PM to 7 AM.':'No parties. Quiet hours after 10 PM.'),i=t.indexOf('. ');return i<0?[t,'']:[t.slice(0,i),t.slice(i+2).replace(/\.$/,'')]};
 const guestText=st=>{const n=guestN(st);let t=`${n} guest${n>1?'s':''}`;if(st.inf)t+=`, ${st.inf} infant${st.inf>1?'s':''}`;if(st.pets)t+=', pet';return t};
 function Guests(el,st,max,onChange,onDone){
   const row=(k,i,t,s)=>`<div class="gr" data-row="${k}"><i>${ic(i,24,1.8)}</i><span><b>${t}</b><small>${s}</small></span><div class="st"><button type="button" class="sm" data-g="${k}:-1" aria-label="Fewer ${t.toLowerCase()}">${ic('minus',16,2.6)}</button><output>0</output><button type="button" class="sp" data-g="${k}:1" aria-label="More ${t.toLowerCase()}">${ic('plus',16,2.6)}</button></div></div>`;
@@ -293,9 +295,13 @@ function ownShare(q,k=1){const f=x=>Math.round(x*100*k)/100,o=q.own,d={list:f(o.
 const nt=n=>`${n} night${n>1?'s':''}`;
 /* [label, amount, kind] rows; every page prints these, so the same booking always shows the same lines */
 function payLines(q,o={}){const L=[[`${o.p1||'Property price'}, ${nt(q.n)} × ${inr2(q.p)}${q.units>1?` × ${q.units} units`:''}`,q.base]];
-  if(q.clean)L.push(['Cleaning fee',q.clean]);if(q.com)L.push([`Broopi commission (${q.R.com}%)`,q.com]);if(q.disc)L.push([`${o.code||(q.offer||{}).code||'Offer'} discount`,-q.disc,'dc']);
-  L.push(['Subtotal before GST',q.sub,'psub'],[`Accommodation GST (${q.rate}%${o.base?` of ${inr2(q.taxable)}`:''})`,q.gst]);if(q.com)L.push([`GST on Broopi commission (${q.R.cg}%${o.base?` of ${inr2(q.com)}`:''})`,q.cgst]);
+  if(q.clean)L.push(['Cleaning fee',q.clean]);if(q.com)L.push([`${o.fee||'Broopi commission'} (${q.R.com}%)`,q.com]);if(q.disc)L.push([`${o.code||(q.offer||{}).code||'Offer'} discount`,-q.disc,'dc']);
+  L.push(['Subtotal before GST',q.sub,'psub'],[`Accommodation GST (${q.rate}%${o.base?` of ${inr2(q.taxable)}`:''})`,q.gst]);if(q.com)L.push([`GST on ${o.fee||'Broopi commission'} (${q.R.cg}%${o.base?` of ${inr2(q.com)}`:''})`,q.cgst]);
   L.push([o.tot||'Total (INR)',q.total,'tot']);return L}
+/* short version for the stay page and checkout: one row for each kind of charge, taxes added together */
+const taxOf=q=>add2(q.gst,q.cgst);
+function sumLines(q,o={}){const L=[[`${nt(q.n)} × ${inr2(q.p)}`,q.base]];if(q.clean)L.push(['Cleaning fee',q.clean]);if(q.disc)L.push([`${o.code||(q.offer||{}).code||'Offer'} discount`,-q.disc,'dc']);
+  if(q.com)L.push(['Broopi service fee',q.com]);L.push(['Taxes',taxOf(q)],['Total payable (INR)',q.total,'tot']);return L}
 function ownLines(q,k=1,o={}){const d=ownShare(q,k),L=[[`Owner-listed price${k===1?`, ${nt(q.n)} × ${inr2(q.p)}`:' (share kept after refund)'}`,d.list]];
   if(d.od)L.push(['Less owner-funded discount',-d.od,'neg']);if(q.R.og)L.push([`Less GST deduction (${q.rate}% of ${inr2(d.base)})`,-d.gst,'neg']);
   L.push([`Less TDS (${q.R.tds}% of ${inr2(d.base)})`,-d.tds,'neg']);if(q.R.own)L.push([`Less Broopi commission (${q.R.com}%)`,-d.com,'neg']);
@@ -346,7 +352,7 @@ const coMiss=()=>CO_F.filter(([k])=>!payCfg().co[k]).map(x=>x[1]);
 function invNo(id){const t=trips(),i=t.findIndex(x=>x.id===id);if(i<0)return '';if(!t[i].inv){const m=Math.max(2000,...t.map(x=>+String(x.inv||'').split('/').pop()||0));t[i].inv=`BRP/26-27/${String(m+1).padStart(6,'0')}`;try{localStorage.setItem('broopi-trips',JSON.stringify(t))}catch(_){}}return t[i].inv}
 const dfull=d=>new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
 function docHead(title,no,at){const c=payCfg().co,m=coMiss();
-  return `${m.length?`<p class="pdraft"><b>Draft.</b> Not yet provided by Broopi: ${m.map(x=>x==='GSTIN'||x==='CIN'?x:x.toLowerCase()).join(', ')}.</p>`:''}<div class="pdh"><div><img src="${c.logo||'img/logo-text.svg?v=46'}" alt="Broopi">${c.name?`<p><b>${esc(c.name)}</b></p>`:''}<p>${[c.addr&&esc(c.addr),c.gstin&&'GSTIN '+esc(c.gstin),c.cin&&'CIN '+esc(c.cin),c.email&&esc(c.email)].filter(Boolean).join('<br>')}</p></div><div class="r"><h3>${title}</h3><p>${no}<br>${dfull(at)}</p></div></div>`}
+  return `${m.length?`<p class="pdraft"><b>Draft.</b> Not yet provided by Broopi: ${m.map(x=>x==='GSTIN'||x==='CIN'?x:x.toLowerCase()).join(', ')}.</p>`:''}<div class="pdh"><div><img src="${c.logo||'img/logo-text.svg?v=47'}" alt="Broopi">${c.name?`<p><b>${esc(c.name)}</b></p>`:''}<p>${[c.addr&&esc(c.addr),c.gstin&&'GSTIN '+esc(c.gstin),c.cin&&'CIN '+esc(c.cin),c.email&&esc(c.email)].filter(Boolean).join('<br>')}</p></div><div class="r"><h3>${title}</h3><p>${no}<br>${dfull(at)}</p></div></div>`}
 const docRow=(l,r,b,a,c='')=>`<tr${c?` class="${c}"`:''}><td>${l}</td><td>${r}</td><td class="num">${b}</td><td class="num">${a}</td></tr>`;
 const docKV=L=>`<div class="pdk">${L.map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('')}</div>`;
 /* d: {no,at,id,ref,method,paid,guest:{n,email,gst},stay,q,ci,co,guests,owner} ; cn: {amt,why,inv} for a credit note */
@@ -357,7 +363,7 @@ function invoiceDoc(d,cn){const q=d.q,R=q.R;
    :`<table><thead><tr><th>Description</th><th>Rate</th><th class="num">Taxable value</th><th class="num">Amount</th></tr></thead><tbody>
     <tr class="sec"><td colspan="4">Accommodation, supplied by the property owner${d.owner?`: ${esc(d.owner)}`:''}</td></tr>
     ${docRow(`Room tariff, ${nt(q.n)} × ${inr2(q.p)}`,'','',inr2(q.base))}${q.clean?docRow('Cleaning fee','','',inr2(q.clean)):''}${q.disc?docRow(`Discount ${esc((q.offer||{}).code||'')}`,'','',inr2(-q.disc)):''}${docRow('GST on accommodation',q.rate+'%',inr2(q.taxable),inr2(q.gst))}
-    ${q.com?`<tr class="sec"><td colspan="4">Broopi platform service</td></tr>${docRow('Broopi commission',`${R.com}%`,'',inr2(q.com))}${docRow('GST on Broopi commission',R.cg+'%',inr2(q.com),inr2(q.cgst))}`:''}
+    ${q.com?`<tr class="sec"><td colspan="4">Broopi platform service</td></tr>${docRow('Broopi service fee',`${R.com}%`,'',inr2(q.com))}${docRow('GST on Broopi service fee',R.cg+'%',inr2(q.com),inr2(q.cgst))}`:''}
     ${docRow('Total paid (INR)','','',inr2(q.total),'tot')}</tbody></table>`}
    <p class="pdn">Tax rule ${R.tv}, commission rule ${R.cv}. SAC/HSN codes, place of supply, the CGST/SGST split and whether the owner and Broopi issue separate tax invoices are added after approval by Broopi's chartered accountant.</p></div>`}
 /* transfers recorded by Broopi, printed on owner documents */
@@ -407,7 +413,8 @@ document.addEventListener('click',e=>{const h=e.target.closest('[data-w]');if(!h
 
 /* ---------- user ---------- */
 let user=null; try{user=JSON.parse(localStorage.getItem('broopi-user')||'null')}catch(_){}
-const saveUser=u=>{user=u;try{u?localStorage.setItem('broopi-user',JSON.stringify(u)):localStorage.removeItem('broopi-user')}catch(_){}};
+const LAST='broopi-last';
+const saveUser=u=>{if(!u&&user)try{const a=accts(),k=[user.phone,user.email].find(x=>x&&a[x]);k?localStorage.setItem(LAST,k):localStorage.removeItem(LAST)}catch(_){}user=u;try{u?localStorage.setItem('broopi-user',JSON.stringify(u)):localStorage.removeItem('broopi-user')}catch(_){}};
 let afterSign=null;
 
 /* ---------- header ---------- */
@@ -523,11 +530,21 @@ const accts=()=>{try{return JSON.parse(localStorage.getItem('broopi-accounts')||
 const saveAcct=(keys,u)=>{try{const a=accts();keys.filter(Boolean).forEach(k=>a[k]=u);localStorage.setItem('broopi-accounts',JSON.stringify(a))}catch(_){}};
 const phoneKey=(cc,n)=>{const d=String(n).replace(/\D/g,'').replace(cc==='+91'?/^(91|0)(?=\d{10}$)/:/^$/,'');return (cc==='+91'?/^[6-9]\d{9}$/:/^\d{6,12}$/).test(d)?cc+d:null};
 const maskPh=k=>{const cc=(CC.find(c=>k.startsWith(c[0]))||['+'])[0],d=k.slice(cc.length);return `${cc} ${d.slice(0,2)}${'•'.repeat(Math.max(2,d.length-4))}${d.slice(-2)}`};
+const maskMail=m=>{const [a,d]=m.split('@');return `${a[0]}${'•'.repeat(3)}${a.length>1?a.slice(-1):''}@${d}`},maskKey=k=>k.includes('@')?maskMail(k):maskPh(k);
+const lastKey=()=>{try{const k=localStorage.getItem(LAST);return k&&accts()[k]?k:''}catch(_){return ''}};
+const DOTS='<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>';
+/* show moving dots on a button while something is being checked */
+const wait=(b,ms,f)=>{const h=b.innerHTML;b.style.minWidth=b.offsetWidth+'px';b.disabled=true;b.setAttribute('aria-busy','true');b.innerHTML=DOTS;setTimeout(()=>{b.innerHTML=h;b.disabled=false;b.style.minWidth='';b.removeAttribute('aria-busy');f()},ms)};
 const ccSel=(id,lbl)=>`<select ${id?`id="${id}"`:''} aria-label="${lbl}">${CC.map(([c,n])=>`<option value="${c}" title="${n}">${c}</option>`).join('')}</select>`;
 
 function authFlow(root,o={}){
   const otpBoxes=Array.from({length:6},(_,i)=>`<input inputmode="numeric" maxlength="1" aria-label="Digit ${i+1}" autocomplete="${i?'off':'one-time-code'}">`).join('');
   root.innerHTML=`
+  <form class="ast awb" data-s="0" novalidate hidden>
+   <span class="wav" aria-hidden="true"></span><h3></h3><p class="wkey"></p>
+   <p class="wnt">We'll send a one-time code to log you in.</p>
+   <button class="btn wide" type="submit">Log in</button><button class="link nty" type="button">Not you?</button>
+  </form>
   <form class="ast" data-s="1" novalidate>
    <div class="alogo"><img src="img/logo-icon.svg" alt="" width="56" height="56"></div>
    <h3>Welcome to <span>Broopi</span></h3>
@@ -569,7 +586,7 @@ function authFlow(root,o={}){
   const q=s=>root.querySelector(s),qa=s=>[...root.querySelectorAll(s)],S=n=>q(`[data-s="${n}"]`);
   const digits=qa('.otp input');let mode='phone',key='',shown='',left=5,rT,eT,step=1,isNew=false;
   const go=n=>{step=n;qa('.ast').forEach(s=>s.hidden=s.dataset.s!=n);o.onStep&&o.onStep(n);
-    setTimeout(()=>{const f=n===1?q(mode==='phone'?'.aPh':'.aEm'):n===2?digits[0]:n===3?q('.aF'):q('.okb');f&&f.focus({preventScroll:true})},40)};
+    setTimeout(()=>{const f=n===0?S(0).querySelector('.btn'):n===1?q(mode==='phone'?'.aPh':'.aEm'):n===2?digits[0]:n===3?q('.aF'):q('.okb');f&&f.focus({preventScroll:true})},40)};
   const setMode=m=>{mode=m;qa('.atab button').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===m));q('.atab').classList.toggle('mail',m==='email');
     q('.ph').hidden=m!=='phone';q('.em').hidden=m!=='email';S(1).querySelector('.err').textContent='';(m==='phone'?q('.aPh'):q('.aEm')).focus()};
   q('.atab').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)setMode(b.dataset.m)});
@@ -582,9 +599,11 @@ function authFlow(root,o={}){
   S(1).addEventListener('submit',e=>{e.preventDefault();const er=S(1).querySelector('.err');
     if(mode==='phone'){const cc=q('.ph select').value;key=phoneKey(cc,q('.aPh').value);if(!key){er.textContent=cc==='+91'?'Enter a valid 10-digit Indian mobile number.':'Enter a valid mobile number.';return}shown=maskPh(key)}
     else{const v=q('.aEm').value.trim().toLowerCase();if(!MAIL_RX.test(v)){er.textContent='Enter a valid email address, like name@example.com.';return}key=v;shown=v}
-    er.textContent='';q('.aic').innerHTML=ic(mode==='phone'?'phone':'mail',30,1.9);q('.via').textContent=mode==='phone'?'phone':'inbox';q('.to b').textContent=shown;
-    sendCode();go(2)});
-  q('.chg').addEventListener('click',()=>{stop();go(1)});
+    er.textContent='';toCode()});
+  const toCode=()=>{q('.aic').innerHTML=ic(mode==='phone'?'phone':'mail',30,1.9);q('.via').textContent=mode==='phone'?'phone':'inbox';q('.to b').textContent=shown;sendCode();go(2)};
+  S(0).addEventListener('submit',e=>{e.preventDefault();key=lastKey();if(!key){go(1);return}mode=key.includes('@')?'email':'phone';shown=maskKey(key);wait(S(0).querySelector('.btn'),650,toCode)});
+  q('.nty').addEventListener('click',()=>{try{localStorage.removeItem(LAST)}catch(_){}setMode('phone');go(1)});
+  q('.chg').addEventListener('click',()=>{stop();if(mode==='email')setMode('email');go(1)});
   q('.rsd').addEventListener('click',()=>{sendCode();toast(`A new code is on its way to ${shown}.`);digits[0].focus()});
   digits.forEach((d,i)=>{d.addEventListener('input',()=>{d.value=d.value.replace(/\D/g,'').slice(-1);q('.otp').classList.remove('bad');if(d.value&&digits[i+1])digits[i+1].focus();if(digits.every(x=>x.value))S(2).requestSubmit()});
     d.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!d.value&&digits[i-1])digits[i-1].focus()})});
@@ -597,7 +616,7 @@ function authFlow(root,o={}){
       if(left<=0){er.textContent='Too many wrong tries. Request a new code to try again.';digits.forEach(d=>d.disabled=true);S(2).querySelector('button[type=submit]').disabled=true;clearInterval(rT);const b=q('.rsd');b.disabled=false;b.textContent='Resend code'}
       else{er.textContent=`That code isn't right. ${left} ${left>1?'tries':'try'} left.`;digits[0].focus()}return}
     stop();er.textContent='';const acct=accts()[key];
-    if(acct){finish(acct,false);return}
+    if(acct){wait(S(2).querySelector('button[type=submit]'),o.quick&&o.quick()?700:0,()=>finish(acct,false));return}
     isNew=true;q('.vchip>span').textContent=shown;q('.oe').hidden=mode==='email';q('.op').hidden=mode!=='email';go(3)});
   S(3).addEventListener('submit',e=>{e.preventDefault();const er=S(3).querySelector('.err'),f=q('.aF').value.trim(),l=q('.aL').value.trim(),d=q('.aD').value;
     const em=mode==='email'?key:q('.aE').value.trim().toLowerCase(),mRaw=q('.aM').value.trim(),mk=mode==='phone'?key:(mRaw?phoneKey(q('.op select').value,mRaw):'');
@@ -611,13 +630,13 @@ function authFlow(root,o={}){
     er.textContent=msg;if(msg)return;
     const u={first:f,last:l,email:em,phone:mk||'',via:mode,offers:q('.aU').checked,since:Date.now()};
     saveAcct([key,mode==='phone'?em:mk],u);finish(u,true)});
-  function finish(u,nu){saveUser(u);isNew=nu;const s=S(4);
+  function finish(u,nu){saveUser(u);isNew=nu;const s=S(4);if(o.quick&&o.quick()){step=4;o.onDone&&o.onDone(u,nu);return}
     s.querySelector('h3').innerHTML=nu?`You're all set, <span>${esc(u.first)}</span>!`:`Welcome back, <span>${esc(u.first)}</span>!`;
     s.querySelector('.okp').textContent=nu?'Your Broopi account is ready. Save stays, book and chat with hosts.':`You're logged in${o.nextLabel?`. Taking you back to ${o.nextLabel}.`:'.'}`;
     go(4);if(o.auto!==false)setTimeout(()=>{if(step===4)o.onDone&&o.onDone(u,nu)},nu?1800:1100)}
   q('.okb').addEventListener('click',()=>o.onDone&&o.onDone(user,isNew));
   qa('[data-sso]').forEach(b=>b.addEventListener('click',()=>{toast(`${b.dataset.sso} sign-in connects in the live site. Signed you in for this preview.`);finish({first:'Guest',last:'',email:'',phone:'',via:b.dataset.sso.toLowerCase()},false)}));
-  return {reset(){stop();isNew=false;qa('form.ast').forEach(f=>f.reset());qa('.err').forEach(x=>x.textContent='');setMode('phone');go(1)},back(){if(step===2){stop();go(1)}else if(step===3)go(1)},stop,get step(){return step}};
+  return {reset(){stop();isNew=false;qa('form.ast').forEach(f=>f.reset());qa('.err').forEach(x=>x.textContent='');const k=o.known!==false&&lastKey();if(k){const a=accts()[k];q('.wav').textContent=(a.first||'?')[0].toUpperCase();S(0).querySelector('h3').innerHTML=`Welcome back, <span>${esc(a.first)}</span>`;q('.wkey').innerHTML=ic(k.includes('@')?'mail':'phone',18,1.9)+esc(maskKey(k))}setMode('phone');go(k?0:1)},back(){if(step===2){stop();go(1)}else if(step===3)go(1)},stop,get step(){return step}};
 }
 /* ---------- property owner accounts ----------
    Owners never sign up. The Broopi team registers them in the admin dashboard, which issues a login ID and a temporary password.
@@ -670,18 +689,19 @@ function ownerFlow(root,o={}){
   return {reset(){root.querySelectorAll('form').forEach(f=>f.reset());go(1)},back(){go(1)},stop(){}}}
 const pwBad=(a,b)=>a.length<8||!/[a-z]/i.test(a)||!/\d/.test(a)?'Use at least 8 characters, with a letter and a number.':a!==b?'The two passwords do not match.':'';
 
-let authDlg,authF;
+let authDlg,authF,quickAuth=false;
 function openAuth(){if(!authDlg)return;authF.reset();authDlg.showModal()}
 function authInit(){
   document.body.insertAdjacentHTML('beforeend',`<dialog class="auth" id="authDlg" aria-label="Log in or sign up"><div class="ahd"><button class="dx" type="button" id="aBack" aria-label="Back" hidden>${ic('back',20,2.2)}</button><a class="link afull" href="login.html">Open full page</a><button class="dx" type="button" id="aX" aria-label="Close">${ic('x',20,2.2)}</button></div><div id="authRoot"></div></dialog>`);
   authDlg=$('#authDlg');
-  authF=authFlow($('#authRoot'),{onStep:n=>{$('#aBack').hidden=n!==2&&n!==3;$('.afull',authDlg).hidden=n!==1},
+  authF=authFlow($('#authRoot'),{onStep:n=>{$('#aBack').hidden=n!==2&&n!==3;$('.afull',authDlg).hidden=n!==1||quickAuth},quick:()=>quickAuth,
     onDone:()=>authDlg.close()});
   $('#aBack').addEventListener('click',()=>authF.back());
   $('#aX').addEventListener('click',()=>authDlg.close());authDlg.addEventListener('click',e=>{if(e.target===authDlg)authDlg.close()});
-  authDlg.addEventListener('close',()=>{authF.stop();if(authF.step===4&&user){drawMe();drawBell();if(afterSign){const f=afterSign;afterSign=null;f()}}else afterSign=null});
+  authDlg.addEventListener('close',()=>{authF.stop();quickAuth=false;if(authF.step===4&&user){drawMe();drawBell();if(afterSign){const f=afterSign;afterSign=null;f()}}else afterSign=null});
   $('.afull',authDlg).addEventListener('click',e=>{e.currentTarget.href='login.html?next='+encodeURIComponent(location.pathname.split('/').pop()+location.search)});
-  B.requireSignIn=cb=>{if(user){cb();return}afterSign=cb;openAuth()};
+  /* o.quick (checkout): no success screen, the guest goes straight back to what they were doing */
+  B.requireSignIn=(cb,o={})=>{if(user){cb();return}afterSign=cb;quickAuth=!!o.quick;openAuth()};
 }
 
 /* ---------- pricing, offers, trips (shared by stay page and checkout) ---------- */
@@ -725,8 +745,37 @@ function dashPop(btn,pop,render){btn.setAttribute('aria-haspopup','true');btn.se
   document.addEventListener('click',e=>{if(!pop.hidden&&!pop.contains(e.target)&&!btn.contains(e.target))set(false)});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden){set(false);btn.focus()}});
   return set}
+/* small pop-up window. Closes with the X, Escape or a click outside; a second one can open on top */
+function sheet(title,html,o={}){const d=document.createElement('dialog');d.className='shd '+(o.cls||'');d.setAttribute('aria-label',title);
+  d.innerHTML=`<div class="shh"><b>${esc(title)}</b><button class="dx" type="button" data-x aria-label="Close">${ic('x',20,2.2)}</button></div><div class="shb2">${html}</div>`;
+  document.body.appendChild(d);d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-x]'))d.close()});d.addEventListener('close',()=>{d.remove();o.onClose&&o.onClose()});d.showModal();return d}
+/* full price breakdown, used by the stay page and checkout */
+function priceSheet(q,st,o={}){const L=(a,b,c='')=>`<div class="${c}"><span>${a}</span><b class="amt">${inr2(b)}</b></div>`;
+  return sheet('Price breakdown',`<div class="pbk">${L(`${nt(q.n)} · ${range(st)}<small>${inr2(q.p)} a night</small>`,q.base)}${q.clean?L('Cleaning fee',q.clean):''}${q.disc?L(`${esc(o.code||q.offer.code)} discount`,-q.disc,'dc'):''}${q.com?L(`Broopi service fee<small>${q.R.com}% of the property price</small>`,q.com):''}
+   ${L('Taxes',taxOf(q),'tx')}${L(`GST on the stay (${q.rate}%)`,q.gst,'sb')}${q.com?L(`GST on the service fee (${q.R.cg}%)`,q.cgst,'sb'):''}${L('Total payable (INR)',q.total,'tot')}</div><p class="pbn">This is the full amount you pay. Nothing is added later.</p>`,{cls:'pbd'})}
+/* short message at the top of the page: ok closes by itself, bad stays until closed */
+let ntT;function notice(type,title,text='',act){$$('.ntc').forEach(x=>x.remove());clearTimeout(ntT);const n=document.createElement('div');n.className='ntc '+type;n.setAttribute('role',type==='bad'?'alert':'status');
+  n.innerHTML=`<i>${ic(type==='bad'?'info':'check',16,3)}</i><span><b>${esc(title)}</b>${text?`<small>${esc(text)}</small>`:''}${act?`<button type="button" class="link">${esc(act[0])}</button>`:''}</span>${type==='bad'?`<button type="button" class="dx" aria-label="Close">${ic('x',16,2.4)}</button>`:''}`;
+  document.body.appendChild(n);const off=()=>{n.classList.add('off');setTimeout(()=>n.remove(),250)};n.querySelector('.dx')?.addEventListener('click',off);n.querySelector('.link')?.addEventListener('click',()=>{off();act[1]()});if(type!=='bad')ntT=setTimeout(off,3800);return n}
+/* drag the edge of the dashboard menu to change its width (desktop). The width is remembered in this browser */
+function sideDrag(){const sh=$('.osh'),sd=$('#side');if(!sh||!sd||$('.sgrip'))return;
+  const K='broopi-side',DEF=240,MIN=216,max=()=>Math.max(DEF,Math.min(380,innerWidth-960)),clamp=w=>Math.round(Math.min(max(),Math.max(MIN,w)));
+  let want=DEF,drag=null;try{want=+localStorage.getItem(K)||DEF}catch(_){}
+  const g=document.createElement('div');g.className='sgrip';g.tabIndex=0;g.title='Drag to change the menu width. Double-click to reset.';
+  g.setAttribute('role','separator');g.setAttribute('aria-orientation','vertical');g.setAttribute('aria-label','Menu width');g.setAttribute('aria-controls','side');g.setAttribute('aria-valuemin',MIN);
+  sd.after(g);
+  const show=()=>{const w=clamp(want);sh.style.setProperty('--sw',w+'px');sh.classList.toggle('tight',innerWidth-w<1198);g.setAttribute('aria-valuenow',w);g.setAttribute('aria-valuemax',max())},
+    keep=()=>{try{want===DEF?localStorage.removeItem(K):localStorage.setItem(K,want)}catch(_){}},
+    to=w=>{want=clamp(w);show()},
+    end=()=>{if(!drag)return;const m=drag.m;drag=null;document.body.classList.remove('sdrag');if(m)keep()};
+  g.addEventListener('pointerdown',e=>{if(e.button)return;e.preventDefault();g.focus({preventScroll:true});g.setPointerCapture(e.pointerId);drag={x:e.clientX,w:clamp(want),m:false};document.body.classList.add('sdrag')});
+  g.addEventListener('pointermove',e=>{if(!drag)return;if(e.clientX!==drag.x)drag.m=true;if(drag.m)to(drag.w+e.clientX-drag.x)});
+  ['pointerup','pointercancel','lostpointercapture'].forEach(n=>g.addEventListener(n,end));
+  g.addEventListener('dblclick',()=>{to(DEF);keep()});
+  g.addEventListener('keydown',e=>{const w=clamp(want),n={ArrowLeft:w-10,ArrowRight:w+10,Home:MIN,End:max(),Enter:DEF}[e.key];if(n===undefined)return;e.preventDefault();to(n);keep()});
+  addEventListener('resize',show);show()}
 
-window.B={$,$$,esc,inr,inr2,payCfg,savePay,payRule,face,add2,ownShare,payLines,ownLines,lineHTML,PAYST,RFST,XFER,POLICY,ownSt,payoutOf,cxAt,rfNo,rfSum,refundOf,otherRefunds,tripRefund,rfText,batchDoc,dOf,CO_F,coMiss,invNo,invoiceDoc,statementDoc,savePDF,U,pic,ic,logo,dashMenu,dashPop,CATS,TYPES,NEAR,TRENDING,GETAWAYS,AREAS,LOCS,NORTH,STAYS,GAL,AMEN,AM_IC,HOSTS,OFFERS,
+window.B={partyRule,$,$$,esc,inr,inr2,payCfg,savePay,payRule,face,add2,ownShare,payLines,ownLines,lineHTML,sumLines,taxOf,sheet,priceSheet,notice,wait,DOTS,PAYST,RFST,XFER,POLICY,ownSt,payoutOf,cxAt,rfNo,rfSum,refundOf,otherRefunds,tripRefund,rfText,batchDoc,dOf,CO_F,coMiss,invNo,invoiceDoc,statementDoc,savePDF,U,pic,ic,logo,dashMenu,dashPop,sideDrag,CATS,TYPES,NEAR,TRENDING,GETAWAYS,AREAS,LOCS,NORTH,STAYS,GAL,AMEN,AM_IC,HOSTS,OFFERS,
  toast,showP,hideP,toggleP,place,Cal,Guests,guestText,guestN,today,addDays,addMonths,iso,fmt,fmtL,range,nightsOf,card,title,rating,rnum,beds,initHeader,applyLang,
  wished:id=>W.has(id),setWish,notifs,ntfMark,ntfDate,listingStatus,isVerified,featuredStays,user:()=>user,setUser:u=>{saveUser(u);drawMe()},gate,allTrips,saveTrip,CLEAN,BLOCKED,isFree,quote,trips,offerFor,hostOf,openAuth,authFlow,ownerFlow,owners,saveOwner,addOwner,issueLogin,ownerUser,ownerOut,pwHash,pwBad,syncStays,liveStays,photosOf,DEMO_OWN,logOut:()=>saveUser(null)};
 }

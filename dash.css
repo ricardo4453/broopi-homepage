@@ -16,6 +16,14 @@ body.oa{background:#f7f3fb}
 .onav a:hover{background:rgba(255,255,255,.07);color:#fff}
 .onav a[aria-current=page]{background:#fff;color:#2e1065}
 .onav a[aria-current=page] svg{color:var(--brand)}
+.onav a>svg,.onav .nb{flex:none}
+.side::-webkit-scrollbar{width:6px}
+.side::-webkit-scrollbar-track{background:transparent}
+.side::-webkit-scrollbar-thumb{background:rgba(255,255,255,.28);border-radius:3px}
+.side::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.45)}
+@supports not selector(::-webkit-scrollbar){.side{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.35) transparent}}
+/* menu names stay on one line and end with … when they do not fit */
+.onav a>span:not(.nb){min-width:0;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .onav .nb{margin-left:auto;min-width:22px;height:22px;border-radius:11px;background:#f5a524;color:#2e1065;font-size:12px;font-weight:800;display:grid;place-items:center;padding:0 6px}
 .onav .nb[hidden]{display:none}
 .onav hr{border:0;height:1px;background:rgba(255,255,255,.09);margin:8px 6px}
@@ -559,7 +567,19 @@ a.kp:hover{box-shadow:var(--sh);transform:translateY(-1px)}
 .mbar div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:5px}
 .mbar i{width:62%;max-width:46px;background:#9b5de5;border-radius:4px 4px 0 0}
 .mbar b{font-size:13px;color:#1e1446}.mbar span{font-size:12px;color:var(--muted)}
-@media(min-width:961px){.osh{grid-template-columns:240px minmax(0,1fr)}}
+@media(min-width:961px){.osh{grid-template-columns:var(--sw,240px) minmax(0,1fr)}.osh>.side{grid-area:1/1}.osh>.omain{grid-area:1/2}}
+.grp2{text-align:left;white-space:nowrap}
+/* handle on the menu edge: drag to change the menu width */
+.sgrip{display:none}
+@media(min-width:961px){
+.sgrip{display:block;grid-area:1/1;justify-self:end;position:sticky;top:0;width:12px;height:100dvh;margin-right:-12px;z-index:41;cursor:col-resize;touch-action:none;outline:none}
+.sgrip:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--brand);opacity:0;transition:opacity .15s}
+.sgrip:after{content:"";position:absolute;left:3px;top:50%;width:5px;height:44px;margin-top:-22px;border-radius:3px;background:#c9b8e8;transition:background .15s}
+.sgrip:hover:before,.sgrip:focus-visible:before,.sdrag .sgrip:before{opacity:1}
+.sgrip:hover:after,.sgrip:focus-visible:after,.sdrag .sgrip:after{background:var(--brand)}
+.sdrag,.sdrag *{cursor:col-resize!important;user-select:none}
+}
+@media print{.sgrip{display:none!important}}
 .obt th,.obt td{padding-left:7px;padding-right:7px}
 .obt .mono{font-size:12px;white-space:nowrap}
 .obt .sdt svg{display:none}
@@ -577,6 +597,9 @@ a.kp:hover{box-shadow:var(--sh);transform:translateY(-1px)}
  .odg{grid-template-columns:1fr}
  .obd{display:none}
 }
+/* set by sideDrag when the menu leaves too little room for the side panel */
+.tight .odg{grid-template-columns:1fr}
+.tight .obd{display:none}
 @media(max-width:1200px){
  .kp4{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -642,7 +665,6 @@ dialog.od.wide{width:min(760px,calc(100vw - 24px))}
 .brk b{flex:none}
 @media(max-width:640px){.otop h1{white-space:normal;line-height:1.15}}
 .tbl .w2{display:block;min-width:130px}
-.nav2 .gi2 a{height:auto;min-height:34px;line-height:1.2}
 @media print{html,body,.ow,.omain{background:#fff!important}}
 
 /* settlements, refunds, finance reports and audit history */
@@ -654,7 +676,6 @@ dialog.od.wide{width:min(760px,calc(100vw - 24px))}
 .fsx .inp:has(:disabled),.rfl .inp:has(:disabled){background:#f4f1f9}
 .fsx :disabled,.rfl :disabled{background:none;color:#6b6480;-webkit-text-fill-color:#6b6480;cursor:not-allowed}
 .odb p.oerr{color:#be123c;font-weight:700}
-.nav2 .gi2 svg{flex:none}
 .fsx .inp select,.rfl .inp select{flex:1;max-width:none}
 .ck2{display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:600;color:var(--ink2);cursor:pointer}
 .ck2 input{width:20px;height:20px;flex:none;margin:0;accent-color:var(--brand)}
@@ -692,6 +713,5 @@ dialog.od.wide{width:min(760px,calc(100vw - 24px))}
 @media(max-width:700px){.rpk,.rfl{grid-template-columns:1fr 1fr}.two2.t3{grid-template-columns:1fr}.fsx{padding:6px 12px 14px}}
 @page land{size:A4 landscape;margin:10mm}
 @media print{body:has(.land) .drw,body:has(.land) .dpan,body:has(.land) .dpb,body:has(.land) .omain{display:block;padding:0;margin:0}.land{page:land;display:block}.pscr{overflow:visible}.land table,.land .tot td{font-size:8.5px}.land th{font-size:8px}.land .num{white-space:nowrap}.land td,.land th{padding:4px 3px;overflow-wrap:break-word}.land thead{display:table-header-group}.land tr{break-inside:avoid}}
-.nav2 .gi2 a[data-k=payouts]{gap:9px;padding-right:8px;letter-spacing:-.015em}
 @media(max-width:560px){.tb>.grow:empty{display:none}.tb>.btn{flex:1 1 auto}}
 @media print{body:has(.land){page:land}body:has(.land) .dph{display:none}}

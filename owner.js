@@ -140,7 +140,8 @@ function shell(){const name=`${u.first} ${u.last||''}`.trim();
   $('#mb').addEventListener('click',()=>side(true));$('#scrim').addEventListener('click',()=>side(false));
   $('#side').addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){if(a.dataset.go)goThread=a.dataset.go;side(false)}});
   addEventListener('hashchange',route);
-  addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#drw').hidden)closeB()})}
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#drw').hidden)closeB()});
+  B.sideDrag()}
 const side=o=>{$('#side').classList.toggle('open',o);$('#scrim').classList.toggle('open',o)};
 let BK=[],TH=[],goThread=null;
 function counts(){BK=bookings();TH=threads(BK);
@@ -183,7 +184,7 @@ function openSS(id){const p=payouts().find(x=>x.b.id===id);if(!p)return toast('T
   openDoc('Settlement statement',B.statementDoc({id:b.id,stay:b.s,owner:O.bank.holder,q:b.m.q,k:p.k,ci:b.ci,co:b.co,p,bank:`${O.bank.bank} •••• ${O.bank.last}`}),'Broopi-settlement-'+b.id)}
 function openBatch(bt){const L=payouts().filter(p=>p.pays.some(t=>t.batch===bt)),t=L[0].pays.find(x=>x.batch===bt);openDoc('Batch settlement statement',B.batchDoc({no:bt,date:t.date,method:t.method,ref:t.ref,owner:O.bank.holder,bank:`${O.bank.bank} •••• ${O.bank.last}`,items:L.map(p=>({id:p.b.id,stay:p.b.s.n,list:p.d.list,ded:B.add2(p.amt,-p.d.adj,-p.d.list),adj:p.d.adj,amt:p.pays.find(x=>x.batch===bt).amt}))}),bt)}
 function monthDoc(M,L){const t=k=>B.add2(...L.map(p=>p.d[k])),n=M.toLocaleDateString('en-IN',{month:'long',year:'numeric'}),c=(l,v,x='')=>`<tr class="${x}"><td>${l}</td><td class="num">${i2(v)}</td></tr>`;
-  return `<div class="pdoc"><div class="pdh"><div><img src="${B.payCfg().co.logo||'img/logo-text.svg?v=46'}" alt="Broopi"><p>${esc(O.bank.holder)}<br>${esc(O.bank.bank)} •••• ${esc(O.bank.last)}</p></div><div class="r"><h3>Monthly payout report</h3><p>${n}<br>${L.length} booking${L.length===1?'':'s'}</p></div></div>
+  return `<div class="pdoc"><div class="pdh"><div><img src="${B.payCfg().co.logo||'img/logo-text.svg?v=47'}" alt="Broopi"><p>${esc(O.bank.holder)}<br>${esc(O.bank.bank)} •••• ${esc(O.bank.last)}</p></div><div class="r"><h3>Monthly payout report</h3><p>${n}<br>${L.length} booking${L.length===1?'':'s'}</p></div></div>
    <table><tbody>${c('Owner-listed price',t('list'))}${t('od')?c('Less owner-funded discounts',-t('od')):''}${c('Less GST deduction',-t('gst'))}${c('Less TDS',-t('tds'))}${c('Less Broopi commission',-t('com'))}${t('adj')?c('Adjustments',t('adj')):''}${c('Net payout',t('net'),'tot')}</tbody></table>
    <table><thead><tr><th>Booking</th><th>Payout</th><th>Method and reference</th><th class="num">Listed price</th><th class="num">Net payout</th></tr></thead><tbody>${L.map(p=>`<tr><td>${p.b.id}<small>${esc(p.b.s.n)}</small></td><td>${payN(p)}<small>${sd(p.date)}</small></td><td>${p.method?esc(short(p.method)):'Not yet'}<small>${esc(p.ref||'')}</small></td><td class="num">${i2(p.d.list)}</td><td class="num">${i2(p.d.net)}</td></tr>`).join('')}</tbody></table>
    <p class="pdn">For payout transparency. It does not replace a tax invoice or a TDS certificate. The GST and TDS treatment is waiting for approval by Broopi's chartered accountant.</p></div>`}
@@ -228,7 +229,7 @@ VIEWS.home=()=>{const up=BK.filter(b=>b.status==='Upcoming'||b.status==='In stay
       <td data-l="Amount" class="num"><b>${inr(b.m.host)}</b></td><td data-l="Status">${chip2(b)}</td>
       <td class="nol act">${b.status==='Request'?`<button type="button" class="tbtn p" data-ok="${b.id}">${ic('check',14,2.8)}Confirm<span class="cbk">&nbsp;Booking</span></button><button type="button" class="tbtn" data-no="${b.id}">${ic('x',14,2.6)}Decline</button>`:`<button type="button" class="tbtn" data-sel2="${b.id}">View Details</button>`}</td></tr>`).join('')}</tbody></table></div>
      <p class="tfoot"><a href="#bookings${BT==='all'?'':'/'+BT}">View all ${L.length} booking${L.length>1?'s':''}${ic('arrow',14,2.4)}</a></p>`:`<p class="empty2">No ${f[1].toLowerCase()} bookings right now.</p>`};
-  const pick=id=>{SEL=id;if(innerWidth<=1360){openB(id);return}drawT();detail()};
+  const pick=id=>{SEL=id;if(!$('#obd')?.offsetParent){openB(id);return}drawT();detail()};
   drawT();detail();
   const ov=$('#ov');wireReq(ov);
   ov.addEventListener('click',e=>{const t=e.target.closest('[data-bt]');if(t){BT=t.dataset.bt;drawT();return}

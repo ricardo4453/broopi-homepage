@@ -9,8 +9,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=46">
+<link rel="stylesheet" href="site.css?v=47">
 <style>
+@view-transition{navigation:auto}
 .lw{max-width:1240px}
 .crumbs{display:flex;flex-wrap:wrap;gap:0 6px;align-items:center;font-size:13.5px;color:var(--muted);padding-top:12px}
 .crumbs a{display:inline-flex;align-items:center;min-height:40px}
@@ -181,6 +182,23 @@
 .bc .btn{width:100%;margin-top:16px;min-height:50px;font-size:16px;border-radius:12px}
 .bc .btn.ghost{margin-top:10px}
 .nc{text-align:center;font-size:13.5px;color:var(--muted);margin:10px 0 0}
+.bpx{border:0;background:none;padding:0;font:inherit;color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}
+.bpk{margin:6px 0 0;color:var(--muted);font-size:13.5px}
+.bpk button{border:0;background:none;padding:4px 0;font:inherit;font-weight:700;color:var(--brand);text-decoration:underline;text-underline-offset:3px}
+/* section bar */
+.lnv{position:fixed;inset:0 0 auto;z-index:55;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 10px 26px -20px rgba(40,10,100,.5);transform:translateY(-105%);visibility:hidden;transition:transform .28s var(--ease),visibility 0s .28s}
+.lnv.on{transform:none;visibility:visible;transition:transform .28s var(--ease)}
+.lnv .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.lnv nav{display:flex;gap:28px;height:100%}
+.lnv a{display:flex;align-items:center;font-weight:700;font-size:15px;color:#1e1446;border-bottom:3px solid transparent;border-top:3px solid transparent}
+.lnv a:hover{color:var(--brand)}
+.lnv a[aria-current]{border-bottom-color:var(--brand)}
+.lnb{display:flex;align-items:center;gap:18px;opacity:0;visibility:hidden;transition:opacity .2s}
+.lnb.on{opacity:1;visibility:visible}
+.lnb b{display:block;font-size:17px;color:#1e1446;line-height:1.2}
+.lnb small{display:block;color:var(--muted);font-size:13px;text-align:right}
+@media(max-width:1020px){.lnv{display:none}}
+@media(prefers-reduced-motion:reduce){.lnv,.lnv.on{transition:none}}
 .sum{display:grid;gap:10px;margin-top:14px;font-size:15px}
 .sum div{display:flex;justify-content:space-between;gap:12px}
 .sum .dc{color:var(--green);font-weight:700}
@@ -298,6 +316,7 @@ dialog.rtb{width:min(1080px,calc(100vw - 24px));max-width:none;max-height:calc(1
     <aside class="bside" id="book" aria-label="Book this stay">
       <div class="bc">
         <h3 id="bT"></h3>
+        <p class="bpk" id="bPk"></p>
         <button class="disc" type="button" id="disc" aria-pressed="false"></button>
         <div class="dbx"><button type="button" id="bIn" data-pop="bCal" aria-expanded="false"></button><button type="button" id="bOut" data-pop="bCal" aria-expanded="false"></button></div>
         <button type="button" class="gbx" id="bG" data-pop="bGp" aria-expanded="false"></button>
@@ -306,8 +325,7 @@ dialog.rtb{width:min(1080px,calc(100vw - 24px));max-width:none;max-height:calc(1
         <button class="btn" type="button" id="bookBtn"></button>
         <button class="btn ghost" type="button" id="instBtn" hidden></button>
         <p class="nc" id="nc"></p>
-        <div class="sum" id="sum"></div>
-      </div>
+        </div>
       <button class="hmini" type="button" id="hmini"></button>
       <div class="feat" id="feat"></div>
       <button class="rep" type="button" id="repBtn"></button>
@@ -324,12 +342,13 @@ dialog.rtb{width:min(1080px,calc(100vw - 24px));max-width:none;max-height:calc(1
 </main>
 
 <footer id="foot"></footer>
+<div class="lnv" id="lnv" inert><div class="wrap lw"><nav aria-label="On this page"><a href="#gal">Photos</a><a href="#amen">Amenities</a><a href="#reviews">Reviews</a><a href="#where">Location</a></nav><div class="lnb" id="lnb" inert><span id="lnP"></span><button class="btn" type="button" id="lnB"></button></div></div></div>
 <div class="mbar" id="mbar"><div><b id="mbP"></b><small id="mbD"></small></div><button class="btn" type="button" id="mbBtn"></button></div>
 
 <dialog class="lb" id="lb" aria-labelledby="lbC"><div class="lbh"><span id="lbC"></span><button class="dx" type="button" id="lbX" aria-label="Close photos"></button></div><div class="lbs"><img id="lbImg" src="" alt=""><button class="gn p" type="button" id="lbP" aria-label="Previous photo"></button><button class="gn n" type="button" id="lbN" aria-label="Next photo"></button></div><div class="lbt" id="lbT"></div></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="site.js?v=46"></script>
+<script src="site.js?v=47"></script>
 <script>
 {
 const {$,$$,esc,inr,pic,ic,U,AREAS,STAYS,GAL,AMEN,AM_IC,HOSTS,OFFERS,toast,showP,hideP,toggleP,Cal,Guests,guestText,guestN,today,addDays,fmt,fmtL,range,nightsOf,card,title,rnum,beds}=B;
@@ -433,8 +452,8 @@ $('#host').innerHTML=`<h2>Your host</h2><div class="hbox">
 $('#msgHost').addEventListener('click',()=>B.requireSignIn(()=>toast(`Chat with ${host.n} opens here in the live site. Messages stay inside Broopi.`)));
 
 /* rules */
-const party=['villa','holiday','farm'].includes(s.t)?'Small get-togethers with the host\'s OK. Quiet hours 10 PM to 7 AM.':'No parties. Quiet hours after 10 PM.';
-$('#rulesL').innerHTML=[['clock','House rules',[`Check-in after ${R.in||'2:00 PM'}`,`Checkout before ${R.out||'11:00 AM'}`,`Maximum ${s.g} guests`,R.smoke||'No smoking indoors',R.party||party,R.pets||'',...(R.more||'').split('\n')]],
+const pets=(s.am||AMEN[s.t].has).includes('Pets allowed');
+$('#rulesL').innerHTML=[['clock','House rules',[`Check-in after ${R.in||'2:00 PM'}`,`Checkout before ${R.out||'11:00 AM'}`,`Maximum ${s.g} guests`,R.smoke||'No smoking indoors',...B.partyRule(s),R.pets||(pets?'Pets allowed':'No pets'),...(R.more||'').split('\n')]],
  ['shield','Safety and ID',['Valid government ID for every adult guest','Couples welcome with valid ID',s.has?'':(AMEN[s.t].has.includes('Smoke alarm')?'Smoke alarm installed':'Fire extinguisher on site'),'First-aid kit available']],
  ['doc','Cancellation policy',['Free cancellation up to 24 hours before check-in','50% refund until check-in','No refund after check-in','Sample policy for this preview']]].map(([i,h,l])=>`<div class="rule"><h3>${ic(i,20,2)}${h}</h3><ul>${l.filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
 
@@ -452,18 +471,20 @@ Guests($('#bGp'),st,s.g,upd,()=>hideP());
 $('#bG').addEventListener('click',e=>toggleP($('#bGp'),e.currentTarget));
 $('#disc').addEventListener('click',()=>{coupon=!coupon;if(coupon&&nightsOf(st)&&nightsOf(st)<FS.min){coupon=false;toast(`${FS.code} needs at least ${FS.min} nights.`)}else toast(coupon?`${FS.code} applied: 10% off, up to ₹1,000.`:`${FS.code} removed.`);upd()});
 function calc(){const n=nightsOf(st);return B.quote(s,n,coupon&&n>=FS.min?FS:null)}
-const sumHTML=c=>B.lineHTML(B.payLines(c));
+const showPrice=()=>{const c=calc();if(c)B.priceSheet(c,st,{code:coupon?FS.code:''})};
+$('#bT').addEventListener('click',e=>{if(e.target.closest('button'))showPrice()});$('#bPk').addEventListener('click',e=>{if(e.target.closest('button'))showPrice()});
 function upd(){
   const c=calc();
-  $('#bT').innerHTML=c?`${B.inr2(c.total)} <small>for ${c.n} night${c.n>1?'s':''}</small>`:`${inr(s.gp)} <small>for 1 night, plus GST</small>`;
+  $('#bT').innerHTML=c?`<button type="button" class="bpx" aria-label="${B.inr2(c.total)}, see the price breakdown">${B.inr2(c.total)}</button> <small>for ${c.n} night${c.n>1?'s':''}</small>`:`${inr(s.gp)} <small>for 1 night, plus GST</small>`;
   $('#disc').innerHTML=`${ic('tag',16,2.2)}${coupon?`${FS.code} applied · tap to remove`:`Use ${FS.code} for 10% off your first stay`}`;$('#disc').setAttribute('aria-pressed',coupon);
   $('#bIn').innerHTML=`${ic('cal',22,1.8)}<span><small>Check-in</small><span class="${st.ci?'set':''}">${st.ci?st.ci.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'}):'Add date'}</span></span>`;
   $('#bOut').innerHTML=`${ic('cal',22,1.8)}<span><small>Check-out</small><span class="${st.co?'set':''}">${st.co?st.co.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'}):'Add date'}</span></span>`;
   $('#bG').innerHTML=`${ic('user',22,1.8)}<span><small>Guests</small><span class="set">${guestText(st)}</span></span>${ic('down',20,2.2)}`;
   $('#bookBtn').innerHTML=c?`<span data-i="book">Book Now</span>`:'Check availability';
   $('#instBtn').hidden=!(c&&s.inst);$('#instBtn').innerHTML=`${ic('bolt',18,2.2)}Instant Book`;
-  $('#nc').textContent=c?(s.inst?"You won't be charged yet":"You won't be charged until the host accepts"):'Add your dates to see the total price';
-  $('#sum').innerHTML=c?sumHTML(c):'';
+  $('#nc').textContent=c?"You won't be charged yet":'Add your dates to see the total price';
+  $('#bPk').innerHTML=c?`Includes taxes and fees · <button type="button">Price breakdown</button>`:'';$('#bPk').hidden=!c;
+  $('#lnP').innerHTML=c?`<b>${B.inr2(c.total)}</b><small>for ${c.n} night${c.n>1?'s':''}</small>`:`<b>${inr(s.gp)}</b><small>for 1 night</small>`;$('#lnB').textContent=c?'Book Now':'Check availability';
   $('#dT').textContent=c?`${c.n} night${c.n>1?'s':''} in ${s.a}`:'Select your dates';
   $('#dS').textContent=c?`${fmtL(st.ci)} – ${fmtL(st.co)}`:'Add your travel dates for exact pricing';
   $('#mbP').textContent=c?B.inr2(c.total):inr(s.gp)+' night';$('#mbD').textContent=c?`${range(st)} · ${guestText(st)}`:'Add dates for the total';$('#mbBtn').textContent=c?'Book Now':'Check availability';
@@ -478,10 +499,16 @@ $('#repBtn').innerHTML=`${ic('flag',16,2)}Report a problem with this stay`;$('#r
 /* book: go to the checkout page */
 function openRTB(){const c=calc();if(!c){toast('Choose your check-in and check-out dates first.');openCal($('#bIn'));return}
   const q=new URLSearchParams({s:s.id,checkin:B.iso(st.ci),checkout:B.iso(st.co),adults:st.ad});if(st.ch)q.set('children',st.ch);if(st.inf)q.set('infants',st.inf);if(st.pets)q.set('pets',1);if(c.disc)q.set('offer',FS.code);
+  const b=document.activeElement;if(b&&b.classList.contains('btn')){const h=b.innerHTML;b.style.minWidth=b.offsetWidth+'px';b.innerHTML=B.DOTS;addEventListener('pageshow',()=>{b.innerHTML=h;b.style.minWidth=''},{once:true})}
   location.href='book.html?'+q}
 $('#bookBtn').addEventListener('click',()=>calc()?openRTB(false):openCal($('#bIn')));
 $('#instBtn').addEventListener('click',()=>openRTB(true));
 $('#mbBtn').addEventListener('click',()=>{if(calc())openRTB(!!s.inst);else{$('#book').scrollIntoView({block:'start'});openCal($('#bIn'))}});
+$('#lnB').addEventListener('click',()=>{if(calc())openRTB();else{$('#book').scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>openCal($('#bIn')),500)}});
+{const bar=$('#lnv'),act=$('#lnb'),L=$$('#lnv a'),T=L.map(a=>$(a.getAttribute('href')));
+  const on=()=>{const show=innerWidth>1020&&$('#gal').getBoundingClientRect().bottom<90,r=$('#bookBtn').getBoundingClientRect(),buy=show&&(r.bottom<76||r.top>innerHeight);
+    bar.classList.toggle('on',show);bar.inert=!show;act.classList.toggle('on',buy);act.inert=!buy;let k=0;T.forEach((t,i)=>{if(t&&t.getBoundingClientRect().top<200)k=i});L.forEach((a,i)=>i===k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
+  addEventListener('scroll',on,{passive:true});addEventListener('resize',on);on()}
 upd();
 
 /* more stays */

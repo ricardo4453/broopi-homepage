@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=46">
+<link rel="stylesheet" href="site.css?v=47">
 <style>
 body{background:var(--tint)}
 .pf{display:grid;grid-template-columns:292px minmax(0,1fr);gap:26px;align-items:start;padding:26px 0 70px}
@@ -141,7 +141,7 @@ dialog.pd{width:min(460px,calc(100vw - 24px))}
 <footer id="foot"></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="site.js?v=46"></script>
+<script src="site.js?v=47"></script>
 <script>
 {
 const {$,$$,esc,ic,toast,allTrips}=B;
@@ -272,7 +272,7 @@ function edit(k){const u=B.user();
     dlg('Enter the code',`<p>We sent a 6-digit code to <b>${esc(shown)}</b>. Demo code: <b>123456</b></p>${fld('eC','6-digit code','','inputmode="numeric" maxlength="6" autocomplete="one-time-code"')}`,()=>{if($('#eC').value.trim()!=='123456')return'That code is not right. Try 123456.';save(ph?{phone:shown,pv:1}:{email:v,ev:1});toast(ph?'Mobile number verified':'Email verified')},'Verify');return false},'Send code')}
 
 function delAcct(){dlg('Delete your account?',`<p>We'll delete your profile, messages and saved stays within 30 days. Booking and tax records are kept for 8 years as the law requires.</p>${B.trips().some(t=>t.status!=='Cancelled'&&new Date(t.co)>=new Date())?'<p style="color:#be123c;font-weight:700">You have an upcoming trip. Cancel it first, or it stays active.</p>':''}${fld('eD','Type DELETE to confirm','','autocomplete="off"')}`,()=>{if($('#eD').value.trim().toUpperCase()!=='DELETE')return'Type DELETE to confirm.';
-  ['broopi-user','broopi-msgs','broopi-read','broopi-reviews','broopi-notify','broopi-devs'].forEach(k=>{try{localStorage.removeItem(k)}catch(_){}});B.logOut();toast('Deletion requested. We\'ve logged you out.');setTimeout(()=>location.href='index.html',900)},'Delete account')}
+  ['broopi-user','broopi-msgs','broopi-read','broopi-reviews','broopi-notify','broopi-devs'].forEach(k=>{try{localStorage.removeItem(k)}catch(_){}});B.logOut();try{localStorage.removeItem('broopi-last')}catch(_){}toast('Deletion requested. We\'ve logged you out.');setTimeout(()=>location.href='index.html',900)},'Delete account')}
 
 B.gate($('#pg'),render,'your profile');
 B.applyLang();

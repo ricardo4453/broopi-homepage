@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=46">
+<link rel="stylesheet" href="site.css?v=47">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <style>
 body{background:var(--tint)}
@@ -139,7 +139,7 @@ dialog.td{width:min(640px,calc(100vw - 24px));max-height:calc(100dvh - 32px);ove
 <footer id="foot"></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="site.js?v=46"></script>
+<script src="site.js?v=47"></script>
 <script>
 {
 const {$,$$,esc,inr,pic,ic,toast,guestText,fmtL,addDays,today,hostOf,allTrips,saveTrip}=B;
@@ -211,7 +211,7 @@ function details(t){const s=t.stay,q=t.q,h=hostOf(s),up=t.state==='up',pct=up?re
   dt.innerHTML=`<div class="tdh"><h2 id="dtT">Booking ${t.id}</h2><button type="button" class="dx" data-x aria-label="Close">${ic('x',20,2.4)}</button></div>
    <div class="tdb"><div style="display:flex;gap:14px;align-items:center">${pic(s.img,s.n).replace('loading="lazy"','loading="eager"').replace('<img','<img style="width:96px;height:76px;border-radius:14px;object-fit:cover"')}<div><b style="display:block;color:#1e1446">${esc(s.n)}</b><small style="color:var(--muted)">${esc(s.kind)} in ${esc(s.a)} · Host ${esc(h.n)}</small><div style="margin-top:6px">${chip(t)}</div></div></div>
     <div class="box"><h3>${ic('cal',18,2)}Stay</h3><div class="kv2"><div><span>Check-in</span><b>${fmtL(t.ciD)}, after 2 PM</b></div><div><span>Check-out</span><b>${fmtL(t.coD)}, before 11 AM</b></div><div><span>Guests</span><b>${esc(guestText(gst(t)))}</b></div><div><span>Booked on</span><b>${dy(new Date(t.at))}</b></div></div></div>
-    <div class="box"><h3>${ic('wallet',18,2)}Payment</h3><div class="kv2">${B.lineHTML(B.payLines(q,{tot:'Total paid'}),'b')}<div><span>Method</span><b>${esc(t.method||'UPI')}</b></div><div><span>Payment ref.</span><b>${esc(t.ref||'')}</b></div>
+    <div class="box"><h3>${ic('wallet',18,2)}Payment</h3><div class="kv2">${B.lineHTML(B.payLines(q,{tot:'Total paid',fee:'Broopi service fee'}),'b')}<div><span>Method</span><b>${esc(t.method||'UPI')}</b></div><div><span>Payment ref.</span><b>${esc(t.ref||'')}</b></div>
      ${t.state==='cancelled'?`${(x=>`<div><span>Refund</span><b>${esc(B.rfText(x))}</b></div>${x.ref?`<div><span>Refund reference</span><b>${esc(x.ref)}</b></div>`:''}`)(B.tripRefund(t))}<div><span>Cancelled on</span><b>${dy(new Date(t.cancelAt))}</b></div><div><span>Reason</span><b>${esc(t.reason||'')}</b></div>`:''}${B.otherRefunds(t.id).filter(x=>x.eff).map(x=>`<div><span>Refund from Broopi</span><b>${esc(B.rfText(x))}</b></div>`).join('')}</div></div>
     ${up?`<div class="box"><h3>${ic('doc',18,2)}If you cancel now</h3><div class="ref3">${[[100,'Full refund'],[50,'50% refund'],[0,'No refund']].map(([p,l])=>`<div class="${pct===p?'on':''}"><b>${l}</b>${p===100?`Before ${wd(addDays(t.ciD,-1))}, 2 PM`:p===50?'Before check-in':'After check-in'}</div>`).join('')}</div></div>`:''}
     <div class="dbtn">${t.state!=='cancelled'&&!['Payment pending','Waiting for host'].includes(t.status)?`<button type="button" class="btn ghost" data-inv>${ic('doc',18,2.2)}Invoice</button>`:''}<a class="btn ghost" href="messages.html?t=${encodeURIComponent(t.id)}">${ic('chat',18,2.2)}Message ${esc(h.n)}</a>${up&&t.status!=='In stay'?`<button type="button" class="btn ghost" data-cx style="color:#be123c;border-color:#fecdd6">${ic('x',18,2.4)}Cancel booking</button>`:''}</div></div>`;
