@@ -112,7 +112,7 @@ const P={
  yt:'<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.5 5 2.5-5 2.5z"/>'
 };
 const ic=(n,s=22,w=1.9)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]||''}</svg>`;
-const logo=(v='')=>`<a class="logo" href="index.html" aria-label="Broopi home"><img src="img/logo-text${v==='white'?'-white':''}.svg?v=50" alt="Broopi" width="2323" height="442"></a>`;
+const logo=(v='')=>`<a class="logo" href="index.html" aria-label="Broopi home"><img src="img/logo-text${v==='white'?'-white':''}.svg?v=51" alt="Broopi" width="2323" height="442"></a>`;
 
 /* ---------- sample data ---------- */
 const CATS=[
@@ -369,7 +369,7 @@ const coMiss=()=>CO_F.filter(([k])=>!payCfg().co[k]).map(x=>x[1]);
 function invNo(id){const t=trips(),i=t.findIndex(x=>x.id===id);if(i<0)return '';if(!t[i].inv){const m=Math.max(2000,...t.map(x=>+String(x.inv||'').split('/').pop()||0));t[i].inv=`BRP/26-27/${String(m+1).padStart(6,'0')}`;try{localStorage.setItem('broopi-trips',JSON.stringify(t))}catch(_){}}return t[i].inv}
 const dfull=d=>new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
 function docHead(title,no,at){const c=payCfg().co,m=coMiss();
-  return `${m.length?`<p class="pdraft"><b>Draft.</b> Not yet provided by Broopi: ${m.map(x=>x==='GSTIN'||x==='CIN'?x:x.toLowerCase()).join(', ')}.</p>`:''}<div class="pdh"><div><img src="${c.logo||'img/logo-text.svg?v=50'}" alt="Broopi">${c.name?`<p><b>${esc(c.name)}</b></p>`:''}<p>${[c.addr&&esc(c.addr),c.gstin&&'GSTIN '+esc(c.gstin),c.cin&&'CIN '+esc(c.cin),c.email&&esc(c.email)].filter(Boolean).join('<br>')}</p></div><div class="r"><h3>${title}</h3><p>${no}<br>${dfull(at)}</p></div></div>`}
+  return `${m.length?`<p class="pdraft"><b>Draft.</b> Not yet provided by Broopi: ${m.map(x=>x==='GSTIN'||x==='CIN'?x:x.toLowerCase()).join(', ')}.</p>`:''}<div class="pdh"><div><img src="${c.logo||'img/logo-text.svg?v=51'}" alt="Broopi">${c.name?`<p><b>${esc(c.name)}</b></p>`:''}<p>${[c.addr&&esc(c.addr),c.gstin&&'GSTIN '+esc(c.gstin),c.cin&&'CIN '+esc(c.cin),c.email&&esc(c.email)].filter(Boolean).join('<br>')}</p></div><div class="r"><h3>${title}</h3><p>${no}<br>${dfull(at)}</p></div></div>`}
 const docRow=(l,r,b,a,c='')=>`<tr${c?` class="${c}"`:''}><td>${l}</td><td>${r}</td><td class="num">${b}</td><td class="num">${a}</td></tr>`;
 const docKV=L=>`<div class="pdk">${L.map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('')}</div>`;
 /* d: {no,at,id,ref,method,paid,guest:{n,email,gst},stay,q,ci,co,guests,owner} ; cn: {amt,why,inv} for a credit note */
@@ -388,7 +388,7 @@ const xferDoc=L=>L.length?`<table><thead><tr><th>Transfer date</th><th>Method</t
 /* one transfer that covers several bookings. d: {no,date,method,ref,owner,bank,items:[{id,stay,list,ded,adj,amt}]} */
 function batchDoc(d){const t=k=>add2(...d.items.map(x=>x[k]));
   return `<div class="pdoc">${docHead('Batch settlement statement',esc(d.no),dOf(d.date))}${docKV([['Owner',esc(d.owner)],['Bank account',esc(d.bank||'Not added')],['Payment method',esc(d.method)],['Transaction reference',esc(d.ref||'Not available')]])}
-   <table><thead><tr><th>Booking</th><th class="num">Listed price</th><th class="num">Deductions</th><th class="num">Adjustments</th><th class="num">Paid</th></tr></thead><tbody>${d.items.map(x=>`<tr><td>${x.id}<small>${esc(x.stay)}</small></td><td class="num">${inr2(x.list)}</td><td class="num">${inr2(x.ded)}</td><td class="num">${inr2(x.adj)}</td><td class="num">${inr2(x.amt)}</td></tr>`).join('')}<tr class="tot"><td>Total (INR)</td><td class="num">${inr2(t('list'))}</td><td class="num">${inr2(t('ded'))}</td><td class="num">${inr2(t('adj'))}</td><td class="num">${inr2(t('amt'))}</td></tr></tbody></table>
+   <table class="pcd"><thead><tr><th>Booking</th><th class="num">Listed price</th><th class="num">Deductions</th><th class="num">Adjustments</th><th class="num">Paid</th></tr></thead><tbody>${d.items.map(x=>`<tr><td>${x.id}<small>${esc(x.stay)}</small></td><td class="num" data-l="Listed price">${inr2(x.list)}</td><td class="num" data-l="Deductions">${inr2(x.ded)}</td><td class="num" data-l="Adjustments">${inr2(x.adj)}</td><td class="num" data-l="Paid">${inr2(x.amt)}</td></tr>`).join('')}<tr class="tot"><td>Total (INR)</td><td class="num" data-l="Listed price">${inr2(t('list'))}</td><td class="num" data-l="Deductions">${inr2(t('ded'))}</td><td class="num" data-l="Adjustments">${inr2(t('adj'))}</td><td class="num" data-l="Paid">${inr2(t('amt'))}</td></tr></tbody></table>
    <p class="pdn">For payout transparency. It does not replace a tax invoice or a TDS certificate. The GST and TDS treatment is waiting for approval by Broopi's chartered accountant.</p></div>`}
 /* d: {id,stay,owner,q,k,ci,co,p (payoutOf record),bank} */
 function statementDoc(d){const q=d.q,R=q.R,s=ownShare(q,d.k),p=d.p;

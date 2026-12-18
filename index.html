@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=50">
+<link rel="stylesheet" href="site.css?v=51">
 <style>
 /* hero */
 .hero{position:relative;background:linear-gradient(180deg,#f6e4ff 0%,#fbe6f4 38%,#f7e2fd 100%);border-bottom:1px solid var(--line)}
@@ -319,6 +319,12 @@
 @keyframes msIn{from{opacity:0;transform:translateY(18px)}}
 @keyframes msCard{from{opacity:0;transform:translateY(10px) scale(.985)}}
 @keyframes msRow{from{opacity:.35}}
+/* >>> phone sizes v51 */
+@media(max-width:360px){
+ #fIn,#fOut{gap:8px;padding:0 10px}
+ #fIn>svg,#fOut>svg{width:20px;height:20px}
+}
+/* <<< phone sizes v51 */
 </style>
 </head>
 <body>
@@ -402,7 +408,7 @@
 <footer id="foot"></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="site.js?v=50"></script>
+<script src="site.js?v=51"></script>
 <script>
 {
 const {$,$$,esc,inr,pic,ic,CATS,TYPES,NEAR,TRENDING,GETAWAYS,AREAS,LOCS,NORTH,toast,showP,hideP,toggleP,Cal,Guests,guestText,guestN,today,addMonths,iso,fmt,fmtL,range,nightsOf,card,title}=B;

@@ -726,3 +726,272 @@ dialog.od.wide{width:min(760px,calc(100vw - 24px))}
 @media print{body:has(.land) .drw,body:has(.land) .dpan,body:has(.land) .dpb,body:has(.land) .omain{display:block;padding:0;margin:0}.land{page:land;display:block}.pscr{overflow:visible}.land table,.land .tot td{font-size:8.5px}.land th{font-size:8px}.land .num{white-space:nowrap}.land td,.land th{padding:4px 3px;overflow-wrap:break-word}.land thead{display:table-header-group}.land tr{break-inside:avoid}}
 @media(max-width:560px){.tb>.grow:empty{display:none}.tb>.btn{flex:1 1 auto}}
 @media print{body:has(.land){page:land}body:has(.land) .dph{display:none}}
+
+/* >>> phone sizes v51 */
+.kpis.k4{background:none}
+@media(max-width:640px){
+ .otop{height:56px;gap:9px;padding:0 14px}
+ .otop h1,.ttl h1{font-size:16px}
+ .otop .mb,.obell{width:40px;height:40px;border-radius:11px}
+ .ua2{width:34px;height:34px;font-size:12.5px}
+ .ubtn{height:40px;gap:6px}
+ .obell i{min-width:18px;height:18px;font-size:11px}
+ .ov{padding:12px 14px 32px}
+ .pnl,.lc{border-radius:16px}
+ .pnl{padding:14px}
+ .pnl+.pnl,.ov>.pnl{scroll-margin-top:70px}
+ .g2,.stack,.pgrid,.g2e,.odg,.lst,.ag3,.ag2,.ag4{gap:12px}
+ .ag3,.ag2{margin-bottom:12px}
+ .pnl>h2,.ph2,.h2s{font-size:15px;gap:8px;margin-bottom:10px}
+ .ph2 svg,.h2s svg{width:18px;height:18px}
+ .ph2{flex-wrap:wrap;row-gap:4px}
+ .ph2 a,.ph2 .lnk,.bankc .lk2,.srow .lk2{font-size:12.5px;white-space:nowrap;flex:none}
+ .ph3{gap:8px;margin-bottom:10px}
+ .ph3 h2,.ag4 .ph3 h2{font-size:15px}
+ .ph3>a,.lk3,.tfoot a,.oball{font-size:12.5px}
+ .hi{margin-bottom:12px;gap:10px}
+ .hi h2{font-size:18px}
+ .hi p{font-size:13.5px;line-height:1.5;margin-top:3px}
+ .btn{min-height:42px;font-size:13.5px;padding:0 14px}
+ .ro{font-size:12.5px;line-height:1.45;padding:9px 11px}
+ .fhint{font-size:12px;line-height:1.45}
+ /* number cards */
+ .kpis,.kp4,.kp6{gap:8px!important;margin-bottom:12px}
+ .kpi,.kp,.kp6 .kp{display:grid;grid-template-columns:30px minmax(0,1fr);gap:0 9px;align-content:start;padding:11px!important;border-radius:14px}
+ .kpi .ki,.kp .ki{grid-row:1/5;width:30px;height:30px;border-radius:10px;margin:0}
+ .kpi .ki svg,.kp .ki svg{width:17px;height:17px}
+ .kpi>:not(.ki),.kp>:not(.ki){grid-column:2}
+ .kpi b,.kp b,.kp6 .kp b,.kpis.k4 .kpi b{font-size:16px;line-height:1.25;letter-spacing:-.2px}
+ .kpi span:not(.ki),.kp>span:not(.ki),.kp6 .kp>span:not(.ki){font-size:12px;line-height:1.35;margin-top:1px}
+ .kpi small{font-size:11.5px;line-height:1.35;margin-top:2px}
+ .kp em{font-size:12px;margin-top:4px;gap:4px}
+ .kp em svg{width:13px;height:13px}
+ .kp .dl3{font-size:12px;margin-top:3px}
+ /* toolbars */
+ .tb{gap:8px;margin-bottom:10px}
+ .stabs{padding:3px;border-radius:12px}
+ .stabs button{height:34px;padding:0 10px;font-size:12.5px;border-radius:9px}
+ .stabs button b{min-width:18px;height:18px;font-size:11px}
+ .stabs.sm{display:flex;flex-wrap:nowrap;border-radius:0;margin-inline:-2px}
+ .stabs.sm button{height:32px;padding:0 11px;font-size:12.5px}
+ .ph3 .stabs.sm{flex:1 1 100%}
+ .fsel,.fsrch,.tsel{height:42px}
+ .fsrch{flex:1 1 100%}
+ .fsel{flex:1 1 calc(50% - 4px);min-width:0}
+ .tsel b{font-size:13px}
+ .tb>.btn{flex:1 1 calc(50% - 4px);min-height:40px;padding:0 6px;font-size:12.5px;gap:5px}
+ .tb>.btn svg,.lbtns .btn svg{width:15px;height:15px;flex:none}
+ .tb>.btn,.lbtns .btn{white-space:normal;line-height:1.2}
+ .tb>.tsel{flex:1 1 calc(50% - 4px)}
+ .tb>.tsel b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+ .pchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%;gap:7px}
+ .pchips button{flex:none;height:40px;font-size:13px;border-radius:12px;padding-right:12px}
+ .pchips button img{width:28px;height:28px;border-radius:8px}
+ .seg button{font-size:12.5px}
+ /* tables: each record is a small two column card instead of a long list of lines */
+ .tbl.rsp{font-size:13px}
+ .tbl.rsp tr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px 12px;padding:11px 0}
+ .tbl.rsp tbody tr:first-child{padding-top:0}
+ .tbl.rsp tbody tr:last-child{padding-bottom:0}
+ .tbl.rsp td,.tbl.rsp .num{display:block;width:auto;padding:0;text-align:left;line-height:1.4;white-space:normal;overflow-wrap:anywhere;grid-column:span 3}
+ .tbl.rsp td:before{display:block;font-size:11.5px;font-weight:600;line-height:1.4;margin-bottom:1px}
+ .tbl.rsp td small{font-size:12px;line-height:1.35;font-weight:500}
+ .tbl.rsp td:empty{display:none}
+ .tbl.rsp td.nol,.tbl.rsp td[colspan],.tbl.rsp td.act{grid-column:1/-1}
+ .tbl.rsp td.nol:before{display:none}
+ .tbl .gc{gap:8px}
+ .gi{width:30px;height:30px;font-size:12px}
+ .tbl .gc img{width:34px!important;height:34px!important;border-radius:9px}
+ .tbl .w2{min-width:0}
+ .obt .chip2{max-width:none;font-size:11.5px;padding:3px 9px}
+ .tbl .tbtn,.obt .tbtn{min-height:36px;height:auto;font-size:12.5px;padding:0 13px}
+ .tbl td .tbtn+.tbtn{margin:0 0 0 6px}
+ .obt .act{display:flex;gap:6px}
+ .rbk .act{display:flex;min-width:0}
+ .obt .act .tbtn+.tbtn{margin:0}
+ .pg,.obt .pg{min-width:0}
+ .obt tr.on td{background:none}
+ .obt tr.on{box-shadow:inset 3px 0 0 var(--brand);padding-left:10px}
+ .tbl.rsp .tt td,.tbl.rsp .ttl td{background:none}
+ .tbl.rsp td>*{margin-left:0;justify-self:start}
+ .tbl.rsp td>small{display:block;text-align:left}
+ .tbl.rsp td.num>small{display:inline;margin-left:5px}
+ .tbl.rsp td[data-l]>.gc{display:inline-flex;max-width:100%}
+ .tbl .gc img,.tbl .gi{flex:none}
+ /* a record that starts with a name and ends with a button shows both on its first line */
+ .tbl.rsp tr>td.nol:first-child{align-self:center}
+ .tbl.rsp tr:has(>td.nol:first-child):has(>td.nol:last-child:not(:first-child):not([colspan]))>td.nol:first-child{grid-area:1/1/2/5}
+ .tbl.rsp tr:has(>td.nol:first-child):has(>td.nol:last-child:not(:first-child):not([colspan]))>td.nol:last-child{grid-area:1/5/2/7;justify-self:end;align-self:center}
+ .tbl.rsp td[data-l]:has(>.gc){grid-column:1/-1}
+ .tbl.rsp td[data-l]:has(>.gc):before{display:none}
+ /* three short values share the last line, so no record ends with a half empty line */
+ .tbl.rsp:not(.obt):not(:has(td:nth-last-child(2) .chip2)) tr:not(:has(>td.nol:first-child)):not(:has(>td:first-child>.gc)):not(:has(>td[colspan])):has(>td:last-child:nth-child(odd))>td:nth-last-child(-n+3),
+ .tbl.rsp:not(.obt):not(:has(td:nth-last-child(2) .chip2)) tr:has(>td[data-l]:first-child>.gc):has(>td:last-child:nth-child(even))>td:nth-last-child(-n+3){grid-column:span 2}
+ .tbl.rsp tr>td.nol:last-child:nth-child(odd){align-self:end}
+ .tbl.rsp td:nth-last-child(-n+3) .mono{font-size:12px}
+ .tbl.rsp .mono{white-space:normal;overflow-wrap:anywhere}
+ .obt.rsp td.act{display:flex;gap:6px}
+ .obt.rsp tr>td[data-l]:first-child{grid-column:1/-1;display:flex;align-items:baseline;gap:8px}
+ .obt.rsp tr>td[data-l]:first-child:before{margin:0}
+ .obt.rsp tr>td[data-l]:first-child small{margin-left:auto}
+ .obt .pg{width:100%}
+ .obt .pg>span{flex:1;min-width:0;display:grid;grid-template-rows:auto auto;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0 14px}
+ .obt .pg .gl{margin:0;min-width:0}
+ .obt .pg .gl svg{flex:none}
+ .obt.rsp td.act:not(:has(.tbtn+.tbtn)){grid-column:span 3;align-self:end}
+ .obt.rsp td.act:has(.tbtn+.tbtn) .tbtn{flex:1}
+ /* lists, rows and boxes */
+ .qal a,.qal button{grid-template-columns:32px minmax(0,1fr) auto;gap:10px;padding:8px 0;font-size:13.5px}
+ .qal i,.alr i,.onv i,.act i{width:32px;height:32px;border-radius:10px}
+ .qal i svg,.alr i svg,.onv i svg{width:17px;height:17px}
+ .pvr{grid-template-columns:52px minmax(0,1fr) auto;gap:10px;padding:8px 0}
+ .pvr img{width:52px;height:40px}
+ .pvr b{font-size:13.5px}.pvr small{font-size:12px}
+ .alr a{grid-template-columns:32px minmax(0,1fr) auto;gap:10px;padding:8px 10px;font-size:13px;border-radius:12px}
+ .onv a{padding:7px 0;font-size:13.5px;grid-template-columns:32px minmax(0,1fr) auto;gap:10px}
+ .act div{font-size:13px;padding:8px 0}
+ .srow{padding:9px 0;gap:10px}
+ .srow span.l{font-size:12px}
+ .srow b{font-size:13.5px;margin-top:0}
+ .lk2{font-size:13px}
+ .doc{grid-template-columns:34px minmax(0,1fr) auto;gap:10px;padding:9px 0}
+ .doc i{width:34px;height:34px;border-radius:10px}
+ .doc i svg{width:17px;height:17px}
+ .doc b{font-size:13.5px;line-height:1.35}
+ .doc small{font-size:12px;display:block;line-height:1.35}
+ .doc .btn,.doc .tbtn{min-height:36px;padding:0 10px;font-size:12.5px}
+ .nmx{font-size:13px}
+ .nmx th,.nmx td{padding:8px 3px}
+ .nmx thead th{font-size:12px}
+ .brk{font-size:13.5px}
+ .brk div{padding:7px 0}
+ .brk .net{padding:10px 12px;border-radius:12px;margin-top:4px}
+ .brk .net span,.brk .net b{font-size:14.5px}
+ .bankc{padding:10px;gap:10px;border-radius:12px}
+ .bankc i{width:34px;height:34px;border-radius:10px;flex:none}
+ .bankc b{font-size:13.5px}
+ .bankc small{font-size:12px;display:block;line-height:1.4}
+ .bx{padding:12px;border-radius:14px}
+ .bx h3{font-size:14px;margin-bottom:8px}
+ .kv3,.prv{font-size:13px;gap:6px}
+ .kv3 div>span,.prv div>span{flex:0 1 auto;min-width:0}
+ .kv3 b,.prv b{min-width:0;overflow-wrap:anywhere}
+ .empty2{padding:20px 12px;font-size:13.5px}
+ /* my properties */
+ .lc .lim{min-height:0;aspect-ratio:16/8}
+ .lc .lb2{padding:12px 14px 14px;gap:10px}
+ .lc h3{font-size:16px}
+ .lc .lm{font-size:13px;line-height:1.45}
+ .lstat{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .lstat div{padding:7px 10px;border-radius:11px}
+ .lstat b{font-size:15px;line-height:1.3}
+ .lstat span{font-size:11.5px;display:block;line-height:1.3}
+ .lbtns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .lbtns .btn{min-height:40px;padding:0 4px;font-size:12px;gap:4px}
+ .vst li{padding-bottom:9px;gap:9px;grid-template-columns:26px minmax(0,1fr)}
+ .vst li i{width:26px;height:26px;font-size:12px}
+ .vst li:not(:last-child):before{left:12px;top:26px}
+ .vst li b{font-size:13.5px;padding-top:2px}
+ .vst li small{font-size:12px;display:block;line-height:1.4}
+ /* prices and calendar */
+ .cur{gap:8px;margin-bottom:10px}
+ .cur div{padding:8px 10px;border-radius:12px}
+ .cur span{font-size:12px;line-height:1.35}
+ .cur b{font-size:16px}
+ .pin,.two2{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .pin .fl,.two2 .fl{margin-bottom:8px}
+ .calh{margin-bottom:8px}
+ .calh h3{font-size:15px;min-width:0;flex:1;text-align:center}
+ .calh .grow{display:none}
+ .cnav{width:38px;height:38px;border-radius:11px}
+ .cday{min-height:50px;padding:4px 5px}
+ .cday .dn{font-size:12.5px;line-height:1.2}
+ .cday .pr,.cday .pk{font-size:11px}
+ .cday .spc{top:5px;right:5px;width:6px;height:6px}
+ .lgd{gap:6px 12px;font-size:12px;margin-top:10px}
+ .lgd i{width:13px;height:13px;border-radius:4px}
+ .cside{gap:7px}
+ .cside .it2{grid-template-columns:32px minmax(0,1fr);padding:8px;border-radius:12px;font-size:13px}
+ .cside small,.req2 small{font-size:11.5px}
+ .obk button{min-height:30px}
+ .cside .it2 i{width:32px;height:32px;border-radius:10px;font-size:12px}
+ .ech{height:200px}
+ .mbar{height:150px;gap:8px}
+ .bl div,.rbl div,.fun div,.dnt li{font-size:13px}
+ .rbl,.bl,.fun{gap:10px}
+ .bl i,.rbl i{height:8px}
+ /* messages and tickets */
+ .obox{height:calc(100dvh - 102px);border-radius:16px}
+ .oti{grid-template-columns:38px minmax(0,1fr) auto;padding:8px;gap:9px;border-radius:12px}
+ .oti .gi{width:38px;height:38px;font-size:13px}
+ .oti b{font-size:13.5px;line-height:1.35}
+ .oti small{font-size:12px;line-height:1.35}
+ .oti .ls{font-size:12.5px}
+ .oti time{font-size:11px}
+ .othh{padding:7px 10px;gap:8px}
+ .othh b{font-size:14px;line-height:1.35}
+ .othh small{font-size:12px;display:block;line-height:1.35}
+ .oms{padding:10px}
+ .obb{padding:8px 12px;font-size:13.5px;line-height:1.45;border-radius:15px;max-width:86%}
+ .ocmp{padding:8px 10px;gap:7px}
+ .ocmp textarea{min-height:42px;padding:9px 14px}
+ .ocmp button{width:42px;height:42px}
+ .oqr{padding:8px 10px 0;gap:6px}
+ .otp{margin:8px 10px 0;padding:10px 12px;border-radius:12px;gap:10px}
+ .otp b{font-size:13.5px}
+ .tk{border-radius:14px}
+ .tk>button{padding:11px 12px}
+ .tk b{font-size:14px;line-height:1.35}
+ .tk small{font-size:12px;line-height:1.4}
+ .tkb{padding:4px 12px 12px;gap:8px}
+ .tsteps{gap:5px;font-size:11.5px}
+ .tsteps span{padding:3px 9px}
+ .tlog{font-size:13px}
+ .tlog div{padding:8px 10px}
+ .rq{padding:12px;border-radius:14px}
+ .rq h3{font-size:14.5px}
+ .rq p,.rq q{font-size:13px}
+ .rq .btn{min-height:40px;font-size:13px}
+ /* side panel, pop-ups */
+ .dph{padding:8px 12px 8px 14px}
+ .dph h2{font-size:15.5px}
+ .dpb{padding:12px 14px;gap:10px}
+ .dpf{padding:9px 14px;gap:8px}
+ .dpf .btn{min-height:44px;font-size:13.5px}
+ .odh{padding:8px 8px 0 16px}
+ .odh h2{font-size:16px}
+ .odb{padding:8px 16px 16px;gap:10px}
+ .odb p{font-size:13px}
+ .ta{min-height:80px;border-radius:12px;padding:10px 12px}
+ .rsn2{gap:6px}
+ .rsn2 label{padding:9px 12px;font-size:13.5px;border-radius:12px}
+ .gcard .gi{width:40px;height:40px;font-size:14px}
+ .gcard b{font-size:14.5px}.gcard small{font-size:12.5px}
+ .req2{font-size:13px;padding:10px 12px}
+ .fsx{border-radius:14px;gap:10px}
+ .fsx legend{font-size:14px}
+ .ck2,.ck2 span{font-size:13px}
+ .rpk{gap:8px;margin-bottom:12px}
+ .rpk button{padding:10px;border-radius:12px;gap:2px}
+ .rpk b{font-size:13px;line-height:1.35}
+ .rpk small{font-size:12px}
+ .rfl{gap:8px}
+ .lockv{margin:16px auto;padding:24px 16px;border-radius:16px}
+ .lockv i{width:50px;height:50px;border-radius:15px}
+ .lockv h2{font-size:17px}
+ .lockv p{font-size:13.5px}
+ .umn a,.umn>button{font-size:13.5px}
+ /* bell pop-up: full width under the top bar (it opened past the left edge) */
+ .bpop{position:fixed;left:12px;right:12px;top:64px;width:auto;max-height:calc(100dvh - 84px);padding:12px;border-radius:16px}
+ .bph b{font-size:15px}
+ .ph3>a,.lk3,.ph2 a,.ph2 .lnk{min-height:32px;display:inline-flex;align-items:center}
+ /* menu */
+ .side{width:264px;padding:16px 12px 12px}
+ .onav a{height:40px;font-size:13.5px;gap:10px}
+ .shelp2{padding:12px;border-radius:14px}
+}
+@media(max-width:360px){.lstat,.pin,.two2{grid-template-columns:1fr 1fr}.obt .cbk{display:none}
+ .kpi,.kp,.kp6 .kp{grid-template-columns:minmax(0,1fr)}
+ .kpi .ki,.kp .ki{display:none}
+ .kpi>:not(.ki),.kp>:not(.ki){grid-column:1}}
+/* <<< phone sizes v51 */

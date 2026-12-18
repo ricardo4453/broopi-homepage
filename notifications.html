@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=50">
+<link rel="stylesheet" href="site.css?v=51">
 <style>
 /* notifications (client design PDF, page 17) */
 body{background:linear-gradient(180deg,#fbf8ff 0%,var(--tint) 100%)}
@@ -66,6 +66,36 @@ body{background:linear-gradient(180deg,#fbf8ff 0%,var(--tint) 100%)}
  .ntb .seg2 button{padding:0 12px;font-size:13.5px}
  .ntb .mk span{display:none}
 }
+/* >>> phone sizes v51 */
+@media(max-width:640px){
+ .ntw{padding:14px 0 28px}
+ .nth{gap:11px;margin-bottom:12px}
+ .nth>i{width:42px;height:42px;border-radius:12px;box-shadow:none}
+ .nth>i svg{width:21px;height:21px}
+ .nth h1{font-size:22px}
+ .nth p{font-size:13px;line-height:1.4;margin-top:2px}
+ .ntb{margin-bottom:10px}
+ .ntb .seg2 button{min-height:34px;font-size:13px}
+ .ntl{gap:8px}
+ .nt{grid-template-columns:8px 42px minmax(0,1fr) 36px;gap:9px;padding:9px 6px 9px 8px;border-radius:14px;box-shadow:none}
+ .nt a.nx::after{border-radius:14px}
+ .nt .ud{width:7px;height:7px}
+ .nt .na{width:42px;height:42px}
+ .nt .na svg{width:20px;height:20px}
+ .nt b{font-size:13.5px;line-height:1.4}
+ .nt.un b{font-weight:600}
+ .nt small{font-size:12px;margin-top:2px;gap:5px}
+ .nt small svg{width:13px;height:13px}
+ .nt .nxb{width:36px;height:36px;background:none}
+ .nt .nxb svg{width:15px;height:15px}
+ .ntc{padding:26px 16px;border-radius:16px;gap:6px}
+ .ntc i{width:50px;height:50px}
+ .ntc i svg{width:24px;height:24px}
+ .ntc h2{font-size:17px}
+ .ntc p{font-size:13.5px}
+ .ntn{font-size:12.5px;margin-top:12px}
+}
+/* <<< phone sizes v51 */
 </style>
 </head>
 <body>
@@ -75,7 +105,7 @@ body{background:linear-gradient(180deg,#fbf8ff 0%,var(--tint) 100%)}
 <footer id="foot"></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="site.js?v=50"></script>
+<script src="site.js?v=51"></script>
 <script>
 {
 const {$,$$,esc,pic,ic,toast}=B;

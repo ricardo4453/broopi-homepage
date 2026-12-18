@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=50">
+<link rel="stylesheet" href="site.css?v=51">
 <style>
 body{background:var(--tint)}
 .inbox{display:grid;grid-template-columns:360px minmax(0,1fr);height:clamp(540px,calc(100dvh - 230px),820px);border-radius:28px;background:#fff;border:1px solid var(--line);box-shadow:var(--sh);overflow:hidden;margin-bottom:60px}
@@ -212,6 +212,87 @@ dialog.sdl{width:min(480px,calc(100vw - 24px))}
  .ifl{overflow-x:auto;scrollbar-width:none}
  .ifl button{flex:none}
 }
+/* >>> phone sizes v51 */
+@media(max-width:640px){
+ .ahero{padding-block:10px 8px}
+ .inbox{height:calc(100dvh - 206px);border-radius:16px;box-shadow:none;margin-bottom:12px}
+ .inbox.open{height:calc(100dvh - 166px);margin-top:8px}
+ .ilh{padding:12px 12px 6px;gap:8px}
+ .isr{height:42px;border-radius:12px;padding:0 12px}
+ .ifl button{height:34px;padding:0 12px;font-size:12.5px}
+ .its{padding:2px 6px 8px}
+ .it{grid-template-columns:44px minmax(0,1fr) auto;gap:10px;padding:8px;border-radius:12px}
+ .mav,.mav img{width:44px;height:44px}
+ .mav img,.mav.sup{border-radius:12px}
+ .mav .hin{width:21px;height:21px;font-size:11px;border-width:2px}
+ .mav.sup svg{width:22px;height:22px}
+ .it b{font-size:14px;line-height:1.35}
+ .it small{font-size:12px;line-height:1.35}
+ .it .sn{font-size:12.5px;margin-top:0}
+ .it time{font-size:11px}
+ .it .udot{width:8px;height:8px;margin-top:6px}
+ .thh{padding:7px 8px;gap:8px}
+ .thh .mav,.thh .mav img{width:38px;height:38px}
+ .thh .mav .hin{width:19px;height:19px;font-size:11px}
+ .thh b{font-size:14.5px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .thh b .shb{font-size:0;gap:0;padding:3px 5px;margin-left:6px}
+ .thh small{font-size:12px;line-height:1.35}
+ .thh .btn{min-height:40px;width:40px;padding:0}
+ .msgs{padding:10px;gap:5px}
+ .ctx{padding:8px;gap:10px;border-radius:12px;margin-bottom:6px}
+ .ctx img{width:52px;height:44px;border-radius:9px}
+ .ctx b{font-size:13.5px;line-height:1.35}
+ .ctx small{font-size:12px;line-height:1.35;display:block}
+ .ctx a{font-size:13px}
+ .day{font-size:11.5px;margin:6px 0 2px}
+ .sys{font-size:12px;padding:5px 12px;border-radius:14px}
+ .m{padding:8px 12px;font-size:13.5px;line-height:1.45;border-radius:16px}
+ .m time{font-size:11px;margin-top:2px}
+ .who{font-size:11.5px;margin-top:4px}
+ .wtn{padding:10px 12px;gap:10px;border-radius:14px;margin-top:6px}
+ .wtn i{width:32px;height:32px}
+ .wtn b{font-size:13.5px}
+ .wtn small{font-size:12.5px;line-height:1.4}
+ .bkc{padding:8px;gap:10px;border-radius:12px}
+ .bkc b{font-size:13px}.bkc small{font-size:12px}
+ .qr{padding:8px 10px 0;gap:6px}
+ .qr button,.qr.qa button{height:34px;padding:0 11px;font-size:12.5px;border-radius:10px;gap:6px}
+ .qr.qa button svg{width:16px;height:16px}
+ .cmp{padding:8px 10px;gap:6px}
+ .cmp .cbx textarea{min-height:42px;padding:9px 44px 9px 14px;border-radius:21px}
+ .cbx{border-radius:22px}
+ .cbt{width:42px;height:42px;margin-bottom:1px}
+ .emb{bottom:1px;right:3px}
+ .cmp .snd{width:42px;height:42px;margin-bottom:1px}
+ .cmp .snd svg,.cbt svg{width:19px;height:19px}
+ .safe{font-size:11.5px;line-height:1.35;padding:0 12px 8px}
+ .warn{margin:0 10px;font-size:12px;padding:7px 10px}
+ .none{padding:20px}
+ .none i{width:52px;height:52px;border-radius:16px}
+ .none b{font-size:16px}
+ /* support details */
+ .cdp{padding:8px 14px 14px}
+ .cdp .cdh{margin-bottom:6px}
+ .cdp .cdh h2{font-size:16px}
+ .cdp .who2{gap:10px;padding-bottom:10px}
+ .cdp .who2>i{width:44px;height:44px;border-radius:12px}
+ .cdp .who2 b{font-size:14.5px;line-height:1.35}
+ .cdp .who2 small{font-size:12.5px}
+ .cdp .who2 em{font-size:12px;margin-top:1px}
+ .cdp h3{font-size:13.5px;margin:12px 0 6px}
+ .rel{padding:7px;border-radius:12px}
+ .rel small{display:block;font-size:12px;line-height:1.35}
+ .qa2{gap:6px}
+ .qa2 button{min-height:42px;font-size:13.5px;gap:10px}
+ .qa2 button svg{width:18px;height:18px}
+ .cdp .ec2{min-height:42px;margin-top:10px}
+ .cdp .hc{font-size:12px;padding-top:10px}
+ .sdl form{padding:4px 16px 16px;gap:10px}
+ .sdl .pdh{padding:8px 8px 0 16px}
+ .sdl p{font-size:13px}
+ .sdl .btn{min-height:44px}
+}
+/* <<< phone sizes v51 */
 </style>
 </head>
 <body>
@@ -222,7 +303,7 @@ dialog.sdl{width:min(480px,calc(100vw - 24px))}
 <dialog class="sdl" id="sdl" aria-labelledby="sdlT"></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="site.js?v=50"></script>
+<script src="site.js?v=51"></script>
 <script>
 {
 const {$,$$,esc,inr,pic,ic,toast,addDays,today,hostOf,allTrips}=B;

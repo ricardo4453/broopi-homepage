@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=50">
+<link rel="stylesheet" href="site.css?v=51">
 <style>
 body{background:var(--tint)}
 .lh{background:transparent}
@@ -58,6 +58,29 @@ body{background:var(--tint)}
  .lcard .ast,.ins{padding-inline:20px}
  .onote{margin-inline:16px}
 }
+/* >>> phone sizes v51 */
+@media(max-width:640px){
+ .lh .wrap{height:56px}
+ .lh .logo img{height:25px}
+ .lh .link{font-size:13.5px}
+ .lg{padding-bottom:20px}
+ .lart{border-radius:18px 18px 0 0;padding:14px 16px 52px}
+ .lart .tag{font-size:12px;padding:6px 11px;gap:6px;margin-bottom:22px}
+ .lart .tag svg{width:14px;height:14px}
+ .lart h1{font-size:22px}
+ .lcard{margin-top:-36px;border-radius:18px;padding:20px 0 2px;box-shadow:0 14px 34px -24px rgba(80,18,150,.5)}
+ .lcard .ast,.ins{padding:0 16px 16px}
+ .lbk{top:8px;left:8px}
+ .onote{margin:0 16px 16px;padding:10px 12px;gap:10px;border-radius:12px;font-size:12.5px;line-height:1.45}
+ .onote i{width:34px;height:34px;border-radius:10px;box-shadow:none}
+ .onote b{font-size:13.5px}
+ .ins .av{width:54px;height:54px;font-size:22px;margin-bottom:10px}
+ .ins h3{font-size:19px}
+ .ins p{font-size:13.5px;margin:3px 0 14px}
+ .ins .row{gap:8px}
+ .lf{font-size:12.5px;padding-bottom:18px}
+}
+/* <<< phone sizes v51 */
 </style>
 </head>
 <body>
@@ -81,7 +104,7 @@ body{background:var(--tint)}
 <p class="lf">Need help signing in? <a href="index.html#faq">Visit the Help Centre</a> · <a href="index.html#faq">Privacy Policy</a></p>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="site.js?v=50"></script>
+<script src="site.js?v=51"></script>
 <script>
 {
 const {$,ic,esc,logo,toast,authFlow,ownerFlow,user}=B;

@@ -444,3 +444,130 @@ dialog.auth[open]::backdrop,dialog.shd[open]::backdrop{animation:fdin .25s ease}
 @media(max-width:760px){.mini+.acts{margin-left:auto}}
 /* iPhone zooms the whole page in when a field's text is under 16px, so fields stay at 16px on touch phones */
 @media(max-width:760px) and (pointer:coarse){input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea,.fl .mbx textarea{font-size:16px!important}}
+
+/* >>> phone sizes v51 */
+/* One size system for phones. Side margin 16, card padding 14, card corner 16, gap 12.
+   Page title 22, section title 16, text 13.5-14, small text 12.5. Main button 44 high, small button 40, field 46. */
+@media(max-width:640px){
+ .pv{font-size:11.5px;padding:4px 12px}
+ .bar{height:58px}
+ body.has-tabs .logo img,.logo img{height:25px}
+ html{scroll-padding-top:74px}
+ .btn{min-height:44px;padding:0 18px;font-size:14px;border-radius:12px}
+ .btn.wide{min-height:46px;font-size:14.5px}
+ .link{font-size:14px}
+ .ahero{padding-block:16px 12px;gap:10px}
+ .ahero h1{font-size:22px}
+ .ahero p{font-size:13.5px;margin-top:2px}
+ .chip2{font-size:11.5px;padding:3px 9px;gap:5px}
+ .gate{margin:16px auto;padding:24px 18px;border-radius:16px;box-shadow:none}
+ .gate i{width:52px;height:52px;border-radius:16px;margin-bottom:12px}
+ .gate i svg{width:24px;height:24px}
+ .gate h2{font-size:18px}
+ .gate p{font-size:13.5px;margin:4px 0 14px}
+ /* pop-ups */
+ dialog{border-radius:20px}
+ .dx{width:40px;height:40px}
+ .pdh h2,.tdh h2{font-size:16px!important}
+ .ast{padding:0 18px 18px}
+ .ast h3{font-size:21px}
+ .ast>p{font-size:13.5px;margin:4px 0 16px}
+ .alogo{margin-bottom:10px}
+ .alogo img{width:44px;height:44px}
+ .inp{height:48px;padding:0 14px;border-radius:12px}
+ .inp.sm{height:46px}
+ .atab{padding:4px;border-radius:14px;margin-bottom:12px}
+ .atab button{height:40px;font-size:14px}
+ .atab i{top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:11px}
+ .or{margin:16px 0 12px;font-size:12.5px}
+ .soc2 button{min-height:46px;border-radius:12px;font-size:13.5px}
+ .ast>p.fine{font-size:12px;margin-top:10px}
+ .ast>p.demo{font-size:12px;margin-top:12px}
+ .otp input{height:48px;font-size:19px;border-radius:12px}
+ .rs{font-size:13px;margin-top:8px}
+ .aic{width:56px;height:56px;border-radius:18px;margin:0 auto 12px}
+ .aic svg{width:26px;height:26px}
+ .okc{width:64px;height:64px;margin:6px auto 14px;box-shadow:0 0 0 7px var(--tint2)}
+ .okc svg{width:30px;height:30px}
+ .wav{width:60px;height:60px;font-size:25px;margin-bottom:12px}
+ .awb .wkey{margin:4px 0 16px;font-size:14px}
+ .fl{gap:5px;margin-bottom:12px}
+ .fl label,.fl .lb{font-size:13px}
+ .fl input,.fl select,.fl textarea{min-height:46px;padding:10px 12px;border-radius:12px}
+ .fl textarea{min-height:76px}
+ .upd{padding:10px 12px;border-radius:12px}
+ .upd i{width:34px;height:34px;border-radius:10px}
+ .upd b{font-size:13.5px}
+ .agr{font-size:12.5px}
+ .shh{min-height:52px;padding:0 52px}
+ .shh b{font-size:15.5px}
+ .shh .dx{top:6px;right:8px}
+ .shb2{padding:14px 16px 18px}
+ .pbk{gap:10px;font-size:14px}
+ .pbk small{font-size:12.5px}
+ .pbk .sb{font-size:12.5px;margin-top:-5px}
+ .pbk .tot{font-size:15px;padding-top:12px;margin-top:0}
+ .pbn{font-size:12.5px;margin-top:10px}
+ .ntc{top:68px;padding:11px 14px;border-radius:14px}
+ .ntc b{font-size:14px}.ntc small{font-size:13px}
+ .toast{font-size:13.5px;padding:11px 16px;border-radius:12px}
+ /* profile menu and notification sheets */
+ #hpops .pop{border-radius:20px 20px 0 0}
+ .mhi{padding:6px 10px 8px}
+ .mi,.mlang{min-height:42px;font-size:14px;gap:12px;padding-inline:12px}
+ .mi svg,.mlang>span svg{width:19px;height:19px}
+ .mi .b{min-width:20px;height:20px;font-size:11.5px}
+ .msep{margin:4px 8px}
+ .mcard{padding:12px 14px;border-radius:14px}
+ .mcard b{font-size:14.5px}
+ .mcard p{font-size:12.5px;margin:4px 0 8px}
+ .mcard .hs{width:78px;top:14px}
+ .nh b{font-size:16px}
+ .ni{padding:10px;border-radius:14px;gap:10px}
+ .ni p{font-size:13.5px;line-height:1.4}
+ .ni>img,.ni i{width:36px;height:36px}
+ /* bottom tabs */
+ .tab{min-height:52px;font-size:11px}
+ .tab>svg,.tab .tav{width:23px;height:23px}
+ body.has-tabs{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
+ /* footer */
+ footer,body.has-tabs>footer{padding-top:30px}
+ body.has-tabs>footer{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+ footer .logo img,body.has-tabs footer .logo img{height:25px}
+ .fgd{gap:18px}
+ .fcols{gap:16px 16px}
+ footer .lead{font-size:13px;line-height:1.5;margin:10px 0 12px;max-width:none}
+ footer h4{font-size:12.5px;margin:0 0 4px}
+ footer ul{font-size:13.5px}
+ footer ul a{min-height:34px}
+ .fsoon{min-height:30px}
+ .fsoon small{font-size:11px}
+ .flab{font-size:11.5px;margin-bottom:6px}
+ footer .lang button{min-height:36px;font-size:12.5px}
+ .fb{margin-top:18px;padding-top:14px;gap:4px 20px;font-size:12px}
+ /* stay cards when two sit side by side */
+ .rgrid .crt,.wgrid .crt{display:block;overflow:hidden;text-overflow:ellipsis;font-size:12.5px}
+ .rgrid .crt svg,.wgrid .crt svg{display:inline;vertical-align:-2px;margin-right:3px}
+ .rgrid .fav,.wgrid .fav{left:8px;top:8px;font-size:11.5px;padding:4px 8px 4px 7px;gap:4px}
+ /* invoice */
+ .pdoc{gap:10px}
+ .pdh h3{font-size:16px}
+ .pdk{gap:8px 12px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+ .pdk i{font-size:12px}
+ /* statements with five columns become one small card per booking */
+ .pdoc .pcd thead{display:none}
+ .pdoc .pcd,.pdoc .pcd tbody{display:block}
+ .pdoc .pcd tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;padding:10px 0;border-bottom:1px solid var(--line)}
+ .pdoc .pcd tr.tot{border-top:2px solid #1e1446;border-bottom:0}
+ .pdoc .pcd td{display:block;padding:0;border:0;text-align:left;white-space:normal;overflow-wrap:anywhere}
+ .pdoc .pcd td:first-child{grid-column:1/-1;font-weight:700}
+ .pdoc .pcd td:first-child small{font-weight:500}
+ .pdoc .pcd td[data-l]:before{content:attr(data-l);display:block;font-size:11.5px;font-weight:600;color:var(--muted)}
+ .pdoc .pcd .tot td{border:0;font-size:13.5px}
+}
+@media(max-width:360px){
+ .rgrid .fav,.wgrid .fav{left:6px;top:6px;font-size:11px;padding:3px 7px 3px 6px;gap:3px}
+ .rgrid .fav svg,.wgrid .fav svg{width:11px;height:11px}
+ .btn{padding:0 14px}
+}
+/* <<< phone sizes v51 */

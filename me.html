@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=50">
+<link rel="stylesheet" href="site.css?v=51">
 <style>
 /* about me profile (client design PDF, page 13) */
 body{background:var(--tint)}
@@ -173,6 +173,71 @@ dialog.idp{width:min(580px,calc(100vw - 24px));padding:26px 30px 28px}
  .wb{grid-auto-columns:72%}
  .cnx{display:none}
 }
+/* >>> phone sizes v51 */
+@media(max-width:640px){
+ .mp{padding:12px 0 28px;gap:12px}
+ .mnav{top:60px;padding:4px;border-radius:14px;box-shadow:0 8px 20px -16px rgba(80,18,150,.6)}
+ .mnav a{min-height:36px;font-size:13px;padding:0 11px;border-radius:11px}
+ .mc{gap:14px}
+ .mh h1{font-size:22px}
+ .mh .ob,.ob{min-height:40px;font-size:13px;padding:0 13px}
+ .mpc{padding:14px;gap:12px;border-radius:16px;box-shadow:none}
+ .mav{width:62px;height:62px;font-size:25px;box-shadow:0 0 0 3px #fff,0 6px 14px -8px rgba(80,18,150,.6)}
+ .mav i,.mav .vbd{width:24px;height:24px;border-width:2px;bottom:0}
+ .mav i svg,.mav .vbd svg{width:12px;height:12px}
+ .mid b{font-size:18px}
+ .mid span{font-size:13px;margin-top:3px;gap:6px}
+ .mid span svg{width:15px;height:15px}
+ .mid .add{padding:7px 0;margin:-7px 0}
+ .mst{padding-top:8px}
+ .mst a,.mst div{padding:4px;gap:0}
+ .mst svg{width:18px;height:18px}
+ .mst b{font-size:17px;margin-top:2px}
+ .mst small{font-size:12px}
+ .chips3{gap:7px;padding-bottom:14px}
+ .chips3>*{min-height:36px;padding:0 11px;font-size:12.5px;gap:6px}
+ .chips3 svg{width:15px;height:15px}
+ .sec2{padding-bottom:14px}
+ .mhd{margin-bottom:8px}
+ .mhd h2{font-size:16px}
+ .mhd a{font-size:13px;min-height:32px}
+ .wb{grid-auto-columns:56%;gap:10px}
+ .pc2{border-radius:14px;box-shadow:none}
+ .pc2 span{left:11px;right:11px;bottom:9px}
+ .pc2 b{font-size:14px}
+ .pc2 small{font-size:12px;margin-top:1px}
+ .pc2 em{font-size:11px;padding:3px 8px;top:8px;left:8px}
+ .bio{padding:12px 14px;border-radius:14px;font-size:13.5px;line-height:1.55}
+ .emp3{padding:14px;border-radius:14px;font-size:13.5px}
+ .rvl3 article{grid-template-columns:52px minmax(0,1fr);gap:11px;padding:11px;border-radius:14px}
+ .rvl3 img{width:52px;height:52px;border-radius:10px}
+ .rvl3 b{font-size:14px}.rvl3 p{font-size:13px}.rvl3 small{font-size:12px}
+ .hosts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .hosts a{padding:9px;gap:9px;border-radius:14px}
+ .hosts .av{width:34px;height:34px;font-size:14px}
+ .hosts b{font-size:13.5px;line-height:1.35}
+ .hosts small{font-size:12px}
+ .ed .pdh{padding:8px 8px 8px 16px}
+ .ed form{padding:12px 16px 16px;gap:12px}
+ .ed .ph3{gap:12px}
+ .ed .ph3 .mav{width:54px;height:54px;font-size:22px}
+ .ed label.f,.ed legend{font-size:13px}
+ .lgs{gap:6px}
+ .lgs label{min-height:34px;padding:0 10px;font-size:12.5px}
+ .ed textarea{min-height:88px}
+ .ed .nt3{font-size:12px}
+ .ed .btn{min-height:44px}
+ dialog.idp{padding:14px 16px 18px}
+ .idc{margin-top:30px;padding:16px 16px 20px;border-radius:16px;grid-template-columns:minmax(0,1fr) 68px}
+ .idt b{font-size:19px}.idt>span{font-size:13px;margin-top:3px}.idt hr{margin:10px 0 8px}.idt p{font-size:13px;line-height:1.45}
+ .idf{width:68px;height:68px;font-size:27px;border-radius:15px}
+ .idb{padding-top:14px}
+ .idb>p{font-size:13.5px;line-height:1.55}
+ .idm{padding:12px;gap:10px;border-radius:14px;margin-top:12px}
+ .idm b{font-size:13.5px}.idm span{font-size:12.5px}
+ .ido{font-size:12.5px;margin-top:12px;padding-top:10px}
+}
+/* <<< phone sizes v51 */
 </style>
 </head>
 <body>
@@ -184,7 +249,7 @@ dialog.idp{width:min(580px,calc(100vw - 24px));padding:26px 30px 28px}
 <footer id="foot"></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="site.js?v=50"></script>
+<script src="site.js?v=51"></script>
 <script>
 {
 const {$,$$,esc,pic,ic,toast,allTrips,hostOf,STAYS}=B;
