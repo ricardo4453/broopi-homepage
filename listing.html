@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=53">
+<link rel="stylesheet" href="site.css?v=54">
 <style>
 @view-transition{navigation:auto}
 .lw{max-width:1240px}
@@ -525,7 +525,6 @@ dialog.rtb{width:min(1080px,calc(100vw - 24px));max-width:none;max-height:calc(1
         <div class="pop bpop" id="bCal" role="dialog" aria-label="Choose dates" data-align="right" hidden></div>
         <div class="pop gpop" id="bGp" role="dialog" aria-label="Guests" data-align="right" hidden style="width:min(420px,calc(100vw - 32px));padding:20px 22px 22px"></div>
         <button class="btn" type="button" id="bookBtn"></button>
-        <button class="btn ghost" type="button" id="instBtn" hidden></button>
         <p class="nc" id="nc"></p>
         </div>
       <button class="hmini" type="button" id="hmini"></button>
@@ -550,7 +549,7 @@ dialog.rtb{width:min(1080px,calc(100vw - 24px));max-width:none;max-height:calc(1
 <dialog class="lb" id="lb" aria-labelledby="lbC"><div class="lbh"><span id="lbC"></span><button class="dx" type="button" id="lbX" aria-label="Close photos"></button></div><div class="lbs"><img id="lbImg" src="" alt=""><button class="gn p" type="button" id="lbP" aria-label="Previous photo"></button><button class="gn n" type="button" id="lbN" aria-label="Next photo"></button></div><div class="lbt" id="lbT"></div></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="site.js?v=53"></script>
+<script src="site.js?v=54"></script>
 <script>
 {
 const {$,$$,esc,inr,pic,ic,U,AREAS,STAYS,GAL,AMEN,AM_IC,HOSTS,OFFERS,toast,showP,hideP,toggleP,Cal,Guests,guestText,guestN,today,addDays,fmt,fmtL,range,nightsOf,card,title,rnum,beds}=B;
@@ -706,7 +705,6 @@ function upd(){
   $('#bOut').innerHTML=`${ic('cal',22,1.8)}<span><small>Check-out</small><span class="${st.co?'set':''}">${st.co?st.co.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'}):'Add date'}</span></span>`;
   $('#bG').innerHTML=`${ic('user',22,1.8)}<span><small>Guests</small><span class="set">${guestText(st)}</span></span>${ic('down',20,2.2)}`;
   $('#bookBtn').innerHTML=c?`<span data-i="book">Book Now</span>`:'Check availability';
-  $('#instBtn').hidden=!(c&&s.inst);$('#instBtn').innerHTML=`${ic('bolt',18,2.2)}Instant Book`;
   $('#nc').textContent=c?"You won't be charged yet":'Add your dates to see the total price';
   $('#bPk').innerHTML=c?`Includes taxes and fees · <button type="button">Price breakdown</button>`:'';$('#bPk').hidden=!c;
   $('#lnP').innerHTML=c?`<b>${B.inr2(c.total)}</b><small>for ${c.n} night${c.n>1?'s':''}</small>`:`<b>${inr(s.gp)}</b><small>for 1 night</small>`;$('#lnB').textContent=c?'Book Now':'Check availability';
@@ -728,8 +726,7 @@ function openRTB(){const c=calc();if(!c){toast('Choose your check-in and check-o
   const b=document.activeElement;if(b&&b.classList.contains('btn')){const h=b.innerHTML;b.style.minWidth=b.offsetWidth+'px';b.innerHTML=B.DOTS;addEventListener('pageshow',()=>{b.innerHTML=h;b.style.minWidth=''},{once:true})}
   location.href='book.html?'+q}
 $('#bookBtn').addEventListener('click',()=>calc()?openRTB(false):openCal($('#bIn')));
-$('#instBtn').addEventListener('click',()=>openRTB(true));
-$('#mbBtn').addEventListener('click',()=>{if(calc())openRTB(!!s.inst);else{$('#book').scrollIntoView({block:'start'});openCal($('#bIn'))}});
+$('#mbBtn').addEventListener('click',()=>{if(calc())openRTB();else{$('#book').scrollIntoView({block:'start'});openCal($('#bIn'))}});
 $('#lnB').addEventListener('click',()=>{if(calc())openRTB();else{$('#book').scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>openCal($('#bIn')),500)}});
 {const bar=$('#lnv'),act=$('#lnb'),L=$$('#lnv a'),T=L.map(a=>$(a.getAttribute('href')));
   const on=()=>{const show=innerWidth>1020&&$('#gal').getBoundingClientRect().bottom<90,r=$('#bookBtn').getBoundingClientRect(),buy=show&&(r.bottom<76||r.top>innerHeight);

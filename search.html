@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-<link rel="stylesheet" href="site.css?v=53">
+<link rel="stylesheet" href="site.css?v=54">
 <style>
 /* toolbar */
 .sbar{position:sticky;top:81px;z-index:40;background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
@@ -322,7 +322,7 @@ dialog.fd[open]{animation:drawerIn .35s cubic-bezier(.2,.8,.2,1)}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-<script src="site.js?v=53"></script>
+<script src="site.js?v=54"></script>
 <script>
 {
 const {$,$$,esc,inr,pic,ic,AMEN,toast,guestText,range,nightsOf,card}=B;
@@ -351,13 +351,13 @@ const amOf=s=>{const h=s.am||AMEN[s.t].has;return h.includes('Kitchenette')?h.co
 const PR=STAYS.map(s=>s.gp),LO=Math.floor(Math.min(...PR)/500)*500,HI=Math.ceil(Math.max(...PR)/500)*500;
 const AMS=['Wi-Fi','Air conditioning','Kitchen','Free parking','Pool','Dedicated workspace','Washing machine','Power backup','TV','Garden','Barbecue grill','Caretaker','Gym','Daily housekeeping','Lift','Pets allowed','Bonfire area','Hot water'];
 const AMI={'Wi-Fi':'wifi','Air conditioning':'snow','Kitchen':'kitchen','Free parking':'car','Pool':'pool','Dedicated workspace':'desk','Washing machine':'washer','Power backup':'bolt','TV':'tv','Garden':'trees','Barbecue grill':'grill','Caretaker':'user','Gym':'gym','Daily housekeeping':'sparkle','Lift':'lift','Pets allowed':'paw','Bonfire area':'fire','Hot water':'water'};
-const BK=[['inst','Instant Book','bolt',s=>s.inst],['self','Self check-in','key',s=>s.self],['fav','Broopi Pick','sparkle',s=>s.fav],['sh','Star Host','award',s=>s.sh],['new','Newly added','calspark',s=>!s.c]];
+const BK=[['self','Self check-in','key',s=>s.self],['fav','Broopi Pick','sparkle',s=>s.fav],['sh','Star Host','award',s=>s.sh],['new','Newly added','calspark',s=>!s.c]];
 /* beds: same count the listing page shows */
 const bedsOf=s=>s.b>1?s.b+Math.floor(s.g/4):1;
 const KINDS=[['Flat','building'],['Studio','door'],['Service apartment','building'],['Villa','villa'],['Resort villa','palm'],['Cottage','cabin'],['Holiday home','house'],['Farm stay','leaf'],['Room','bed'],['Guest suite','key']];
-const QUICK=[['bk','inst'],['bk','self'],['bk','fav'],['am','Pool'],['am','Wi-Fi'],['am','Free parking'],['am','Kitchen'],['am','Air conditioning'],['am','Dedicated workspace'],['am','Pets allowed'],['am','Washing machine']];
+const QUICK=[['bk','self'],['bk','fav'],['am','Pool'],['am','Wi-Fi'],['am','Free parking'],['am','Kitchen'],['am','Air conditioning'],['am','Dedicated workspace'],['am','Pets allowed'],['am','Washing machine']];
 const split=(v,c)=>(qp.get(v)||'').split(c).filter(Boolean);
-let F={type:qp.get('type')||'any',min:+qp.get('min')||LO,max:+qp.get('max')||HI,bed:+qp.get('bed')||0,bd:+qp.get('beds')||0,bath:+qp.get('bath')||0,am:new Set(split('am','|')),bk:new Set(split('bk',',')),kinds:new Set(split('kind','|')),sort:qp.get('sort')||'rec'};
+let F={type:qp.get('type')||'any',min:+qp.get('min')||LO,max:+qp.get('max')||HI,bed:+qp.get('bed')||0,bd:+qp.get('beds')||0,bath:+qp.get('bath')||0,am:new Set(split('am','|')),bk:new Set(split('bk',',').filter(k=>BK.some(b=>b[0]===k))),kinds:new Set(split('kind','|')),sort:qp.get('sort')||'rec'};
 /* price display: trip total (needs dates) or per night */
 let pm=n&&qp.get('pm')!=='night'?'trip':'night';const N=()=>pm==='trip'?n:0;
 const clone=f=>({...f,am:new Set(f.am),bk:new Set(f.bk),kinds:new Set(f.kinds)});
@@ -450,8 +450,8 @@ setMapBtn();
 let D=clone(F);
 const fd=$('#fd'),fb=$('#fdb');
 const SEC=[['rec','sparkle','Recommended'],['price','wallet','Price'],['type','home','Type of place'],['rooms','bed','Rooms and beds'],['amen','grid','Amenities'],['book','cal','Booking options'],['stand','award','Standout stays'],['kind','building','Property type']];
-const REC=[['bk','self','key','Self check-in'],['bk','inst','bolt','Instant Book'],['am','Free parking','car','Free parking'],['am','Kitchen','kitchen','Kitchen']];
-const BOOK=[['bk','inst','bolt','Instant Book'],['bk','self','key','Self check-in'],['am','Pets allowed','paw','Allows pets']];
+const REC=[['bk','self','key','Self check-in'],['am','Free parking','car','Free parking'],['am','Kitchen','kitchen','Kitchen']];
+const BOOK=[['bk','self','key','Self check-in'],['am','Pets allowed','paw','Allows pets']];
 const STAND=[['bk','fav','sparkle','Broopi Pick'],['bk','sh','award','Star Host'],['bk','new','calspark','Newly added']];
 const has=(g,k)=>D[g].has(k);
 const secN={rec:()=>REC.filter(([g,k])=>has(g,k)).length,price:()=>+(D.min>LO||D.max<HI),type:()=>+(D.type!=='any'),rooms:()=>(D.bed>0)+(D.bd>0)+(D.bath>0),
