@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=51">
+<link rel="stylesheet" href="site.css?v=52">
 <style>
 body{background:var(--tint)}
 .inbox{display:grid;grid-template-columns:360px minmax(0,1fr);height:clamp(540px,calc(100dvh - 230px),820px);border-radius:28px;background:#fff;border:1px solid var(--line);box-shadow:var(--sh);overflow:hidden;margin-bottom:60px}
@@ -303,7 +303,7 @@ dialog.sdl{width:min(480px,calc(100vw - 24px))}
 <dialog class="sdl" id="sdl" aria-labelledby="sdlT"></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="site.js?v=51"></script>
+<script src="site.js?v=52"></script>
 <script>
 {
 const {$,$$,esc,inr,pic,ic,toast,addDays,today,hostOf,allTrips}=B;
@@ -363,7 +363,7 @@ function shrink(f){return new Promise((ok,no)=>{const r=new FileReader();r.onerr
 const attH=m=>{if(!m.att||!m.att.length)return '';const im=m.att.filter(a=>a.k==='img'),fl=m.att.filter(a=>a.k!=='img');
   return (im.length?`<div class="ims">${im.map(a=>`<img src="${a.src}" alt="${esc(a.n)}">`).join('')}</div>`:'')+fl.map(a=>`<div class="fil">${ic('doc',18,2)}<span>${esc(a.n)}</span>${a.sz?`<small>${kb(a.sz)}</small>`:''}</div>`).join('')};
 const bkH=m=>{if(!m.bk)return '';const t=allTrips().find(x=>x.id===m.bk);if(!t)return '';const n=Math.round((t.coD-t.ciD)/864e5);
-  return `<a class="bkc" href="trips.html?b=${encodeURIComponent(t.id)}">${pic(t.stay.img,'')}<span><b>${esc(t.stay.n)}</b><small>${sd(t.ciD)} – ${sd(t.coD)} ${t.coD.getFullYear()} · ${n} night${n>1?'s':''}</small><small>Booking ID: ${esc(t.id)}</small></span>${ic('right',18,2.4)}</a>`};
+  return `<a class="bkc" href="trip.html?b=${encodeURIComponent(t.id)}">${pic(t.stay.img,'')}<span><b>${esc(t.stay.n)}</b><small>${sd(t.ciD)} – ${sd(t.coD)} ${t.coD.getFullYear()} · ${n} night${n>1?'s':''}</small><small>Booking ID: ${esc(t.id)}</small></span>${ic('right',18,2.4)}</a>`};
 const bub=m=>`<div class="m ${m.from==='me'?'mine':'them'}">${attH(m)}${bkH(m)}${m.text?esc(m.text):''}<time>${tm(m.t)}</time></div>`;
 const QR={host:['What time can I check in?','Is parking available?','Can I check in early?','How do I reach the property?'],sup:['Where is my refund?','I want to change my dates','My payment failed','Report a problem with a stay']};
 function open(id,push){const x=TH.find(t=>t.id===id);if(!x)return;cur=id;const r=readMap();r[id]=Date.now();put('broopi-read',r);

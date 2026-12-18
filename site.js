@@ -112,7 +112,7 @@ const P={
  yt:'<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.5 5 2.5-5 2.5z"/>'
 };
 const ic=(n,s=22,w=1.9)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]||''}</svg>`;
-const logo=(v='')=>`<a class="logo" href="index.html" aria-label="Broopi home"><img src="img/logo-text${v==='white'?'-white':''}.svg?v=51" alt="Broopi" width="2323" height="442"></a>`;
+const logo=(v='')=>`<a class="logo" href="index.html" aria-label="Broopi home"><img src="img/logo-text${v==='white'?'-white':''}.svg?v=52" alt="Broopi" width="2323" height="442"></a>`;
 
 /* ---------- sample data ---------- */
 const CATS=[
@@ -369,7 +369,7 @@ const coMiss=()=>CO_F.filter(([k])=>!payCfg().co[k]).map(x=>x[1]);
 function invNo(id){const t=trips(),i=t.findIndex(x=>x.id===id);if(i<0)return '';if(!t[i].inv){const m=Math.max(2000,...t.map(x=>+String(x.inv||'').split('/').pop()||0));t[i].inv=`BRP/26-27/${String(m+1).padStart(6,'0')}`;try{localStorage.setItem('broopi-trips',JSON.stringify(t))}catch(_){}}return t[i].inv}
 const dfull=d=>new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
 function docHead(title,no,at){const c=payCfg().co,m=coMiss();
-  return `${m.length?`<p class="pdraft"><b>Draft.</b> Not yet provided by Broopi: ${m.map(x=>x==='GSTIN'||x==='CIN'?x:x.toLowerCase()).join(', ')}.</p>`:''}<div class="pdh"><div><img src="${c.logo||'img/logo-text.svg?v=51'}" alt="Broopi">${c.name?`<p><b>${esc(c.name)}</b></p>`:''}<p>${[c.addr&&esc(c.addr),c.gstin&&'GSTIN '+esc(c.gstin),c.cin&&'CIN '+esc(c.cin),c.email&&esc(c.email)].filter(Boolean).join('<br>')}</p></div><div class="r"><h3>${title}</h3><p>${no}<br>${dfull(at)}</p></div></div>`}
+  return `${m.length?`<p class="pdraft"><b>Draft.</b> Not yet provided by Broopi: ${m.map(x=>x==='GSTIN'||x==='CIN'?x:x.toLowerCase()).join(', ')}.</p>`:''}<div class="pdh"><div><img src="${c.logo||'img/logo-text.svg?v=52'}" alt="Broopi">${c.name?`<p><b>${esc(c.name)}</b></p>`:''}<p>${[c.addr&&esc(c.addr),c.gstin&&'GSTIN '+esc(c.gstin),c.cin&&'CIN '+esc(c.cin),c.email&&esc(c.email)].filter(Boolean).join('<br>')}</p></div><div class="r"><h3>${title}</h3><p>${no}<br>${dfull(at)}</p></div></div>`}
 const docRow=(l,r,b,a,c='')=>`<tr${c?` class="${c}"`:''}><td>${l}</td><td>${r}</td><td class="num">${b}</td><td class="num">${a}</td></tr>`;
 const docKV=L=>`<div class="pdk">${L.map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('')}</div>`;
 /* d: {no,at,id,ref,method,paid,guest:{n,email,gst},stay,q,ci,co,guests,owner} ; cn: {amt,why,inv} for a credit note */
@@ -478,14 +478,14 @@ function notifs(){if(!user)return [];const S=NTF(),L=[],day=864e5,dd=d=>d.toLoca
   if(user.idk)push('idv',user.idAt||user.since||Date.now(),{i:'check',t:'Your identity is verified. Hosts now see the Identity verified badge on your profile.',h:'me.html'});
   let rv={},ms={},rd={};try{rv=JSON.parse(localStorage.getItem('broopi-reviews')||'{}')}catch(_){}
   try{ms=JSON.parse(localStorage.getItem('broopi-msgs')||'{}')||{};rd=JSON.parse(localStorage.getItem('broopi-read')||'{}')||{}}catch(_){}
-  allTrips().forEach(t=>{const s=t.stay,h=hostOf(s).n,img=s.img,ds=`${dd(t.ciD)} – ${dd(t.coD)}`,made=t.at||Date.now();
+  allTrips().forEach(t=>{const bk='trip.html?b='+encodeURIComponent(t.id),s=t.stay,h=hostOf(s).n,img=s.img,ds=`${dd(t.ciD)} – ${dd(t.coD)}`,made=t.at||Date.now();
     const hm=(ms[t.id]||[]).filter(m=>m.from==='them').pop();if(hm)push('msg-'+t.id+'-'+hm.t,hm.t,{img,t:`${esc(h)} sent you a message about ${esc(s.n)}.`,h:`messages.html?t=${encodeURIComponent(t.id)}`,...((rd[t.id]||0)>=hm.t?{un:false}:{})});
-    if(t.state==='cancelled'){push('cx-'+t.id,t.cancelAt||made,{img,t:`Your booking at ${esc(s.n)} was cancelled.${t.refundPct?` ${esc(rfText(tripRefund(t)))}.`:''}`,h:'trips.html#cancelled'});return}
+    if(t.state==='cancelled'){push('cx-'+t.id,t.cancelAt||made,{img,t:`Your booking at ${esc(s.n)} was cancelled.${t.refundPct?` ${esc(rfText(tripRefund(t)))}.`:''}`,h:bk});return}
     if(t.state==='past'){if(!rv[t.id])push('rv-'+t.id,+t.coD+11*36e5,{img,t:`Review your stay at ${esc(h)}'s place and tell us how it went.`,h:`review.html?b=${encodeURIComponent(t.id)}`});return}
-    if(t.status==='Waiting for host'){push('req-'+t.id,made,{img,t:`Your request for ${esc(s.n)} (${ds}) is with ${esc(h)}, who replies within 24 hours.`,h:'trips.html'});return}
-    if(t.status==='Payment pending'){push('pay-'+t.id,made,{img,t:`Finish paying for ${esc(s.n)} to hold ${ds}.`,h:'trips.html'});return}
-    push('ok-'+t.id,made,{img,t:`Your stay at ${esc(h)}'s place is confirmed for ${ds}.`,h:'trips.html'});
-    const lead=(t.ciD-today)/day;if(lead>=0&&lead<=3)push('soon-'+t.id,Math.max(+new Date(made),+t.ciD-3*day),{i:'key',t:`Your stay at ${esc(h)}'s place starts ${t.ciD.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'})}. Check-in details are in My trips.`,h:'trips.html'})});
+    if(t.status==='Waiting for host'){push('req-'+t.id,made,{img,t:`Your request for ${esc(s.n)} (${ds}) is with ${esc(h)}, who replies within 24 hours.`,h:bk});return}
+    if(t.status==='Payment pending'){push('pay-'+t.id,made,{img,t:`Finish paying for ${esc(s.n)} to hold ${ds}.`,h:bk});return}
+    push('ok-'+t.id,made,{img,t:`Your stay at ${esc(h)}'s place is confirmed for ${ds}.`,h:bk});
+    const lead=(t.ciD-today)/day;if(lead>=0&&lead<=3)push('soon-'+t.id,Math.max(+new Date(made),+t.ciD-3*day),{i:'key',t:`Your stay at ${esc(h)}'s place starts ${t.ciD.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'})}. Check-in details are on your booking page.`,h:bk})});
   return L.sort((a,b)=>b.at-a.at)}
 const ntfDate=at=>{const d=new Date(at),n=Math.round((+today-new Date(d).setHours(0,0,0,0))/864e5);return n===0?'Today':n===1?'Yesterday':d.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})};
 const ntfUnread=()=>notifs().filter(n=>n.un).length;
@@ -812,7 +812,7 @@ function sideDrag(){const sh=$('.osh'),sd=$('#side');if(!sh||!sd||$('.sgrip'))re
   g.addEventListener('keydown',e=>{const w=clamp(want),n={ArrowLeft:w-10,ArrowRight:w+10,Home:MIN,End:max(),Enter:DEF}[e.key];if(n===undefined)return;e.preventDefault();to(n);keep()});
   addEventListener('resize',show);show()}
 
-window.B={nearest,kmText,maskC,partyRule,stayReviews,RZP,$,$$,esc,inr,inr2,payCfg,savePay,payRule,face,add2,ownShare,payLines,ownLines,lineHTML,sumLines,taxOf,sheet,priceSheet,notice,wait,DOTS,PAYST,RFST,XFER,POLICY,ownSt,payoutOf,cxAt,rfNo,rfSum,refundOf,otherRefunds,tripRefund,rfText,batchDoc,dOf,CO_F,coMiss,invNo,invoiceDoc,statementDoc,savePDF,U,pic,ic,logo,dashMenu,dashPop,sideDrag,CATS,TYPES,NEAR,TRENDING,GETAWAYS,AREAS,LOCS,NORTH,STAYS,GAL,AMEN,AM_IC,HOSTS,OFFERS,
+window.B={nearest,kmText,APOS,maskC,partyRule,stayReviews,RZP,$,$$,esc,inr,inr2,payCfg,savePay,payRule,face,add2,ownShare,payLines,ownLines,lineHTML,sumLines,taxOf,sheet,priceSheet,notice,wait,DOTS,PAYST,RFST,XFER,POLICY,ownSt,payoutOf,cxAt,rfNo,rfSum,refundOf,otherRefunds,tripRefund,rfText,batchDoc,dOf,CO_F,coMiss,invNo,invoiceDoc,statementDoc,savePDF,U,pic,ic,logo,dashMenu,dashPop,sideDrag,CATS,TYPES,NEAR,TRENDING,GETAWAYS,AREAS,LOCS,NORTH,STAYS,GAL,AMEN,AM_IC,HOSTS,OFFERS,
  toast,showP,hideP,toggleP,place,Cal,Guests,guestText,guestN,today,addDays,addMonths,iso,fmt,fmtL,range,nightsOf,card,title,rating,rnum,beds,initHeader,applyLang,
  wished:id=>W.has(id),setWish,notifs,ntfMark,ntfDate,listingStatus,isVerified,featuredStays,user:()=>user,setUser:u=>{saveUser(u);drawMe()},gate,allTrips,saveTrip,CLEAN,BLOCKED,isFree,quote,trips,offerFor,hostOf,openAuth,authFlow,ownerFlow,owners,saveOwner,addOwner,issueLogin,ownerUser,ownerOut,pwHash,pwBad,syncStays,liveStays,photosOf,DEMO_OWN,logOut:()=>saveUser(null)};
 }

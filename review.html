@@ -4,157 +4,250 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Write a review · Broopi</title>
-<meta name="description" content="Rate and review a Broopi stay you completed: overall rating, cleanliness, accuracy, location, communication, check-in and value, with an option to send it privately to the host.">
+<meta name="description" content="Review a Broopi stay you completed, one step at a time: overall rating, cleanliness, accuracy, location, communication, check-in, value and a few words for future guests.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=51">
+<link rel="stylesheet" href="site.css?v=52">
 <style>
-/* write a review (client design PDF, page 22) */
+/* step-by-step review (client design PDF page 22 + client video 18 Dec) */
 body{background:linear-gradient(180deg,#f7f0ff 0%,#fbf8ff 360px,var(--tint) 100%)}
-.rvw{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:28px;align-items:start;padding:22px 0 70px}
+.rvw{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;align-items:start;padding:22px 0 70px}
+.rvm{min-width:0}
 .rvh .bk{display:inline-flex;align-items:center;gap:8px;min-height:40px;font-weight:700;color:var(--ink2)}
 .rvh .bk:hover{color:var(--brand)}
-.rvh h1{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02em;color:#1e1446;margin:6px 0 4px}
-.rvh p{margin:0 0 20px;color:var(--ink2);font-size:16px}
-.rvc{display:flex;gap:18px;align-items:center;padding:14px;border-radius:22px;background:#fff;border:1px solid var(--line);box-shadow:0 10px 30px -24px rgba(80,18,150,.5)}
-.rvc .ph{position:relative;flex:none}
-.rvc img{width:176px;height:110px;border-radius:16px;object-fit:cover;display:block}
-.rvc .ph i{position:absolute;right:8px;bottom:8px;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--brand);display:grid;place-items:center;box-shadow:0 4px 10px rgba(30,10,70,.2)}
-.rvc b{display:block;font-size:19px;color:#1e1446;line-height:1.25}
-.rvc small{display:block;color:var(--muted);font-size:14px;margin:2px 0 8px}
-.rvc .dt{display:flex;align-items:center;gap:8px;color:var(--ink2);font-size:14.5px;flex-wrap:wrap}
+.rvh h1{font-size:clamp(28px,3.2vw,38px);letter-spacing:-.02em;color:#1e1446;margin:6px 0 4px}
+.rvh p{margin:0 0 18px;color:var(--ink2);font-size:16px}
+.rvc{display:flex;gap:16px;align-items:center;padding:12px;border-radius:20px;background:#fff;border:1px solid var(--line)}
+.rvc img{width:120px;height:84px;border-radius:14px;object-fit:cover;display:block;flex:none}
+.rvc b{display:block;font-size:17px;color:#1e1446;line-height:1.25}
+.rvc small{display:block;color:var(--muted);font-size:13.5px;margin:2px 0 6px}
+.rvc .dt{display:flex;align-items:center;gap:8px;color:var(--ink2);font-size:14px;flex-wrap:wrap}
 .rvc .dt svg{color:#3b2a5e}
-.rvb{margin-top:16px;padding:22px 24px;border-radius:22px;background:#fff;border:1px solid var(--line);box-shadow:0 10px 30px -24px rgba(80,18,150,.5)}
-.rvb h2{font-size:16.5px;color:#1e1446;margin:0 0 10px}
-.rvb h2 span{font-weight:500;color:var(--muted)}
-.ovr{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px}
-.sg{display:inline-flex;gap:2px}
-.sg button{border:0;background:none;padding:2px;color:#c9b6e4;display:grid;place-items:center;border-radius:8px;transition:transform .12s,color .12s}
+/* progress */
+.prg{display:flex;align-items:center;gap:14px;margin:18px 0 12px}
+.prg .pbar{flex:1;height:8px;border-radius:8px;background:#ebe2f7;overflow:hidden}
+.prg .pbar span{display:block;height:100%;border-radius:8px;background:var(--grad);transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.prg b{font-size:14px;color:#1e1446;white-space:nowrap}
+.prg .sv{border:0;background:none;color:var(--brand);font-weight:700;font-size:14px;min-height:40px;padding:0 2px;white-space:nowrap}
+.drf{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding:10px 14px;border-radius:14px;background:#fff7e0;color:#7a4b00;font-size:13.5px;font-weight:600}
+.drf button{border:0;background:none;color:var(--brand);font-weight:800;font-size:13.5px;padding:0;min-height:32px}
+/* steps */
+.steps{display:grid;gap:10px}
+.sxr{display:flex;align-items:center;gap:14px;width:100%;min-height:62px;padding:10px 16px;border-radius:18px;background:#fff;border:1px solid var(--line);text-align:left;color:#1e1446;transition:border-color .2s,background .2s}
+.sxr:hover{border-color:var(--brand)}
+.sxr .n{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--tint2);color:#7a6a98;font-weight:800;font-size:13.5px}
+.sxr.ok .n{background:var(--grad);color:#fff}
+.sxr>span:not(.n){flex:1;min-width:0}
+.sxr b{display:block;font-size:15px;line-height:1.3}
+.sxr small{display:block;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sxr .ms{color:#6d28d9;letter-spacing:1px;font-size:14px}
+.sxr em{font-style:normal;font-weight:700;font-size:13.5px;color:var(--brand);flex:none}
+.sxr:not(.ok){background:rgba(255,255,255,.6)}
+.sxr:not(.ok) b{color:var(--ink2)}
+.sx{padding:22px 24px 20px;border-radius:22px;background:#fff;border:1.5px solid var(--brand);box-shadow:0 18px 40px -28px rgba(80,18,150,.7);animation:sxin .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes sxin{from{opacity:0;transform:translateY(8px)}}
+.sxh{display:flex;align-items:center;gap:12px}
+.sxh .n{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--grad);color:#fff;font-weight:800;font-size:13.5px}
+.sxh .n svg{width:17px;height:17px}
+.sx h2{font-size:20px;color:#1e1446;line-height:1.25;outline:0}
+.sx .hint{margin:4px 0 0 44px;color:var(--muted);font-size:14px}
+.ovr{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0 4px 44px;min-height:52px}
+.sg{display:inline-flex;gap:4px}
+.sg button{border:0;background:none;padding:3px;color:#c9b6e4;display:grid;place-items:center;border-radius:10px;transition:transform .12s,color .12s}
 .sg button svg path{fill:transparent;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
 .sg button.on,.sg button.pv{color:#6d28d9}
 .sg button.on svg path,.sg button.pv svg path{fill:currentColor}
 .sg button:hover{transform:scale(1.12)}
 .sg button:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
-.sg.big button svg{width:34px;height:34px}
+.sg button svg{width:40px;height:40px}
 .rvl{padding:6px 14px;border-radius:999px;background:var(--tint2);color:var(--brand);font-weight:700;font-size:14px}
 .rvl:empty{display:none}
-.fe2{color:#be123c;font-size:13px;font-weight:600;margin:6px 0 0}
-.fe2:empty{display:none}
+.tgs{margin:14px 0 0 44px}
+.tgs h3{font-size:15px;color:#1e1446;margin:0 0 10px}
+.tgs h3 span{font-weight:500;color:var(--muted);font-size:13.5px}
+.chs{display:flex;flex-wrap:wrap;gap:8px}
+.chs button{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line2);background:#fff;color:var(--ink2);font-weight:600;font-size:13.5px;transition:background .15s,border-color .15s,color .15s}
+.chs button:hover{border-color:var(--brand)}
+.chs button[aria-pressed=true]{background:var(--tint2);border-color:var(--brand);color:var(--brand)}
+.chs button svg{display:none}
+.chs button[aria-pressed=true] svg{display:block}
+.snav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.snav .btn{min-height:48px;min-width:150px;border-radius:14px}
+.snav .btn:disabled{opacity:.45;cursor:not-allowed;filter:none;box-shadow:none}
+.snav .back{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--ink2);font-weight:700;font-size:14.5px;min-height:44px;padding:0 4px}
+.snav .back:hover{color:var(--brand)}
+.snav .sp{flex:1}
+/* write step */
+.wr{margin:16px 0 0 44px;display:grid;gap:14px}
+.wr label.l{display:block;font-weight:700;color:#1e1446;font-size:14.5px;margin-bottom:8px}
+.wr label.l span{font-weight:500;color:var(--muted)}
 .tbx{position:relative;border:1.5px solid var(--line2);border-radius:16px;background:#fff;transition:border-color .2s,box-shadow .2s}
 .tbx:focus-within{border-color:var(--brand);box-shadow:0 0 0 4px rgba(149,18,207,.1)}
-.tbx.bad{border-color:#dc2626}
-.tbx textarea{display:block;width:100%;min-height:110px;border:0;outline:0;resize:vertical;padding:14px 16px 26px;font:inherit;font-size:15px;color:#1e1446;background:none;border-radius:16px}
+.tbx textarea{display:block;width:100%;min-height:130px;border:0;outline:0;resize:vertical;padding:14px 16px 28px;font:inherit;font-size:15px;color:#1e1446;background:none;border-radius:16px}
+.tbx.sm textarea{min-height:84px}
 .tbx .rcnt{position:absolute;right:14px;bottom:8px;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
-.asp{display:grid;grid-template-columns:1fr 1fr;gap:6px 36px;margin-top:4px}
-.asp>div{display:flex;align-items:center;gap:12px;min-height:44px}
-.asp>div>svg{color:#3b2a5e;flex:none}
-.asp>div>span{flex:1;min-width:0;font-size:14.5px;color:var(--ink2)}
-.asp .sg button svg{width:20px;height:20px}
-.prv{display:flex;gap:12px;align-items:flex-start;cursor:pointer;max-width:420px}
-.prv input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--brand);flex:none}
-.prv b{display:block;font-weight:600;color:#1e1446;font-size:14.5px}
+.tbx .rcnt.ok{color:#15803d}
+.ideas{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ideas span{font-size:12.5px;color:var(--muted);padding:4px 10px;border-radius:999px;background:var(--tint)}
+.prv{display:flex;gap:12px;align-items:flex-start;cursor:pointer;padding:12px 14px;border-radius:14px;background:var(--tint)}
+.prv input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--brand);flex:none}
+.prv b{display:block;font-weight:700;color:#1e1446;font-size:14px}
 .prv small{color:var(--muted);font-size:12.5px}
-.rva{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-top:20px;flex-wrap:wrap}
-.rva .btn{min-height:50px;min-width:200px;border-radius:14px}
+.miss{margin:0;font-size:13.5px;color:#a35c00;font-weight:600;text-align:right}
+.miss button{border:0;background:none;padding:0;color:var(--brand);font-weight:800;font-size:13.5px;text-decoration:underline}
+/* aside */
 .rvs{position:sticky;top:96px}
 .rvs .ill{display:block;width:100%;height:auto;margin:0 0 -8px}
-.rvs .cd{padding:26px 24px;border-radius:22px;background:#fff;border:1px solid var(--line);box-shadow:0 14px 34px -24px rgba(80,18,150,.55)}
-.rvs .ok{position:relative;width:64px;height:64px;margin:0 auto 12px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;box-shadow:0 10px 22px -10px rgba(122,31,201,.9)}
-.rvs .ok::before,.rvs .ok::after{content:"";position:absolute;width:7px;height:7px;border-radius:2px;background:#f472b6;left:-14px;top:6px;transform:rotate(30deg)}
-.rvs .ok::after{background:#a78bfa;left:auto;right:-14px;top:auto;bottom:10px}
-.rvs h3{text-align:center;font-size:19px;color:#1e1446;margin:0}
-.rvs .cd>p{text-align:center;margin:4px 0 18px;color:var(--ink2);font-size:14px}
-.rvs h4{font-size:15.5px;color:#1e1446;margin:16px 0 10px;padding-top:16px;border-top:1px solid var(--line)}
-.rvs ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-.rvs li{display:flex;gap:12px;align-items:center;font-size:14px;color:var(--ink2)}
-.rvs li svg{color:var(--brand);flex:none}
-.rvok{text-align:center;padding:40px 24px}
-.rvok i{width:76px;height:76px;margin:0 auto 14px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center}
-.rvok h2{font-size:24px;color:#1e1446;margin:0}
-.rvok p{color:var(--ink2);margin:6px auto 20px;max-width:440px}
-.rvok .sg button{cursor:default}
-.rvok .sg button:hover{transform:none}
-.rvok .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.rvok .acts .btn{min-height:48px}
+.rvs .cd{padding:22px;border-radius:22px;background:#fff;border:1px solid var(--line);box-shadow:0 14px 34px -24px rgba(80,18,150,.55)}
+.rng{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.rng svg{flex:none}
+.rng circle{fill:none;stroke-width:7}
+.rng .tr{stroke:#ebe2f7}
+.rng .fg{stroke:url(#rg);stroke-linecap:round;transition:stroke-dashoffset .45s}
+.rng b{display:block;font-size:17px;color:#1e1446}
+.rng small{display:block;font-size:13px;color:var(--muted)}
+.ckl{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.ckl button{display:flex;align-items:center;gap:10px;width:100%;min-height:38px;padding:0 8px;border:0;border-radius:10px;background:none;font-size:14px;color:var(--ink2);text-align:left}
+.ckl button:hover{background:var(--tint)}
+.ckl button.cur{background:var(--tint2);color:var(--brand);font-weight:700}
+.ckl i{width:20px;height:20px;border-radius:50%;border:2px solid var(--line2);display:grid;place-items:center;flex:none}
+.ckl .ok i{background:#16a34a;border-color:#16a34a;color:#fff}
+.ckl .ok i svg{width:12px;height:12px}
+.rvs h4{font-size:15px;color:#1e1446;margin:16px 0 10px;padding-top:16px;border-top:1px solid var(--line)}
+.rvs ul.why{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.rvs ul.why li{display:flex;gap:12px;align-items:center;font-size:13.5px;color:var(--ink2)}
+.rvs ul.why li svg{color:var(--brand);flex:none}
+/* thank you + area badge */
+.rvok{text-align:center;padding:34px 24px 30px;border-radius:24px;background:#fff;border:1px solid var(--line);box-shadow:0 18px 40px -30px rgba(80,18,150,.7)}
+.bdg{position:relative;width:168px;height:168px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;text-align:center;color:#fff;background:radial-gradient(circle at 30% 25%,#b65cf0,#7a1fc9 55%,#3d0f80);box-shadow:0 22px 40px -18px rgba(90,20,170,.85),inset 0 -6px 16px rgba(0,0,0,.18);animation:bpop .7s cubic-bezier(.2,1.4,.4,1) both}
+.bdg::before{content:"";position:absolute;inset:9px;border-radius:50%;border:2px dashed rgba(255,255,255,.45)}
+.bdg>span{position:relative;display:grid;justify-items:center;gap:2px;padding:0 18px}
+.bdg>span>svg{margin-bottom:2px;color:#ffd166}
+.bdg b{font-size:18px;line-height:1.1;letter-spacing:-.01em}
+.bdg small{font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;opacity:.9}
+.bdg em{font-style:normal;font-size:11.5px;opacity:.8}
+.bdg i{position:absolute;width:8px;height:8px;border-radius:2px;animation:spk 1.2s .3s ease-out both}
+.bdg i:nth-of-type(1){left:-10px;top:30px;background:#f472b6}
+.bdg i:nth-of-type(2){right:-14px;top:52px;background:#ffd166;transform:rotate(30deg)}
+.bdg i:nth-of-type(3){left:6px;bottom:6px;background:#a78bfa}
+.bdg i:nth-of-type(4){right:2px;bottom:-4px;background:#34d399}
+@keyframes bpop{from{opacity:0;transform:scale(.6) rotate(-12deg)}}
+@keyframes spk{from{opacity:0;transform:scale(0)}}
+.rvok h2{font-size:26px;color:#1e1446;margin:0}
+.rvok>p{color:var(--ink2);margin:6px auto 16px;max-width:460px}
+.rvok .sum{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:16px}
+.rvok .sum .st{color:#6d28d9;font-size:20px;letter-spacing:2px}
+.rvok .sum span.t{font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--tint2);color:var(--brand)}
+.bsw{display:flex;align-items:center;justify-content:space-between;gap:14px;max-width:460px;margin:0 auto 20px;padding:12px 16px;border-radius:16px;background:var(--tint);text-align:left;cursor:pointer}
+.bsw b{display:block;font-size:14px;color:#1e1446}
+.bsw small{display:block;font-size:12.5px;color:var(--muted)}
+.bsw input{appearance:none;-webkit-appearance:none;width:46px;height:28px;border-radius:999px;background:#d5cbe6;position:relative;flex:none;cursor:pointer;transition:background .2s}
+.bsw input::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:transform .2s}
+.bsw input:checked{background:var(--brand)}
+.bsw input:checked::after{transform:translateX(18px)}
+.bsw input:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.rvok .dacts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.rvok .dacts .btn{min-height:48px}
 .nrv{max-width:560px;margin:40px auto 80px;text-align:center;padding:36px 28px;border-radius:28px;background:#fff;border:1px solid var(--line)}
 .nrv i{width:72px;height:72px;border-radius:24px;background:var(--tint2);color:var(--brand);display:grid;place-items:center;margin:0 auto 14px}
 .nrv h1{font-size:22px;color:#1e1446}
 .nrv p{color:var(--muted);margin:6px 0 20px}
+@media(prefers-reduced-motion:reduce){.sx,.bdg,.bdg i{animation:none}.prg .pbar span,.rng .fg{transition:none}}
 @media(max-width:1000px){
  .rvw{grid-template-columns:1fr}
- .rvs{position:static}
- .rvs .ill{display:none}
+ .rvs{display:none}
 }
-@media(max-width:640px){
- .rvw{padding-top:12px}
- .rvh p{margin-bottom:14px}
- .rvc{gap:12px;padding:10px}
- .rvc img{width:104px;height:84px;border-radius:12px}
- .rvc b{font-size:16px}
- .rvc small{margin-bottom:4px}
- .rvb{padding:18px 16px}
- .asp{grid-template-columns:1fr;gap:2px}
- .sg.big button svg{width:32px;height:32px}
- .rva .btn{width:100%}
-}
-/* >>> phone sizes v51 */
+/* phone: the same size system as the other phone pages (v51) */
 @media(max-width:640px){
  .rvw{padding:8px 0 28px;gap:12px}
  .rvh .bk{font-size:13.5px;min-height:36px;gap:6px}
  .rvh .bk svg{width:17px;height:17px}
  .rvh h1{font-size:22px;margin:0 0 2px}
  .rvh p{font-size:13.5px;margin-bottom:10px}
- .rvc{padding:9px;gap:11px;border-radius:16px;box-shadow:none}
- .rvc img{width:84px;height:72px;border-radius:11px}
- .rvc .ph i{width:24px;height:24px;right:5px;bottom:5px}
- .rvc .ph i svg{width:13px;height:13px}
+ .rvc{padding:9px;gap:11px;border-radius:16px}
+ .rvc img{width:72px;height:60px;border-radius:11px}
  .rvc b{font-size:14.5px}
  .rvc small{font-size:12.5px;margin:1px 0 3px}
  .rvc .dt{font-size:12.5px;gap:6px}
  .rvc .dt svg{width:15px;height:15px}
- .rvb{margin-top:12px;padding:14px;border-radius:16px;box-shadow:none}
- .rvb h2{font-size:14.5px;margin-bottom:6px}
- .ovr{gap:10px;margin-bottom:12px}
- .sg.big button svg{width:29px;height:29px}
+ .prg{gap:10px;margin:12px 0 10px}
+ .prg .pbar{height:6px}
+ .prg b,.prg .sv{font-size:12.5px}
+ .prg .sv{min-height:36px}
+ .drf{padding:8px 12px;border-radius:12px;font-size:12.5px;gap:6px}
+ .drf button{font-size:12.5px}
+ .steps{gap:8px}
+ .sxr{min-height:52px;padding:8px 12px;gap:10px;border-radius:14px}
+ .sxr .n{width:26px;height:26px;font-size:12px}
+ .sxr .n svg{width:14px;height:14px}
+ .sxr b{font-size:13.5px}
+ .sxr small{font-size:12px}
+ .sxr .ms{font-size:12.5px}
+ .sxr em{font-size:12.5px}
+ .sx{padding:14px;border-radius:16px}
+ .sxh{gap:10px;align-items:flex-start}
+ .sxh .n{width:26px;height:26px;font-size:12px;margin-top:1px}
+ .sxh .n svg{width:14px;height:14px}
+ .sx h2{font-size:16.5px}
+ .sx .hint{margin:4px 0 0;font-size:13px}
+ .ovr{margin:14px 0 2px;gap:10px;min-height:44px}
+ .sg{gap:2px}
+ .sg button{padding:2px}
+ .sg button svg{width:36px;height:36px}
  .rvl{font-size:12.5px;padding:4px 11px}
+ .tgs{margin:12px 0 0}
+ .tgs h3{font-size:13.5px;margin-bottom:8px}
+ .tgs h3 span{font-size:12px}
+ .chs{gap:6px}
+ .chs button{min-height:34px;padding:0 11px;font-size:12.5px;gap:5px}
+ .chs button svg{width:13px;height:13px}
+ .snav{margin-top:14px;padding-top:12px;gap:10px}
+ .snav .btn{min-height:44px;min-width:0;flex:1;border-radius:12px;font-size:14.5px}
+ .snav .back{font-size:13.5px;min-height:44px}
+ .snav .sp{display:none}
+ .wr{margin:12px 0 0;gap:12px}
+ .wr label.l{font-size:13.5px;margin-bottom:6px}
  .tbx{border-radius:12px}
- .tbx textarea{min-height:88px;padding:10px 12px 24px}
- .asp{gap:0}
- .asp>div{min-height:38px;gap:9px}
- .asp>div>svg{width:17px;height:17px}
- .asp>div>span{font-size:13px;line-height:1.3}
- .asp .sg{gap:0}
- .asp .sg button{padding:6px 4px}
- .asp .sg button svg{width:19px;height:19px}
- .asp>div>span{min-width:0;flex:1}
- .rva{gap:12px;margin-top:12px}
- .prv b{font-size:13.5px}
+ .tbx textarea{min-height:110px;padding:10px 12px 24px;border-radius:12px}
+ .tbx.sm textarea{min-height:72px}
+ .tbx .rcnt{font-size:11.5px;right:10px;bottom:6px}
+ .ideas span{font-size:11.5px;padding:3px 8px}
+ .prv{padding:10px 12px;border-radius:12px;gap:10px}
+ .prv b{font-size:13px}
  .prv small{font-size:12px;line-height:1.4;display:block}
- .rva .btn{min-height:44px;border-radius:12px}
- .rvs .cd{padding:14px;border-radius:16px;box-shadow:none}
- .rvs .ok{width:40px;height:40px;margin-bottom:8px;box-shadow:none}
- .rvs .ok svg{width:20px;height:20px}
- .rvs h3{font-size:15.5px}
- .rvs .cd>p{font-size:13px;margin:2px 0 10px}
- .rvs h4{font-size:13.5px;margin:10px 0 8px;padding-top:10px}
- .rvs ul{gap:8px}
- .rvs li{font-size:13px;gap:9px}
- .rvs li svg{width:18px;height:18px}
- .rvok{padding:24px 14px}
- .rvok i{width:54px;height:54px}
+ .miss{font-size:12.5px;text-align:left;width:100%}
+ .miss button{font-size:12.5px}
+ .snav.wrp{flex-wrap:wrap}
+ .rvok{padding:22px 14px;border-radius:16px;box-shadow:none}
+ .bdg{width:140px;height:140px;margin-bottom:12px}
+ .bdg::before{inset:7px}
+ .bdg b{font-size:15px}
+ .bdg small{font-size:11px;letter-spacing:.1em}
+ .bdg em{font-size:11px}
+ .bdg>span>svg{width:20px;height:20px}
  .rvok h2{font-size:19px}
- .rvok p{font-size:13.5px;margin-bottom:14px}
- .rvok .acts{gap:8px}
- .rvok .acts .btn{min-height:44px;flex:1 1 calc(50% - 4px);padding:0 8px}
+ .rvok>p{font-size:13.5px;margin-bottom:12px}
+ .rvok .sum{margin-bottom:12px;gap:6px}
+ .rvok .sum .st{font-size:17px}
+ .rvok .sum span.t{font-size:11.5px;padding:3px 9px}
+ .bsw{padding:10px 12px;border-radius:12px;margin-bottom:14px}
+ .bsw b{font-size:13px}
+ .bsw small{font-size:12px}
+ .rvok .dacts{gap:8px}
+ .rvok .dacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .rvok .dacts .btn{min-height:44px;padding:0 8px;font-size:13.5px;min-width:0}
+ .rvok .dacts .btn:first-child{grid-column:1/-1}
  .nrv{margin:16px auto 28px;padding:24px 16px;border-radius:16px}
  .nrv i{width:52px;height:52px;border-radius:16px;margin-bottom:10px}
  .nrv i svg{width:24px;height:24px}
  .nrv h1{font-size:17px}
  .nrv p{font-size:13.5px;margin:4px 0 14px}
 }
-@media(max-width:360px){.asp .sg button{padding:6px 3px}.asp>div{gap:7px}}
-/* <<< phone sizes v51 */
+@media(max-width:360px){
+ .sg button svg{width:32px;height:32px}
+ .sxr em{display:none}
+}
 </style>
 </head>
 <body>
@@ -164,64 +257,140 @@ body{background:linear-gradient(180deg,#f7f0ff 0%,#fbf8ff 360px,var(--tint) 100%
 <footer id="foot"></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="site.js?v=51"></script>
+<script src="site.js?v=52"></script>
 <script>
 {
 const {$,$$,esc,pic,ic,toast,allTrips,hostOf}=B;
 B.initHeader({});
 const LS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')??d}catch(_){return d}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(_){return false}};
 const WORD=['','Terrible','Poor','Okay','Very good','Excellent'];
-const ASP=[['clean','bed','Cleanliness'],['acc','home','Accuracy (as described)'],['loc','pin','Location'],['comm','chat','Communication'],['chk','calchk','Check-in'],['val','rupee','Value for money']];
+const UP=['Spotless','Great location','Easy check-in','Comfy beds','Fast Wi-Fi','Helpful host','Quiet and peaceful','Great value','Just like the photos','Felt safe'];
+const DN=['Cleanliness','Noise','Check-in','Wi-Fi','Not as described','Host replies','Missing amenities','Price for value'];
+const MIN=20,MAX=1000,NMAX=500;
 const dr=(a,b)=>a.getMonth()===b.getMonth()&&a.getFullYear()===b.getFullYear()?`${a.getDate()} – ${b.getDate()} ${b.toLocaleDateString('en-IN',{month:'short',year:'numeric'})}`:`${a.toLocaleDateString('en-IN',{day:'numeric',month:'short'})} – ${b.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}`;
-const stars=(k,n,label,big)=>`<div class="sg${big?' big':''}" role="radiogroup" aria-label="${esc(label)}" data-k="${k}">${[1,2,3,4,5].map(i=>`<button type="button" role="radio" aria-checked="${i===n}" aria-label="${i} star${i>1?'s':''}${big?`, ${WORD[i]}`:''}" data-v="${i}" tabindex="${i===(n||1)?0:-1}" class="${i<=n?'on':''}">${ic('star',big?34:20,1.8)}</button>`).join('')}</div>`;
+const stars=(k,n,label)=>`<div class="sg" role="radiogroup" aria-label="${esc(label)}" data-k="${k}">${[1,2,3,4,5].map(i=>`<button type="button" role="radio" aria-checked="${i===n}" aria-label="${i} star${i>1?'s':''}, ${WORD[i]}" data-v="${i}" tabindex="${i===(n||1)?0:-1}" class="${i<=n?'on':''}">${ic('star',40,1.8)}</button>`).join('')}</div>`;
+const mini=n=>`<span class="ms" aria-label="${n} of 5 stars">${'★'.repeat(n)}${'☆'.repeat(5-n)}</span>`;
 const HOUSE=`<svg class="ill" viewBox="0 0 330 120" aria-hidden="true"><ellipse cx="250" cy="70" rx="90" ry="50" fill="#efe3fb"/><ellipse cx="110" cy="96" rx="80" ry="26" fill="#f3eafc"/><g fill="#d8c0f2"><path d="M150 112V62l52-30 52 30v50z"/><circle cx="128" cy="92" r="13"/><rect x="126" y="96" width="4" height="16"/><circle cx="276" cy="92" r="13"/><rect x="274" y="96" width="4" height="16"/></g><path d="M140 64l62-38 62 38" fill="none" stroke="#c4a3ec" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><g fill="#f6efff"><rect x="168" y="70" width="14" height="14" rx="2"/><rect x="222" y="70" width="14" height="14" rx="2"/><rect x="194" y="84" width="16" height="28" rx="2"/></g><rect x="110" y="111" width="190" height="3" rx="1.5" fill="#d8c0f2"/></svg>`;
 
-function render(){
-  const id=new URLSearchParams(location.search).get('b'),t=allTrips().find(x=>x.id===id);
-  if(!t){$('#pg').innerHTML=`<div class="nrv"><i>${ic('star',30,1.9)}</i><h1>Pick a stay to review</h1><p>Open My trips and choose a past stay to share how it went.</p><a class="btn" href="trips.html#past">Go to my trips</a></div>`;return}
-  const s=t.stay,h=hostOf(s);
-  if(t.state!=='past'){$('#pg').innerHTML=`<div class="nrv"><i>${ic('clock',30,1.9)}</i><h1>${t.state==='cancelled'?'This booking was cancelled':'You can review after your stay'}</h1><p>${t.state==='cancelled'?'Only completed stays can be reviewed.':`Reviews open after check-out on ${t.coD.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})}.`}</p><a class="btn" href="trips.html">Back to my trips</a></div>`;return}
-  const R0=LS('broopi-reviews',{})[t.id]||null,V={o:R0?R0.stars:0,...((R0&&R0.asp)||{})};
-  document.title=`Review ${s.n} · Broopi`;
-  $('#pg').innerHTML=`<div class="rvw"><div>
-    <div class="rvh"><a class="bk" href="trips.html#past">${ic('back',20,2.4)}Back</a><h1>${R0?'Edit your review':'How was your stay?'}</h1><p>Share your experience to help future guests.</p></div>
-    <div class="rvc"><div class="ph">${pic(s.img,s.n).replace('loading="lazy"','loading="eager"')}<i>${ic('home',16,2.4)}</i></div><div><b>${esc(s.n)}</b><small>${esc(s.a)}, Bengaluru · Host ${esc(h.n)}</small><span class="dt">${ic('cal',18,2)}${dr(t.ciD,t.coD)} · ${t.n} night${t.n>1?'s':''}</span></div></div>
-    <form class="rvb" id="rf" novalidate>
-     <h2 id="oT">Overall rating</h2><div class="ovr">${stars('o',V.o,'Overall rating',1)}<span class="rvl" id="oL" aria-live="polite">${WORD[V.o]||''}</span></div><p class="fe2" id="oE"></p>
-     <h2><label for="rt">Tell us more about your stay</label></h2><div class="tbx" id="tb"><textarea id="rt" maxlength="500" placeholder="What did you like? What could be better?">${esc(R0?R0.text:'')}</textarea><span class="rcnt" id="rc">0/500</span></div><p class="fe2" id="tE"></p>
-     <h2 style="margin-top:20px">Rate specific aspects <span>(optional)</span></h2>
-     <div class="asp">${ASP.map(([k,i,l])=>`<div>${ic(i,20,2)}<span>${l}</span>${stars(k,V[k]||0,l)}</div>`).join('')}</div>
-    </form>
-    <div class="rva"><label class="prv"><input type="checkbox" id="pv" ${R0&&R0.priv?'checked':''}><span><b>This is a private review for the host</b><small>Only ${esc(h.n)} can see this. It won't be shown on the stay page or your profile.</small></span></label><button type="submit" form="rf" class="btn" id="go">${R0?'Update review':'Submit review'}</button></div>
-   </div>
-   <aside class="rvs">${HOUSE}<div class="cd"><div class="ok">${ic('check',30,3)}</div><h3>Booking completed</h3><p>Thanks for staying with Broopi!</p>
-    <h4>Your review helps</h4><ul><li>${ic('users',22,2)}Future guests make better choices</li><li>${ic('home',22,2)}Hosts improve their space and service</li><li>${ic('star',22,2)}Keep the Broopi community trusted</li></ul></div></aside></div>`;
+let t,s,h,R0,D,A=0,S=[],restored=false;
+/* D: what the guest has entered so far. It is kept as a draft per trip until the review is posted */
+const saveDraft=()=>{const all=LS('broopi-review-draft',{});all[t.id]={...D,step:A,at:Date.now()};put('broopi-review-draft',all)};
+const dropDraft=()=>{const all=LS('broopi-review-draft',{});delete all[t.id];put('broopi-review-draft',all)};
+const isDone=i=>{const k=S[i][0];return k==='txt'?D.text.trim().length>=MIN:!!D.v[k]};
+const nDone=()=>S.filter((_,i)=>isDone(i)).length;
+const firstOpen=()=>{const i=S.findIndex((_,j)=>!isDone(j));return i<0?S.length-1:i};
 
-  const rt=$('#rt'),cnt=()=>{$('#rc').textContent=`${rt.value.length}/500`};cnt();
-  rt.addEventListener('input',()=>{cnt();if(rt.value.trim().length>=20){$('#tE').textContent='';$('#tb').classList.remove('bad')}});
-  const paint=(g,n,cls)=>$$('button',g).forEach(b=>b.classList.toggle(cls,+b.dataset.v<=n));
-  $$('.sg').forEach(g=>{const k=g.dataset.k;
-    const set=n=>{V[k]=n;paint(g,n,'on');$$('button',g).forEach(b=>{const on=+b.dataset.v===n;b.setAttribute('aria-checked',on);b.tabIndex=on?0:-1});if(k==='o'){$('#oL').textContent=WORD[n];$('#oE').textContent=''}};
-    g.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){set(+b.dataset.v);b.focus()}});
-    g.addEventListener('mouseover',e=>{const b=e.target.closest('[data-v]');if(b)paint(g,+b.dataset.v,'pv')});
-    g.addEventListener('mouseleave',()=>paint(g,0,'pv'));
-    g.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(!d)return;e.preventDefault();const n=Math.min(5,Math.max(1,(V[k]||0)+d));set(n);$(`[data-v="${n}"]`,g).focus()})});
-  $('#rf').addEventListener('submit',e=>{e.preventDefault();let bad=null;
-    if(!V.o){$('#oE').textContent='Choose an overall rating from 1 to 5 stars.';bad=bad||$('.sg[data-k="o"] button')}
-    if(rt.value.trim().length<20){$('#tE').textContent='Write at least 20 characters so other guests get a useful picture.';$('#tb').classList.add('bad');bad=bad||rt}
-    if(bad){bad.focus();bad.scrollIntoView({behavior:'smooth',block:'center'});return}
-    const asp={};ASP.forEach(([k])=>{if(V[k])asp[k]=V[k]});
-    const all=LS('broopi-reviews',{});all[t.id]={stars:V.o,text:rt.value.trim(),asp,priv:$('#pv').checked,at:Date.now(),stay:s.id,by:(u=>u?`${u.pref||u.first||'Guest'}${u.last?' '+u.last[0]+'.':''}`:'Broopi guest')(B.user()),n:t.n,co:t.co};
-    try{localStorage.setItem('broopi-reviews',JSON.stringify(all))}catch(_){toast('Could not save your review. Try again.');return}
-    done(t,all[t.id],!!R0)});
+function render(){
+  const id=new URLSearchParams(location.search).get('b');t=allTrips().find(x=>x.id===id);
+  if(!t){$('#pg').innerHTML=`<div class="nrv"><i>${ic('star',30,1.9)}</i><h1>Pick a stay to review</h1><p>Open My trips and choose a past stay to share how it went.</p><a class="btn" href="trips.html#past">Go to my trips</a></div>`;return}
+  s=t.stay;h=hostOf(s);
+  if(t.state!=='past'){$('#pg').innerHTML=`<div class="nrv"><i>${ic('clock',30,1.9)}</i><h1>${t.state==='cancelled'?'This booking was cancelled':'You can review after your stay'}</h1><p>${t.state==='cancelled'?'Only completed stays can be reviewed.':`Reviews open after check-out on ${t.coD.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})}.`}</p><a class="btn" href="trip.html?b=${encodeURIComponent(t.id)}">View booking</a></div>`;return}
+  S=[['o','sparkle','Overall','Overall, how was your stay?','Think about the whole stay, from booking to check-out.'],
+     ['clean','bed','Cleanliness','How clean was the place?','Rooms, bathroom, kitchen and linen'],
+     ['acc','home','Accuracy','Did it match the photos and description?','Rooms, amenities and the listing details'],
+     ['loc','pin','Location','How did you like the location?','The area, safety and getting around'],
+     ['comm','chat','Communication',`How was talking with ${h.n}?`,'Replies, clear information and help when you needed it'],
+     ['chk','calchk','Check-in','How easy was check-in?',s.self?'The smart lock code and directions':'Meeting the host or caretaker'],
+     ['val','rupee','Value for money','Was it good value for the price?',`${t.n} night${t.n>1?'s':''} for ${B.inr2(t.total)}`],
+     ['txt','pen','Your review','Tell future guests about your stay','A few honest lines help other guests choose well.']];
+  R0=LS('broopi-reviews',{})[t.id]||null;const dft=LS('broopi-review-draft',{})[t.id]||null,o=+new URLSearchParams(location.search).get('o');
+  D=R0?{v:{o:R0.stars,...(R0.asp||{})},tags:R0.tags||[],text:R0.text||'',note:R0.note||'',priv:!!R0.priv}
+    :dft?{v:dft.v||{},tags:dft.tags||[],text:dft.text||'',note:dft.note||'',priv:!!dft.priv}
+    :{v:{},tags:[],text:'',note:'',priv:false};
+  restored=!R0&&!!dft;
+  if(o>=1&&o<=5&&!R0)D.v.o=o;
+  A=R0?S.length-1:dft&&dft.step!=null&&!(o&&!dft.v?.o)?Math.min(dft.step,S.length-1):0;
+  document.title=`Review ${s.n} · Broopi`;
+  $('#pg').innerHTML=`<div class="rvw"><div class="rvm">
+    <div class="rvh"><a class="bk" href="trip.html?b=${encodeURIComponent(t.id)}">${ic('back',20,2.4)}Back to booking</a><h1>${R0?'Edit your review':'How was your stay?'}</h1><p>Eight quick steps. Your answers are saved as you go.</p></div>
+    <div class="rvc">${pic(s.img,s.n).replace('loading="lazy"','loading="eager"')}<div><b>${esc(s.n)}</b><small>${esc(s.a)}, Bengaluru · Host ${esc(h.n)}</small><span class="dt">${ic('cal',18,2)}${dr(t.ciD,t.coD)} · ${t.n} night${t.n>1?'s':''}</span></div></div>
+    <div class="prg"><div class="pbar" role="progressbar" aria-label="Review progress" aria-valuemin="0" aria-valuemax="${S.length}" id="pb"><span></span></div><b id="pt"></b>${R0?'':`<button type="button" class="sv" id="sv">Save for later</button>`}</div>
+    ${restored?`<p class="drf" id="drf">${ic('clock',16,2.2)}Picking up where you left off.<button type="button" id="rst">Start over</button></p>`:''}
+    <div class="steps" id="st"></div></div>
+   <aside class="rvs">${HOUSE}<div class="cd"><div class="rng"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#7a1fc9"/><stop offset="1" stop-color="#b14ee8"/></linearGradient></defs><circle class="tr" cx="32" cy="32" r="27"/><circle class="fg" id="rgc" cx="32" cy="32" r="27" stroke-dasharray="169.6" stroke-dashoffset="169.6" transform="rotate(-90 32 32)"/></svg><span><b id="rgt"></b><small>steps done</small></span></div>
+    <ul class="ckl" id="ckl"></ul>
+    <h4>Your review helps</h4><ul class="why"><li>${ic('users',20,2)}Future guests make better choices</li><li>${ic('home',20,2)}Hosts improve their space and service</li><li>${ic('shield',20,2)}Keep Broopi stays trusted</li></ul></div></aside></div>`;
+  $('#sv')?.addEventListener('click',()=>{saveDraft();location.href='trips.html#past'});
+  $('#rst')?.addEventListener('click',()=>{dropDraft();D={v:{},tags:[],text:'',note:'',priv:false};A=0;$('#drf').remove();draw(true)});
+  $('#st').addEventListener('click',onClick);$('#ckl').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go)});
+  draw(false);
 }
 
-function done(t,r,edited){const h=hostOf(t.stay);
-  $('.rvw>div').innerHTML=`<div class="rvb rvok" role="status"><i>${ic('check',38,3)}</i><h2>${edited?'Review updated':'Thanks for your review!'}</h2>
-    <div style="margin:10px 0 2px">${stars('x',r.stars,`Your rating: ${r.stars} of 5`,1)}</div>
-    <p>${r.priv?`Your review was sent privately to ${esc(h.n)}. It won't appear on the stay page.`:'It is now on the stay page, with your first name.'}</p>
-    <div class="acts"><a class="btn" href="trips.html#past">${ic('bag',18,2.2)}Back to my trips</a><a class="btn ghost" href="listing.html?s=${t.stay.id}${r.priv?'':'#reviews'}">${ic('arrow',18,2.2)}${r.priv?'Book again':'See it on the stay page'}</a></div></div>`;
-  $$('.rvok .sg button').forEach(b=>{b.disabled=true;b.removeAttribute('role')});$('.rvok .sg').removeAttribute('role');
+/* ---------- draw the steps: done rows, the open step, then the rest ---------- */
+function draw(focus){
+  const n=nDone(),L=S.length;
+  $('#pb span').style.width=`${n/L*100}%`;$('#pb').setAttribute('aria-valuenow',n);$('#pt').textContent=`${n} of ${L} done`;
+  $('#rgc').style.strokeDashoffset=169.6*(1-n/L);$('#rgt').textContent=`${n} of ${L}`;
+  $('#ckl').innerHTML=S.map(([k,,l],i)=>`<li class="${isDone(i)?'ok':''}"><button type="button" data-go="${i}" class="${i===A?'cur':''}"${i===A?' aria-current="step"':''}><i>${isDone(i)?ic('check',12,3.4):''}</i>${l}</button></li>`).join('');
+  $('#st').innerHTML=S.map((x,i)=>i===A?open(i):row(i)).join('');
+  wire();
+  if(focus){const hd=$('#st .sx h2');hd.focus({preventScroll:true});$('#st .sx').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'})}
+}
+function row(i){const [k,icn,l]=S[i],ok=isDone(i);
+  const val=k==='txt'?(D.text.trim()?esc(D.text.trim().slice(0,90)):'Not written yet'):D.v[k]?`${mini(D.v[k])} ${WORD[D.v[k]]}${k==='o'&&D.tags.length?` · ${esc(D.tags.slice(0,3).join(', '))}`:''}`:'Not rated yet';
+  return `<button type="button" class="sxr${ok?' ok':''}" data-go="${i}"><span class="n">${ok?ic('check',16,3):i+1}</span><span><b>${l}</b><small>${val}</small></span><em>${ok?'Edit':'Start'}</em></button>`}
+function open(i){const [k,icn,l,q,hint]=S[i],last=i===S.length-1;
+  const head=`<div class="sxh"><span class="n">${i+1}</span><h2 id="q${i}" tabindex="-1">${esc(q)}</h2></div><p class="hint">${esc(hint)}</p>`;
+  const back=i?`<button type="button" class="back" data-back>${ic('back',17,2.4)}Back</button>`:'<span></span>';
+  if(k==='txt'){const left=S.filter((_,j)=>j<i&&!isDone(j)),ready=!left.length&&isDone(i);
+    return `<section class="sx" aria-labelledby="q${i}">${head}<div class="wr">
+      <div><label class="l" for="rt">Public review <span>(at least ${MIN} characters)</span></label><div class="tbx"><textarea id="rt" maxlength="${MAX}" placeholder="What did you love? Who would this stay suit? Anything to know before booking?">${esc(D.text)}</textarea><span class="rcnt" id="rc"></span></div>
+       <div class="ideas" aria-hidden="true"><span>The neighbourhood</span><span>Sleep and comfort</span><span>Work or Wi-Fi</span><span>Who it suits</span></div></div>
+      <div><label class="l" for="nt">Private note to ${esc(h.n)} <span>(optional)</span></label><div class="tbx sm"><textarea id="nt" maxlength="${NMAX}" placeholder="A thank-you or a tip only ${esc(h.n)} should see">${esc(D.note)}</textarea><span class="rcnt" id="nc"></span></div></div>
+      <label class="prv"><input type="checkbox" id="pv" ${D.priv?'checked':''}><span><b>Keep my rating and review private</b><small>It won't show on the stay page or your profile.</small></span></label></div>
+     <div class="snav wrp">${back}<span class="sp"></span>${left.length?`<p class="miss">Finish ${left.map(j=>`<button type="button" data-go="${j}">${S[j][2]}</button>`).join(', ')} first</p>`:''}<button type="button" class="btn" id="go" ${ready?'':'disabled'}>${ic('send',18,2.2)}${R0?'Update review':'Post review'}</button></div></section>`}
+  const n=D.v[k]||0,list=n>=4?UP:DN;
+  return `<section class="sx" aria-labelledby="q${i}">${head}
+    <div class="ovr">${stars(k,n,q)}<span class="rvl" aria-live="polite">${WORD[n]||''}</span></div>
+    ${k==='o'&&n?`<div class="tgs"><h3>${n>=4?'What stood out?':'What could be better?'} <span>Optional, pick any</span></h3><div class="chs">${list.map(x=>`<button type="button" data-tag="${esc(x)}" aria-pressed="${D.tags.includes(x)}">${ic('check',14,3)}${esc(x)}</button>`).join('')}</div></div>`:''}
+    <div class="snav">${back}<button type="button" class="btn" data-next ${n?'':'disabled'}>Next ${ic('arrow',18,2.4)}</button></div></section>`}
+
+function go(i){A=Math.max(0,Math.min(S.length-1,i));saveDraft();draw(true)}
+function next(){const nx=S.findIndex((_,j)=>j>A&&!isDone(j));go(nx<0?(A<S.length-1?S.length-1:A):nx)}
+function onClick(e){const g=e.target.closest('[data-go]');if(g){go(+g.dataset.go);return}
+  if(e.target.closest('[data-back]')){go(A-1);return}
+  if(e.target.closest('[data-next]')){next();return}
+  const tg=e.target.closest('[data-tag]');if(tg){const x=tg.dataset.tag,on=!D.tags.includes(x);D.tags=on?[...D.tags,x]:D.tags.filter(y=>y!==x);tg.setAttribute('aria-pressed',on);saveDraft();return}
+  if(e.target.closest('#go'))submit()}
+
+function wire(){
+  const paint=(g,n,cls)=>$$('button',g).forEach(b=>b.classList.toggle(cls,+b.dataset.v<=n));
+  $$('#st .sg').forEach(g=>{const k=g.dataset.k;
+    const set=(n,kb)=>{const was=D.v[k]||0;D.v[k]=n;const tagSide=k==='o'&&was&&(was>=4)!==(n>=4);if(tagSide)D.tags=[];saveDraft();
+      /* the first rating of a step moves on by itself; changing a rating, or using the keyboard, stays put */
+      if(!was&&!kb&&k!=='o'){draw(false);setTimeout(()=>{if(S[A][0]===k)next()},420);return}
+      draw(false);const b=$(`#st .sg [data-v="${n}"]`);if(b)b.focus({preventScroll:true})};
+    g.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)set(+b.dataset.v,false)});
+    g.addEventListener('mouseover',e=>{const b=e.target.closest('[data-v]');if(b)paint(g,+b.dataset.v,'pv')});
+    g.addEventListener('mouseleave',()=>paint(g,0,'pv'));
+    g.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(!d)return;e.preventDefault();set(Math.min(5,Math.max(1,(D.v[k]||0)+d)),true)})});
+  const rt=$('#rt');if(!rt)return;const nt=$('#nt');
+  const cnt=()=>{const L=rt.value.trim().length,c=$('#rc');c.textContent=L<MIN?`${MIN-L} more character${MIN-L>1?'s':''}`:`${rt.value.length}/${MAX}`;c.classList.toggle('ok',L>=MIN);$('#nc').textContent=`${nt.value.length}/${NMAX}`};cnt();
+  rt.addEventListener('input',()=>{const was=isDone(A);D.text=rt.value;cnt();saveDraft();if(was!==isDone(A)){const p=rt.selectionStart;draw(false);const r=$('#rt');r.focus();r.setSelectionRange(p,p)}});
+  nt.addEventListener('input',()=>{D.note=nt.value;cnt();saveDraft()});
+  $('#pv').addEventListener('change',e=>{D.priv=e.target.checked;saveDraft()})}
+
+/* ---------- post: same record as before, so the stay page, profile and notifications keep working ---------- */
+function submit(){if(nDone()<S.length){go(firstOpen());return}
+  const asp={};S.slice(1,-1).forEach(([k])=>{if(D.v[k])asp[k]=D.v[k]});
+  const all=LS('broopi-reviews',{}),note=D.note.trim(),old=R0&&R0.note||'';
+  all[t.id]={stars:D.v.o,text:D.text.trim(),asp,tags:D.tags,note,priv:D.priv,at:Date.now(),stay:s.id,by:(u=>u?`${u.pref||u.first||'Guest'}${u.last?' '+u.last[0]+'.':''}`:'Broopi guest')(B.user()),n:t.n,co:t.co};
+  if(!put('broopi-reviews',all)){toast('Could not save your review. Try again.');return}
+  /* the private note really reaches the host: it goes into this booking's chat */
+  if(note&&note!==old){const st=LS('broopi-msgs',{});(st[t.id]=st[t.id]||[]).push({from:'me',t:Date.now(),text:`Private note with my review: ${note}`});put('broopi-msgs',st)}
+  const bd=LS('broopi-badges',{});if(!bd[s.a])bd[s.a]={at:Date.now(),trip:t.id,show:true};put('broopi-badges',bd);
+  dropDraft();done(all[t.id],!!R0,!!(note&&note!==old))}
+
+function done(r,edited,sent){const bd=LS('broopi-badges',{})[s.a]||{show:true,at:Date.now()},mo=new Date(t.coD).toLocaleDateString('en-IN',{month:'short',year:'numeric'});
+  $('.rvw').innerHTML=`<div class="rvm" style="max-width:640px;margin:0 auto;width:100%"><div class="rvok" role="status">
+    <div class="bdg" aria-hidden="true"><span>${ic('pin',24,2.2)}<b>${esc(s.a)}</b><small>Explored</small><em>${mo}</em></span><i></i><i></i><i></i><i></i></div>
+    <h2>${edited?'Review updated':'Thanks for your review!'}</h2>
+    <p>${r.priv?`Your rating and review stay private. They won't appear on the stay page.`:'It is now on the stay page with your first name.'}${sent?` Your note to ${esc(h.n)} is in your chat with them.`:''} You've earned the ${esc(s.a)} badge.</p>
+    <div class="sum"><span class="st" aria-label="${r.stars} of 5 stars">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</span>${(r.tags||[]).slice(0,4).map(x=>`<span class="t">${esc(x)}</span>`).join('')}</div>
+    <label class="bsw"><span><b>Show this badge on my profile</b><small>It appears under Where I've been</small></span><input type="checkbox" role="switch" id="bsw" ${bd.show?'checked':''}></label>
+    <div class="dacts"><a class="btn" href="me.html">${ic('user',18,2.2)}See my profile</a><a class="btn ghost" href="listing.html?s=${s.id}${r.priv?'':'#reviews'}">${ic('arrow',18,2.2)}${r.priv?'Book again':'View stay page'}</a><a class="btn ghost" href="trips.html#past">${ic('bag',18,2.2)}My trips</a></div></div></div>`;
+  $('#bsw').addEventListener('change',e=>{const all=LS('broopi-badges',{});all[s.a]={...(all[s.a]||{at:Date.now(),trip:t.id}),show:e.target.checked};put('broopi-badges',all);toast(e.target.checked?'Badge shown on your profile.':'Badge hidden from your profile.')});
   scrollTo({top:0,behavior:'smooth'})}
 
 B.gate($('#pg'),render,'your review');

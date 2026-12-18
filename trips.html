@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=51">
+<link rel="stylesheet" href="site.css?v=52">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <style>
 body{background:var(--tint)}
@@ -72,30 +72,30 @@ body{background:var(--tint)}
 .pst .tc2 img{width:120px;height:100px}
 .pst .tc2 .tacts{grid-column:1/-1;flex-direction:row;justify-content:flex-end}
 .pst .tc2 .tacts .btn{min-height:40px}
-/* dialogs */
-dialog.td{width:min(640px,calc(100vw - 24px));max-height:calc(100dvh - 32px);overflow:auto}
-.tdh{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px;background:#fff;border-bottom:1px solid var(--line)}
-.tdh h2{font-size:18px;color:#1e1446}
-.tdb{padding:20px 22px 24px;display:grid;gap:16px}
-.box{padding:16px;border-radius:18px;background:var(--tint)}
-.box h3{font-size:15px;color:#1e1446;margin-bottom:10px;display:flex;align-items:center;gap:8px}
-.box h3 svg{color:var(--brand)}
-.kv2{display:grid;gap:8px;font-size:14px}
-.kv2 div{display:flex;justify-content:space-between;gap:12px}
-.kv2 span{color:var(--muted)}
-.kv2 b{color:#1e1446;text-align:right}
-.kv2 .tot{border-top:1px solid var(--line2);padding-top:8px;font-weight:800}
-.ref3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.ref3 div{padding:10px;border-radius:12px;background:#fff;font-size:12.5px;color:var(--muted);border:1.5px solid transparent}
-.ref3 div b{display:block;font-size:14px;color:#1e1446}
-.ref3 div.on{border-color:var(--brand)}
-.rsn{display:grid;gap:8px}
-.rsn label{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line2);cursor:pointer;font-weight:600;color:var(--ink2)}
-.rsn label:has(input:checked){border-color:var(--brand);background:var(--tint)}
-.rsn input{accent-color:var(--brand);width:18px;height:18px}
-.dbtn{display:flex;gap:10px;flex-wrap:wrap}
-.dbtn .btn{flex:1;min-height:50px}
-.btn.red{background:#be123c;box-shadow:none}
+/* review prompt (client video 18 Dec) */
+.rvp{display:flex;align-items:center;gap:16px 20px;flex-wrap:wrap;margin-bottom:18px;padding:14px 18px 14px 14px;border-radius:22px;background:linear-gradient(120deg,#2b0f5c,#6d1fc0 60%,#a23ee0);color:#fff}
+.rvp>img{width:64px;height:64px;border-radius:16px;object-fit:cover;flex:none}
+.rvp>div:not(.stz){flex:1;min-width:200px}
+.rvp h2{font-size:18px;color:#fff;margin:0}
+.rvp p{margin:3px 0 0;color:rgba(255,255,255,.85);font-size:14px}
+.rvp .stz{display:flex;gap:4px}
+.rvp .stz a{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.12);transition:background .15s,transform .15s}
+.rvp .stz a svg path{fill:transparent;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+.rvp .stz:hover a svg path{fill:#ffd166;stroke:#ffd166}
+.rvp .stz a:hover~a svg path{fill:transparent;stroke:#fff}
+.rvp .stz a:hover{transform:translateY(-2px);background:rgba(255,255,255,.2)}
+.rvp .stz a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(max-width:640px){
+ .rvp{padding:12px;border-radius:16px;gap:10px 12px;margin-bottom:12px}
+ .rvp>img{width:48px;height:48px;border-radius:12px}
+ .rvp>div:not(.stz){flex:1 1 calc(100% - 60px);min-width:0}
+ .rvp h2{font-size:15px}
+ .rvp p{font-size:12.5px}
+ .rvp .stz{width:100%;justify-content:space-between;gap:4px}
+ .rvp .stz a{width:auto;flex:1;height:42px;border-radius:11px}
+ .pst .tc2 .tacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pst .tc2 .tacts .btn:first-child:nth-last-child(3){grid-column:1/-1}
+}
 @media(max-width:1000px){
  .pst{grid-template-columns:1fr}
  .pmap{position:relative;top:0;height:300px;order:-1}
@@ -118,15 +118,6 @@ dialog.td{width:min(640px,calc(100vw - 24px));max-height:calc(100dvh - 32px);ove
  .pst .tc2{grid-template-columns:96px minmax(0,1fr)}
  .pst .tc2 img{width:96px;height:84px}
  .pst .tc2 .tacts .btn{flex:1}
-}
-@media print{
- html,body{background:#fff!important}
- #inv::backdrop{background:#fff}
- body *{visibility:hidden}
- body>*:not(#inv){display:none!important}
- #inv,#inv *{visibility:visible}
- #inv{position:fixed;inset:0;width:auto;max-height:none;box-shadow:none;border-radius:0}
- #inv .tdh{display:none}
 }
 /* >>> phone sizes v51 */
 @media(max-width:640px){
@@ -198,22 +189,19 @@ dialog.td{width:min(640px,calc(100vw - 24px));max-height:calc(100dvh - 32px);ove
 <div class="pv">Broopi design preview<span class="pvl"> · stays, prices, reviews and offers are</span><span class="pvs"> ·</span> sample content</div>
 <header class="top" id="top"></header>
 <main class="wrap" id="pg"></main>
-<dialog class="td" id="dt" aria-labelledby="dtT"></dialog>
-<dialog class="td" id="inv" aria-labelledby="invT"></dialog>
 <footer id="foot"></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="site.js?v=51"></script>
+<script src="site.js?v=52"></script>
 <script>
 {
-const {$,$$,esc,inr,pic,ic,toast,guestText,fmtL,addDays,today,hostOf,allTrips,saveTrip}=B;
+const {$,$$,esc,pic,ic,guestText,today,hostOf,allTrips}=B;
 B.initHeader({});
 const wd=d=>d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});
 const dy=d=>d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
 const chip=t=>{const c={Confirmed:'g','In stay':'b',Completed:'n',Cancelled:'r','Waiting for host':'a','Payment pending':'a'}[t.status]||'n';return `<span class="chip2 ${c}">${t.status}</span>`};
 const gst=t=>({ad:t.ad,ch:t.ch||0,inf:t.inf||0,pets:!!t.pets});
 const reviews=()=>{try{return JSON.parse(localStorage.getItem('broopi-reviews')||'{}')}catch(_){return {}}};
-const refundOf=t=>{const now=new Date(),free=new Date(addDays(t.ciD,-1).getTime()+14*36e5),half=new Date(t.ciD.getTime()+14*36e5);return now<free?100:now<half?50:0};
 let tab=(location.hash||'').slice(1)||'up',T=[];
 
 function render(){
@@ -224,19 +212,20 @@ function render(){
     if(big)return `<article class="nx"><div class="ph">${pic(s.img,s.n)}<span class="cd">${ic('timer',18,2.2)}${t.status==='In stay'?'Enjoy your stay':days===0?'Check-in today':days===1?'Tomorrow':`In ${days} days`}</span></div>
       <div class="bd"><small class="k">${esc(s.kind)} in ${esc(s.a)}</small><h2>${esc(s.n)}</h2><div>${chip(t)} <span class="smp" style="margin:0">${t.id}</span></div>
        <div class="meta"><div><span>Check-in</span><b>${wd(t.ciD)}, 2 PM</b></div><div><span>Check-out</span><b>${wd(t.coD)}, 11 AM</b></div><div><span>Guests</span><b>${esc(guestText(gst(t)))}</b></div><div><span>Total paid</span><b>${B.inr2(t.total)}</b></div></div>
-       <div class="tacts"><button type="button" class="btn" data-a="view" data-id="${t.id}">${ic('doc',18,2.2)}View booking</button><a class="btn ghost" href="messages.html?t=${encodeURIComponent(t.id)}">${ic('chat',18,2.2)}Message ${esc(h.n)}</a><button type="button" class="btn ghost" data-a="dir" data-id="${t.id}">${ic('pin',18,2.2)}Directions</button></div></div></article>`;
+       <div class="tacts"><a class="btn" href="trip.html?b=${encodeURIComponent(t.id)}">${ic('doc',18,2.2)}View booking</a><a class="btn ghost" href="messages.html?t=${encodeURIComponent(t.id)}">${ic('chat',18,2.2)}Message ${esc(h.n)}</a><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(s.a+', Bengaluru')}" target="_blank" rel="noopener">${ic('pin',18,2.2)}Directions</a></div></div></article>`;
     const sub=t.state==='cancelled'?`<span class="rf">${ic(B.tripRefund(t).show==='Refunded'?'check':'clock',14,2.6)}${esc(B.rfText(B.tripRefund(t)))}</span>`
       :t.state==='past'?(r?`<span class="rf" style="color:#a35c00"><span class="rated">${'★'.repeat(r.stars)}</span> You reviewed this stay · <a href="review.html?b=${encodeURIComponent(t.id)}" style="color:var(--brand)">Edit</a></span>`:''):'';
-    const tacts=t.state==='past'?`${r?'':`<a class="btn" href="review.html?b=${encodeURIComponent(t.id)}">${ic('star',16,2.2)}Leave a review</a>`}<a class="btn ghost" href="listing.html?s=${s.id}">${ic('arrow',16,2.2)}Book again</a>`
-      :t.state==='cancelled'?`<button type="button" class="btn ghost" data-a="view" data-id="${t.id}">Details</button><a class="btn ghost" href="listing.html?s=${s.id}">Book again</a>`
-      :`<button type="button" class="btn" data-a="view" data-id="${t.id}">View booking</button><a class="btn ghost" href="messages.html?t=${encodeURIComponent(t.id)}">Message host</a>`;
+    const tacts=t.state==='past'?`${r?'':`<a class="btn" href="review.html?b=${encodeURIComponent(t.id)}">${ic('star',16,2.2)}Leave a review</a>`}<a class="btn ghost" href="trip.html?b=${encodeURIComponent(t.id)}">${ic('doc',16,2.2)}Details</a><a class="btn ghost" href="listing.html?s=${s.id}">${ic('arrow',16,2.2)}Book again</a>`
+      :t.state==='cancelled'?`<a class="btn ghost" href="trip.html?b=${encodeURIComponent(t.id)}">Details</a><a class="btn ghost" href="listing.html?s=${s.id}">Book again</a>`
+      :`<a class="btn" href="trip.html?b=${encodeURIComponent(t.id)}">View booking</a><a class="btn ghost" href="messages.html?t=${encodeURIComponent(t.id)}">Message host</a>`;
     if(t.state==='past'){const nn=Math.round((t.coD-t.ciD)/864e5);
       return `<article class="tc2" data-area="${esc(s.a)}">${pic(s.img,s.n)}<div>${chip(t)}${t.sample?'<span class="smp">Sample</span>':''}<h3>${esc(s.a)}</h3><p style="margin:0 0 4px;color:var(--ink2);font-size:14px">${esc(s.n)}</p>
         <div class="mt"><span>${ic('cal',15,2)}${dr(t.ciD,t.coD)} · ${nn} night${nn>1?'s':''}</span><span>${ic('users',15,2)}Stayed · ${esc(guestText(gst(t)))}</span></div>${sub}</div><div class="tacts">${tacts}</div></article>`}
     return `<article class="tc2">${pic(s.img,s.n)}<div>${chip(t)}${t.sample?'<span class="smp">Sample</span>':''}<h3>${esc(s.n)}</h3><p>${wd(t.ciD)} – ${wd(t.coD)} ${t.coD.getFullYear()} · ${esc(s.a)} · ${B.inr2(t.total)}</p>${sub}</div><div class="tacts">${tacts}</div></article>`};
+  const due=g.past.find(t=>!rv[t.id]),rvp=due&&tab!=='cancelled'?`<section class="rvp" aria-labelledby="rvpT">${pic(due.stay.img,'')}<div><h2 id="rvpT">How was your stay in ${esc(due.stay.a)}?</h2><p>${esc(due.stay.n)} · ${dr(due.ciD,due.coD)}. Tap a star to start.</p></div><div class="stz" role="group" aria-label="Rate your stay in ${esc(due.stay.a)}">${[1,2,3,4,5].map(n=>`<a href="review.html?b=${encodeURIComponent(due.id)}&amp;o=${n}" aria-label="${n} star${n>1?'s':''}">${ic('star',24,1.8)}</a>`).join('')}</div></section>`:'';
   const empty={up:['bag','No upcoming trips yet','Time to plan your next stay. Every Broopi home is verified in person.','<a class="btn" href="index.html">Start exploring</a>'],past:['clock','No past trips','Stays you complete will show here, ready for a review.',''],cancelled:['check','No cancellations','Cancelled bookings and their refunds show here.','']}[tab];
   $('#pg').innerHTML=`<div class="ahero"><div><h1>My trips</h1><p>Your bookings, receipts and refunds in one place.</p></div></div>
-   <div class="ttab" role="tablist">${[['up','Upcoming'],['past','Past'],['cancelled','Cancelled']].map(([k,t])=>`<button type="button" role="tab" data-t="${k}" aria-selected="${tab===k}">${t}<b>${g[k].length}</b></button>`).join('')}</div>
+   ${rvp}<div class="ttab" role="tablist">${[['up','Upcoming'],['past','Past'],['cancelled','Cancelled']].map(([k,t])=>`<button type="button" role="tab" data-t="${k}" aria-selected="${tab===k}">${t}<b>${g[k].length}</b></button>`).join('')}</div>
    ${tab==='past'&&L.length?`<div role="tabpanel"><h2 class="wys">Where you've stayed</h2><div class="pst"><div class="tl2">${L.map(t=>card(t,false)).join('')}</div><div class="pmap" aria-label="Map of places you've stayed"><div id="tmap"></div></div></div></div>`
    :`<div class="tl2" role="tabpanel">${L.length?L.map((t,i)=>card(t,tab==='up'&&i===0)).join(''):`<div class="emp"><i>${ic(empty[0],30,1.9)}</i><h2>${empty[1]}</h2><p>${empty[2]}</p>${empty[3]}</div>`}</div>`}`;
   if(tab==='past'&&L.length)stayMap(L);
@@ -265,49 +254,11 @@ function stayMap(L0){const by={};L0.forEach(t=>{const a=t.stay.a;(by[a]=by[a]||[
 function hl(a,on){$$('.tc2[data-area]').forEach(c=>c.classList.toggle('hl',on&&c.dataset.area===a));Object.entries(pins).forEach(([k,mk])=>{const e=mk.getElement();if(e)e.classList.toggle('on',on&&k===a)})}
 $('#pg').addEventListener('mouseover',e=>{const c=e.target.closest('.tc2[data-area]');if(c)hl(c.dataset.area,true)});
 $('#pg').addEventListener('mouseout',e=>{const c=e.target.closest('.tc2[data-area]');if(c&&!c.contains(e.relatedTarget))hl(c.dataset.area,false)});
-$('#pg').addEventListener('click',e=>{const tb=e.target.closest('[data-t]');if(tb){tab=tb.dataset.t;history.replaceState(null,'','#'+tab);render();return}
-  const b=e.target.closest('[data-a]');if(!b)return;const t=T.find(x=>x.id===b.dataset.id);
-  if(b.dataset.a==='view')details(t);else if(b.dataset.a==='dir')toast(`Exact address and map pin for ${t.stay.n} unlock 24 hours before check-in.`)});
+$('#pg').addEventListener('click',e=>{const tb=e.target.closest('[data-t]');if(tb){tab=tb.dataset.t;history.replaceState(null,'','#'+tab);render()}});
 
-/* ---------- booking details ---------- */
-const dt=$('#dt');
-function details(t){const s=t.stay,q=t.q,h=hostOf(s),up=t.state==='up',pct=up?refundOf(t):0;
-  dt.innerHTML=`<div class="tdh"><h2 id="dtT">Booking ${t.id}</h2><button type="button" class="dx" data-x aria-label="Close">${ic('x',20,2.4)}</button></div>
-   <div class="tdb"><div style="display:flex;gap:14px;align-items:center">${pic(s.img,s.n).replace('loading="lazy"','loading="eager"').replace('<img','<img style="width:96px;height:76px;border-radius:14px;object-fit:cover"')}<div><b style="display:block;color:#1e1446">${esc(s.n)}</b><small style="color:var(--muted)">${esc(s.kind)} in ${esc(s.a)} · Host ${esc(h.n)}</small><div style="margin-top:6px">${chip(t)}</div></div></div>
-    <div class="box"><h3>${ic('cal',18,2)}Stay</h3><div class="kv2"><div><span>Check-in</span><b>${fmtL(t.ciD)}, after 2 PM</b></div><div><span>Check-out</span><b>${fmtL(t.coD)}, before 11 AM</b></div><div><span>Guests</span><b>${esc(guestText(gst(t)))}</b></div><div><span>Booked on</span><b>${dy(new Date(t.at))}</b></div></div></div>
-    <div class="box"><h3>${ic('wallet',18,2)}Payment</h3><div class="kv2">${B.lineHTML(B.payLines(q,{tot:'Total paid',fee:'Broopi service fee'}),'b')}<div><span>Method</span><b>${esc(t.method||'UPI')}</b></div><div><span>Transaction ID</span><b>${esc(t.ref||'')}</b></div>
-     ${t.state==='cancelled'?`${(x=>`<div><span>Refund</span><b>${esc(B.rfText(x))}</b></div>${x.ref?`<div><span>Refund reference</span><b>${esc(x.ref)}</b></div>`:''}`)(B.tripRefund(t))}<div><span>Cancelled on</span><b>${dy(new Date(t.cancelAt))}</b></div><div><span>Reason</span><b>${esc(t.reason||'')}</b></div>`:''}${B.otherRefunds(t.id).filter(x=>x.eff).map(x=>`<div><span>Refund from Broopi</span><b>${esc(B.rfText(x))}</b></div>`).join('')}</div></div>
-    ${up?`<div class="box"><h3>${ic('doc',18,2)}If you cancel now</h3><div class="ref3">${[[100,'Full refund'],[50,'50% refund'],[0,'No refund']].map(([p,l])=>`<div class="${pct===p?'on':''}"><b>${l}</b>${p===100?`Before ${wd(addDays(t.ciD,-1))}, 2 PM`:p===50?'Before check-in':'After check-in'}</div>`).join('')}</div></div>`:''}
-    <div class="dbtn">${t.state!=='cancelled'&&!['Payment pending','Waiting for host'].includes(t.status)?`<button type="button" class="btn ghost" data-inv>${ic('doc',18,2.2)}Invoice</button>`:''}<a class="btn ghost" href="messages.html?t=${encodeURIComponent(t.id)}">${ic('chat',18,2.2)}Message ${esc(h.n)}</a>${up&&t.status!=='In stay'?`<button type="button" class="btn ghost" data-cx style="color:#be123c;border-color:#fecdd6">${ic('x',18,2.4)}Cancel booking</button>`:''}</div></div>`;
-  dt.showModal();
-  $('[data-x]',dt).addEventListener('click',()=>dt.close());
-  $('[data-inv]',dt)?.addEventListener('click',()=>invoice(t));
-  $('[data-cx]',dt)?.addEventListener('click',()=>cancel(t,pct));
-}
-dt.addEventListener('click',e=>{if(e.target===dt)dt.close()});
-
-/* ---------- cancel ---------- */
-function cancel(t,pct){const amt=Math.round(t.total*pct)/100;
-  dt.innerHTML=`<div class="tdh"><h2 id="dtT">Cancel booking</h2><button type="button" class="dx" data-x aria-label="Close">${ic('x',20,2.4)}</button></div>
-   <div class="tdb"><div class="box"><h3>${ic('wallet',18,2)}Your refund</h3><div class="kv2"><div><span>Total paid</span><b>${B.inr2(t.total)}</b></div><div><span>Refund under the policy</span><b>${pct}%</b></div><div class="tot"><span>You get back</span><b style="color:${pct?'#15803d':'#be123c'}">${B.inr2(amt)}</b></div><div><span>Refund to</span><b>${esc(t.method||'Original payment method')}</b></div></div>
-     <p style="margin:10px 0 0;font-size:13px;color:var(--muted)">Refunds reach your account in 5–7 working days after the bank confirms.</p></div>
-    <div><b style="color:#1e1446">Why are you cancelling?</b><div class="rsn" style="margin-top:10px">${['Change of plans','Found another place','Booked by mistake','Issue with the host or property','Other'].map((r,i)=>`<label><input type="radio" name="rsn" value="${r}" ${i?'':'checked'}>${r}</label>`).join('')}</div></div>
-    <div class="dbtn"><button type="button" class="btn ghost" data-k>Keep my booking</button><button type="button" class="btn red" data-go>Cancel booking</button></div></div>`;
-  $('[data-x]',dt).addEventListener('click',()=>dt.close());$('[data-k]',dt).addEventListener('click',()=>details(t));
-  $('[data-go]',dt).addEventListener('click',()=>{const reason=$('input[name=rsn]:checked',dt).value;
-    if(t.sample){toast('This is a sample trip.');dt.close();return}
-    saveTrip(t.id,{status:'Cancelled',cancelAt:new Date().toISOString(),refundPct:pct,reason});dt.close();tab='cancelled';history.replaceState(null,'','#cancelled');render();
-    toast(pct?`Booking cancelled. ${B.inr2(amt)} refund started.`:'Booking cancelled.')})}
-
-/* ---------- invoice ---------- */
-const inv=$('#inv');
-function invoice(t){const u=B.user()||{},no=t.inv||B.invNo(t.id);
-  inv.innerHTML=`<div class="tdh"><h2 id="invT">Invoice</h2><div style="display:flex;gap:8px"><button type="button" class="btn" data-p style="min-height:40px">${ic('doc',16,2.2)}Download PDF</button><button type="button" class="dx" data-x aria-label="Close">${ic('x',20,2.4)}</button></div></div>
-   <div class="tdb">${B.invoiceDoc({no,at:t.at,id:t.id,ref:t.ref,method:t.method,paid:'Paid in full',guest:{n:((u.first||'')+' '+(u.last||'')).trim()||'Guest',email:u.email,gst:t.gst||u.gst},stay:t.stay,q:t.q,ci:t.ciD,co:t.coD,guests:guestText(gst(t))})}</div>`;
-  dt.close();inv.showModal();$('[data-x]',inv).addEventListener('click',()=>inv.close());$('[data-p]',inv).addEventListener('click',()=>B.savePDF(no))}
-inv.addEventListener('click',e=>{if(e.target===inv)inv.close()});
-
-B.gate($('#pg'),()=>{render();const b=new URLSearchParams(location.search).get('b'),t=b&&T.find(x=>x.id===b);if(t){tab=t.state;render();details(t)}},'your trips');
+/* old links (trips.html?b=ID) open the booking page */
+{const b=new URLSearchParams(location.search).get('b');if(b)location.replace('trip.html?b='+encodeURIComponent(b))}
+B.gate($('#pg'),render,'your trips');
 B.applyLang();
 }
 </script>
