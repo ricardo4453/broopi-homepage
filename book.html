@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=54">
+<link rel="stylesheet" href="site.css?v=55">
 <style>
 @view-transition{navigation:auto}
 body{background:#fff}
@@ -406,7 +406,7 @@ body{background:#fff}
 <footer id="foot"></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="site.js?v=54"></script>
+<script src="site.js?v=55"></script>
 <script>
 {
 const {$,$$,esc,inr2,pic,ic,STAYS,toast,guestText,nightsOf,iso,addDays,today,quote,offerFor,isFree,hostOf,trips,sheet,notice}=B;
@@ -478,7 +478,7 @@ function drawLeft(anim){const u=B.user(),L=$('#left');
   if(!u){L.innerHTML=`<div class="stp on"><b>1. Log in or sign up</b><button type="button" class="btn" id="lgBtn">Continue</button></div><div class="stp" aria-disabled="true"><b>2. Add a payment method</b></div><div class="stp" aria-disabled="true"><b>3. Proceed to payment</b></div>`;$('#lgBtn').addEventListener('click',login);return}
   if(!guest)guest={first:u.first==='Guest'&&!u.email&&!u.phone?'':u.first||'',last:u.last||'',email:u.email||'',phone:(u.phone||'').replace(/\D/g,'').replace(/^91(?=\d{10}$)/,'')};
   L.classList.toggle('enter',!!anim);
-  L.innerHTML=`<section class="cs" id="sMsg"><h2>Message the host${instant?' <small>(optional)</small>':''}</h2><p>Share why you're travelling, who's coming and any requests.</p>
+  L.innerHTML=`<section class="cs" id="sMsg"><h2>Message the host <small>(optional)</small></h2><p>Not required to book. Share why you're travelling, who's coming and any requests.</p>
    <div class="hhost"><span class="hav2" aria-hidden="true">${esc(host.n[0])}</span><span><b>${esc(host.n)}</b>${host.sh?`<span class="shb">${ic('award',13,2.4)}Star Host</span>`:''}<small>Hosting since ${since}</small></span></div>
    <div class="fl" style="margin:0"><label for="gM" class="vh">Message to ${esc(host.n)}</label><div class="mbx"><textarea id="gM" maxlength="500" placeholder="Hi ${esc(host.n)}, we'll be visiting…">${esc(msg)}</textarea><div class="atl" id="atl"></div>
     <div class="mbt"><button type="button" id="atB" aria-label="Attach a photo or PDF" title="Attach a photo or PDF">${ic('clip',20,2)}</button><input type="file" id="atF" accept="image/*,application/pdf" multiple hidden><span class="emo"><button type="button" id="emB" aria-label="Add emoji" aria-expanded="false" title="Add emoji">${ic('smile',21,2)}</button><span class="emp" id="emP" hidden role="group" aria-label="Emoji">${['😊','🙏','👋','😀','🎉','❤️','👍','🙂','✨','🏡','🚗','🧳'].map(e=>`<button type="button">${e}</button>`).join('')}</span></span><span class="mcnt" id="mCnt">0 / 500</span></div></div><span class="fe" role="alert"></span></div></section>
@@ -517,7 +517,7 @@ function who(){const d=sheet('Your details',`<form novalidate><div class="fr"><d
     if(!ok)return;guest={first:v('gF'),last:v('gL'),email:v('gE'),phone:ph};gst=on?{co:v('gC'),no:v('gG').toUpperCase()}:null;d.close();drawWho()})}
 
 /* message to the host: counter, attachments, emoji */
-function checkMsg(show){const m=instant||msg.trim().length>=10?'':`Add a short message for ${host.n} (at least 10 characters).`;if(show){const f=$('#sMsg .fl');f.classList.toggle('bad',!!m);$('.fe',f).textContent=m}return !m}
+function checkMsg(show){const m='';/* message is optional for every booking (client, 18 Dec) */if(show){const f=$('#sMsg .fl');f.classList.toggle('bad',!!m);$('.fe',f).textContent=m}return !m}
 function bindMsg(){const gM=$('#gM'),cnt=()=>{const l=gM.value.length;$('#mCnt').textContent=`${l} / 500`;$('#mCnt').classList.toggle('hi',l>450)};cnt();
   gM.addEventListener('input',()=>{msg=gM.value;cnt();if($('#sMsg .fl').classList.contains('bad')&&checkMsg(true))$('#sMsg').classList.remove('bad')});
   const drawAt=()=>{$('#atl').innerHTML=files.map((f,i)=>`<span>${ic(f.type==='application/pdf'?'doc':'photo',15,2)}<em>${esc(f.name)}</em><button type="button" data-rm="${i}" aria-label="Remove ${esc(f.name)}">${ic('x',13,2.6)}</button></span>`).join('')};drawAt();
@@ -551,7 +551,7 @@ const holdT=setInterval(()=>{hold--;if(hold<=0){hold=15*60;toast('Your hold was 
 /* ---------- payment ---------- */
 const zz=ms=>new Promise(r=>setTimeout(r,ms)),rv=$('#rvw'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* the 3D picture plays once, so each try loads it under a new name */
-const ART=n=>calm?'img/pay-3d-still.webp?v=54':`img/pay-3d.webp?v=54&n=${n}`,load=n=>{new Image().src=ART(n)};load(0);
+const ART=n=>calm?'img/pay-3d-still.webp?v=55':`img/pay-3d.webp?v=55&n=${n}`,load=n=>{new Image().src=ART(n)};load(0);
 function view(k,t){$$('.rvs',rv).forEach(x=>x.classList.toggle('on',x.dataset.v===k));if(t)$('#rvT').textContent=t;$('#rvA').textContent=$(`.rvs[data-v="${k}"] h3`,rv).textContent}
 async function cover(on){const bg=[$('#ck'),$('#mpay'),$('#top')];
   if(on){rv.hidden=false;document.body.style.overflow='hidden';bg.forEach(x=>x.inert=true);void rv.offsetWidth;rv.classList.add('in');$('.rvb',rv).focus({preventScroll:true})}
@@ -592,7 +592,7 @@ async function gateway(){if(!WEB)return standIn();
       x.on('payment.failed',()=>{r='fail'});x.open()}catch(_){fin('offline')}})}
 /* used only when the page is opened from a computer folder, where Razorpay can't run */
 function standIn(){return new Promise(res=>{const m=PM.find(x=>x[0]===method),d=document.createElement('dialog');d.className='shd gwy';d.setAttribute('aria-label','Payment window preview');let r='cancel';
-  d.innerHTML=`<div class="gwp">Preview only: Razorpay's secure payment window opens here in the live site. No money is taken.</div><div class="gwg"><div class="gwl"><img src="img/logo-text-white.svg?v=54" alt="Broopi" width="2323" height="442"><div><small>Amount to pay</small><b id="gwA">${total()}</b></div><p>Booking ${orderId}</p></div>
+  d.innerHTML=`<div class="gwp">Preview only: Razorpay's secure payment window opens here in the live site. No money is taken.</div><div class="gwg"><div class="gwl"><img src="img/logo-text-white.svg?v=55" alt="Broopi" width="2323" height="442"><div><small>Amount to pay</small><b id="gwA">${total()}</b></div><p>Booking ${orderId}</p></div>
    <div class="gwr"><button type="button" class="dx" id="gwX" aria-label="Close payment window">${ic('x',20,2.2)}</button><h3>Pay by ${m[0]==='upi'?'UPI':m[2].toLowerCase()}</h3><p>Choose a result to see the next screen.</p>
     <div class="gwo"><button type="button" data-r="ok">${ic('check',24,2.6)}<span>Payment succeeds<small>The booking is ${instant?'confirmed':'sent to the host'}</small></span></button><button type="button" data-r="fail">${ic('x',24,2.6)}<span>Payment fails<small>Go back and try again</small></span></button><button type="button" data-r="pend">${ic('clock',24,2.2)}<span>Bank is still checking<small>The booking waits for the bank</small></span></button></div></div></div>
    <div class="gwx" id="gwC" hidden><h3>Leave the payment?</h3><p>You'll go back to your booking details.</p><button type="button" class="btn wide" id="gwK">Continue payment</button><button type="button" class="btn ghost wide" id="gwL">Yes, leave</button></div>`;
