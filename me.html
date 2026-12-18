@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=55">
+<link rel="stylesheet" href="site.css?v=56">
 <style>
 /* about me profile (client design PDF, page 13) */
 body{background:var(--tint)}
@@ -251,7 +251,7 @@ dialog.idp{width:min(580px,calc(100vw - 24px));padding:26px 30px 28px}
 <footer id="foot"></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="site.js?v=55"></script>
+<script src="site.js?v=56"></script>
 <script>
 {
 const {$,$$,esc,pic,ic,toast,allTrips,hostOf,STAYS}=B;
@@ -288,7 +288,7 @@ function render(){const u=B.user(),T=allTrips(),mine=T.filter(t=>!t.sample),past
     <section class="sec2" aria-labelledby="abT"><div class="mhd"><h2 id="abT">About me</h2>${u.bio?'':'<a href="#" data-ed>Add</a>'}</div>
      ${u.bio?`<div class="bio">${esc(u.bio)}</div>`:`<div class="bio no">Tell hosts a little about yourself: where you're from, why you travel and what makes a stay great for you.</div>`}</section>
     <section class="sec2" id="rev" aria-labelledby="rvT"><div class="mhd"><h2 id="rvT">Reviews I've written</h2>${past.some(t=>!rv[t.id])?'<a href="trips.html#past">Review a stay</a>':''}</div>
-     ${myRv.length?`<div class="rvl3">${myRv.map(r=>`<article>${pic(r.t.stay.img,'')}<div><b>${esc(r.t.stay.n)}</b>${r.priv?'<span class="pv2">Private to host</span>':''}<div class="stz" aria-label="${r.stars} of 5 stars">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</div><p>${esc(r.text)}</p><small>${new Date(r.at).toLocaleDateString('en-IN',{month:'short',year:'numeric'})} · <a href="review.html?b=${encodeURIComponent(r.id)}" style="color:var(--brand);font-weight:700">Edit</a></small></div></article>`).join('')}</div>`
+     ${myRv.length?`<div class="rvl3">${myRv.map(r=>`<article>${pic(r.t.stay.img,'')}<div><b>${esc(r.t.stay.n)}</b>${r.priv?'<span class="pv2">Private to host</span>':''}<div class="stz" aria-label="${r.stars} of 5 stars">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</div><p>${esc(r.text)}</p><small>${new Date(r.at).toLocaleDateString('en-IN',{month:'short',year:'numeric'})}</small></div></article>`).join('')}</div>`
       :`<div class="emp3">No reviews yet. ${past.length?'<a href="trips.html#past">Review a past stay</a>':'After a stay, you can review it from My trips.'}</div>`}</section>
     <section class="sec2" id="cnx" aria-labelledby="cxT"><div class="mhd"><h2 id="cxT">Hosts I've stayed with</h2></div>
      ${hosts.length?`<div class="hosts">${hosts.map(h=>`<a href="messages.html?t=${encodeURIComponent(h.trip.id)}"><span class="av">${esc(h.n[0])}</span><span><b>${esc(h.n)}</b><small>${esc(h.stay.n)}</small></span></a>`).join('')}</div>`:'<div class="emp3">Hosts you book with show here.</div>'}</section>

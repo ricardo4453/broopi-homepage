@@ -351,7 +351,7 @@ footer .lang button[aria-pressed=true]{background:#fff;color:var(--p-700)}
  .tab[aria-current=page]::before,.tab.on::before{content:"";position:absolute;top:-4px;left:50%;width:30px;margin-left:-15px;height:3px;border-radius:0 0 4px 4px;background:var(--grad)}
  .tab .cnt{top:2px;right:calc(50% - 24px)}
  body.has-tabs{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
- body.has-tabs:has(>footer){padding-bottom:0}
+ body.has-tabs:has(>footer:not(.fpg)){padding-bottom:0}
  body.has-tabs>footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
  body.has-tabs .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
  body.has-tabs .acts{display:none}
@@ -442,6 +442,8 @@ dialog.auth[open]::backdrop,dialog.shd[open]::backdrop{animation:fdin .25s ease}
 
 /* phones: header icons sit on the right when the small search bar is hidden */
 @media(max-width:760px){.mini+.acts{margin-left:auto}}
+/* app view (bottom tabs): the footer shows on the homepage only (client, 18 Dec) */
+@media(max-width:760px){footer.fpg{display:none}body:not(.has-tabs):has(>footer.fpg){padding-bottom:calc(84px + env(safe-area-inset-bottom))}}
 /* iPhone zooms the whole page in when a field's text is under 16px, so fields stay at 16px on touch phones */
 @media(max-width:760px) and (pointer:coarse){input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea,.fl .mbx textarea{font-size:16px!important}}
 

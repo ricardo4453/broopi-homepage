@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=55">
+<link rel="stylesheet" href="site.css?v=56">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <style>
 body{background:var(--tint)}
@@ -192,7 +192,7 @@ body{background:var(--tint)}
 <footer id="foot"></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="site.js?v=55"></script>
+<script src="site.js?v=56"></script>
 <script>
 {
 const {$,$$,esc,pic,ic,guestText,today,hostOf,allTrips}=B;
@@ -214,7 +214,7 @@ function render(){
        <div class="meta"><div><span>Check-in</span><b>${wd(t.ciD)}, 2 PM</b></div><div><span>Check-out</span><b>${wd(t.coD)}, 11 AM</b></div><div><span>Guests</span><b>${esc(guestText(gst(t)))}</b></div><div><span>Total paid</span><b>${B.inr2(t.total)}</b></div></div>
        <div class="tacts"><a class="btn" href="trip.html?b=${encodeURIComponent(t.id)}">${ic('doc',18,2.2)}View booking</a><a class="btn ghost" href="messages.html?t=${encodeURIComponent(t.id)}">${ic('chat',18,2.2)}Message ${esc(h.n)}</a><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(s.a+', Bengaluru')}" target="_blank" rel="noopener">${ic('pin',18,2.2)}Directions</a></div></div></article>`;
     const sub=t.state==='cancelled'?`<span class="rf">${ic(B.tripRefund(t).show==='Refunded'?'check':'clock',14,2.6)}${esc(B.rfText(B.tripRefund(t)))}</span>`
-      :t.state==='past'?(r?`<span class="rf" style="color:#a35c00"><span class="rated">${'★'.repeat(r.stars)}</span> You reviewed this stay · <a href="review.html?b=${encodeURIComponent(t.id)}" style="color:var(--brand)">Edit</a></span>`:''):'';
+      :t.state==='past'?(r?`<span class="rf" style="color:#a35c00"><span class="rated">${'★'.repeat(r.stars)}</span> You reviewed this stay</span>`:''):'';
     const tacts=t.state==='past'?`${r?'':`<a class="btn" href="review.html?b=${encodeURIComponent(t.id)}">${ic('star',16,2.2)}Leave a review</a>`}<a class="btn ghost" href="trip.html?b=${encodeURIComponent(t.id)}">${ic('doc',16,2.2)}Details</a><a class="btn ghost" href="listing.html?s=${s.id}">${ic('arrow',16,2.2)}Book again</a>`
       :t.state==='cancelled'?`<a class="btn ghost" href="trip.html?b=${encodeURIComponent(t.id)}">Details</a><a class="btn ghost" href="listing.html?s=${s.id}">Book again</a>`
       :`<a class="btn" href="trip.html?b=${encodeURIComponent(t.id)}">View booking</a><a class="btn ghost" href="messages.html?t=${encodeURIComponent(t.id)}">Message host</a>`;

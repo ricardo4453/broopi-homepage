@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=55">
+<link rel="stylesheet" href="site.css?v=56">
 <style>
 @view-transition{navigation:auto}
 .lw{max-width:1240px}
@@ -549,7 +549,7 @@ dialog.rtb{width:min(1080px,calc(100vw - 24px));max-width:none;max-height:calc(1
 <dialog class="lb" id="lb" aria-labelledby="lbC"><div class="lbh"><span id="lbC"></span><button class="dx" type="button" id="lbX" aria-label="Close photos"></button></div><div class="lbs"><img id="lbImg" src="" alt=""><button class="gn p" type="button" id="lbP" aria-label="Previous photo"></button><button class="gn n" type="button" id="lbN" aria-label="Next photo"></button></div><div class="lbt" id="lbT"></div></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="site.js?v=55"></script>
+<script src="site.js?v=56"></script>
 <script>
 {
 const {$,$$,esc,inr,pic,ic,U,AREAS,STAYS,GAL,AMEN,AM_IC,HOSTS,OFFERS,toast,showP,hideP,toggleP,Cal,Guests,guestText,guestN,today,addDays,fmt,fmtL,range,nightsOf,card,title,rnum,beds}=B;
@@ -626,8 +626,8 @@ const TOPIC=[['sparkle','Cleanliness',/clean|spotless|housekeeping|fresh linen/i
 const RN=[['Sneha','Oct 2026',1],['Rohan','Oct 2026',0],['Fathima','Sep 2026',0],['Vikram','Aug 2026',0]];
 const stars=n=>Array.from({length:5},(_,i)=>`<span style="color:${i<n?'var(--brand)':'#d9d2ea'};display:grid">${ic('star',17)}</span>`).join('');
 /* only a guest with a completed stay here can review it. Their reviews come first; sample ones are marked */
-const mineR=B.stayReviews(s.id),done=(()=>{try{return JSON.parse(localStorage.getItem('broopi-reviews')||'{}')||{}}catch(_){return {}}})(),myStay=B.user()?B.allTrips().filter(t=>t.s===s.id&&t.state==='past'):[],toRev=myStay.find(t=>!done[t.id])||myStay[0];
-const revBtn=toRev?`<a class="btn ghost" id="wRev" href="review.html?b=${encodeURIComponent(toRev.id)}">${ic('pen',18,2)}${done[toRev.id]?'Edit your review':'Leave a review'}</a>`:'';
+const mineR=B.stayReviews(s.id),done=(()=>{try{return JSON.parse(localStorage.getItem('broopi-reviews')||'{}')||{}}catch(_){return {}}})(),myStay=B.user()?B.allTrips().filter(t=>t.s===s.id&&t.state==='past'):[],toRev=myStay.find(t=>!done[t.id]);
+const revBtn=toRev?`<a class="btn ghost" id="wRev" href="review.html?b=${encodeURIComponent(toRev.id)}">${ic('pen',18,2)}Leave a review</a>`:'';
 const mon=d=>new Date(d).toLocaleDateString('en-IN',{month:'short',year:'numeric'});
 const realC=mineR.map(r=>`<div class="rc real"><div class="who"><span>${esc((r.by||'G')[0].toUpperCase())}</span><span><b>${esc(r.by||'Broopi guest')}</b><small>${r.n?`Stayed ${r.n} night${r.n>1?'s':''}`:'Stayed here'}${r.co?` · ${mon(r.co+'T00:00')}`:''}</small></span><span class="gfv">${ic('check',14,2.8)}Completed stay</span></div><div class="rs5" aria-label="${r.stars} of 5 stars">${stars(r.stars)}<span>${mon(r.at)}</span></div><p>${esc(r.text)}</p></div>`).join('');
 const AS=[['clean','sparkle','Cleanliness',0],['acc','photo','Matches the photos',-.05],['loc','pin','Location',-.1],['host','chatq','Host support',-.15],['val','trophy','Value for money',-.25]];
@@ -662,12 +662,10 @@ const since=['Jan','Mar','Apr','Jun'][idx%4]+' 2026';
 $('#host').innerHTML=`<h2>Your host</h2><div class="hbox">
  <div class="htop"><div class="hav">${host.n[0]}<i>${ic('shield',15,2.4)}</i></div>
   <div class="hid"><div class="hn"><b>${host.n}</b>${host.sh?`<span class="shb">${ic('award',15,2.2)}Star Host</span>`:`<span class="shb">${ic('shield',15,2.2)}Verified host</span>`}</div>
-   <p>ID checked by Broopi · Hosting since ${since} · Speaks English, Kannada and Hindi</p></div>
-  <button class="btn" type="button" id="msgHost">${ic('chat',20,2)}Message ${host.n}</button></div>
+   <p>ID checked by Broopi · Hosting since ${since} · Speaks English, Kannada and Hindi</p></div></div>
  <div class="hst">${[['staro',host.rv,'Reviews'],['star',host.r,'Host rating'],['bolt',host.rate,'Response rate'],['clock',s.own?'New':'1 hour','Typical reply']].map(([i,v,t])=>`<div><i>${ic(i,19,2)}</i><span><b>${v}</b><small>${t}</small></span></div>`).join('')}</div>
  ${host.sh?`<p class="hnote">${ic('award',18,2)}<span><b>Star Hosts</b> keep a 4.8+ rating, reply within an hour and have had no host cancellations in the last 6 months.</span></p>`:''}
  <p class="prot">${ic('shieldo',22,2)}<span>Pay and chat only on Broopi. Your payment stays protected and our support team can step in if anything goes wrong.</span></p></div>`;
-$('#msgHost').addEventListener('click',()=>B.requireSignIn(()=>toast(`Chat with ${host.n} opens here in the live site. Messages stay inside Broopi.`)));
 
 /* rules */
 const pets=(s.am||AMEN[s.t].has).includes('Pets allowed');

@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=55">
+<link rel="stylesheet" href="site.css?v=56">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <style>
 /* one booking, in full (client video 18 Dec: after booking, booking details and reviews) */
@@ -90,7 +90,7 @@ body{background:var(--tint)}
 .tmr2 .nn{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:#fff;font-weight:700;font-size:13px;color:var(--brand);white-space:nowrap}
 /* map + nearby */
 .mp2{position:relative;height:260px;border-radius:18px;overflow:hidden;background:#ece6f6;border:1px solid var(--line)}
-.mp2 #tmap{position:absolute;inset:0}
+.mp2 #tmap{position:absolute;inset:0;z-index:0;isolation:isolate}
 .mp2 .off{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:var(--muted);font-size:14px}
 .mp2 .mnote{position:absolute;left:10px;bottom:10px;z-index:500;display:inline-flex;align-items:center;gap:6px;max-width:calc(100% - 20px);padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.95);font-size:12.5px;font-weight:700;color:#1e1446;box-shadow:0 4px 14px rgba(30,10,70,.16)}
 .mp2 .mnote svg{color:var(--brand);flex:none}
@@ -326,7 +326,7 @@ dialog.td{width:min(600px,calc(100vw - 24px));max-height:calc(100dvh - 32px);ove
 <footer id="foot"></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="site.js?v=55"></script>
+<script src="site.js?v=56"></script>
 <script>
 {
 const {$,$$,esc,pic,ic,toast,guestText,fmtL,addDays,today,hostOf,allTrips,saveTrip,iso}=B;
@@ -381,11 +381,11 @@ function render(){
   const A=(i,l,sm,x)=>x.startsWith('#')?`<button type="button" data-a="${x.slice(1)}"><i>${ic(i,20,2.2)}</i><span>${l}<small>${sm}</small></span></button>`:`<a href="${x}"${/^https/.test(x)?' target="_blank" rel="noopener"':''}><i>${ic(i,20,2.2)}</i><span>${l}<small>${sm}</small></span></a>`;
   const msgH=`messages.html?t=${encodeURIComponent(t.id)}`,canInv=!cx&&!pend;
   const qa=cx?[A('search','Find a stay',`More in ${esc(s.a)}`,`search.html?where=${encodeURIComponent(s.a)}`),A('home','Book again','Pick new dates',`listing.html?s=${s.id}`),A('chat','Support','Ask about a refund',`help.html?new=${encodeURIComponent('Cancellation / refund')}&b=${encodeURIComponent(t.id)}`),A('bag','My trips','All bookings','trips.html')]
-   :past?[A('star',rv?'Your review':'Review',rv?'Edit it any time':'About 2 minutes',`review.html?b=${encodeURIComponent(t.id)}`),A('home','Book again','Same stay, new dates',`listing.html?s=${s.id}`),A('doc','Invoice','Download PDF','#inv'),A('chat','Message','Chat with '+esc(h.n),msgH)]
+   :past?[A('star',rv?'Your review':'Review',rv?'See what you wrote':'About 2 minutes',`review.html?b=${encodeURIComponent(t.id)}`),A('home','Book again','Same stay, new dates',`listing.html?s=${s.id}`),A('doc','Invoice','Download PDF','#inv'),A('chat','Message','Chat with '+esc(h.n),msgH)]
    :[A('chat','Message',`Chat with ${esc(h.n)}`,msgH),A('pin','Directions','Area in Google Maps',MAPS(s.a)),A('calplus','Calendar','Add your dates','#ics'),A('share','Share','Send trip details','#share')];
 
   /* review prompt (past stays) */
-  const rvp=!past?'':rv?`<section class="rvp done"><div><h2>You rated this stay ${rv.stars} out of 5</h2><p>${rv.priv?`Sent privately to ${esc(h.n)}.`:'Shown on the stay page with your first name.'}</p></div><div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><span class="stz" aria-hidden="true"><span>${'★'.repeat(rv.stars)}</span></span><a class="btn" href="review.html?b=${encodeURIComponent(t.id)}">${ic('pen',16,2.2)}Edit review</a></div></section>`
+  const rvp=!past?'':rv?`<section class="rvp done"><div><h2>You rated this stay ${rv.stars} out of 5</h2><p>${rv.priv?`Sent privately to ${esc(h.n)}.`:'Shown on the stay page with your first name.'}</p></div><div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><span class="stz" aria-hidden="true"><span>${'★'.repeat(rv.stars)}</span></span></div></section>`
    :`<section class="rvp" aria-labelledby="rvpT"><div><h2 id="rvpT">How was your stay in ${esc(s.a)}?</h2><p>Tap a star to start. It takes about 2 minutes.</p></div><div class="stz" role="group" aria-label="Rate your stay">${[1,2,3,4,5].map(n=>`<a href="review.html?b=${encodeURIComponent(t.id)}&amp;o=${n}" aria-label="${n} star${n>1?'s':''}">${ic('star',24,1.8)}</a>`).join('')}</div></section>`;
 
   /* main column */

@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=55">
+<link rel="stylesheet" href="site.css?v=56">
 <style>
 /* step-by-step review (client design PDF page 22 + client video 18 Dec) */
 body{background:linear-gradient(180deg,#f7f0ff 0%,#fbf8ff 360px,var(--tint) 100%)}
@@ -147,6 +147,7 @@ body{background:linear-gradient(180deg,#f7f0ff 0%,#fbf8ff 360px,var(--tint) 100%
 .bsw input:checked{background:var(--brand)}
 .bsw input:checked::after{transform:translateX(18px)}
 .bsw input:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.rvok .rvq{margin:0 auto 16px;max-width:460px;padding:12px 16px;border-radius:14px;background:var(--tint);color:var(--ink);font-size:14.5px;line-height:1.55;text-align:left;white-space:pre-line;overflow-wrap:anywhere}
 .rvok .dacts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .rvok .dacts .btn{min-height:48px}
 .nrv{max-width:560px;margin:40px auto 80px;text-align:center;padding:36px 28px;border-radius:28px;background:#fff;border:1px solid var(--line)}
@@ -203,7 +204,8 @@ body{background:linear-gradient(180deg,#f7f0ff 0%,#fbf8ff 360px,var(--tint) 100%
  .chs button{min-height:34px;padding:0 11px;font-size:12.5px;gap:5px}
  .chs button svg{width:13px;height:13px}
  .snav{margin-top:14px;padding-top:12px;gap:10px}
- .snav .btn{min-height:44px;min-width:0;flex:1;border-radius:12px;font-size:14.5px}
+ .snav .btn{min-height:42px;min-width:0;flex:none;margin-left:auto;padding:0 18px;border-radius:12px;font-size:14px;gap:6px}
+ .snav .btn svg{width:16px;height:16px}
  .snav .back{font-size:13.5px;min-height:44px}
  .snav .sp{display:none}
  .wr{margin:12px 0 0;gap:12px}
@@ -257,7 +259,7 @@ body{background:linear-gradient(180deg,#f7f0ff 0%,#fbf8ff 360px,var(--tint) 100%
 <footer id="foot"></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="site.js?v=55"></script>
+<script src="site.js?v=56"></script>
 <script>
 {
 const {$,$$,esc,pic,ic,toast,allTrips,hostOf}=B;
@@ -300,6 +302,8 @@ function render(){
     :{v:{},tags:[],text:'',note:'',priv:false};
   restored=!R0&&!!dft;
   if(o>=1&&o<=5&&!R0)D.v.o=o;
+  /* client 18 Dec: a posted review can't be edited, so show it read-only */
+  if(R0){document.title=`Your review · ${s.n} · Broopi`;$('#pg').innerHTML='<div class="rvw"></div>';done(R0,'view',false);return}
   A=R0?S.length-1:dft&&dft.step!=null&&!(o&&!dft.v?.o)?Math.min(dft.step,S.length-1):0;
   document.title=`Review ${s.n} · Broopi`;
   $('#pg').innerHTML=`<div class="rvw"><div class="rvm">
@@ -385,8 +389,8 @@ function submit(){if(nDone()<S.length){go(firstOpen());return}
 function done(r,edited,sent){const bd=LS('broopi-badges',{})[s.a]||{show:true,at:Date.now()},mo=new Date(t.coD).toLocaleDateString('en-IN',{month:'short',year:'numeric'});
   $('.rvw').innerHTML=`<div class="rvm" style="max-width:640px;margin:0 auto;width:100%"><div class="rvok" role="status">
     <div class="bdg" aria-hidden="true"><span>${ic('pin',24,2.2)}<b>${esc(s.a)}</b><small>Explored</small><em>${mo}</em></span><i></i><i></i><i></i><i></i></div>
-    <h2>${edited?'Review updated':'Thanks for your review!'}</h2>
-    <p>${r.priv?`Your rating and review stay private. They won't appear on the stay page.`:'It is now on the stay page with your first name.'}${sent?` Your note to ${esc(h.n)} is in your chat with them.`:''} You've earned the ${esc(s.a)} badge.</p>
+    <h2>${edited==='view'?'Your review':edited?'Review updated':'Thanks for your review!'}</h2>
+    ${edited==='view'?`<p>Posted ${new Date(r.at||Date.now()).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}. ${r.priv?`Sent privately to ${esc(h.n)}.`:'Shown on the stay page with your first name.'} Reviews can't be changed after they are posted.</p>${r.text?`<blockquote class="rvq">${esc(r.text)}</blockquote>`:''}`:`<p>${r.priv?`Your rating and review stay private. They won't appear on the stay page.`:'It is now on the stay page with your first name.'}${sent?` Your note to ${esc(h.n)} is in your chat with them.`:''} You've earned the ${esc(s.a)} badge.</p>`}
     <div class="sum"><span class="sst" aria-label="${r.stars} of 5 stars">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</span>${(r.tags||[]).slice(0,4).map(x=>`<span class="t">${esc(x)}</span>`).join('')}</div>
     <label class="bsw"><span><b>Show this badge on my profile</b><small>It appears under Where I've been</small></span><input type="checkbox" role="switch" id="bsw" ${bd.show?'checked':''}></label>
     <div class="dacts"><a class="btn" href="me.html">${ic('user',18,2.2)}See my profile</a><a class="btn ghost" href="listing.html?s=${s.id}${r.priv?'':'#reviews'}">${ic('arrow',18,2.2)}${r.priv?'Book again':'View stay page'}</a><a class="btn ghost" href="trips.html#past">${ic('bag',18,2.2)}My trips</a></div></div></div>`;
