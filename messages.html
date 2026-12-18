@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=52">
+<link rel="stylesheet" href="site.css?v=53">
 <style>
 body{background:var(--tint)}
 .inbox{display:grid;grid-template-columns:360px minmax(0,1fr);height:clamp(540px,calc(100dvh - 230px),820px);border-radius:28px;background:#fff;border:1px solid var(--line);box-shadow:var(--sh);overflow:hidden;margin-bottom:60px}
@@ -303,7 +303,7 @@ dialog.sdl{width:min(480px,calc(100vw - 24px))}
 <dialog class="sdl" id="sdl" aria-labelledby="sdlT"></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="site.js?v=52"></script>
+<script src="site.js?v=53"></script>
 <script>
 {
 const {$,$$,esc,inr,pic,ic,toast,addDays,today,hostOf,allTrips}=B;
@@ -319,7 +319,7 @@ let F='all',Q='',cur=null,TH=[];
 /* threads: support + one per booking. The host side holds only what the owner really sent from the owner dashboard */
 const mine=(t,at)=>t.msg||(t.files||[]).length?[{from:'me',t:at+1,text:B.maskC(t.msg),att:(t.files||[]).map(n=>({k:'file',n}))}]:[];
 function build(){const u=B.user()||{},me=u.first||'there',st=LS('broopi-msgs',{}),since=u.since?new Date(u.since).getTime():Date.now()-2*864e5;
-  const out=[{id:'support',kind:'sup',name:'Broopi Support',sub:'Official support · usually replies in a few minutes',seed:[{from:'them',who:'Kavya',t:since+6e4,text:`Hi ${me}! Welcome to Broopi 👋\nI'm Kavya from guest support. Every home on Broopi is checked in person by our team before it goes live.\nIf anything about a booking, payment or refund is unclear, message us here. We're online 7 AM – 11 PM, every day.`}]}];
+  const out=[{id:'support',kind:'sup',name:'Broopi Support',sub:'Official support · usually replies in a few minutes',seed:[{from:'them',who:'Kavya',t:since+6e4,text:B.supWelcome(me)}]}];
   allTrips().forEach(t=>{const s=t.stay,h=hostOf(s),at=new Date(t.at||Date.now()).getTime(),dates=`${sd(t.ciD)} – ${sd(t.coD)}`,seed=[];
     if(t.status==='Waiting for host'){seed.push({sys:1,t:at,text:`Booking request sent for ${dates}. ${h.n} has 24 hours to confirm.`},...mine(t,at))}
     else if(t.status==='Payment pending'){seed.push({sys:1,t:at,text:'Payment pending. We hold the dates while your bank confirms.'})}
@@ -427,6 +427,7 @@ function details(x){const r=REL(),T=allTrips().sort((a,b)=>b.ciD-a.ciD).slice(0,
    <h3>Related to</h3>${r?`<button type="button" class="rel" id="relB" aria-expanded="false" aria-controls="relL">${pic(r.stay.img,'')}<span><b>${esc(r.stay.n)}</b><small>${sd(r.ciD)} – ${sd(r.coD)} ${r.coD.getFullYear()} · ${esc(r.status)}</small></span>${ic('right',18,2.4)}</button>
     <div class="rlist" id="relL" hidden role="group" aria-label="Choose a booking">${T.map(t=>`<button type="button" data-rel="${esc(t.id)}" aria-pressed="${t.id===r.id}"><span><b>${esc(t.stay.n)}</b><br>${sd(t.ciD)} – ${sd(t.coD)} · ${esc(t.status)}</span></button>`).join('')}</div>`:'<p style="color:var(--muted);font-size:13.5px;margin:0">No bookings yet.</p>'}
    <h3>Quick actions</h3><div class="qa2">${[['share','cal','Share booking details'],['files','photo','Add photos or files'],['complaint','flag','Raise a complaint'],['refund','rupee','Request refund']].map(([k,i,l])=>`<button type="button" data-sa="${k}"${!r&&k!=='files'?' disabled':''}>${ic(i,20,2)}<span>${l}</span>${ic('right',16,2.4)}</button>`).join('')}</div>
+   <a class="btn ghost ec2" href="help.html#tickets" style="margin-bottom:8px">${ic('ticket',16,2.4)}My tickets and updates</a>
    <button type="button" class="btn ghost ec2" id="ecB2">${ic('x',16,2.4)}End chat</button>
    <p class="hc">Feeling unsafe during a stay? Use <b>Raise a complaint</b> and choose <b>Safety concern</b>. It reaches our team as urgent.</p>`;
   $('.cdx',$('#cd')).addEventListener('click',()=>{$('#ib').classList.remove('cdo');$('#dtB').setAttribute('aria-expanded','false');$('#dtB').focus()});
@@ -436,9 +437,7 @@ function details(x){const r=REL(),T=allTrips().sort((a,b)=>b.ciD-a.ciD).slice(0,
     if(a==='share')SEND('',[],r.id);
     else if(a==='files')$('#fF').click();
     else form(x,r,a)})}
-function ticket(t,cat,pri,sub,text){const u=B.user()||{},who=((u.first||'')+' '+(u.last||'')).trim()||'Guest',id='TKT-'+String(Date.now()).slice(-5);
-  try{const A=LS('broopi-admin',{});A.newtk=A.newtk||[];A.newtk.push({id,src:'Customer',who,cat,sub,pri,st:'Open',at:Date.now(),as:'',bk:t.id,log:[{by:who,t:Date.now(),text}]});localStorage.setItem('broopi-admin',JSON.stringify(A))}catch(_){}
-  return id}
+function ticket(t,cat,pri,sub,text){return B.addTicket({cat,sub,text,bk:t.id,pri})}
 function form(x,r,kind){const c=kind==='complaint',d=$('#sdl');
   d.innerHTML=`<div class="pdh"><h2 id="sdlT">${c?'Raise a complaint':'Request a refund'}</h2><button type="button" class="dx" data-x aria-label="Close">${ic('x',20,2.4)}</button></div>
    <form novalidate><p>About <b>${esc(r.stay.n)}</b> · ${sd(r.ciD)} – ${sd(r.coD)} · ${esc(r.id)}</p>
@@ -465,10 +464,7 @@ function talk(x){const t=x.trip,s=t&&t.stay;
 const scroll=()=>{const m=$('#msgs');if(m)m.scrollTop=m.scrollHeight};
 
 /* Broopi Support only: hosts answer by themselves from the owner dashboard */
-function reply(x,text,att,bk){const q=text.toLowerCase(),me=(B.user()||{}).first||'';
-  if(!q.trim()&&att&&att.length)return {who:'Kavya',text:`Thanks ${me}, we've got your file${att.length>1?'s':''}. We'll look and reply here shortly.`};
-  if(!q.trim()&&bk)return {who:'Kavya',text:`Thanks ${me}, I can see booking ${bk}. What would you like help with?`};
-  return {who:'Kavya',text:`Thanks ${me}! ${/refund/.test(q)?'Refunds reach your account 5–7 working days after cancellation. I\'ll check its status with the bank now.':/date|change/.test(q)?'Tell me the new dates and I\'ll check them with the host.':/pay/.test(q)?'If money left your account, it is either confirmed or refunded automatically within 48 hours.':'Someone from the team will reply here shortly.'}`}}
+function reply(x,text,att,bk){return B.supReply(text,att,bk)}
 
 function send(x,raw,att=[],bk=null,custom=null){let text=raw.trim();const masked=text.replace(/(\+?\d[\d\s-]{8,}\d)/g,'••••••••••').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g,'••••@••••');
   $('#warn').hidden=masked===text;text=masked;

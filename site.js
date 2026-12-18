@@ -112,7 +112,7 @@ const P={
  yt:'<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.5 5 2.5-5 2.5z"/>'
 };
 const ic=(n,s=22,w=1.9)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]||''}</svg>`;
-const logo=(v='')=>`<a class="logo" href="index.html" aria-label="Broopi home"><img src="img/logo-text${v==='white'?'-white':''}.svg?v=52" alt="Broopi" width="2323" height="442"></a>`;
+const logo=(v='')=>`<a class="logo" href="index.html" aria-label="Broopi home"><img src="img/logo-text${v==='white'?'-white':''}.svg?v=53" alt="Broopi" width="2323" height="442"></a>`;
 
 /* ---------- sample data ---------- */
 const CATS=[
@@ -369,7 +369,7 @@ const coMiss=()=>CO_F.filter(([k])=>!payCfg().co[k]).map(x=>x[1]);
 function invNo(id){const t=trips(),i=t.findIndex(x=>x.id===id);if(i<0)return '';if(!t[i].inv){const m=Math.max(2000,...t.map(x=>+String(x.inv||'').split('/').pop()||0));t[i].inv=`BRP/26-27/${String(m+1).padStart(6,'0')}`;try{localStorage.setItem('broopi-trips',JSON.stringify(t))}catch(_){}}return t[i].inv}
 const dfull=d=>new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
 function docHead(title,no,at){const c=payCfg().co,m=coMiss();
-  return `${m.length?`<p class="pdraft"><b>Draft.</b> Not yet provided by Broopi: ${m.map(x=>x==='GSTIN'||x==='CIN'?x:x.toLowerCase()).join(', ')}.</p>`:''}<div class="pdh"><div><img src="${c.logo||'img/logo-text.svg?v=52'}" alt="Broopi">${c.name?`<p><b>${esc(c.name)}</b></p>`:''}<p>${[c.addr&&esc(c.addr),c.gstin&&'GSTIN '+esc(c.gstin),c.cin&&'CIN '+esc(c.cin),c.email&&esc(c.email)].filter(Boolean).join('<br>')}</p></div><div class="r"><h3>${title}</h3><p>${no}<br>${dfull(at)}</p></div></div>`}
+  return `${m.length?`<p class="pdraft"><b>Draft.</b> Not yet provided by Broopi: ${m.map(x=>x==='GSTIN'||x==='CIN'?x:x.toLowerCase()).join(', ')}.</p>`:''}<div class="pdh"><div><img src="${c.logo||'img/logo-text.svg?v=53'}" alt="Broopi">${c.name?`<p><b>${esc(c.name)}</b></p>`:''}<p>${[c.addr&&esc(c.addr),c.gstin&&'GSTIN '+esc(c.gstin),c.cin&&'CIN '+esc(c.cin),c.email&&esc(c.email)].filter(Boolean).join('<br>')}</p></div><div class="r"><h3>${title}</h3><p>${no}<br>${dfull(at)}</p></div></div>`}
 const docRow=(l,r,b,a,c='')=>`<tr${c?` class="${c}"`:''}><td>${l}</td><td>${r}</td><td class="num">${b}</td><td class="num">${a}</td></tr>`;
 const docKV=L=>`<div class="pdk">${L.map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('')}</div>`;
 /* d: {no,at,id,ref,method,paid,guest:{n,email,gst},stay,q,ci,co,guests,owner} ; cn: {amt,why,inv} for a credit note */
@@ -470,10 +470,32 @@ function drawMe(){
    :L('user','<b>Log in or sign up</b>','login')+L('heart','Wishlists','wish')+L('help','Help Centre','help')+'<div class="msep"></div>'+lang+'<div class="msep"></div>'+lcard+L('gift','Refer a Friend','refer');
   drawTabs();applyLang();
 }
+/* Broopi Support: one chat for the guest, shown in Messages and on the Help page (client, 18 Dec) */
+const supWelcome=me=>`Hi ${me}! Welcome to Broopi 👋\nI'm Kavya from guest support. Every home on Broopi is checked in person by our team before it goes live.\nIf anything about a booking, payment or refund is unclear, message us here. We're online 7 AM – 11 PM, every day.`;
+function supReply(text,att,bk){const q=String(text||'').toLowerCase(),me=(user||{}).first||'';
+  if(!q.trim()&&att&&att.length)return {who:'Kavya',text:`Thanks ${me}, we've got your file${att.length>1?'s':''}. We'll look and reply here shortly.`};
+  if(!q.trim()&&bk)return {who:'Kavya',text:`Thanks ${me}, I can see booking ${bk}. What would you like help with?`};
+  return {who:'Kavya',text:`Thanks ${me}! ${/refund/.test(q)?'Refunds reach your account 5–7 working days after cancellation. I\'ll check its status with the bank now.':/date|change/.test(q)?'Tell me the new dates and I\'ll check them with the host.':/pay/.test(q)?'If money left your account, it is either confirmed or refunded automatically within 48 hours.':'Someone from the team will reply here shortly.'}`}}
+const supOnline=(d=new Date())=>d.getHours()>=7&&d.getHours()<23;
+/* guest tickets: stored with the admin dashboard's tickets (broopi-admin.newtk), so the team sees them under Tickets and their replies come back here */
+const TK_SLA={Urgent:1,High:4,Medium:24,Low:48};
+const adminLS=()=>{try{return JSON.parse(localStorage.getItem('broopi-admin')||'{}')||{}}catch(_){return {}}};
+const meName=()=>user?(((user.first||'')+' '+(user.last||'')).trim()||'Guest'):'Guest',meId=()=>user?(user.phone||user.email||meName()):'';
+function myTickets(){if(!user)return [];const A=adminLS(),uid=meId(),who=meName();
+  return (A.newtk||[]).filter(t=>t.src==='Customer'&&(t.uid?t.uid===uid:t.who===who)).map(t=>{const o=(A.tk||{})[t.id]||{};return {...t,...o,log:(o.log||t.log||[]).filter(l=>!l.internal)}}).sort((a,b)=>b.at-a.at)}
+function addTicket({cat,sub,text,bk='',pri='Medium',files=[]}){const A=adminLS(),who=meName(),id='TKT-'+String(Date.now()).slice(-5),now=Date.now();
+  A.newtk=A.newtk||[];A.newtk.push({id,src:'Customer',uid:meId(),who,cat,sub,pri,st:'Open',at:now,as:'',bk,log:[{by:who,t:now,text:text+(files.length?`\n📎 ${files.join(', ')}`:'')}]});
+  localStorage.setItem('broopi-admin',JSON.stringify(A));return id}
+function ticketUpdate(id,fn){const A=adminLS(),base=(A.newtk||[]).find(t=>t.id===id);if(!base)return false;A.tk=A.tk||{};
+  const o=A.tk[id];if(o&&o.log)fn(o,base);else{const was=base.st;fn(base,base);if(o&&base.st!==was)o.st=base.st}
+  localStorage.setItem('broopi-admin',JSON.stringify(A));return true}
+const ticketReply=(id,text)=>ticketUpdate(id,(o,b)=>{o.log.push({by:meName(),t:Date.now(),text});const st=o.st||b.st;if(/^Waiting|Resolved/.test(st))o.st='Open'});
+const ticketClose=id=>ticketUpdate(id,o=>{o.log.push({by:meName(),t:Date.now(),text:'Marked as solved by the guest.'});o.st='Resolved'});
 /* notifications: built from the guest's own bookings, reviews and profile; read and dismissed state lives in broopi-ntf */
 const NTF=()=>{try{return Object.assign({r:{},x:{}},JSON.parse(localStorage.getItem('broopi-ntf')||'{}'))}catch(_){return {r:{},x:{}}}};
 function notifs(){if(!user)return [];const S=NTF(),L=[],day=864e5,dd=d=>d.toLocaleDateString('en-IN',{day:'numeric',month:'short'});
   const push=(id,at,o)=>{if(!S.x[id])L.push({id,at:+new Date(at),un:!S.r[id],...o})};
+  myTickets().forEach(t=>{const l=[...t.log].reverse().find(x=>x.by!==t.who);if(l)push('tk-'+t.id+'-'+l.t,l.t,{i:'help',t:`Broopi support replied to ticket ${t.id}: ${esc(t.sub)}.`,h:'help.html?tk='+encodeURIComponent(t.id)})});
   push('welcome',user.since||Date.now(),{i:'shield',t:`Welcome to Broopi, ${esc(user.first)}. Booking updates, host replies and stay reminders show up here.`,h:'index.html'});
   if(user.idk)push('idv',user.idAt||user.since||Date.now(),{i:'check',t:'Your identity is verified. Hosts now see the Identity verified badge on your profile.',h:'me.html'});
   let rv={},ms={},rd={};try{rv=JSON.parse(localStorage.getItem('broopi-reviews')||'{}')}catch(_){}
@@ -523,7 +545,7 @@ function initHeader(o={}){
     if(k==='login')openAuth();else if(k==='logout'){saveUser(null);drawMe();drawBell();toast('You have logged out.')}
     else if(k==='wish')location.href='wish.html';
     else if(k==='notes')location.href='notifications.html';
-    else if(k==='help')location.href='index.html#help';
+    else if(k==='help')location.href='help.html';
     else if({trips:1,msgs:1,profile:1,settings:1,owner:1}[k])location.href={trips:'trips.html',msgs:'messages.html',profile:'me.html',settings:'profile.html',owner:'owner.html'}[k];
     else toast({trips:'Your trips and booking history open here in the live site.',msgs:'Your chats with hosts and Broopi Support open here.',profile:'Your profile page opens here in the live site.',settings:'Account settings open here in the live site.',help:'The Help Centre opens here in the live site.',refer:'Referrals are not part of this design preview yet.'}[k]||'Coming soon.')});
   $$('a.nl[href="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toast('City tours and experiences are coming soon to Broopi.')}));
@@ -541,7 +563,7 @@ function footerHTML(){
   <nav class="fcols" aria-label="Footer">
   ${col('Explore',[L('index.html?cat=all#stays','All stays',' data-cat="all"'),L('index.html?cat=homes#stays','Homes',' data-cat="homes"'),L('index.html?cat=villa#stays','Villas',' data-cat="villa"'),L('index.html#areas','Bengaluru areas'),L('search.html?where=Bengaluru','Search all stays')])}
   ${col('For owners',[L('list-your-property.html','List your property'),L('owner.html','Owner dashboard'),L('list-your-property.html#steps','How onboarding works')])}
-  ${col('Support',[L('index.html#help','Help centre'),L('trips.html','Your trips'),L('messages.html','Message support')])}
+  ${col('Support',[L('help.html','Help centre'),L('trips.html','Your trips'),L('messages.html','Message support')])}
   ${col('Company',[L('index.html#how','How Broopi works'),L('login.html?next=admin.html','Broopi staff login')])}
   ${col('Legal',[soon('Terms of use'),soon('Privacy policy'),soon('Cancellation policy'),soon('Grievance redressal')])}
   </nav></div>
@@ -812,7 +834,7 @@ function sideDrag(){const sh=$('.osh'),sd=$('#side');if(!sh||!sd||$('.sgrip'))re
   g.addEventListener('keydown',e=>{const w=clamp(want),n={ArrowLeft:w-10,ArrowRight:w+10,Home:MIN,End:max(),Enter:DEF}[e.key];if(n===undefined)return;e.preventDefault();to(n);keep()});
   addEventListener('resize',show);show()}
 
-window.B={nearest,kmText,APOS,maskC,partyRule,stayReviews,RZP,$,$$,esc,inr,inr2,payCfg,savePay,payRule,face,add2,ownShare,payLines,ownLines,lineHTML,sumLines,taxOf,sheet,priceSheet,notice,wait,DOTS,PAYST,RFST,XFER,POLICY,ownSt,payoutOf,cxAt,rfNo,rfSum,refundOf,otherRefunds,tripRefund,rfText,batchDoc,dOf,CO_F,coMiss,invNo,invoiceDoc,statementDoc,savePDF,U,pic,ic,logo,dashMenu,dashPop,sideDrag,CATS,TYPES,NEAR,TRENDING,GETAWAYS,AREAS,LOCS,NORTH,STAYS,GAL,AMEN,AM_IC,HOSTS,OFFERS,
+window.B={supWelcome,supReply,supOnline,TK_SLA,myTickets,addTicket,ticketReply,ticketClose,nearest,kmText,APOS,maskC,partyRule,stayReviews,RZP,$,$$,esc,inr,inr2,payCfg,savePay,payRule,face,add2,ownShare,payLines,ownLines,lineHTML,sumLines,taxOf,sheet,priceSheet,notice,wait,DOTS,PAYST,RFST,XFER,POLICY,ownSt,payoutOf,cxAt,rfNo,rfSum,refundOf,otherRefunds,tripRefund,rfText,batchDoc,dOf,CO_F,coMiss,invNo,invoiceDoc,statementDoc,savePDF,U,pic,ic,logo,dashMenu,dashPop,sideDrag,CATS,TYPES,NEAR,TRENDING,GETAWAYS,AREAS,LOCS,NORTH,STAYS,GAL,AMEN,AM_IC,HOSTS,OFFERS,
  toast,showP,hideP,toggleP,place,Cal,Guests,guestText,guestN,today,addDays,addMonths,iso,fmt,fmtL,range,nightsOf,card,title,rating,rnum,beds,initHeader,applyLang,
  wished:id=>W.has(id),setWish,notifs,ntfMark,ntfDate,listingStatus,isVerified,featuredStays,user:()=>user,setUser:u=>{saveUser(u);drawMe()},gate,allTrips,saveTrip,CLEAN,BLOCKED,isFree,quote,trips,offerFor,hostOf,openAuth,authFlow,ownerFlow,owners,saveOwner,addOwner,issueLogin,ownerUser,ownerOut,pwHash,pwBad,syncStays,liveStays,photosOf,DEMO_OWN,logOut:()=>saveUser(null)};
 }

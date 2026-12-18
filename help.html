@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Help centre · Broopi</title>
+<meta name="description" content="Broopi help centre: chat with Broopi support, raise a ticket, follow ticket updates and find answers about bookings, payments, refunds, check-in and safety.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=53">
+<style>
+/* guest help centre (client, 18 Dec): tickets, ticket updates and the Broopi support chat in one place */
+body{background:var(--tint)}
+.hp{padding-top:18px;padding-bottom:70px}
+/* hero */
+.hh{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:center;padding:34px 36px;border-radius:28px;background:linear-gradient(125deg,#2b0f5c 0%,#5a17b0 55%,#9b38e0 100%);color:#fff}
+.hh::after{content:"";position:absolute;right:-80px;top:-90px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.16),transparent 65%);pointer-events:none}
+.hh small.k{font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:12px;color:rgba(255,255,255,.8)}
+.hh h1{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02em;color:#fff;margin:6px 0 6px;line-height:1.1}
+.hh p{margin:0 0 18px;color:rgba(255,255,255,.86);font-size:16px}
+.srch{position:relative;max-width:560px}
+.srch input{width:100%;height:56px;border:0;border-radius:16px;padding:0 18px 0 50px;font:inherit;font-size:16px;color:#1e1446;background:#fff;box-shadow:0 14px 30px -16px rgba(10,0,40,.7)}
+.srch input:focus{outline:3px solid rgba(255,255,255,.55);outline-offset:2px}
+.srch svg{position:absolute;left:17px;top:50%;transform:translateY(-50%);color:var(--brand)}
+.pqs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pqs button{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;min-height:34px;padding:0 13px;font-weight:600;font-size:13px}
+.pqs button:hover{background:rgba(255,255,255,.22)}
+.stc{position:relative;z-index:1;padding:20px;border-radius:22px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.stc .sup{display:flex;align-items:center;gap:12px}
+.stc .sup i{position:relative;width:48px;height:48px;border-radius:14px;background:#fff;color:var(--brand);display:grid;place-items:center;flex:none}
+.stc .sup i::after{content:"";position:absolute;right:-3px;bottom:-3px;width:14px;height:14px;border-radius:50%;background:#9aa0b4;border:3px solid #6a22c4}
+.stc .sup i.on::after{background:#22c55e}
+.stc b{display:block;font-size:16px;color:#fff}
+.stc small{display:block;font-size:13px;color:rgba(255,255,255,.8)}
+.stc .row{display:flex;justify-content:space-between;gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.18);font-size:13.5px;color:rgba(255,255,255,.85)}
+.stc .row b{display:inline;font-size:13.5px}
+/* action cards */
+.ac3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.ac3 button{position:relative;display:flex;align-items:center;gap:14px;min-height:84px;padding:14px 18px;border-radius:20px;background:#fff;border:1.5px solid var(--line);text-align:left;color:#1e1446;transition:border-color .2s,box-shadow .2s,transform .2s}
+.ac3 button:hover{border-color:var(--brand);box-shadow:0 14px 30px -22px rgba(122,31,201,.8);transform:translateY(-1px)}
+.ac3 i{width:48px;height:48px;border-radius:14px;background:var(--tint2);color:var(--brand);display:grid;place-items:center;flex:none}
+.ac3 button:first-child i{background:var(--grad);color:#fff}
+.ac3 b{display:block;font-size:16px}
+.ac3 small{display:block;font-size:13px;color:var(--muted);margin-top:1px}
+.ac3 em{position:absolute;right:14px;top:12px;min-width:22px;height:22px;padding:0 7px;border-radius:11px;background:var(--brand);color:#fff;font-style:normal;font-weight:800;font-size:12px;display:grid;place-items:center}
+.sfy{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px 16px;border-radius:16px;background:#fff1f3;border:1px solid #fecdd6;color:#7d1230;font-size:14px}
+.sfy svg{color:#be123c;flex:none}
+.sfy a,.sfy button{color:#be123c;font-weight:800;text-decoration:underline;background:none;border:0;padding:0;font-size:inherit}
+/* tickets + chat */
+.pv2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start;margin-top:22px}
+.cdx{padding:22px;border-radius:22px;background:#fff;border:1px solid var(--line)}
+.tkhd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.tkhd h2{display:flex;align-items:center;gap:10px;font-size:19px;color:#1e1446}
+.tkhd h2 svg{color:var(--brand)}
+.tkhd .btn{min-height:40px;padding:0 14px;font-size:14px}
+.tkf{display:flex;gap:6px;margin-bottom:12px}
+.tkf button{min-height:34px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line2);background:#fff;font-weight:700;font-size:13px;color:var(--ink2)}
+.tkf button[aria-pressed=true]{border-color:var(--brand);background:var(--tint2);color:var(--brand)}
+.tkl{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.tk{border:1px solid var(--line);border-radius:18px;background:#fff;overflow:hidden;transition:border-color .2s}
+.tk.open{border-color:var(--brand)}
+.tkh{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:0;background:none;text-align:left;color:#1e1446}
+.tkh .ti{width:40px;height:40px;border-radius:12px;background:var(--tint2);color:var(--brand);display:grid;place-items:center;flex:none}
+.tkh .ti.u{background:#ffe4ea;color:#be123c}
+.tkh>span:not(.ti):not(.chip2){flex:1;min-width:0}
+.tkh b{display:block;font-size:14.5px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tkh small{display:block;font-size:12.5px;color:var(--muted)}
+.tkh .nw{display:inline-block;width:8px;height:8px;border-radius:50%;background:#e11d48;margin-left:6px;vertical-align:middle}
+.tkb{padding:0 14px 14px;display:grid;gap:12px}
+.tkb[hidden]{display:none}
+.tsp{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:12px 6px 2px;border-top:1px solid var(--line)}
+.tsp li{position:relative;list-style:none;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:12.5px;font-weight:700;color:var(--muted)}
+.tsp li::before{content:"";position:absolute;top:11px;left:calc(-50% + 14px);right:calc(50% + 14px);height:2px;background:var(--line2)}
+.tsp li:first-child::before{display:none}
+.tsp li.ok::before,.tsp li.now::before{background:var(--brand)}
+.tsp i{width:24px;height:24px;border-radius:50%;background:var(--tint2);display:grid;place-items:center;position:relative}
+.tsp li.ok i{background:var(--grad);color:#fff}
+.tsp li.now i{background:#fff;box-shadow:0 0 0 2px var(--brand)}
+.tsp li.ok,.tsp li.now{color:#1e1446}
+.eta{margin:0;display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:12px;background:var(--tint);font-size:13px;color:var(--ink2)}
+.eta svg{color:var(--brand);flex:none}
+.eta.w{background:#fff7e0;color:#7a4b00}
+.eta.w svg{color:#a35c00}
+.eta a{color:var(--brand);font-weight:700}
+.tlg{display:grid;gap:8px}
+.tlg div{padding:10px 12px;border-radius:14px;background:var(--tint);font-size:14px;color:#1e1446;white-space:pre-line;overflow-wrap:anywhere;max-width:88%}
+.tlg div.mine{justify-self:end;background:#efe4fd}
+.tlg small{display:block;font-size:11.5px;color:var(--muted);font-weight:700;margin-bottom:3px;white-space:normal}
+.trp{display:flex;gap:8px;align-items:flex-end}
+.trp textarea{flex:1;min-height:44px;max-height:140px;resize:none;border:1.5px solid var(--line2);border-radius:14px;padding:11px 14px;font:inherit;font-size:14.5px;color:#1e1446;background:#fff}
+.trp textarea:focus{outline:0;border-color:var(--brand)}
+.trp .btn{min-height:44px;padding:0 16px}
+.tka{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.tka button{border:0;background:none;color:var(--brand);font-weight:700;font-size:13.5px;min-height:36px;padding:0}
+.emp{text-align:center;padding:28px 16px;border-radius:18px;border:1.5px dashed var(--line2)}
+.emp i{width:56px;height:56px;border-radius:18px;background:var(--tint2);color:var(--brand);display:grid;place-items:center;margin:0 auto 10px}
+.emp b{display:block;color:#1e1446;font-size:16px}
+.emp p{color:var(--muted);font-size:14px;margin:4px 0 14px}
+/* chat */
+.chp{padding:0;display:flex;flex-direction:column;height:640px;overflow:hidden;position:sticky;top:96px}
+.chh{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.chh i{position:relative;width:44px;height:44px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;flex:none}
+.chh i::after{content:"";position:absolute;right:0;bottom:0;width:12px;height:12px;border-radius:50%;background:#9aa0b4;border:2px solid #fff}
+.chh i.on::after{background:#22c55e}
+.chh>span{flex:1;min-width:0}
+.chh b{display:flex;align-items:center;gap:6px;font-size:16px;color:#1e1446}
+.chh b svg{color:var(--brand)}
+.chh small{display:block;font-size:12.5px;color:var(--muted)}
+.chh a{font-size:13px;font-weight:700;color:var(--brand);white-space:nowrap}
+.cm{flex:1;overflow-y:auto;padding:16px 18px;display:flex;flex-direction:column;gap:8px;background:linear-gradient(180deg,#fbf8ff,#fff)}
+.cm .day{align-self:center;font-size:11.5px;font-weight:700;color:var(--muted);padding:3px 10px;border-radius:999px;background:#f1ebfa;margin:6px 0}
+.cm .who{font-size:11.5px;font-weight:700;color:var(--muted);margin:4px 0 -4px 4px}
+.cm .b{max-width:82%;padding:10px 13px;border-radius:16px;font-size:14px;line-height:1.45;white-space:pre-line;overflow-wrap:anywhere;color:#1e1446;background:#fff;border:1px solid var(--line);border-bottom-left-radius:6px}
+.cm .b.mine{align-self:flex-end;background:var(--grad);color:#fff;border:0;border-bottom-left-radius:16px;border-bottom-right-radius:6px}
+.cm .b time{display:block;font-size:11px;opacity:.65;margin-top:3px;text-align:right}
+.cm .sys{align-self:center;font-size:12.5px;color:var(--muted);text-align:center}
+.typ{display:inline-flex;gap:4px;padding:12px 14px;border-radius:16px;background:#fff;border:1px solid var(--line);align-self:flex-start}
+.typ i{width:7px;height:7px;border-radius:50%;background:#b9a6d8;animation:ty 1s infinite}
+.typ i:nth-child(2){animation-delay:.15s}.typ i:nth-child(3){animation-delay:.3s}
+@keyframes ty{50%{transform:translateY(-4px);opacity:.5}}
+.qr{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 18px 0}
+.qr button{flex:none;min-height:34px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line2);background:#fff;font-weight:600;font-size:13px;color:var(--ink2)}
+.qr button:hover{border-color:var(--brand);color:var(--brand)}
+.cmp{display:flex;gap:8px;align-items:flex-end;padding:10px 18px 16px}
+.cmp textarea{flex:1;min-height:46px;max-height:120px;resize:none;border:1.5px solid var(--line2);border-radius:16px;padding:12px 14px;font:inherit;font-size:15px;color:#1e1446}
+.cmp textarea:focus{outline:0;border-color:var(--brand)}
+.cmp .snd{width:46px;height:46px;border-radius:50%;border:0;background:var(--grad);color:#fff;display:grid;place-items:center;flex:none}
+.cmp .snd:disabled{opacity:.4}
+.mwarn{margin:0 18px;font-size:12.5px;color:#a35c00}
+.mwarn[hidden]{display:none}
+.gt{padding:28px 22px;border-radius:22px;background:#fff;border:1px solid var(--line);text-align:center;margin-top:22px}
+.gt i{width:56px;height:56px;border-radius:18px;background:var(--tint2);color:var(--brand);display:grid;place-items:center;margin:0 auto 10px}
+.gt h2{font-size:19px;color:#1e1446}
+.gt p{color:var(--muted);margin:4px auto 14px;max-width:460px}
+/* topics */
+.tp2{margin-top:28px}
+.tp2>h2{font-size:22px;color:#1e1446;margin-bottom:4px}
+.tp2>p{color:var(--muted);margin:0 0 14px}
+.tgr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tcat{padding:18px;border-radius:20px;background:#fff;border:1px solid var(--line)}
+.tcat h3{display:flex;align-items:center;gap:10px;font-size:16px;color:#1e1446;margin-bottom:8px}
+.tcat h3 i{width:36px;height:36px;border-radius:11px;background:var(--tint2);color:var(--brand);display:grid;place-items:center;flex:none}
+.tcat details{border-top:1px solid var(--line)}
+.tcat details:first-of-type{border-top:0}
+.tcat summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px;padding:6px 0;cursor:pointer;font-weight:600;font-size:14px;color:#1e1446;list-style:none}
+.tcat summary::-webkit-details-marker{display:none}
+.tcat summary svg{flex:none;color:var(--muted);transition:transform .2s}
+.tcat details[open] summary svg{transform:rotate(180deg);color:var(--brand)}
+.tcat details p{margin:0 0 12px;font-size:13.5px;color:var(--ink2);line-height:1.55}
+.tcat details p a{color:var(--brand);font-weight:700}
+.tcat mark{background:#fff0a8;color:inherit;border-radius:3px}
+.nores{display:none;padding:20px;border-radius:18px;background:#fff;border:1.5px dashed var(--line2);text-align:center;color:var(--muted)}
+.nores.on{display:block}
+.nores button{color:var(--brand);font-weight:800;background:none;border:0;padding:0;font-size:inherit;text-decoration:underline}
+.tnote{margin-top:14px;font-size:13px;color:var(--muted)}
+/* new ticket dialog */
+dialog.tdl{width:min(620px,calc(100vw - 24px));max-height:calc(100dvh - 32px);overflow:auto}
+.tdh{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px;background:#fff;border-bottom:1px solid var(--line)}
+.tdh h2{font-size:18px;color:#1e1446}
+.tdb{padding:18px 22px 22px;display:grid;gap:16px}
+.fl2>span{display:block;font-weight:700;font-size:14px;color:#1e1446;margin-bottom:8px}
+.fl2>span small{font-weight:500;color:var(--muted)}
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.cats label{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:78px;padding:8px 4px;border-radius:14px;border:1.5px solid var(--line2);text-align:center;font-weight:600;font-size:12.5px;line-height:1.25;color:var(--ink2);cursor:pointer;transition:border-color .15s,background .15s}
+.cats label svg{color:var(--brand)}
+.cats input{position:absolute;opacity:0;pointer-events:none}
+.cats label:has(input:checked){border-color:var(--brand);background:var(--tint2);color:var(--brand)}
+.cats label:has(input:focus-visible){outline:2px solid var(--brand);outline-offset:2px}
+.cats label.u svg{color:#be123c}
+.fl2 select,.fl2 input[type=text],.fl2 textarea{width:100%;border:1.5px solid var(--line2);border-radius:14px;padding:0 14px;font:inherit;font-size:15px;color:#1e1446;background:#fff}
+.fl2 select,.fl2 input[type=text]{height:48px}
+.fl2 textarea{min-height:120px;padding:12px 14px;resize:vertical}
+.fl2 select:focus,.fl2 input:focus,.fl2 textarea:focus{outline:0;border-color:var(--brand);box-shadow:0 0 0 4px rgba(149,18,207,.1)}
+.fl2 .ccnt{display:block;text-align:right;font-size:12px;color:var(--muted);margin-top:4px}
+.upl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.upl label{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 14px;border-radius:12px;border:1.5px dashed var(--line2);font-weight:700;font-size:13.5px;color:var(--brand);cursor:pointer}
+.upl input{position:absolute;opacity:0;width:1px;height:1px}
+.upl small{font-size:12.5px;color:var(--muted)}
+.pri{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:var(--tint);font-size:13.5px;color:var(--ink2)}
+.pri svg{color:var(--brand);flex:none}
+.pri.u{background:#fff1f3;color:#7d1230}
+.pri.u svg{color:#be123c}
+.ferr{margin:0;color:#be123c;font-weight:600;font-size:13px}
+.ferr:empty{display:none}
+.dbt{display:flex;gap:10px}
+.dbt .btn{flex:1;min-height:50px}
+.tok{text-align:center;padding:10px 4px 4px}
+.tok i{width:64px;height:64px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;margin:0 auto 12px;box-shadow:0 12px 24px -12px rgba(122,31,201,.9)}
+.tok h3{font-size:20px;color:#1e1446}
+.tok p{color:var(--ink2);margin:6px auto 0;max-width:420px;font-size:14.5px}
+.tok code{font-family:inherit;font-weight:800;color:var(--brand)}
+@media(prefers-reduced-motion:reduce){.typ i{animation:none}}
+@media(max-width:1060px){.tgr{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){
+ .hh{grid-template-columns:1fr;padding:26px 22px}
+ .pv2{grid-template-columns:minmax(0,1fr)}
+ .pv2>[data-pane]:not(.on){display:none}
+ .chp{position:static;height:560px}
+}
+/* phone: the same size system as the other phone pages (v51) */
+@media(max-width:640px){
+ .hp{padding-top:8px;padding-bottom:28px}
+ .hh{padding:18px 16px;border-radius:16px;gap:14px}
+ .hh::after{width:200px;height:200px;right:-70px;top:-70px}
+ .hh small.k{font-size:11px}
+ .hh h1{font-size:22px;margin:4px 0}
+ .hh p{font-size:13.5px;margin-bottom:12px}
+ .srch input{height:48px;border-radius:12px;font-size:16px;padding-left:44px}
+ .srch svg{left:14px;width:18px;height:18px}
+ .pqs{gap:6px;margin-top:10px}
+ .pqs button{min-height:32px;padding:0 11px;font-size:12.5px}
+ .stc{padding:12px;border-radius:14px}
+ .stc .sup{gap:10px}
+ .stc .sup i{width:38px;height:38px;border-radius:11px}
+ .stc .sup i svg{width:19px;height:19px}
+ .stc b{font-size:14px}
+ .stc small{font-size:12px}
+ .stc .row{margin-top:10px;padding-top:10px;font-size:12.5px}
+ .stc .row b{font-size:12.5px}
+ .ac3{gap:8px;margin-top:12px}
+ .ac3 button{flex-direction:column;justify-content:center;text-align:center;gap:6px;min-height:0;padding:12px 4px;border-radius:14px}
+ .ac3 button[aria-pressed=true]{border-color:var(--brand);background:#fbf7ff}
+ .ac3 i{width:38px;height:38px;border-radius:12px}
+ .ac3 i svg{width:19px;height:19px}
+ .ac3 b{font-size:13px}
+ .ac3 small{display:none}
+ .ac3 em{right:8px;top:8px;min-width:19px;height:19px;font-size:11px;padding:0 5px}
+ .sfy{margin-top:10px;padding:10px 12px;border-radius:12px;font-size:12.5px;gap:10px;align-items:flex-start}
+ .sfy svg{width:18px;height:18px;margin-top:1px}
+ .pv2{gap:12px;margin-top:12px}
+ .cdx{padding:14px;border-radius:16px}
+ .tkhd{margin-bottom:10px}
+ .tkhd h2{font-size:16px;gap:8px}
+ .tkhd h2 svg{width:19px;height:19px}
+ .tkhd .btn{min-height:38px;padding:0 12px;font-size:13px}
+ .tkf{margin-bottom:10px}
+ .tkf button{min-height:32px;padding:0 11px;font-size:12.5px}
+ .tkl{gap:8px}
+ .tk{border-radius:14px}
+ .tkh{padding:10px;gap:10px}
+ .tkh .ti{width:34px;height:34px;border-radius:10px}
+ .tkh .ti svg{width:17px;height:17px}
+ .tkh b{font-size:13.5px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+ .tkh small{font-size:12px}
+ .tkb{padding:0 10px 10px;gap:10px}
+ .tsp li{font-size:11.5px;gap:5px}
+ .eta{font-size:12.5px;padding:8px 10px;border-radius:10px}
+ .tlg div{font-size:13px;padding:8px 10px;border-radius:12px}
+ .tlg small{font-size:11px}
+ .trp textarea{min-height:42px;border-radius:12px;font-size:16px;padding:9px 12px}
+ .trp .btn{min-height:42px;padding:0 12px;font-size:13.5px}
+ .tka button{font-size:12.5px}
+ .emp{padding:20px 12px;border-radius:14px}
+ .emp i{width:46px;height:46px;border-radius:14px}
+ .emp b{font-size:14.5px}
+ .emp p{font-size:13px;margin-bottom:12px}
+ .emp .btn{min-height:42px;font-size:14px}
+ .chp{height:min(540px,calc(100dvh - 150px));border-radius:16px}
+ .chh{padding:10px 12px;gap:10px}
+ .chh i{width:38px;height:38px}
+ .chh i svg{width:19px;height:19px}
+ .chh b{font-size:14.5px}
+ .chh small{font-size:11.5px}
+ .chh a{font-size:12px}
+ .cm{padding:12px;gap:6px}
+ .cm .b{font-size:13.5px;padding:8px 11px;border-radius:14px}
+ .qr{padding:8px 12px 0}
+ .qr button{min-height:32px;font-size:12.5px;padding:0 11px}
+ .cmp{padding:8px 12px 12px}
+ .cmp textarea{min-height:44px;border-radius:14px;font-size:16px;padding:10px 12px}
+ .cmp .snd{width:44px;height:44px}
+ .mwarn{margin:0 12px;font-size:12px}
+ .gt{padding:20px 14px;border-radius:16px;margin-top:12px}
+ .gt i{width:46px;height:46px;border-radius:14px}
+ .gt h2{font-size:16px}
+ .gt p{font-size:13px}
+ .tp2{margin-top:18px}
+ .tp2>h2{font-size:17px}
+ .tp2>p{font-size:13px;margin-bottom:10px}
+ .tgr{grid-template-columns:1fr;gap:10px}
+ .tcat{padding:12px 14px;border-radius:16px}
+ .tcat h3{font-size:14.5px;gap:8px;margin-bottom:4px}
+ .tcat h3 i{width:30px;height:30px;border-radius:9px}
+ .tcat h3 i svg{width:16px;height:16px}
+ .tcat summary{min-height:44px;font-size:13.5px}
+ .tcat details p{font-size:13px;margin-bottom:10px}
+ .tnote{font-size:12px}
+ .tdh{padding:8px 10px 8px 16px}
+ .tdh h2{font-size:16px}
+ .tdb{padding:14px 16px 16px;gap:12px}
+ .fl2>span{font-size:13.5px;margin-bottom:6px}
+ .cats{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ .cats label{min-height:64px;font-size:11.5px;border-radius:12px;gap:4px;padding:6px 2px}
+ .cats label svg{width:18px;height:18px}
+ .fl2 select,.fl2 input[type=text]{height:46px;border-radius:12px;font-size:16px}
+ .fl2 textarea{min-height:100px;border-radius:12px;font-size:16px}
+ .upl label{min-height:40px;font-size:13px}
+ .upl small{font-size:12px}
+ .pri{padding:10px 12px;border-radius:12px;font-size:12.5px}
+ .dbt{gap:8px}
+ .dbt .btn{min-height:44px;font-size:14px}
+ .tok i{width:52px;height:52px}
+ .tok h3{font-size:17px}
+ .tok p{font-size:13.5px}
+}
+@media(max-width:360px){
+ .cats{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .ac3 b{font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="pv">Broopi design preview<span class="pvl"> · stays, prices, reviews and offers are</span><span class="pvs"> ·</span> sample content</div>
+<header class="top" id="top"></header>
+<main class="wrap hp" id="pg"></main>
+<dialog class="td tdl" id="nt" aria-labelledby="ntT"></dialog>
+<footer id="foot"></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="site.js?v=53"></script>
+<script>
+{
+const {$,$$,esc,ic,toast,allTrips}=B;
+B.initHeader({});
+const LS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')??d}catch(_){return d}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(_){return false}};
+const P=new URLSearchParams(location.search);
+const tm=t=>new Date(t).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'});
+const dayOf=t=>{const d=new Date(t),n=new Date();n.setHours(0,0,0,0);const x=new Date(d);x.setHours(0,0,0,0);const k=Math.round((n-x)/864e5);return k===0?'Today':k===1?'Yesterday':d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})};
+const ago=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'just now':m<60?`${m} min ago`:m<1440?`${Math.round(m/60)} h ago`:dayOf(t)};
+const sd=d=>d.toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+
+/* ticket categories: what the guest picks, the team's category, how fast we reply */
+const CATS=[['Booking','cal','A booking','Medium'],['Payment','card','Payment','High'],['Cancellation / refund','rupee','Refund or cancel','High'],['Property issue','home','Problem at the stay','High'],['Safety concern','shield','Safety','Urgent'],['Account','user','My account','Low'],['Other','help','Something else','Medium']];
+const catOf=c=>CATS.find(x=>x[0]===c)||CATS[CATS.length-1];
+const STATUS={Open:['Received','a'],'In progress':['Being handled','b'],'Waiting for customer':['Waiting for you','a'],Escalated:['With our senior team','r'],Resolved:['Solved','g'],Closed:['Closed','n']};
+const stepOf=st=>/Resolved|Closed/.test(st)?3:/In progress|Escalated|Waiting/.test(st)?2:1;
+
+/* help topics: only what Broopi's own pages and policies say */
+const TOPICS=[
+ ['bag','Bookings',[
+  ['Where do I find my booking?','Open <a href="trips.html">My trips</a> and tap <b>View booking</b>. The booking page has your dates, check-in details, host, payment, invoice and cancellation.'],
+  ['Why is my booking "Waiting for host"?','Some homes ask the host to confirm first. The host has 24 hours. If they decline or don\'t reply, your full payment is refunded automatically.'],
+  ['Can I change my dates or guests?','Raise a ticket under <b>A booking</b> or ask in the support chat. We check the new dates with the host and confirm the price difference before anything changes.']]],
+ ['card','Payments',[
+  ['How can I pay?','Payments go through Razorpay: UPI, cards, net banking and wallets. Pay and chat only on Broopi so your payment stays protected.'],
+  ['Money left my account but the booking failed','It is either confirmed or refunded automatically within 48 hours. Please don\'t pay again. If you still see nothing after 48 hours, raise a <b>Payment</b> ticket.'],
+  ['Where is my GST invoice?','Open the booking from <a href="trips.html">My trips</a> and tap <b>Tax invoice (PDF)</b>. Add your GSTIN in <a href="profile.html">Account settings</a> before booking to get it on the invoice.']]],
+ ['rupee','Cancellations and refunds',[
+  ['What is the cancellation policy?','Full refund until 2 PM the day before check-in. 50% refund until check-in. No refund after check-in. Each booking page shows your exact dates.'],
+  ['How long does a refund take?','Refunds reach your account 5–7 working days after the bank confirms. You can see the status on the booking page under <b>Your refund</b>.'],
+  ['The host cancelled my stay','You get a full refund automatically. Our team can help you find a similar verified home: ask in the support chat.']]],
+ ['key','Check-in and your stay',[
+  ['When do I get the address and door code?','24 hours before check-in, your host shares the exact address, smart lock code or caretaker contact, and Wi-Fi in Messages.'],
+  ['What are the check-in and check-out times?','Usually check-in from 2 PM and check-out by 11 AM. Some homes set their own times: your booking page always shows the right ones.'],
+  ['What ID do I need?','Every adult shows a government ID at check-in: Aadhaar, passport, driving licence or voter ID. Couples are welcome with valid ID.']]],
+ ['shield','Safety and trust',[
+  ['Is every home really verified?','Yes. Every Broopi home is checked in person by our team before it goes live.'],
+  ['I feel unsafe during my stay','If you are in danger, call 112 first. Then raise a <b>Safety</b> ticket: it reaches our team as urgent and we reply within 1 hour.'],
+  ['The host asked me to pay outside Broopi','Don\'t pay. Raise a ticket and tell us. Payments outside Broopi are not protected.']]],
+ ['user','Account and reviews',[
+  ['How do I change my phone number or email?','Go to <a href="profile.html">Account settings</a> and edit your details. We confirm the change with a code.'],
+  ['When can I write a review?','After check-out. My trips shows a <b>How was your stay?</b> card: tap a star to start. It takes about 2 minutes.'],
+  ['How do I delete my account?','Go to <a href="profile.html">Account settings</a> and choose <b>Delete account</b>. Bookings that are still upcoming need to be finished or cancelled first.']]]];
+
+let PANE=location.hash==='#tickets'?'tickets':'chat',OPEN=P.get('tk')||'',FILT='open';
+
+function render(){const u=B.user(),on=B.supOnline(),T=u?B.myTickets():[],nOpen=T.filter(t=>!/Resolved|Closed/.test(t.st)).length;
+  $('#pg').innerHTML=`<section class="hh" aria-labelledby="hT"><div style="position:relative;z-index:1"><small class="k">Broopi help centre</small><h1 id="hT">${u?`Hi ${esc(u.first||'there')}, how can we help?`:'How can we help?'}</h1><p>Search answers, chat with our team or raise a ticket and follow it here.</p>
+     <div class="srch">${ic('search',20,2.2)}<input type="search" id="q" placeholder="Search: refund, check-in, invoice…" aria-label="Search help topics" autocomplete="off"></div>
+     <div class="pqs" aria-label="Popular searches">${['Refund','Cancel','Check-in','Invoice','Payment failed'].map(x=>`<button type="button" data-pq="${x}">${x}</button>`).join('')}</div></div>
+    <aside class="stc" aria-label="Support status"><div class="sup"><i class="${on?'on':''}">${ic('chat',22,2.2)}</i><span><b>Broopi Support</b><small>${on?'Online now · usually replies in a few minutes':'Offline now · we reply from 7 AM'}</small></span></div>
+     <div class="row"><span>Hours</span><b>7 AM – 11 PM, every day</b></div><div class="row" style="margin-top:8px;padding-top:8px"><span>Your open tickets</span><b>${u?nOpen:'Log in to see'}</b></div></aside></section>
+   <div class="ac3" role="group" aria-label="Get help">
+    <button type="button" data-go="chat" aria-pressed="${PANE==='chat'}"><i>${ic('chat',22,2.2)}</i><span><b>Chat with us</b><small>Broopi support, here and in Messages</small></span></button>
+    <button type="button" data-go="new"><i>${ic('ticket',22,2.2)}</i><span><b>Raise a ticket</b><small>For anything that needs our team</small></span></button>
+    <button type="button" data-go="tickets" aria-pressed="${PANE==='tickets'}"><i>${ic('doc',22,2.2)}</i><span><b>My tickets</b><small>Status and replies</small></span>${nOpen?`<em aria-label="${nOpen} open">${nOpen}</em>`:''}</button></div>
+   <p class="sfy">${ic('shield',20,2.2)}<span>In danger right now? Call <a href="tel:112">112</a>. Then <button type="button" data-go="new" data-cat="Safety concern">raise a Safety ticket</button>: it reaches our team as urgent.</span></p>
+   <div id="priv"></div>
+   <section class="tp2" id="topics" aria-labelledby="tpT"><h2 id="tpT">Help topics</h2><p>Quick answers to what guests ask most.</p>
+    <div class="tgr" id="tgr">${TOPICS.map(([i,h,qs])=>`<div class="tcat"><h3><i>${ic(i,18,2)}</i>${h}</h3>${qs.map(([q,a])=>`<details><summary><span>${q}</span>${ic('down',18,2.4)}</summary><p>${a}</p></details>`).join('')}</div>`).join('')}</div>
+    <div class="nores" id="nores">No answers match that. <button type="button" data-go="chat">Ask in the chat</button> or <button type="button" data-go="new">raise a ticket</button>.</div>
+    <p class="tnote">Can't find it? Our team replies in the chat from 7 AM to 11 PM. Tickets are answered by priority: safety within 1 hour, payments, refunds and stay problems within 4 hours, everything else within a day.</p></section>`;
+  $('#q').addEventListener('input',e=>search(e.target.value));
+  if(u)drawPriv();else{$('#priv').innerHTML=`<div class="gt"><i>${ic('user',26,2)}</i><h2>Log in for chat and tickets</h2><p>Your chat with Broopi support and your tickets are linked to your account.</p><button type="button" class="btn" id="li">Log in or sign up ${ic('arrow',18,2.4)}</button></div>`;
+    $('#li').addEventListener('click',()=>B.requireSignIn(()=>{render();B.initHeader({})}))}
+}
+
+/* ---------- tickets + chat (logged in) ---------- */
+function drawPriv(){$('#priv').innerHTML=`<div class="pv2"><section class="cdx${PANE==='tickets'?' on':''}" data-pane="tickets" id="tickets" aria-labelledby="tkT"></section><section class="cdx chp${PANE==='chat'?' on':''}" data-pane="chat" id="chat" aria-labelledby="chT"></section></div>`;
+  drawTickets();drawChat()}
+function drawTickets(){const T=B.myTickets(),L=T.filter(t=>FILT==='all'||(FILT==='open')===!/Resolved|Closed/.test(t.st)),seen=LS('broopi-tkseen',{});
+  $('#tickets').innerHTML=`<div class="tkhd"><h2 id="tkT">${ic('ticket',21,2)}My tickets</h2><button type="button" class="btn" data-go="new">${ic('plus',16,2.6)}New ticket</button></div>
+   ${T.length?`<div class="tkf" role="group" aria-label="Show">${[['open','Open'],['done','Solved'],['all','All']].map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${FILT===k}">${l} · ${k==='all'?T.length:T.filter(t=>(k==='open')===!/Resolved|Closed/.test(t.st)).length}</button>`).join('')}</div>`:''}
+   <div class="tkl">${L.length?L.map(t=>tcard(t,seen)).join(''):T.length?`<div class="emp"><b>Nothing here</b><p>${FILT==='open'?'All your tickets are solved.':'No solved tickets yet.'}</p></div>`
+    :`<div class="emp"><i>${ic('ticket',26,2)}</i><b>No tickets yet</b><p>Raise one when something needs our team. You can follow every update here.</p><button type="button" class="btn" data-go="new">Raise a ticket</button></div>`}</div>`;
+  if(OPEN){const c=$(`.tk[data-id="${CSS.escape(OPEN)}"]`);if(c){markSeen(OPEN)}}}
+function tcard(t,seen){const [cn,ci]=[t.cat,catOf(t.cat)[1]],st=STATUS[t.st]||[t.st,'n'],k=stepOf(t.st),op=OPEN===t.id,last=t.log[t.log.length-1],team=t.log.filter(l=>l.by!==t.who),nw=team.length&&team[team.length-1].t>(seen[t.id]||0),done=/Resolved|Closed/.test(t.st);
+  const due=t.at+(B.TK_SLA[t.pri]||24)*36e5,wait=t.st==='Waiting for customer',bk=t.bk&&allTrips().find(x=>x.id===t.bk);
+  return `<article class="tk${op?' open':''}" data-id="${esc(t.id)}"><button type="button" class="tkh" data-tk="${esc(t.id)}" aria-expanded="${op}" aria-controls="tb-${esc(t.id)}"><span class="ti${t.pri==='Urgent'?' u':''}">${ic(ci,19,2)}</span><span><b>${esc(t.sub)}</b><small>${esc(t.id)} · ${esc(cn)} · ${ago(t.at)}${nw?'<span class="nw" aria-label="New reply"></span>':''}</small></span><span class="chip2 ${st[1]}">${st[0]}</span></button>
+   <div class="tkb" id="tb-${esc(t.id)}" ${op?'':'hidden'}>
+    <ol class="tsp" aria-label="Ticket progress">${['Received','Being handled','Solved'].map((l,i)=>`<li class="${i+1<k||done?'ok':i+1===k?'now':''}"><i>${i+1<k||done?ic('check',13,3):''}</i>${l}</li>`).join('')}</ol>
+    ${done?'':wait?`<p class="eta w">${ic('chat',16,2.2)}<span>Our team is waiting for your reply below.</span></p>`:`<p class="eta">${ic('clock',16,2.2)}<span>${t.pri} priority · ${due>Date.now()?`we reply by ${new Date(due).toLocaleString('en-IN',{weekday:'short',hour:'numeric',minute:'2-digit'})}`:'our team is on it'}</span></p>`}
+    ${bk?`<p class="eta">${ic('home',16,2.2)}<span>About <a href="trip.html?b=${encodeURIComponent(bk.id)}">${esc(bk.stay.n)} · ${sd(bk.ciD)} – ${sd(bk.coD)}</a></span></p>`:''}
+    <div class="tlg">${t.log.map(l=>`<div class="${l.by===t.who?'mine':''}"><small>${l.by===t.who?'You':esc(l.by)} · ${dayOf(l.t)}, ${tm(l.t)}</small>${esc(l.text)}</div>`).join('')}</div>
+    ${done?`<div class="tka"><span style="font-size:13px;color:var(--muted)">Solved. Still need help?</span><button type="button" data-ro="${esc(t.id)}">Reopen with a reply</button></div>`
+     :`<form class="trp" data-rp="${esc(t.id)}"><textarea rows="1" maxlength="1000" placeholder="${wait?'Reply to our team':'Add more details'}" aria-label="Reply to ticket ${esc(t.id)}"></textarea><button type="submit" class="btn">Send</button></form>
+      <div class="tka"><span></span><button type="button" data-cl="${esc(t.id)}">${ic('check',15,2.6)} Mark as solved</button></div>`}</div></article>`}
+const markSeen=id=>{const s=LS('broopi-tkseen',{});s[id]=Date.now();put('broopi-tkseen',s)};
+
+/* ---------- support chat: same thread as Messages ---------- */
+function msgs(){const u=B.user()||{},since=u.since?new Date(u.since).getTime():Date.now()-2*864e5,st=LS('broopi-msgs',{});
+  return [{from:'them',who:'Kavya',t:since+6e4,text:B.supWelcome(u.first||'there')}].concat(st.support||[]).sort((a,b)=>a.t-b.t)}
+function bubbles(){let day='',prev='';return msgs().map(m=>{let h='';const d=dayOf(m.t);if(d!==day){h+=`<div class="day">${d}</div>`;day=d;prev=''}
+  if(m.sys){prev='';return h+`<div class="sys">${esc(m.text)}</div>`}
+  if(m.from==='them'&&prev!=='them')h+=`<div class="who">${esc(m.who||'Broopi Support')} · Broopi Support</div>`;prev=m.from;
+  return h+`<div class="b ${m.from==='me'?'mine':''}">${esc(m.text||(m.att?`📎 ${m.att.length} file${m.att.length>1?'s':''}`:''))}${m.bk?`\nBooking ${esc(m.bk)}`:''}<time>${tm(m.t)}</time></div>`}).join('')}
+function drawChat(){const on=B.supOnline();
+  $('#chat').innerHTML=`<div class="chh"><i class="${on?'on':''}">${ic('help',22,2.2)}</i><span><b id="chT">Broopi Support${ic('shield',15,2.4)}</b><small>${on?'Online · usually replies in a few minutes':'Offline · we reply from 7 AM'}</small></span><a href="messages.html?t=support">Open in Messages</a></div>
+   <div class="cm" id="cm" role="log" aria-live="polite" aria-label="Chat with Broopi support">${bubbles()}</div>
+   <div class="qr" aria-label="Quick questions">${['Where is my refund?','I want to change my dates','My payment failed','I need an invoice'].map(x=>`<button type="button" data-qq="${x}">${x}</button>`).join('')}</div>
+   <p class="mwarn" id="mw" hidden>For your safety, phone numbers and emails are hidden in chat.</p>
+   <form class="cmp" id="cf"><textarea id="ct" rows="1" maxlength="1000" placeholder="Write a message" aria-label="Message Broopi support"></textarea><button type="submit" class="snd" aria-label="Send" disabled>${ic('send',20,2.2)}</button></form>`;
+  const cm=$('#cm');cm.scrollTop=cm.scrollHeight;const r=LS('broopi-read',{});r.support=Date.now();put('broopi-read',r);
+  const ct=$('#ct'),sb=$('#cf .snd');ct.addEventListener('input',()=>{sb.disabled=!ct.value.trim();ct.style.height='';ct.style.height=Math.min(120,ct.scrollHeight)+'px'});
+  ct.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!matchMedia('(pointer:coarse)').matches){e.preventDefault();$('#cf').requestSubmit()}});
+  $('#cf').addEventListener('submit',e=>{e.preventDefault();send(ct.value)})}
+function send(raw,custom){const text=B.maskC(raw.trim());if(!text)return;$('#mw').hidden=text===raw.trim();
+  const st=LS('broopi-msgs',{});(st.support=st.support||[]).push({from:'me',t:Date.now(),text});if(!put('broopi-msgs',st)){toast('Could not send. Try again.');return}
+  const ct=$('#ct');if(ct){ct.value='';ct.style.height='';$('#cf .snd').disabled=true}
+  const cm=$('#cm');cm.innerHTML=bubbles()+`<div class="typ" aria-label="Broopi Support is typing"><i></i><i></i><i></i></div>`;cm.scrollTop=cm.scrollHeight;
+  setTimeout(()=>{const m={from:'them',t:Date.now(),...(custom||B.supReply(raw))},s2=LS('broopi-msgs',{});(s2.support=s2.support||[]).push(m);put('broopi-msgs',s2);
+    const r=LS('broopi-read',{});r.support=Date.now()+1;put('broopi-read',r);const c=$('#cm');if(c){c.innerHTML=bubbles();c.scrollTop=c.scrollHeight}},1600)}
+
+/* ---------- raise a ticket ---------- */
+const dlg=$('#nt');
+function newTicket(o={}){const T=allTrips().filter(t=>t.state!=='cancelled'||Date.now()-new Date(t.cancelAt||t.at)<60*864e5).sort((a,b)=>b.ciD-a.ciD),cat=o.cat||'',bk=o.b||'';
+  dlg.innerHTML=`<div class="tdh"><h2 id="ntT">Raise a ticket</h2><button type="button" class="dx" data-x aria-label="Close">${ic('x',20,2.4)}</button></div>
+   <form class="tdb" novalidate>
+    <fieldset class="fl2" style="border:0;padding:0;margin:0"><span>What is it about?</span><div class="cats">${CATS.map(([v,i,l,p])=>`<label class="${p==='Urgent'?'u':''}"><input type="radio" name="cat" value="${v}" ${v===cat?'checked':''}>${ic(i,20,2)}${l}</label>`).join('')}</div></fieldset>
+    <label class="fl2"><span>Which booking? <small>(optional)</small></span><select id="tbk"><option value="">Not about a booking</option>${T.map(t=>`<option value="${esc(t.id)}" ${t.id===bk?'selected':''}>${esc(t.stay.n)} · ${sd(t.ciD)} – ${sd(t.coD)} · ${esc(t.status)}</option>`).join('')}</select></label>
+    <label class="fl2"><span>Subject</span><input type="text" id="tsu" maxlength="90" placeholder="For example: AC not cooling in the bedroom" autocomplete="off"></label>
+    <label class="fl2"><span>Tell us what happened</span><textarea id="tde" maxlength="1000" placeholder="What happened, when, and what you'd like us to do."></textarea><span class="ccnt" id="tcn">0/1000</span></label>
+    <div class="fl2"><span>Photos or files <small>(optional, up to 5)</small></span><div class="upl"><label>${ic('photo',18,2.2)}Add files<input type="file" id="tfi" multiple accept="image/*,.pdf"></label><small id="tfn">Photos help us fix it faster.</small></div></div>
+    <p class="pri" id="tpr" aria-live="polite"></p><p class="ferr" id="terr" role="alert"></p>
+    <div class="dbt"><button type="button" class="btn ghost" data-x>Cancel</button><button type="submit" class="btn">${ic('send',18,2.2)}Send ticket</button></div></form>`;
+  const f=$('form',dlg),sub=$('#tsu'),de=$('#tde');
+  const pri=()=>{const c=$('input[name=cat]:checked',dlg),p=c?catOf(c.value)[3]:'',h=B.TK_SLA[p];const el=$('#tpr');el.className='pri'+(p==='Urgent'?' u':'');
+    el.innerHTML=c?`${ic(p==='Urgent'?'shield':'clock',18,2.2)}<span><b>${p} priority.</b> We reply within ${h} hour${h>1?'s':''}. Updates show on this page and in Messages.</span>`:`${ic('info',18,2.2)}<span>Pick a topic so the right team gets it.</span>`;
+    if(!sub.dataset.ed){const b=T.find(t=>t.id===$('#tbk').value);sub.value=c?`${catOf(c.value)[2]}${b?` · ${b.stay.n}`:''}`:''}};
+  pri();
+  $('.cats',dlg).addEventListener('change',pri);$('#tbk').addEventListener('change',pri);sub.addEventListener('input',()=>{sub.dataset.ed=1});
+  de.addEventListener('input',()=>{$('#tcn').textContent=`${de.value.length}/1000`});
+  $('#tfi').addEventListener('change',e=>{const n=[...e.target.files].slice(0,5);$('#tfn').textContent=n.length?n.map(x=>x.name).join(', '):'Photos help us fix it faster.'});
+  $$('[data-x]',dlg).forEach(b=>b.addEventListener('click',()=>dlg.close()));
+  f.addEventListener('submit',e=>{e.preventDefault();const c=$('input[name=cat]:checked',dlg),err=$('#terr');
+    if(!c){err.textContent='Pick what the ticket is about.';$('.cats input',dlg).focus();return}
+    if(sub.value.trim().length<4){err.textContent='Add a short subject.';sub.focus();return}
+    if(de.value.trim().length<15){err.textContent='Tell us a little more (at least 15 characters) so we can help quickly.';de.focus();return}
+    const [cat,,label,p]=catOf(c.value),files=[...$('#tfi').files].slice(0,5).map(x=>x.name),b=$('#tbk').value,s0=B.maskC(sub.value.trim()),d0=B.maskC(de.value.trim());
+    let id;try{id=B.addTicket({cat,sub:s0,text:d0,bk:b,pri:p,files})}catch(_){err.textContent='Could not save the ticket. Try again.';return}
+    /* the support chat keeps a line about it, so it also shows in Messages */
+    const st=LS('broopi-msgs',{});(st.support=st.support||[]).push({sys:1,t:Date.now(),text:`You raised ticket ${id}: ${s0}`});put('broopi-msgs',st);
+    OPEN=id;FILT='open';PANE='tickets';render();
+    dlg.innerHTML=`<div class="tdh"><h2 id="ntT">Ticket sent</h2><button type="button" class="dx" data-x aria-label="Close">${ic('x',20,2.4)}</button></div>
+     <div class="tdb"><div class="tok"><i>${ic('check',30,3)}</i><h3>We've got it</h3><p>Your ticket <code>${id}</code> is with our team. ${p} priority: we reply within ${B.TK_SLA[p]} hour${B.TK_SLA[p]>1?'s':''}. Follow updates under My tickets.</p></div>
+      <div class="dbt"><button type="button" class="btn" data-x>View my ticket</button></div></div>`;
+    $$('[data-x]',dlg).forEach(x=>x.addEventListener('click',()=>{dlg.close();go('tickets')}))});
+  dlg.showModal();setTimeout(()=>($('input[name=cat]:checked',dlg)?de:$('.cats input',dlg)).focus(),40)}
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+/* ---------- search ---------- */
+function search(v){const q=v.trim().toLowerCase();let n=0;
+  $$('#tgr .tcat').forEach(c=>{let any=0;$$('details',c).forEach(d=>{const s=$('summary span',d),p=$('p',d);s.innerHTML=s.textContent.replace(/</g,'&lt;');
+    const hit=!q||(d.textContent.toLowerCase().includes(q));d.hidden=!hit;if(hit){any=1;n++}
+    if(q&&hit){d.open=true;const t=s.textContent,i=t.toLowerCase().indexOf(q);if(i>=0)s.innerHTML=esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+q.length))+'</mark>'+esc(t.slice(i+q.length))}else if(!q)d.open=false});
+   c.hidden=!any});
+  $('#nores').classList.toggle('on',!!q&&!n)}
+
+/* ---------- clicks ---------- */
+function go(k,o){if(k==='new'){if(!B.user()){B.requireSignIn(()=>{render();B.initHeader({});newTicket(o)});return}newTicket(o);return}
+  PANE=k;history.replaceState(null,'',location.pathname+location.search+'#'+k);
+  $$('.ac3 [data-go]').forEach(b=>b.hasAttribute('aria-pressed')&&b.setAttribute('aria-pressed',b.dataset.go===k));
+  $$('#priv [data-pane]').forEach(p=>p.classList.toggle('on',p.dataset.pane===k));
+  const el=$('#'+k)||$('#priv');if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+  if(k==='chat')setTimeout(()=>$('#ct')?.focus({preventScroll:true}),400)}
+$('#pg').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){go(g.dataset.go,g.dataset.cat?{cat:g.dataset.cat}:{});return}
+  const pq=e.target.closest('[data-pq]');if(pq){const q=$('#q');q.value=pq.dataset.pq;search(q.value);$('#topics').scrollIntoView({behavior:'smooth',block:'start'});return}
+  const qq=e.target.closest('[data-qq]');if(qq){send(qq.dataset.qq);return}
+  const f=e.target.closest('[data-f]');if(f){FILT=f.dataset.f;drawTickets();return}
+  const h=e.target.closest('[data-tk]');if(h){const id=h.dataset.tk;OPEN=OPEN===id?'':id;if(OPEN)markSeen(id);drawTickets();const c=$(`.tk[data-id="${CSS.escape(id)}"] .tkh`);c&&c.focus();return}
+  const cl=e.target.closest('[data-cl]');if(cl){B.ticketClose(cl.dataset.cl);toast('Ticket marked as solved.');render();return}
+  const ro=e.target.closest('[data-ro]');if(ro){OPEN=ro.dataset.ro;FILT='all';drawTickets();const c=$(`.tk[data-id="${CSS.escape(OPEN)}"]`);if(c){c.querySelector('.tkb').insertAdjacentHTML('beforeend',`<form class="trp" data-rp="${esc(OPEN)}"><textarea rows="1" maxlength="1000" placeholder="What do you still need?" aria-label="Reply to reopen"></textarea><button type="submit" class="btn">Send</button></form>`);c.querySelector('.trp textarea').focus()}}});
+$('#pg').addEventListener('submit',e=>{const f=e.target.closest('[data-rp]');if(!f)return;e.preventDefault();const v=B.maskC($('textarea',f).value.trim());if(!v)return;
+  B.ticketReply(f.dataset.rp,v);OPEN=f.dataset.rp;markSeen(OPEN);render();toast('Reply sent to Broopi support.')});
+/* the team replied in the admin tab: show it without a refresh */
+addEventListener('storage',e=>{if(!B.user())return;if(e.key==='broopi-admin'&&$('#tickets'))drawTickets();if(e.key==='broopi-msgs'&&$('#cm')){const c=$('#cm');c.innerHTML=bubbles();c.scrollTop=c.scrollHeight}});
+
+render();
+if(P.get('new')!==null)go('new',{cat:P.get('new')||'',b:P.get('b')||''});
+else if(OPEN&&B.user()){PANE='tickets';FILT='all';render();go('tickets')}
+else if(location.hash==='#chat'||location.hash==='#tickets')go(location.hash.slice(1));
+B.applyLang();
+}
+</script>
+</body>
+</html>

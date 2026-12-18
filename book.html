@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=52">
+<link rel="stylesheet" href="site.css?v=53">
 <style>
 @view-transition{navigation:auto}
 body{background:#fff}
@@ -406,7 +406,7 @@ body{background:#fff}
 <footer id="foot"></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="site.js?v=52"></script>
+<script src="site.js?v=53"></script>
 <script>
 {
 const {$,$$,esc,inr2,pic,ic,STAYS,toast,guestText,nightsOf,iso,addDays,today,quote,offerFor,isFree,hostOf,trips,sheet,notice}=B;
@@ -551,7 +551,7 @@ const holdT=setInterval(()=>{hold--;if(hold<=0){hold=15*60;toast('Your hold was 
 /* ---------- payment ---------- */
 const zz=ms=>new Promise(r=>setTimeout(r,ms)),rv=$('#rvw'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* the 3D picture plays once, so each try loads it under a new name */
-const ART=n=>calm?'img/pay-3d-still.webp?v=52':`img/pay-3d.webp?v=52&n=${n}`,load=n=>{new Image().src=ART(n)};load(0);
+const ART=n=>calm?'img/pay-3d-still.webp?v=53':`img/pay-3d.webp?v=53&n=${n}`,load=n=>{new Image().src=ART(n)};load(0);
 function view(k,t){$$('.rvs',rv).forEach(x=>x.classList.toggle('on',x.dataset.v===k));if(t)$('#rvT').textContent=t;$('#rvA').textContent=$(`.rvs[data-v="${k}"] h3`,rv).textContent}
 async function cover(on){const bg=[$('#ck'),$('#mpay'),$('#top')];
   if(on){rv.hidden=false;document.body.style.overflow='hidden';bg.forEach(x=>x.inert=true);void rv.offsetWidth;rv.classList.add('in');$('.rvb',rv).focus({preventScroll:true})}
@@ -592,7 +592,7 @@ async function gateway(){if(!WEB)return standIn();
       x.on('payment.failed',()=>{r='fail'});x.open()}catch(_){fin('offline')}})}
 /* used only when the page is opened from a computer folder, where Razorpay can't run */
 function standIn(){return new Promise(res=>{const m=PM.find(x=>x[0]===method),d=document.createElement('dialog');d.className='shd gwy';d.setAttribute('aria-label','Payment window preview');let r='cancel';
-  d.innerHTML=`<div class="gwp">Preview only: Razorpay's secure payment window opens here in the live site. No money is taken.</div><div class="gwg"><div class="gwl"><img src="img/logo-text-white.svg?v=52" alt="Broopi" width="2323" height="442"><div><small>Amount to pay</small><b id="gwA">${total()}</b></div><p>Booking ${orderId}</p></div>
+  d.innerHTML=`<div class="gwp">Preview only: Razorpay's secure payment window opens here in the live site. No money is taken.</div><div class="gwg"><div class="gwl"><img src="img/logo-text-white.svg?v=53" alt="Broopi" width="2323" height="442"><div><small>Amount to pay</small><b id="gwA">${total()}</b></div><p>Booking ${orderId}</p></div>
    <div class="gwr"><button type="button" class="dx" id="gwX" aria-label="Close payment window">${ic('x',20,2.2)}</button><h3>Pay by ${m[0]==='upi'?'UPI':m[2].toLowerCase()}</h3><p>Choose a result to see the next screen.</p>
     <div class="gwo"><button type="button" data-r="ok">${ic('check',24,2.6)}<span>Payment succeeds<small>The booking is ${instant?'confirmed':'sent to the host'}</small></span></button><button type="button" data-r="fail">${ic('x',24,2.6)}<span>Payment fails<small>Go back and try again</small></span></button><button type="button" data-r="pend">${ic('clock',24,2.2)}<span>Bank is still checking<small>The booking waits for the bank</small></span></button></div></div></div>
    <div class="gwx" id="gwC" hidden><h3>Leave the payment?</h3><p>You'll go back to your booking details.</p><button type="button" class="btn wide" id="gwK">Continue payment</button><button type="button" class="btn ghost wide" id="gwL">Yes, leave</button></div>`;

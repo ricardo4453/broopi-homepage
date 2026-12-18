@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=52">
+<link rel="stylesheet" href="site.css?v=53">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <style>
 /* one booking, in full (client video 18 Dec: after booking, booking details and reviews) */
@@ -326,7 +326,7 @@ dialog.td{width:min(600px,calc(100vw - 24px));max-height:calc(100dvh - 32px);ove
 <footer id="foot"></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="site.js?v=52"></script>
+<script src="site.js?v=53"></script>
 <script>
 {
 const {$,$$,esc,pic,ic,toast,guestText,fmtL,addDays,today,hostOf,allTrips,saveTrip,iso}=B;
@@ -380,7 +380,7 @@ function render(){
   /* quick actions */
   const A=(i,l,sm,x)=>x.startsWith('#')?`<button type="button" data-a="${x.slice(1)}"><i>${ic(i,20,2.2)}</i><span>${l}<small>${sm}</small></span></button>`:`<a href="${x}"${/^https/.test(x)?' target="_blank" rel="noopener"':''}><i>${ic(i,20,2.2)}</i><span>${l}<small>${sm}</small></span></a>`;
   const msgH=`messages.html?t=${encodeURIComponent(t.id)}`,canInv=!cx&&!pend;
-  const qa=cx?[A('search','Find a stay',`More in ${esc(s.a)}`,`search.html?where=${encodeURIComponent(s.a)}`),A('home','Book again','Pick new dates',`listing.html?s=${s.id}`),A('chat','Support','Ask about a refund','messages.html?t=support'),A('bag','My trips','All bookings','trips.html')]
+  const qa=cx?[A('search','Find a stay',`More in ${esc(s.a)}`,`search.html?where=${encodeURIComponent(s.a)}`),A('home','Book again','Pick new dates',`listing.html?s=${s.id}`),A('chat','Support','Ask about a refund',`help.html?new=${encodeURIComponent('Cancellation / refund')}&b=${encodeURIComponent(t.id)}`),A('bag','My trips','All bookings','trips.html')]
    :past?[A('star',rv?'Your review':'Review',rv?'Edit it any time':'About 2 minutes',`review.html?b=${encodeURIComponent(t.id)}`),A('home','Book again','Same stay, new dates',`listing.html?s=${s.id}`),A('doc','Invoice','Download PDF','#inv'),A('chat','Message','Chat with '+esc(h.n),msgH)]
    :[A('chat','Message',`Chat with ${esc(h.n)}`,msgH),A('pin','Directions','Area in Google Maps',MAPS(s.a)),A('calplus','Calendar','Add your dates','#ics'),A('share','Share','Send trip details','#share')];
 
@@ -422,9 +422,9 @@ function render(){
   const cxl=up?`<section class="cdx" aria-labelledby="xT"><h2 id="xT">${ic('calchk',20,2)}Cancellation</h2><ul class="cxs">${[[100,'Full refund',`Until ${wd(freeTill(t))}, 2 PM`],[50,'50% refund',`Until ${wd(t.ciD)}, 2 PM`],[0,'No refund','After check-in']].map(([p,l,w])=>`<li class="${pct===p?'on':pct<p?'gone':''}"><span><b>${l}</b><br>${w}</span></li>`).join('')}</ul>
     ${stay?'':`<button type="button" class="btn ghost w cxb" data-a="cx">${ic('x',18,2.4)}Cancel booking</button>`}</section>`:'';
   const help=`<section class="cdx" aria-labelledby="eT"><h2 id="eT">${ic('help',20,2)}Need help?</h2><div class="hlp">
-    ${up?`<a href="messages.html?t=support">${ic('cal',20,2)}<span>Change dates or guests<small>Broopi support checks with the host</small></span>${ic('right',18,2.4)}</a>`:''}
-    <a href="messages.html?t=support">${ic('chat',20,2)}<span>Chat with Broopi support<small>About this booking, payment or refund</small></span>${ic('right',18,2.4)}</a>
-    ${cx?'':`<a href="messages.html?t=support">${ic('flag',20,2)}<span>Report a problem<small>Something not as described or unsafe</small></span>${ic('right',18,2.4)}</a>`}</div></section>`;
+    ${up?`<a href="help.html?new=Booking&amp;b=${encodeURIComponent(t.id)}">${ic('cal',20,2)}<span>Change dates or guests<small>Broopi support checks with the host</small></span>${ic('right',18,2.4)}</a>`:''}
+    <a href="help.html#chat">${ic('chat',20,2)}<span>Chat with Broopi support<small>About this booking, payment or refund</small></span>${ic('right',18,2.4)}</a>
+    ${cx?'':`<a href="help.html?new=${encodeURIComponent(stay||past?'Property issue':'Booking')}&amp;b=${encodeURIComponent(t.id)}">${ic('flag',20,2)}<span>Report a problem<small>Something not as described or unsafe</small></span>${ic('right',18,2.4)}</a>`}</div></section>`;
 
   $('#pg').innerHTML=`<div class="tp"><a class="tbk" href="trips.html${cx?'#cancelled':past?'#past':''}">${ic('back',20,2.4)}My trips</a>
     ${hero}${journey}<div class="qa">${qa.join('')}</div>
