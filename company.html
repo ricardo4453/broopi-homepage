@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=57">
+<link rel="stylesheet" href="site.css?v=58">
 <style>
 /* Company details (client, 19 Dec): exactly as given in "Broopi Private Limited Company Details" and the founders document */
 .cpy{padding-top:22px;padding-bottom:80px;max-width:1080px}
@@ -78,7 +78,7 @@
 <footer id="foot"></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="site.js?v=57"></script>
+<script src="site.js?v=58"></script>
 <script>
 {
 const {$,$$,esc,ic,toast}=B;
@@ -90,7 +90,7 @@ const row=(l,v,cp)=>`<div class="cpyr"><dt>${l}</dt><dd>${v}</dd>${cp?`<button t
 const maps='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('Broopi Private Limited, 243/A, 3rd Block, Rajajinagar, Bengaluru 560010');
 $('#pg').innerHTML=`
 <section class="cpyh" aria-labelledby="cT"><div style="position:relative;z-index:1"><span class="cpyk">${ic('building',16,2.4)}Broopi Private Limited</span><h1 id="cT">Company details</h1><p>Official company identification and contact details for Broopi Private Limited.</p></div>
- <span class="cpylg"><img src="img/logo-icon.svg?v=57" alt=""></span></section>
+ <span class="cpylg"><img src="img/logo-icon.svg?v=58" alt=""></span></section>
 <div class="cpyg">
  <section class="cpyc" aria-labelledby="ciT"><h2 id="ciT"><i>${ic('doc',18,2.2)}</i>Corporate information</h2><dl style="margin:0">
   ${row('Company full legal name',esc(CO.name))}
@@ -108,8 +108,8 @@ $('#pg').innerHTML=`
 </div>
 <section aria-labelledby="cdT" style="margin-top:34px"><span class="cpyk">${ic('users',16,2.4)}Directors</span><h2 id="cdT" style="font-size:clamp(22px,2.4vw,30px);color:#1e1446;margin:8px 0 0;letter-spacing:-.02em">The directors of Broopi Private Limited</h2>
  <div class="cpyd">
-  <div class="cpyp"><img src="img/team/harshith-prasad.jpg?v=57" alt="Harshith Prasad"><span><b>Harshith Prasad</b><small>Director · Founder and Head of Operations</small><span>Co-founder of Stain-33</span></span></div>
-  <div class="cpyp"><span class="mg" aria-hidden="true">VP</span><span><b>Vinay Prasad</b><small>Director · Co-founder</small><span>Co-founder of Stain-33</span></span></div>
+  <div class="cpyp"><img src="img/team/harshith-prasad.jpg?v=58" alt="Harshith Prasad"><span><b>Harshith Prasad</b><small>Director · Founder and Head of Operations</small><span>Co-founder of Stain-33</span></span></div>
+  <div class="cpyp"><span class="mg" aria-hidden="true">VP</span><span><b>Vinay Prasad</b><small>Director · Board of Directors</small><span>Co-founder of Stain-33</span></span></div>
  </div></section>
 <p class="cpyn">These details are presented as provided by the company representative. Read more <a href="about.html#team">about the people behind Broopi</a>, or visit the <a href="help.html">help centre</a>.</p>`;
 $$('[data-cp]').forEach(b=>b.addEventListener('click',()=>{const t=b.dataset.cp;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Copied.'),()=>toast(t))}));
