@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=56">
+<link rel="stylesheet" href="site.css?v=57">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <style>
 /* one booking, in full (client video 18 Dec: after booking, booking details and reviews) */
@@ -105,6 +105,25 @@ body{background:var(--tint)}
 .nb em{font-style:normal;font-weight:800;font-size:13.5px;color:var(--ink2);white-space:nowrap}
 .fn{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
 /* check-in items */
+/* stay guide */
+.gdl{display:grid;gap:10px}
+.gdr{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:16px;border:1px solid var(--line)}
+.gdr>i{width:40px;height:40px;border-radius:12px;background:var(--tint2);color:var(--brand);display:grid;place-items:center;flex:none}
+.gdr>span:not(.gbt){flex:1;min-width:0}
+.gdr small{display:block;font-size:12.5px;color:var(--muted);font-weight:600}
+.gdr b{display:block;font-size:15px;color:#1e1446;overflow-wrap:anywhere}
+.gdr em{display:block;font-style:normal;font-size:13px;color:var(--muted);margin-top:2px}
+.gdr code{font:700 14px/1.3 ui-monospace,SFMono-Regular,Consolas,monospace;color:#1e1446;background:var(--tint);padding:2px 7px;border-radius:7px;margin-left:4px;overflow-wrap:anywhere}
+.gbt{display:flex;gap:8px;flex:none}
+.gcp{display:inline-flex;align-items:center;gap:6px;flex:none;min-height:38px;padding:0 13px;border-radius:12px;border:1px solid var(--line2,#ddd3ef);background:#fff;color:var(--brand);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;text-decoration:none}
+.gcp:hover{background:var(--tint)}
+.gdx{border:1px solid var(--line);border-radius:16px;background:#fff}
+.gdx summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 14px;cursor:pointer;list-style:none;font-weight:700;font-size:14.5px;color:#1e1446;min-height:48px}
+.gdx summary::-webkit-details-marker{display:none}
+.gdx summary svg{color:var(--brand);transition:transform .2s}
+.gdx[open] summary svg{transform:rotate(180deg)}
+.gdx p{margin:0;padding:0 14px 14px;font-size:14px;line-height:1.6;color:var(--ink2)}
+.gsm{display:inline-block;font-size:11.5px;font-weight:700;color:#8a5a00;background:#fff4dc;border-radius:999px;padding:2px 9px;margin-left:4px;vertical-align:1px}
 .ckl{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .ckl li{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:16px;border:1px solid var(--line)}
 .ckl i{width:40px;height:40px;border-radius:12px;background:var(--tint2);color:var(--brand);display:grid;place-items:center;flex:none}
@@ -137,6 +156,8 @@ body{background:var(--tint)}
 .kv2 span{color:var(--muted)}
 .kv2 b{color:#1e1446;text-align:right;overflow-wrap:anywhere}
 .kv2 .tot{border-top:1px solid var(--line2);padding-top:9px;font-weight:800}
+.kv2 .sb{font-size:13px;margin-top:-4px;padding-left:12px}
+.kv2 .sb b{font-weight:500;color:var(--muted)}
 .cdx .btn.w{width:100%;margin-top:14px;min-height:46px}
 .rfb{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:16px;background:var(--tint);margin-bottom:14px}
 .rfb small{display:block;font-size:12.5px;color:var(--muted);font-weight:600}
@@ -255,6 +276,20 @@ dialog.td{width:min(600px,calc(100vw - 24px));max-height:calc(100dvh - 32px);ove
  .nb b{font-size:13px}
  .nb em{font-size:12.5px}
  .fn{font-size:12px;margin-top:6px}
+ .gdl{gap:8px}
+ .gdr{padding:10px;gap:10px;border-radius:12px;flex-wrap:wrap}
+ .gdr>i{width:34px;height:34px;border-radius:10px}
+ .gdr>i svg{width:17px;height:17px}
+ .gdr small{font-size:12px}
+ .gdr b{font-size:14px}
+ .gdr em{font-size:12.5px}
+ .gdr code{font-size:13px}
+ .gcp{min-height:36px;padding:0 11px;font-size:13px;border-radius:10px}
+ .gbt{width:100%;padding-left:44px}
+ .gbt .gcp{flex:1;justify-content:center}
+ .gdx{border-radius:12px}
+ .gdx summary{padding:10px 12px;font-size:13.5px;min-height:44px}
+ .gdx p{padding:0 12px 12px;font-size:13.5px}
  .ckl{gap:8px}
  .ckl li{padding:10px;gap:10px;border-radius:12px}
  .ckl i{width:34px;height:34px;border-radius:10px}
@@ -326,7 +361,7 @@ dialog.td{width:min(600px,calc(100vw - 24px));max-height:calc(100dvh - 32px);ove
 <footer id="foot"></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="site.js?v=56"></script>
+<script src="site.js?v=57"></script>
 <script>
 {
 const {$,$$,esc,pic,ic,toast,guestText,fmtL,addDays,today,hostOf,allTrips,saveTrip,iso}=B;
@@ -394,14 +429,27 @@ function render(){
     <div class="tmr2"><div><i>${ic('key',22,2)}</i><span><small>Check-in</small><b>${wd(t.ciD)}</b><em>After ${esc(tin)}</em></span></div><span class="nn">${ic('moon',15,2.2)}${N} night${N>1?'s':''}</span><div class="r"><span><small>Check-out</small><b>${wd(t.coD)}</b><em>Before ${esc(tout)}</em></span><i>${ic('logout',22,2)}</i></div></div></section>`;
   const NB=[['train','metro','Nearest metro'],['plane','air','Airport'],['train','rail','Railway station'],['building','work','Business hub'],['trees','see','Nearby to see'],['cross','care','Hospital']].map(([i,k,l])=>{const x=B.nearest(s.a,k,1)[0];return x?`<div><i>${ic(i,18,2)}</i><span><small>${l}</small><b>${esc(x[0])}</b></span><em>${B.kmText(x[1])}</em></div>`:''}).join('');
   const where=cx?'':`<section class="cdx" aria-labelledby="gT"><h2 id="gT">${ic('pin',20,2)}Getting there</h2>
-    <div class="mp2"><div id="tmap" aria-label="Map of ${esc(s.a)}"></div><span class="mnote">${ic(up&&!open?'clock':'pin',14,2.4)}${up&&!open?`Area only. Exact pin on ${wd(un)}, 2 PM`:up?'Exact pin is in your Messages':'The area of your stay'}</span></div>
+    <div class="mp2"><div id="tmap" aria-label="Map of ${esc(s.a)}"></div><span class="mnote">${ic(up&&!open?'clock':'pin',14,2.4)}${up&&!open?`Area only. Exact pin on ${wd(un)}, 2 PM`:up?'Address and directions are in your stay guide':'The area of your stay'}</span></div>
     ${NB?`<div class="nb">${NB}</div><p class="fn">Straight-line distances from the centre of ${esc(s.a)}.</p>`:''}</section>`;
   const L2=(i,b,sm,lk)=>`<li><i>${ic(i,20,2)}</i><span><b>${b}</b><small>${sm}</small></span>${lk===undefined?'':`<span class="lk ${lk?'on':''}" title="${lk?'In Messages':lockTxt}">${ic(lk?'check':'clock',13,2.6)}<em>${lk?'In Messages':lockTxt.replace('Unlocks ','')}</em></span>`}</li>`;
-  const checkin=up?`<section class="cdx" aria-labelledby="cT"><h2 id="cT">${ic('key',20,2)}Checking in</h2><p class="lead">${open?`${esc(h.n)} has shared these in Messages.`:`${esc(h.n)} shares these in Messages on ${wd(un)}, 2 PM, 24 hours before you arrive.`}</p><ul class="ckl">
-    ${L2('pin','Exact address and map pin','Directions right to the door',open)}
-    ${s.self?L2('key','Self check-in with a smart lock','Your door code, valid for your dates',open):L2('user','Met on arrival',`${esc(h.n)} or the caretaker lets you in. You get their contact.`,open)}
-    ${wifi?L2('wifi','Wi-Fi name and password','Fast enough for calls and streaming',open):''}
-    ${L2('doc','Government ID for every adult','Aadhaar, passport, driving licence or voter ID')}</ul></section>`:'';
+  /* stay guide (client, 18 Dec): filled by the Broopi team in the listing editor; unlocks 24 hours before check-in */
+  const G=B.guideOf(s),gOpen=open&&!pend,wifiOn=!!G.wn,lines=x=>esc(x).replace(/\n/g,'<br>');
+  const dirH=`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(G.addr)}`;
+  const checkin=!up?'':!gOpen?`<section class="cdx" aria-labelledby="cT"><h2 id="cT">${ic('key',20,2)}Your stay guide</h2><p class="lead">${pend?`It unlocks here once your booking is confirmed, from ${wd(un)}, 2 PM.`:`It unlocks here on ${wd(un)}, 2 PM, 24 hours before you arrive.`}</p><ul class="ckl">
+    ${L2('pin','Exact address and directions','Open them in Google Maps',false)}
+    ${L2(s.self?'key':'user',esc(G.how),'How to get inside, step by step',false)}
+    ${wifiOn?L2('wifi','Wi-Fi name and password','Copy the password in one tap',false):''}
+    ${L2('doc','House manual','How things work at the home',false)}
+    ${L2('phone','Contact on arrival',`Call or message ${esc(G.cn)}`,false)}
+    ${L2('doc','Government ID for every adult','Aadhaar, passport, driving licence or voter ID')}</ul></section>`
+   :`<section class="cdx" aria-labelledby="cT"><h2 id="cT">${ic('key',20,2)}Your stay guide</h2><p class="lead">Everything you need to check in.${G.sample?' <span class="gsm">Sample details in this preview</span>':''}</p><div class="gdl">
+    <div class="gdr"><i>${ic(s.self||G.how==='Smart lock'||G.how==='Key box'?'key':'user',20,2)}</i><span><small>Check-in method</small><b>${esc(G.how)}</b></span></div>
+    ${G.inst?`<details class="gdx" open><summary>How to get inside${ic('down',18,2.2)}</summary><p>${lines(G.inst)}</p></details>`:''}
+    ${wifiOn?`<div class="gdr"><i>${ic('wifi',20,2)}</i><span><small>Wi-Fi</small><b>${esc(G.wn)}</b>${G.wp?`<em>Password <code>${esc(G.wp)}</code></em>`:'<em>No password</em>'}</span>${G.wp?`<button type="button" class="gcp" data-a="wifi">${ic('copy',16,2.2)}Copy</button>`:''}</div>`:''}
+    <div class="gdr"><i>${ic('pin',20,2)}</i><span><small>Address</small><b>${esc(G.addr)}</b></span><a class="gcp" href="${dirH}" target="_blank" rel="noopener">${ic('map',16,2.2)}Directions</a></div>
+    <div class="gdr"><i>${ic('phone',20,2)}</i><span><small>Contact on arrival</small><b>${esc(G.cn)}</b><em>${G.ph?`+91 ${G.ph.slice(0,5)} ${G.ph.slice(5)}`:'Message here or call through Broopi'}</em></span><span class="gbt"><a class="gcp" ${G.ph?`href="tel:+91${G.ph}"`:'href="#" data-a="call"'}>${ic('phone',16,2.2)}Call</a><a class="gcp" href="${msgH}">${ic('chat',16,2.2)}Message</a></span></div>
+    ${G.man?`<details class="gdx"><summary>House manual${ic('down',18,2.2)}</summary><p>${lines(G.man)}</p></details>`:''}
+    <div class="gdr id"><i>${ic('doc',20,2)}</i><span><small>Bring with you</small><b>Government ID for every adult</b><em>Aadhaar, passport, driving licence or voter ID</em></span></div></div></section>`;
   const [pt,qt]=B.partyRule(s),small=/^Small/.test(pt),smoke=R.smoke||'No smoking indoors',petOk=R.pets?R.pets==='Pets allowed':amen.includes('Pets allowed'),more=(R.more||'').split('\n').map(x=>x.trim()).filter(Boolean);
   const tile=([i,b,sm,c])=>`<li class="${c||''}"><i>${ic(i,19,2)}</i><span><b>${esc(b)}</b>${sm?`<small>${esc(sm)}</small>`:''}</span></li>`;
   const rules=cx?'':`<section class="cdx" aria-labelledby="rT"><h2 id="rT">${ic('home',20,2)}House rules</h2><ul class="rl2">${[['users',`Up to ${s.g} guests`,'Infants don\'t count'],['paw',petOk?'Pets allowed':'No pets',petOk?'Tell the host in advance':'Not at this stay',petOk?'yes':'no'],['nosmoke',smoke,'',/^No/.test(smoke)?'no':'yes'],['gift',small?'Small get-togethers':pt,small?'Only with the host\'s OK':'No events at this stay',small?'':'no'],...(qt?[['moon','Quiet hours',qt.replace(/^Quiet hours\s*/,'').replace(/^./,x=>x.toUpperCase())]]:[]),...more.map(x=>['check',x,''])].map(tile).join('')}</ul></section>`;
@@ -411,7 +459,7 @@ function render(){
   const u=B.user()||{},lead=((u.first||'')+' '+(u.last||'')).trim();
   const res=`<section class="cdx" aria-labelledby="sT"><h2 id="sT">${ic('doc',20,2)}Reservation ${chip(t)}</h2><div class="kv2">
     <div><span>Booking ID</span><b>${t.id}</b></div><div><span>Guests</span><b>${esc(guestText(gst(t)))}</b></div>${lead?`<div><span>Lead guest</span><b>${esc(lead)}</b></div>`:''}<div><span>Booked on</span><b>${dy(new Date(t.at))}</b></div><div><span>Dates</span><b>${wd(t.ciD)} – ${wd(t.coD)}</b></div></div></section>`;
-  const pay=`<section class="cdx" aria-labelledby="pT"><h2 id="pT">${ic('wallet',20,2)}Payment</h2><div class="kv2">${B.lineHTML(B.payLines(t.q,{tot:'Total paid',fee:'Broopi service fee'}),'b')}<div><span>Paid with</span><b>${esc(t.method||'UPI')}</b></div><div><span>Transaction ID</span><b>${esc(t.ref||'')}</b></div>
+  const pay=`<section class="cdx" aria-labelledby="pT"><h2 id="pT">${ic('wallet',20,2)}Payment</h2><div class="kv2">${B.lineHTML(B.guestLines(t.q,{tot:'Total paid',split:true}),'b')}<div><span>Paid with</span><b>${esc(t.method||'UPI')}</b></div><div><span>Transaction ID</span><b>${esc(t.ref||'')}</b></div>
     ${B.otherRefunds(t.id).filter(x=>x.eff).map(x=>`<div><span>Refund from Broopi</span><b>${esc(B.rfText(x))}</b></div>`).join('')}</div>
     ${canInv?`<button type="button" class="btn ghost w" data-a="inv">${ic('doc',18,2.2)}Tax invoice (PDF)</button>`:''}</section>`;
   const refund=cx?`<section class="cdx" aria-labelledby="fT"><h2 id="fT">${ic('wallet',20,2)}Your refund</h2>
@@ -451,6 +499,8 @@ function share(){const s=t.stay,txt=`My Broopi stay: ${s.n}, ${s.a}, Bengaluru. 
   else navigator.clipboard?.writeText(`${txt}\n${url}`).then(()=>toast('Trip details copied. Paste them anywhere to share.'),()=>toast('Could not copy. Try again.'))}
 $('#pg').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||!t)return;const a=b.dataset.a;
   if(a==='copy'){navigator.clipboard?.writeText(t.id);toast('Booking ID copied.')}
+  else if(a==='wifi'){const w=B.guideOf(t.stay).wp;(navigator.clipboard?navigator.clipboard.writeText(w):Promise.reject()).then(()=>toast('Wi-Fi password copied.'),()=>toast(`Wi-Fi password: ${w}`))}
+  else if(a==='call'){e.preventDefault();toast('In the live site this calls the contact through a Broopi number, so both numbers stay private.')}
   else if(a==='ics')ics();else if(a==='share')share();else if(a==='inv')invoice();else if(a==='cx')cancel()});
 
 /* ---------- cancel (same flow as My trips) ---------- */

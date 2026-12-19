@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=56">
+<link rel="stylesheet" href="site.css?v=57">
 <style>
 /* hero */
 .hero{position:relative;background:linear-gradient(180deg,#f6e4ff 0%,#fbe6f4 38%,#f7e2fd 100%);border-bottom:1px solid var(--line)}
@@ -338,8 +338,8 @@
  .mst p{font-size:13.5px;margin:3px 0 14px}
  .msf{padding:10px 16px max(10px,env(safe-area-inset-bottom));gap:12px}
  .msf .link{min-height:40px;font-size:14px}
- .msf .btn{min-height:46px;font-size:15px;border-radius:14px}
- .msf .btn svg{width:17px;height:17px}
+ .msf .btn{flex:none;margin-left:auto;min-height:42px;padding:0 20px;font-size:14px;border-radius:12px;gap:6px}
+ .msf .btn svg{width:16px;height:16px}
  .msx .wm{gap:6px;margin-top:12px}
  .msx .wm button{gap:7px;padding:0 13px;min-height:38px;border-radius:999px}
  .msx .wm button svg{width:17px;height:17px}
@@ -435,7 +435,8 @@
 <footer id="foot"></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="site.js?v=56"></script>
+<script src="site.js?v=57"></script>
+<script src="tour-pop.js?v=57" defer></script>
 <script>
 {
 const {$,$$,esc,inr,pic,ic,CATS,TYPES,NEAR,TRENDING,GETAWAYS,AREAS,LOCS,NORTH,toast,showP,hideP,toggleP,Cal,Guests,guestText,guestN,today,addMonths,iso,fmt,fmtL,range,nightsOf,card,title}=B;

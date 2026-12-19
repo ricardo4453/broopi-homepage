@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>City tour · Explore Bengaluru like a local · Broopi</title>
+<meta name="description" content="Famous places, food streets, filter coffee, sunrise treks, adventure and one-day trips from Bengaluru, with a day planner for Broopi guests.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=57">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<style>
+/* City tour (client, 19 Dec). Real public places; photos from Wikimedia Commons with credits at the end. Not run by Broopi. */
+.tzp{padding-top:22px;padding-bottom:80px}
+.tzk{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--brand)}
+.tzh2{font-size:clamp(24px,2.6vw,34px);letter-spacing:-.02em;line-height:1.15;color:#1e1446;margin:8px 0 8px}
+.tzl{color:var(--muted);font-size:16px;line-height:1.6;max-width:62ch;margin:0}
+.tzs{margin-top:64px;scroll-margin-top:90px}
+/* hero */
+.tzh{position:relative;border-radius:32px;overflow:hidden;min-height:540px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:30px;padding:56px 56px 120px;color:#fff;isolation:isolate}
+.tzh>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.tzh::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(30,8,62,.94) 0%,rgba(66,18,128,.82) 42%,rgba(90,24,160,.35) 75%,rgba(90,24,160,.15) 100%)}
+.tzh .tzk{color:#f0dcff}
+.tzh h1{font-size:clamp(38px,5vw,66px);line-height:1;letter-spacing:-.035em;margin:14px 0 16px}
+.tzh h1 em{display:block;font-family:Caveat,cursive;font-style:normal;font-size:1.05em;letter-spacing:0;color:#f6c6ff;margin-top:4px}
+.tzh p{font-size:17px;line-height:1.6;color:#eadbff;max-width:46ch;margin:0}
+.tzpts{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tzpts span{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);font-size:13.5px;font-weight:600;backdrop-filter:blur(6px)}
+/* 3D postcards */
+.tz3{position:relative;height:420px;perspective:1100px}
+.tz3 .pc{position:absolute;width:200px;border-radius:18px;background:#fff;padding:8px 8px 10px;box-shadow:0 30px 60px -24px rgba(10,0,30,.7);transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.8,.2,1);color:#1e1446}
+.tz3 .pc img{width:100%;height:140px;object-fit:cover;border-radius:12px;display:block}
+.tz3 .pc b{display:block;font-size:14px;margin:8px 4px 0}
+.tz3 .pc small{display:block;font-size:12px;color:var(--muted);margin:1px 4px 0}
+.tz3 .pc:nth-child(1){left:0;top:2%;transform:rotateY(-18deg) rotateX(8deg) rotateZ(-6deg)}
+.tz3 .pc:nth-child(2){left:52%;top:8%;transform:rotateY(-14deg) rotateX(6deg) rotateZ(5deg) translateZ(40px)}
+.tz3 .pc:nth-child(3){left:24%;top:50%;transform:rotateY(-20deg) rotateX(10deg) rotateZ(-2deg) translateZ(80px)}
+.tz3:hover .pc:nth-child(1){transform:rotateY(-8deg) rotateX(4deg) rotateZ(-9deg) translate(-14px,-8px)}
+.tz3:hover .pc:nth-child(2){transform:rotateY(-6deg) rotateX(3deg) rotateZ(8deg) translate(16px,-10px) translateZ(40px)}
+.tz3:hover .pc:nth-child(3){transform:rotateY(-10deg) rotateX(5deg) rotateZ(-1deg) translateY(10px) translateZ(80px)}
+/* quick bar */
+.tzq{position:absolute;left:56px;right:56px;bottom:30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:6px;align-items:center;padding:8px;border-radius:22px;background:#fff;box-shadow:0 24px 50px -24px rgba(20,0,50,.6);color:var(--ink)}
+.tzq label{display:flex;flex-direction:column;gap:2px;padding:8px 16px;border-radius:16px;cursor:pointer;min-width:0}
+.tzq label+label{border-left:1px solid var(--line)}
+.tzq label:hover{background:var(--tint)}
+.tzq small{font-size:12px;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:6px}
+.tzq small svg{color:var(--brand)}
+.tzq select{border:0;background:none;font:inherit;font-weight:700;font-size:15px;color:#1e1446;padding:0;outline:none;cursor:pointer;min-width:0;text-overflow:ellipsis}
+.tzq .btn{min-height:54px;padding:0 24px;border-radius:16px}
+/* categories */
+.tzc{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;margin-top:26px}
+.tzc button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 6px;border-radius:18px;border:1px solid var(--line);background:#fff;font:inherit;font-weight:700;font-size:13.5px;color:#3b3355;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s}
+.tzc button i{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:var(--tint2);color:var(--brand);transition:background .2s,color .2s}
+.tzc button:hover{transform:translateY(-2px);box-shadow:0 14px 26px -18px rgba(80,18,150,.5)}
+.tzc button[aria-pressed=true]{border-color:var(--brand);background:var(--tint);color:var(--brand)}
+.tzc button[aria-pressed=true] i{background:var(--grad);color:#fff}
+/* planner */
+.tzpl{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:22px;margin-top:22px;align-items:start}
+.tzf{position:sticky;top:96px;padding:26px;border-radius:26px;background:linear-gradient(160deg,#2b0f5c,#5b1aa6 70%,#7c22c4);color:#fff;overflow:hidden}
+.tzf::after{content:"";position:absolute;right:-90px;top:-90px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.16),transparent 65%);pointer-events:none}
+.tzf h3{display:flex;align-items:center;gap:10px;font-size:21px;margin:0 0 4px}
+.tzf h3 i{width:40px;height:40px;border-radius:13px;background:rgba(255,255,255,.16);display:grid;place-items:center}
+.tzf>p{color:#e4d4f7;font-size:14px;line-height:1.5;margin:0 0 16px}
+.tzf fieldset{border:0;margin:0 0 14px;padding:0;min-width:0}
+.tzf legend{font-size:12.5px;font-weight:700;color:#dcc7f5;margin-bottom:8px;padding:0}
+.tzch{display:flex;flex-wrap:wrap;gap:7px}
+.tzch button{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.tzch button[aria-pressed=true]{background:#fff;color:#4a1a8c;border-color:#fff}
+.tzf select{width:100%;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;font:inherit;font-weight:600;padding:0 12px}
+.tzf select option{color:#1e1446}
+.tzf .btn{width:100%;justify-content:center;min-height:50px;margin-top:6px;background:#fff;color:#4a1a8c;box-shadow:none}
+.tzf .btn:hover{background:#f6e6fd}
+.tzf .tzn{font-size:12px;color:#d9c6f3;margin:12px 0 0;line-height:1.45}
+.tzr{border-radius:26px;border:1px solid var(--line);background:#fff;overflow:hidden;box-shadow:0 20px 40px -32px rgba(60,10,120,.45)}
+.tzmap{height:270px;background:var(--tint)}
+.tzrh{display:flex;flex-direction:column;gap:10px;padding:18px 22px 6px}
+.tzrh h3{font-size:19px;color:#1e1446;margin:0}
+.tzrh small{display:block;color:var(--muted);font-size:13px;margin-top:3px}
+.tzra{display:flex;gap:6px;flex-wrap:wrap}
+.tzra button,.tzra a{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line2);background:#fff;color:var(--brand);font:inherit;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap}
+.tzra button:hover,.tzra a:hover{background:var(--tint)}
+.tztl{list-style:none;margin:0;padding:8px 22px 6px}
+.tztl li{position:relative;display:grid;grid-template-columns:74px 34px minmax(0,1fr);gap:10px;padding:10px 0}
+.tztl li::before{content:"";position:absolute;left:100px;top:46px;bottom:-12px;border-left:2px dashed var(--line2)}
+.tztl li:last-child::before{display:none}
+.tztl time{font-size:13px;font-weight:700;color:#1e1446;padding-top:7px}
+.tztl .n{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--grad);color:#fff;font-weight:800;font-size:14px;position:relative;z-index:1}
+.tztl .n.g{background:var(--tint2);color:var(--brand)}
+.tzst{display:flex;gap:12px;align-items:flex-start;min-width:0}
+.tzst img{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:none}
+.tzst span{min-width:0}
+.tzst em{font-style:normal;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--brand)}
+.tzst b{display:block;font-size:15.5px;color:#1e1446;margin:1px 0}
+.tzst small{display:block;font-size:13px;color:var(--muted);line-height:1.45}
+.tzst .tzmv{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;font-size:12.5px}
+.tzmv a,.tzmv button{color:var(--brand);font:inherit;font-weight:700;background:none;border:0;padding:0;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+.tzmv a:hover,.tzmv button:hover{text-decoration:underline}
+.tzdr{font-size:12px;color:var(--muted);display:inline-flex;align-items:center;gap:5px}
+.tzft{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 22px 18px;border-top:1px solid var(--line);margin-top:6px}
+.tzft p{margin:0;font-size:12.5px;color:var(--muted);max-width:52ch}
+.tzft .btn{min-height:44px}
+.apin2{width:0;height:0}
+.apin2 i{position:absolute;transform:translate(-50%,-100%);display:grid;place-items:center;width:30px;height:30px;border-radius:50% 50% 50% 4px;rotate:-45deg;background:var(--grad);border:2px solid #fff;box-shadow:0 6px 14px -6px rgba(60,10,120,.7)}
+.apin2 i span{rotate:45deg;color:#fff;font:800 12.5px/1 "Plus Jakarta Sans",sans-serif}
+.apin2.st i{background:#1e1446}
+/* places grid */
+.tzgh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.tzg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:22px}
+.tzcd{display:flex;flex-direction:column;border-radius:22px;background:#fff;border:1px solid var(--line);overflow:hidden;transition:transform .25s,box-shadow .25s}
+.tzcd:hover{transform:translateY(-3px);box-shadow:0 22px 40px -28px rgba(60,10,120,.55)}
+.tzim{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--tint2)}
+.tzim img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.tzcd:hover .tzim img{transform:scale(1.05)}
+.tzbd{position:absolute;left:10px;top:10px;display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--brand);font-size:12px;font-weight:700}
+.tzkm{position:absolute;right:10px;bottom:10px;padding:5px 10px;border-radius:999px;background:rgba(20,6,45,.72);color:#fff;font-size:12px;font-weight:600;backdrop-filter:blur(4px)}
+.tzbo{display:flex;flex-direction:column;gap:6px;padding:14px 16px 16px;flex:1}
+.tzbo h3{font-size:16.5px;color:#1e1446;margin:0;line-height:1.25}
+.tzbo .ar{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:5px}
+.tzbo p{font-size:13.5px;line-height:1.5;color:var(--ink2);margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tzmt{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.tzmt span{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:#4b3f66;background:var(--tint);border:1px solid var(--line);padding:4px 9px;border-radius:999px}
+.tzmt svg{color:var(--brand)}
+.tzac{display:flex;gap:8px;margin-top:auto;padding-top:8px}
+.tzac a,.tzac button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;border-radius:11px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none}
+.tzac button{background:var(--tint2);color:var(--brand);border:0}
+.tzac button[aria-pressed=true]{background:var(--grad);color:#fff}
+.tzac a{border:1px solid var(--line2);color:var(--brand);background:#fff}
+.tzac a:hover{background:var(--tint)}
+.tzmore{grid-column:1/-1;justify-self:center;display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 22px;border-radius:14px;border:1px solid var(--line2);background:#fff;color:var(--brand);font:inherit;font-weight:700;font-size:14.5px;cursor:pointer}
+.tzmore:hover{background:var(--tint)}
+.tzem{grid-column:1/-1;padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--line2);border-radius:20px}
+/* day out strip */
+.tzd{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(300px,1fr);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;margin-top:22px;scrollbar-width:thin}
+.tzd article{position:relative;scroll-snap-align:start;border-radius:24px;overflow:hidden;min-height:330px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;isolation:isolate}
+.tzd img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.tzd article::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 25%,rgba(20,6,45,.88) 80%)}
+.tzd .in{padding:18px}
+.tzd em{font-style:normal;display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.18);backdrop-filter:blur(4px)}
+.tzd h3{font-size:20px;margin:8px 0 4px}
+.tzd p{font-size:13.5px;line-height:1.45;color:#eadcff;margin:0 0 12px}
+.tzd button{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border-radius:11px;border:0;background:#fff;color:#4a1a8c;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer}
+/* tips */
+.tzt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.tzt div{padding:20px;border-radius:20px;background:var(--tint);border:1px solid var(--line)}
+.tzt i{width:42px;height:42px;border-radius:13px;background:#fff;color:var(--brand);display:grid;place-items:center;margin-bottom:12px;box-shadow:0 6px 16px -10px rgba(80,18,150,.5)}
+.tzt b{display:block;font-size:15px;color:#1e1446;margin-bottom:4px}
+.tzt span{font-size:13.5px;line-height:1.5;color:var(--muted)}
+.tzend{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:34px 38px;border-radius:28px;background:var(--tint2);border:1px solid var(--line2)}
+.tzend h2{font-size:clamp(22px,2.2vw,28px);color:#1e1446;margin:0 0 6px}
+.tzend p{margin:0;color:var(--muted)}
+.tzend .btn{min-height:50px}
+.tzcr{margin-top:26px;font-size:12.5px;color:var(--muted)}
+.tzcr summary{cursor:pointer;font-weight:700;color:#4b3f66}
+.tzcr ul{columns:2;column-gap:28px;margin:10px 0 0;padding-left:18px}
+.tzcr li{margin-bottom:4px;break-inside:avoid}
+.tzcr a{color:var(--brand)}
+.tzdis{font-size:12.5px;color:var(--muted);margin:14px 0 0}
+@media(max-width:1200px){.tzg{grid-template-columns:repeat(3,minmax(0,1fr))}.tzc{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1000px){.tzh{grid-template-columns:1fr;padding:40px 36px 210px}.tz3{display:none}.tzq{grid-template-columns:repeat(3,minmax(0,1fr));left:24px;right:24px}.tzq .btn{grid-column:1/-1}.tzpl{grid-template-columns:1fr}.tzf{position:relative;top:auto}.tzt{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.tzg{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){
+ .tzp{padding-top:12px;padding-bottom:40px}
+ .tzs{margin-top:40px}
+ .tzk{font-size:11.5px}
+ .tzh2{font-size:22px;margin:6px 0}
+ .tzl{font-size:14px}
+ .tzh{border-radius:22px;padding:26px 18px 18px;min-height:0;display:block}
+ .tzh h1{font-size:36px;margin:10px 0 10px}
+ .tzh p{font-size:14.5px}
+ .tzpts{gap:6px;margin-top:14px}.tzpts span{font-size:12px;padding:6px 10px}
+ .tzq{position:static;margin-top:20px;grid-template-columns:1fr 1fr;padding:6px;border-radius:18px;gap:2px}
+ .tzq label{padding:8px 10px;border-radius:12px}
+ .tzq label+label{border-left:0}
+ .tzq label:first-child{grid-column:1/-1;border-bottom:1px solid var(--line)}
+ .tzq label:nth-child(3){border-left:1px solid var(--line)}
+ .tzq select{font-size:14.5px}
+ .tzq .btn{min-height:46px;border-radius:13px;font-size:14.5px}
+ .tzc{display:flex;overflow-x:auto;gap:8px;margin:16px -16px 0;padding:0 16px 6px;scroll-padding-inline:16px;scrollbar-width:none}
+ .tzc::-webkit-scrollbar{display:none}
+ .tzc button{flex:none;flex-direction:row;padding:6px 12px 6px 6px;border-radius:999px;font-size:13px;gap:7px}
+ .tzc button i{width:30px;height:30px;border-radius:50%}
+ .tzpl{margin-top:14px;gap:12px}
+ .tzf{padding:18px 16px;border-radius:20px}
+ .tzf h3{font-size:18px}.tzf h3 i{width:34px;height:34px;border-radius:11px}
+ .tzf>p{font-size:13px;margin-bottom:12px}
+ .tzch{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:0 16px 2px;scrollbar-width:none}
+ .tzch::-webkit-scrollbar{display:none}
+ .tzch button{flex:none;padding:7px 11px;font-size:12.5px}
+ .tzf fieldset{margin-bottom:12px}
+ .tzf .btn{min-height:46px}
+ .tzr{border-radius:20px}
+ .tzmap{height:210px}
+ .tzrh{padding:14px 14px 2px;flex-direction:column;gap:8px}
+ .tzrh h3{font-size:17px}
+ .tzra{justify-content:flex-start}
+ .tzra button,.tzra a{height:34px;font-size:12.5px;padding:0 10px}
+ .tztl{padding:4px 14px}
+ .tztl li{grid-template-columns:30px minmax(0,1fr);gap:10px}
+ .tztl li::before{left:15px;top:40px}
+ .tztl time{grid-column:2;grid-row:1;padding:0;font-size:12px;color:var(--brand)}
+ .tztl .n{grid-row:1/3;width:30px;height:30px;font-size:13px}
+ .tzst{grid-column:2}
+ .tzst img{width:52px;height:52px;border-radius:10px}
+ .tzst b{font-size:14.5px}.tzst small{font-size:12.5px}
+ .tzst small.ds{display:none}
+ .tzst img{width:44px;height:44px}
+ .tzst .tzmv{margin-top:3px;gap:10px;font-size:12px}
+ .tztl li{padding:8px 0}
+ .tzft{padding:12px 14px 14px}
+ .tzft .btn{width:100%;justify-content:center;min-height:44px}
+ .tzg{grid-template-columns:1fr;gap:10px;margin-top:14px}
+ .tzcd{flex-direction:row;border-radius:16px}
+ .tzim{aspect-ratio:auto;width:112px;flex:none}
+ .tzbd{left:6px;top:6px;padding:3px 7px;font-size:11px;white-space:nowrap}
+ .tzkm{display:none}
+ .tzbo{padding:10px 12px;gap:4px}
+ .tzbo h3{font-size:14.5px}
+ .tzbo p{font-size:12.5px;-webkit-line-clamp:2}
+ .tzbo .ar{font-size:12px}
+ .tzmt span{font-size:11px;padding:3px 7px}
+ .tzac{gap:6px;padding-top:4px}
+ .tzac a,.tzac button{height:32px;font-size:12px;border-radius:9px}
+ .tzac a{flex:none;padding:0 12px}
+ .tzmore{height:42px;font-size:13.5px;width:100%;justify-content:center}
+ .tzd{grid-auto-columns:78%;gap:10px;margin:14px -16px 0;padding:2px 16px 10px;scroll-padding-inline:16px}
+ .tzd article{min-height:260px;border-radius:18px}
+ .tzd h3{font-size:17px}.tzd p{font-size:12.5px}
+ .tzd button{height:34px;font-size:12.5px}
+ .tzt{grid-template-columns:1fr;gap:8px;margin-top:14px}
+ .tzt div{display:grid;grid-template-columns:38px 1fr;column-gap:12px;padding:14px;border-radius:16px}
+ .tzt i{grid-row:1/3;width:38px;height:38px;margin:0}
+ .tzt b{font-size:14px}.tzt span{font-size:12.5px}
+ .tzend{padding:20px 16px;border-radius:20px}
+ .tzend h2{font-size:20px}
+ .tzend .btn{width:100%;justify-content:center;min-height:46px}
+ .tzcr ul{columns:1}
+}
+@media(prefers-reduced-motion:reduce){.tz3 .pc,.tzcd,.tzim img{transition:none}}
+</style>
+</head>
+<body>
+<div class="pv">Broopi design preview<span class="pvl"> · stays, prices, reviews and offers are</span><span class="pvs"> ·</span> sample content</div>
+<header class="top" id="top"></header>
+<main class="wrap tzp" id="pg"></main>
+<footer id="foot"></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="site.js?v=57"></script>
+<script>
+{
+const {$,$$,esc,ic,toast}=B;
+B.initHeader({cur:'tour'});
+const CUP=(s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h12v4.5A5.5 5.5 0 0 1 10.5 19h-1A5.5 5.5 0 0 1 4 13.5z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1.2.9 1.4.9 2.6M12 3.5c0 1.2.9 1.4.9 2.6"/></svg>`;
+const I=(k,s=20,w=2.1)=>k==='cup'?CUP(s):ic(k,s,w);
+const CRED={"vidhana":["Lighting of Vidhana Soudha.jpg","Yashaswi.jayakumar","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Lighting_of_Vidhana_Soudha.jpg"],"palace":["Bangalore Mysore Maharaja Palace.jpg","Chuggingtrails","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Bangalore_Mysore_Maharaja_Palace.jpg"],"lalbagh":["Glasshouse and fountain at lalbagh.jpg","Muhammad Mahdi Karim","GFDL 1.2","https://commons.wikimedia.org/wiki/File:Glasshouse_and_fountain_at_lalbagh.jpg"],"tipu":["Tippu Sultan's Summer palace.jpg","Shrishailctalukar","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Tippu_Sultan%27s_Summer_palace.jpg"],"iskcon":["ISKCON Bangalore Temple.jpg","Svpdasa","CC BY 3.0","https://commons.wikimedia.org/wiki/File:ISKCON_Bangalore_Temple.jpg"],"bull":["Bangalore Nandi Temple.jpg","Matteo Gianni","CC BY-SA 2.0","https://commons.wikimedia.org/wiki/File:Bangalore_Nandi_Temple.jpg"],"mtr":["Mavalli Tiffin Room (6), Lalbagh Road, Bengaluru.jpg","Gpkp","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Mavalli_Tiffin_Room_(6),_Lalbagh_Road,_Bengaluru.jpg"],"mysore":["Mysore Palace Morning.jpg","Muhammad Mahdi Karim","GFDL 1.2","https://commons.wikimedia.org/wiki/File:Mysore_Palace_Morning.jpg"],"shiva":["Gagana Chukki (1).jpg","Rajeev Ganesh C","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Gagana_Chukki_(1).jpg"],"skanda":["Skandagiri.jpg","Vijets at English Wikipedia","Public domain","https://commons.wikimedia.org/wiki/File:Skandagiri.jpg"],"savan":["Savandurga Hill 02.jpg","Pravega","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Savandurga_Hill_02.jpg"],"anthar":["Antharagange.JPG","Vedamurthy J","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Antharagange.JPG"],"rama":["Ramanagara .jpg","KshitizBathwal","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Ramanagara_.jpg"],"kunti":["KuntiBetta01.jpg","Prashanth shivanna","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:KuntiBetta01.jpg"],"commercial":["Commercial Street, Bangalore (7870987476).jpg","Saad Faruque from Bangalore, India","CC BY-SA 2.0","https://commons.wikimedia.org/wiki/File:Commercial_Street,_Bangalore_(7870987476).jpg"],"ulsoor":["Ulsoor lake Bangalore India.jpg","Ramesh NG from Bangalore, INDIA","CC BY-SA 2.0","https://commons.wikimedia.org/wiki/File:Ulsoor_lake_Bangalore_India.jpg"],"museum":["Visvesvaraya Industrial and Technological Museum, Bangalore (2025) 02.jpg","Gpkp","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Visvesvaraya_Industrial_and_Technological_Museum,_Bangalore_(2025)_02.jpg"],"koshy":["Koshys.jpg","Atr hugo","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Koshys.jpg"],"brahmins":["Filter kaapi.JPG","Vallari.a","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Filter_kaapi.JPG"],"ubcity":["UB City towers, Bangalore (2025).jpg","Gpkp","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:UB_City_towers,_Bangalore_(2025).jpg"],"srirang":["Gopuram of the Ranganathaswamy Temple, Srirangapatna Karnataka India.jpg","Ms Sarah Welch","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Gopuram_of_the_Ranganathaswamy_Temple,_Srirangapatna_Karnataka_India.jpg"],"cubbon":["Stage-3-cubbon park-bangalore-India.jpg","Yercaud-elango","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Stage-3-cubbon_park-bangalore-India.jpg"],"vidyarthi":["VidyarthiBhavanEntrance.jpg","User:Sarvagnya","CC BY 2.5","https://commons.wikimedia.org/wiki/File:VidyarthiBhavanEntrance.jpg"],"ctr":["Benne dosa.JPG","Subhashish Panigrahi","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Benne_dosa.JPG"],"ich":["India-coffee-house-bangalore.jpg","Jackol","CC BY 2.0","https://commons.wikimedia.org/wiki/File:India-coffee-house-bangalore.jpg"],"church":["Bangalore Church street trees 2.jpg","T. R. Shankar Raman","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Bangalore_Church_street_trees_2.jpg"],"nandi":["Sun rising over a blanket of clouds, Nandi Hills, Karnataka (edit).jpg","Original: Sri Chakra Pranav Derivative work: UnpetitproleX","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Sun_rising_over_a_blanket_of_clouds,_Nandi_Hills,_Karnataka_(edit).jpg"],"vvpuram":["Dosa - Food Street VV Puram Bengaluru - Karnataka - 022.jpg","Basavaraj M","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Dosa_-_Food_Street_VV_Puram_Bengaluru_-_Karnataka_-_022.jpg"],"chaat":["Kach Dabeli - VV Puram Food Street, Bangalore - Karnataka - PXL5846.jpg","Harikrishnan N","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Kach_Dabeli_-_VV_Puram_Food_Street,_Bangalore_-_Karnataka_-_PXL5846.jpg"],"bheem":["Bheemeshwari May 2022 (52091167963).jpg","Arun Katiyar from Bangalore, India","CC BY-SA 2.0","https://commons.wikimedia.org/wiki/File:Bheemeshwari_May_2022_(52091167963).jpg"],"wonderla":["Wonderla, Bangalore.jpg","Abhishek Kumar","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Wonderla,_Bangalore.jpg"]};
+/* categories: key, label, icon */
+const CAT=[['all','All','grid'],['famous','Famous places','building'],['food','Food streets','grill'],['coffee','Coffee','cup'],['treks','Treks & nature','mountain'],['adventure','Adventure','tent'],['daytrip','Day trips','car'],['extras','Extras','bag']];
+const CL=Object.fromEntries(CAT);
+/* places: id, name, category, area, [lat,lng], km from MG Road (by road, about), time to spend, best time, text, flags (x=out of town, k=good with kids, s=sunrise), meal slot (b breakfast, l lunch, e evening, d dinner), search text for maps */
+const PL=[
+ ['vidhana','Vidhana Soudha','famous','Ambedkar Veedhi',[12.9796,77.5907],2,'30 min','Evening',"Karnataka's seat of government, a granite landmark finished in 1956. You see it from outside, and the front is at its best at dusk.",'e',''],
+ ['palace','Bangalore Palace','famous','Vasanth Nagar',[12.9987,77.5921],5,'1.5–2 h','Morning','A Tudor-style royal palace with turrets, carved wood and an audio-guided tour of the rooms.','k',''],
+ ['lalbagh','Lalbagh Botanical Garden','famous','Lalbagh',[12.9507,77.5848],5,'2 h','Early morning','240 acres of gardens with the Glass House, a lake and a rock about 3,000 million years old. Flower shows in January and August.','k',''],
+ ['cubbon','Cubbon Park','famous','Kasturba Road',[12.9763,77.5929],2,'1–2 h','Morning','Around 300 acres of shade in the middle of the city, with a bandstand, old trees and the red High Court building.','k',''],
+ ['tipu',"Tipu Sultan's Summer Palace",'famous','Chamrajpet',[12.9593,77.5737],6,'45 min','Morning',"Tipu Sultan's two-storey teak palace, finished in 1791, with painted arches and a small museum.",'k',''],
+ ['bull','Bull Temple','famous','Basavanagudi',[12.9427,77.5682],7,'45 min','Morning','A giant Nandi carved from a single rock. In November or December the street hosts the Kadalekai Parishe groundnut fair.','k',''],
+ ['iskcon','ISKCON Temple','famous','Rajajinagar',[13.0098,77.5511],9,'1–1.5 h','Evening','A large hilltop temple complex that looks its best when it is lit up after dark.','ke',''],
+ ['vvpuram','VV Puram Food Street','food','VV Puram',[12.9486,77.5756],7,'1–2 h','Evening, 6–10 pm',"Bengaluru's famous food street: a lane of vegetarian stalls for dosas, holige, akki rotti, dabeli and sweets. Go hungry and share plates.",'ke','e'],
+ ['ctr','CTR (Sri Sagar)','food','Malleshwaram',[12.9985,77.5695],7,'45 min','Breakfast','Loved for its benne masala dosa, crisp outside and rich with butter. Expect a queue at weekends.','k','b'],
+ ['vidyarthi','Vidyarthi Bhavan','food','Gandhi Bazaar',[12.9451,77.5714],7,'45 min','Breakfast','Serving masala dosa since 1943 in a busy, old-school dining hall in Basavanagudi.','k','b'],
+ ['mtr','MTR','food','Lalbagh Road',[12.9552,77.5856],4,'1 h','Breakfast or lunch','Open since 1924 and known for rava idli, filter coffee and a full South Indian meal.','k','l'],
+ ['brahmins',"Brahmins' Coffee Bar",'coffee','Shankarapuram',[12.9476,77.5668],7,'30 min','Morning','A tiny standing-only spot for idli, vada and strong filter coffee. Quick, simple and very local.','k','b'],
+ ['ich','Indian Coffee House','coffee','Church Street',[12.9750,77.6050],1,'45 min','Afternoon','An old-world coffee house with turbaned waiters, filter coffee and simple snacks.','k','c'],
+ ['koshy',"Koshy's",'coffee','St Marks Road',[12.9740,77.6008],1,'1 h','Any time','A Bengaluru favourite since the 1940s for breakfast, coffee and long conversations.','k','l'],
+ ['church','Church Street','coffee','Central Bengaluru',[12.9752,77.6048],1,'1–2 h','Evening','Cafés, bookshops, pubs and live music along a cobbled street in the city centre.','e','d'],
+ ['nandi','Nandi Hills','treks','Chikkaballapur',[13.3702,77.6835],60,'Half day','Sunrise, Oct–Feb','Drive up for sunrise over a sea of clouds on winter mornings, then stop for breakfast on the way back.','xks',''],
+ ['skanda','Skandagiri','treks','Chikkaballapur',[13.4100,77.6950],65,'Night trek, 4–5 h','Sunrise','A night climb to watch the sun rise above the clouds. Treks must be booked with the Karnataka Forest Department.','xs',''],
+ ['savan','Savandurga','treks','Magadi',[12.9196,77.2924],55,'Half day','Early morning','Climb one of the largest monolith hills in Asia. The rock is steep in places, so wear shoes with good grip.','x',''],
+ ['anthar','Antaragange','treks','Kolar',[13.1356,78.1386],70,'Half day','Morning','Boulder trails and small caves above a hill temple with a natural spring.','x',''],
+ ['kunti','Kunti Betta','treks','Pandavapura',[12.4986,76.6773],125,'Full day','Early morning','Twin rocky hills with lake views, easy to pair with Srirangapatna on the same day.','x',''],
+ ['rama','Ramanagara','adventure','Ramanagara',[12.7230,77.2800],55,'Full day','Oct–Mar','Granite hills made for rock climbing and rappelling. Go with a certified adventure operator.','x',''],
+ ['bheem','Bheemeshwari','adventure','Kaveri river',[12.3070,77.2930],100,'Full day','Oct–Feb','A riverside camp on the Kaveri for coracle rides, kayaking and nature walks.','xk',''],
+ ['wonderla','Wonderla','adventure','Mysuru Road',[12.8346,77.4010],30,'Full day','Weekdays','A large water and amusement park, a full day out for friends and families.','xk',''],
+ ['mysore','Mysuru','daytrip','Mysuru',[12.3052,76.6552],145,'Full day','Sunday evening','The palace, Chamundi Hills and Brindavan Gardens in one long day. The palace is lit up on Sunday evenings.','xk',''],
+ ['shiva','Shivanasamudra Falls','daytrip','Mandya',[12.2950,77.1700],135,'Full day','Aug–Nov','Gaganachukki and Bharachukki, two wide waterfalls on the Kaveri, at their fullest after the monsoon.','xk',''],
+ ['srirang','Srirangapatna','daytrip','Mandya',[12.4146,76.6946],125,'Half day','Morning',"The Ranganathaswamy Temple, Tipu Sultan's fort and the Kaveri, on the way to Mysuru.",'xk',''],
+ ['commercial','Commercial Street','extras','Shivajinagar',[12.9822,77.6083],2,'1–2 h','Afternoon','Street shopping for clothes, footwear, jewellery and bargains.','k',''],
+ ['ulsoor','Ulsoor Lake','extras','Ulsoor',[12.9817,77.6206],3,'45 min','Evening','A calm city lake with small islands, close to MG Road.','ke',''],
+ ['museum','Visvesvaraya Museum','extras','Kasturba Road',[12.9752,77.5963],1,'2 h','Afternoon','A hands-on science and technology museum next to Cubbon Park. Great with children.','k',''],
+ ['ubcity','UB City and MG Road','extras','Vittal Mallya Road',[12.9716,77.5960],1,'2 h','Evening','Shopping, rooftop dining and city lights around UB City and MG Road.','e','d']
+].map(([id,n,c,a,ll,km,t,best,d,f,meal])=>({id,n,c,a,ll,km,t,best,d,x:f.includes('x'),k:f.includes('k'),e:f.includes('e'),s:f.includes('s'),meal,img:`img/tour/${id}.jpg`}));
+const P=Object.fromEntries(PL.map(p=>[p.id,p]));
+const FROM=['MG Road',...Object.keys(B.APOS)];
+const POS=a=>a==='MG Road'?[12.9756,77.6066]:B.APOS[a];
+const LIKE=[['famous','Famous places'],['food','Food streets'],['coffee','Coffee'],['treks','Treks'],['adventure','Adventure'],['daytrip','Day trips'],['extras','Shopping & extras']];
+const PACE=[['full','Full day in the city'],['half','Half day in the city'],['out','A day out of town']];
+const WHO=[['couple','Couple'],['solo','Solo'],['friends','Friends'],['family','Family'],['work','Work trip']];
+/* distances: straight line, then about 1.25x by road; city about 18 km/h; out of town about 45 min to leave the city, then about 65 km/h */
+const km=(a,b)=>{const r=Math.PI/180,x=Math.sin((b[0]-a[0])*r/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin((b[1]-a[1])*r/2)**2;return 12742*Math.asin(Math.sqrt(x))};
+const road=d=>{const m=d<=15?d/18*60:45+(d-15)/65*60;return Math.max(5,Math.round(m/5)*5)};
+const drive=(a,b)=>road(km(a,b)*1.25);
+const dur=m=>m<60?`${m} min`:`${Math.floor(m/60)} h${m%60?` ${m%60} min`:''}`;
+const clock=m=>{m=((Math.round(m/15)*15)%1440+1440)%1440;const h=Math.floor(m/60),mm=m%60;return `${h%12||12}:${String(mm).padStart(2,'0')} ${h<12?'am':'pm'}`};
+const away=p=>p.x?`About ${dur(road(p.km))} away`:`${p.km} km from MG Road`;
+const mapsQ=p=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.n+', '+(p.x?p.a+', Karnataka':p.a+', Bengaluru'))}`;
+const ll=v=>v.join(',');
+
+/* saved choices */
+const KEY='broopi-tour';
+let S={likes:['famous','food','coffee'],pace:'full',who:'couple',from:'MG Road',seed:0,add:[],out:''};
+try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(_){}
+if(!FROM.includes(S.from))S.from='MG Road';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(_){}};
+let cat='all';
+
+/* ---------- planner ---------- */
+function plan(){
+  const from=POS(S.from),used=new Set(),seed=S.seed||0;let at=from;
+  const likes=new Set(S.likes.length?S.likes:['famous']),fam=S.who==='family';
+  const pick=(L,n=0)=>{L=L.filter(p=>!used.has(p.id));if(!L.length)return null;L.sort((a,b)=>score(a)-score(b));const p=L[(seed+n)%Math.min(L.length,2)];used.add(p.id);return p};
+  const score=p=>km(at,p.ll)-(fam&&p.k?3:0)-(likes.has(p.c)?4:0)-((S.who==='couple'||S.who==='friends')&&p.e?1.5:0);
+  const out=[];const step=(time,slot,p,note)=>{if(!p)return;const dm=out.length||S.pace!=='out'?drive(at,p.ll):drive(from,p.ll);out.push({time,slot,p,note,dm,prev:at});at=p.ll};
+  if(S.pace==='out'){
+    let L=PL.filter(p=>p.x&&likes.has(p.c));if(!L.length)L=PL.filter(p=>p.x);if(fam)L=L.filter(p=>p.k).length?L.filter(p=>p.k):L;
+    L.sort((a,b)=>a.km-b.km);const t=S.out&&P[S.out]?P[S.out]:L[seed%L.length];used.add(t.id);
+    const go=drive(from,t.ll);let m;
+    if(t.s){m=(t.id==='skanda'?3*60:6*60+15)-go;out.push({time:clock(m),slot:'Start',start:1,note:t.id==='skanda'?'Leave early for the night trek. Book your slot with the forest department first.':'Leave early to reach before sunrise. Carry a light jacket.'});
+      out.push({time:clock(m+go),slot:t.id==='skanda'?'Night trek':'Sunrise',p:t,dm:go,prev:from,note:t.id==='skanda'?'Start the climb from the base village with your trek guide.':'Watch the sun rise over the clouds from the top.'});
+      m=t.id==='skanda'?9*60:8*60+30;out.push({time:clock(m),slot:'Breakfast',gen:'Breakfast on the way back',note:'Stop at a busy roadside darshini for idli, vada and filter coffee.'});
+      out.push({time:clock(m+go),slot:'Back',gen:'Back in Bengaluru',note:'Rest up. The afternoon is free.'})}
+    else{m=7*60;out.push({time:clock(m),slot:'Start',start:1,note:'Leave early to beat the city traffic.'});m+=go;
+      out.push({time:clock(m),slot:'Arrive',p:t,dm:go,prev:from,note:`Spend about ${t.t==='Full day'?'4–5 h':t.t==='Half day'?'2–3 h':t.t} here.`});at=t.ll;
+      m+=t.t==='Half day'?150:240;out.push({time:clock(m),slot:'Lunch',gen:`Local lunch near ${t.n}`,note:'Try a Karnataka meal: ragi mudde, saaru and holige.'});
+      const pair={mysore:'srirang',kunti:'srirang',srirang:'mysore',rama:'wonderla',savan:'',shiva:'',bheem:''}[t.id];
+      if(pair&&P[pair]&&!used.has(pair)&&!(t.id==='rama'&&!fam&&!likes.has('adventure'))){const q=P[pair];used.add(pair);m+=75;const dm=drive(t.ll,q.ll);out.push({time:clock(m+dm),slot:'On the way',p:q,dm,prev:t.ll,note:`Spend about ${q.t==='Full day'?'2–3 h':q.t==='Half day'?'1.5 h':q.t} here.`});at=q.ll;m+=dm+(q.id==='wonderla'?180:90)}
+      else m+=60;
+      out.push({time:clock(m+drive(at,from)),slot:'Back',gen:'Back in Bengaluru',note:'Dinner near your stay.'})}
+  }else{
+    const city=PL.filter(p=>!p.x),sights=c=>{const L=city.filter(p=>!p.meal&&(likes.has(p.c)||c));return L.length?L:city.filter(p=>!p.meal)};
+    const half=S.pace==='half',food=likes.has('food')||likes.has('coffee');
+    const br=city.filter(p=>p.meal==='b'),lu=city.filter(p=>p.meal==='l'),co=city.filter(p=>p.c==='coffee'&&p.meal!=='d'),ev=city.filter(p=>p.e),dn=city.filter(p=>p.meal==='d'||p.id==='vvpuram');
+    out.push({time:'7:45 am',slot:'Start',start:1,note:'Start after the morning rush if you can.'});
+    step('8:00 am','Breakfast',pick(br));
+    let L=sights().filter(p=>!p.e);if(L.length<2)L=sights();
+    step(half?'9:15 am':'9:30 am','Morning',pick(L));
+    step(half?'10:45 am':'11:15 am','Late morning',pick(L));
+    step(half?'12:30 pm':'1:00 pm','Lunch',pick(lu));
+    if(!half){step('2:30 pm','Afternoon',pick(sights().filter(p=>!p.e)));
+      if(food)step('4:30 pm','Coffee break',pick(co));else step('4:30 pm','Late afternoon',pick(sights()));
+      step('6:15 pm','Evening',pick(likes.has('food')?[P.vvpuram,...ev]:ev));
+      step('8:15 pm','Dinner',pick(dn))}
+  }
+  (S.add||[]).forEach(id=>{const p=P[id];if(p&&!out.some(o=>o.p&&o.p.id===id)){const dm=drive(at,p.ll);out.push({time:'',slot:'Your extra stop',p,dm,prev:at,extra:1});at=p.ll}});
+  return out}
+
+let MAPP=null,LAY=null,LF=null;
+const leaflet=()=>LF||(LF=new Promise((ok,no)=>{if(window.L)return ok(window.L);const sc=document.createElement('script');sc.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';sc.crossOrigin='';sc.onload=()=>ok(window.L);sc.onerror=no;document.head.appendChild(sc)}));
+function drawMap(steps){
+  leaflet().then(L=>{const el=$('#tzmap');if(!el)return;
+    if(!MAPP){MAPP=L.map(el,{scrollWheelZoom:false,zoomControl:true}).setView(POS(S.from),12);
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',{maxZoom:16,attribution:'&copy; Esri, HERE, Garmin, OpenStreetMap'}).addTo(MAPP);
+      MAPP.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>')}
+    if(LAY)LAY.remove();LAY=L.layerGroup().addTo(MAPP);
+    const pts=[POS(S.from)];L.marker(POS(S.from),{icon:L.divIcon({className:'apin2 st',html:`<i><span>${ic('home',13,2.6)}</span></i>`,iconSize:[0,0]}),title:'Start: '+S.from,keyboard:false}).addTo(LAY);
+    let n=0;steps.forEach(s=>{if(!s.p)return;n++;pts.push(s.p.ll);L.marker(s.p.ll,{icon:L.divIcon({className:'apin2',html:`<i><span>${n}</span></i>`,iconSize:[0,0]}),title:`${n}. ${s.p.n}`,keyboard:false}).addTo(LAY)});
+    L.polyline(pts,{color:'#8b1fd1',weight:3,opacity:.75,dashArray:'6 8'}).addTo(LAY);
+    MAPP.invalidateSize();MAPP.fitBounds(L.latLngBounds(pts).pad(.18),{animate:false,maxZoom:14})
+  }).catch(()=>{const el=$('#tzmap');if(el)el.innerHTML='<p class="tzem" style="margin:16px">The map could not load. Check your connection and refresh.</p>'})}
+
+function drawPlan(){
+  const steps=plan(),stops=steps.filter(s=>s.p),tot=stops.reduce((a,s)=>a+(s.dm||0),0)+(S.pace==='out'?drive(stops[stops.length-1]?stops[stops.length-1].p.ll:POS(S.from),POS(S.from)):0);
+  const title={full:'Your full day in Bengaluru',half:'Your half day in Bengaluru',out:`Your day out: ${stops[0]?stops[0].p.n:''}`}[S.pace];
+  let n=0;
+  $('#tzres').innerHTML=`<div class="tzmap" id="tzmap" role="img" aria-label="Map of your plan"></div>
+   <div class="tzrh"><div><h3>${esc(title)}</h3><small>${WHO.find(w=>w[0]===S.who)[1]} · from ${esc(S.from)} · ${stops.length} stop${stops.length===1?'':'s'} · about ${dur(tot)} on the road</small></div>
+    <div class="tzra"><button type="button" data-a="shuffle">${ic('sparkle',15,2.2)}Another plan</button><a href="${routeUrl(steps)}" target="_blank" rel="noopener">${ic('map',15,2.2)}Full route</a><button type="button" data-a="share">${ic('share',15,2.2)}Share</button></div></div>
+   <ol class="tztl">${steps.map(s=>{
+     if(s.start)return `<li><time>${s.time}</time><span class="n g">${ic('home',15,2.4)}</span><div class="tzst"><span><em>Start</em><b>${esc(S.from)}</b><small>${esc(s.note)}</small></span></div></li>`;
+     if(s.gen)return `<li><time>${s.time}</time><span class="n g">${I(s.slot==='Back'?'home':'cup',15,2.4)}</span><div class="tzst"><span><em>${s.slot}</em><b>${esc(s.gen)}</b><small>${esc(s.note)}</small></span></div></li>`;
+     n++;const p=s.p;
+     return `<li><time>${s.time||'—'}</time><span class="n">${n}</span><div class="tzst"><img src="${p.img}" alt="" loading="lazy"><span><em>${s.slot}</em><b>${esc(p.n)}</b><small class="ds">${esc(s.note||p.d)}</small>
+      <span class="tzmv"><span class="tzdr">${ic('car',13,2.2)}About ${dur(s.dm)} drive</span><a href="https://www.google.com/maps/dir/?api=1&amp;origin=${ll(s.prev)}&amp;destination=${encodeURIComponent(p.n+', '+(p.x?p.a+', Karnataka':p.a+', Bengaluru'))}" target="_blank" rel="noopener">${ic('pin',13,2.4)}Directions</a>${s.extra?`<button type="button" data-rm="${p.id}">${ic('x',13,2.6)}Remove</button>`:''}</span></span></div></li>`}).join('')}</ol>
+   <div class="tzft"><p>A suggested plan made from Broopi's city picks. Drive times are rough estimates and traffic changes a lot. Check opening hours before you go.</p><a class="btn" href="search.html?where=${encodeURIComponent(S.from==='MG Road'?'Bengaluru':S.from)}">${ic('home',17,2.2)}Find a stay${S.from==='MG Road'?' in Bengaluru':' in '+esc(S.from)}</a></div>`;
+  drawMap(steps);syncAdd()}
+const routeUrl=steps=>{const st=steps.filter(s=>s.p).map(s=>s.p.ll),o=POS(S.from),d=S.pace==='out'?o:st[st.length-1]||o,w=(S.pace==='out'?st:st.slice(0,-1)).slice(0,8);
+  return `https://www.google.com/maps/dir/?api=1&amp;origin=${ll(o)}&amp;destination=${ll(d)}${w.length?`&amp;waypoints=${encodeURIComponent(w.map(ll).join('|'))}`:''}&amp;travelmode=driving`};
+const planText=()=>{const steps=plan();return `My Bengaluru day with Broopi (from ${S.from}):\n`+steps.filter(s=>s.p||s.gen).map(s=>`${s.time?s.time+' · ':''}${s.p?s.p.n:s.gen}`).join('\n')+`\n\nPlan yours: ${location.href.split('#')[0]}`};
+
+/* ---------- page ---------- */
+const card=p=>`<article class="tzcd"><div class="tzim"><img src="${p.img}" alt="${esc(p.n)}" loading="lazy"><span class="tzbd">${I(CL[p.c]?CAT.find(c=>c[0]===p.c)[2]:'pin',13,2.3)}${CL[p.c]}</span><span class="tzkm">${away(p)}</span></div>
+  <div class="tzbo"><h3>${esc(p.n)}</h3><span class="ar">${ic('pin',13,2.3)}${esc(p.a)}${p.x?' · '+away(p).replace('About ','~ ').replace(' away',''):''}</span><p>${esc(p.d)}</p>
+  <div class="tzmt"><span>${ic('clock',12,2.4)}${esc(p.t)}</span><span>${ic('sparkle',12,2.4)}${esc(p.best)}</span></div>
+  <div class="tzac">${p.x?`<button type="button" data-out="${p.id}">${ic('calchk',14,2.3)}Plan this day</button>`:`<button type="button" data-add="${p.id}" aria-pressed="false">${ic('plus',14,2.6)}Add to my day</button>`}<a href="${mapsQ(p)}" target="_blank" rel="noopener">${ic('map',14,2.3)}Map</a></div></div></article>`;
+const sel=(id,L,v)=>`<select id="${id}">${L.map(([k,t])=>`<option value="${esc(k)}"${k===v?' selected':''}>${esc(t)}</option>`).join('')}</select>`;
+const fromL=FROM.map(a=>[a,a]);
+$('#pg').innerHTML=`
+<section class="tzh" aria-labelledby="tzT"><img src="img/tour/vidhana-hero.jpg" alt="" fetchpriority="high">
+ <div><span class="tzk">${ic('pin',16,2.4)}Broopi City Tour</span>
+  <h1 id="tzT">Explore Bengaluru <em>like a local</em></h1>
+  <p>Famous places, food streets, filter coffee, sunrise treks and one-day trips. Pick what you like and we'll put your day together.</p>
+  <div class="tzpts"><span>${ic('building',15,2.2)}${PL.filter(p=>!p.x).length} city spots</span><span>${ic('car',15,2.2)}${PL.filter(p=>p.x).length} trips out of town</span><span>${ic('sparkle',15,2.2)}Day planner with map</span></div></div>
+ <div class="tz3" aria-hidden="true">${['vvpuram','nandi','brahmins'].map(k=>`<div class="pc"><img src="${P[k].img}" alt=""><b>${P[k].n}</b><small>${CL[P[k].c]} · ${P[k].a}</small></div>`).join('')}</div>
+ <form class="tzq" id="tzq" aria-label="Quick day plan">
+  <label><small>${ic('pin',13,2.4)}Starting from</small>${sel('qF',fromL,S.from)}</label>
+  <label><small>${ic('clock',13,2.4)}How long</small>${sel('qP',PACE,S.pace)}</label>
+  <label><small>${ic('users',13,2.4)}Who's going</small>${sel('qW',WHO,S.who)}</label>
+  <button class="btn" type="submit">${ic('sparkle',18,2.4)}Plan my day</button></form>
+</section>
+
+<section class="tzs" id="plan" aria-labelledby="tzpT"><span class="tzk">${ic('sparkle',16,2.4)}Day planner</span><h2 class="tzh2" id="tzpT">Not sure what to do? Let Broopi plan your day</h2>
+ <p class="tzl">Choose what you enjoy, where you're starting and how much time you have. You get a day plan with timings, a map and directions.</p>
+ <div class="tzpl">
+  <form class="tzf" id="tzf"><h3><i>${ic('sparkle',20,2.2)}</i>Plan my day</h3><p>Change anything and the plan updates.</p>
+   <fieldset><legend>I like</legend><div class="tzch" id="fL">${LIKE.map(([k,t])=>`<button type="button" data-l="${k}" aria-pressed="${S.likes.includes(k)}">${I(CAT.find(c=>c[0]===k)[2],14,2.3)}${t}</button>`).join('')}</div></fieldset>
+   <fieldset><legend>How long</legend><div class="tzch" id="fP">${PACE.map(([k,t])=>`<button type="button" data-p="${k}" aria-pressed="${S.pace===k}">${t}</button>`).join('')}</div></fieldset>
+   <fieldset><legend>Who's going</legend><div class="tzch" id="fW">${WHO.map(([k,t])=>`<button type="button" data-w="${k}" aria-pressed="${S.who===k}">${t}</button>`).join('')}</div></fieldset>
+   <fieldset><legend><label for="fF">Starting from</label></legend>${sel('fF',fromL,S.from)}</fieldset>
+   <button class="btn" type="submit">${ic('sparkle',18,2.4)}Make my plan</button>
+   <p class="tzn">Plans are made from the places on this page. Distances and drive times are estimates.</p></form>
+  <div class="tzr" id="tzres" aria-live="polite"></div>
+ </div>
+</section>
+
+<section class="tzs" id="places" aria-labelledby="tzgT"><div class="tzgh"><div><span class="tzk">${ic('pin',16,2.4)}Places to explore</span><h2 class="tzh2" id="tzgT">What Bengaluru is known for</h2><p class="tzl">From palaces and gardens to dosa breakfasts, coffee and sunrise hills.</p></div></div>
+ <div class="tzc" role="group" aria-label="Filter places">${CAT.map(([k,t,i])=>`<button type="button" data-c="${k}" aria-pressed="${k===cat}"><i>${I(i,20,2.1)}</i>${t}</button>`).join('')}</div>
+ <div class="tzg" id="tzg"></div>
+</section>
+
+<section class="tzs" id="dayout" aria-labelledby="tzdT"><span class="tzk">${ic('car',16,2.4)}One day out of the city</span><h2 class="tzh2" id="tzdT">Day trips, treks and adventure near Bengaluru</h2>
+ <p class="tzl">Leave early, be back for dinner. Tap a trip and we'll plan the day around it.</p>
+ <div class="tzd">${PL.filter(p=>p.x).sort((a,b)=>a.km-b.km).map(p=>`<article><img src="${p.img}" alt="" loading="lazy"><div class="in"><em>${CL[p.c]} · ${away(p)}</em><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p><button type="button" data-out="${p.id}">${ic('calchk',15,2.3)}Plan this day</button></div></article>`).join('')}</div>
+</section>
+
+<section class="tzs" aria-labelledby="tztT"><span class="tzk">${ic('info',16,2.4)}Local tips</span><h2 class="tzh2" id="tztT">Good to know before you go</h2>
+ <div class="tzt">${[
+  ['clock','Plan around traffic','Weekday rush hours are slow. Start early and keep stops close together.'],
+  ['train','Use Namma Metro','The metro is often the quickest way across the city centre, MG Road and Majestic.'],
+  ['mountain','Book treks ahead','Many treks near the city, like Skandagiri, need a booking with the Karnataka Forest Department.'],
+  ['shield','Temples and dress','Most temples ask you to remove footwear and dress modestly. Carry a scarf or shawl.']].map(([i,b,s])=>`<div><i>${ic(i,20,2.2)}</i><b>${b}</b><span>${s}</span></div>`).join('')}</div>
+</section>
+
+<section class="tzs tzend" aria-labelledby="tzeT"><div><h2 id="tzeT">Stay close to the places you love</h2><p>Verified Broopi stays across Bengaluru, checked in person by our team.</p></div>
+ <a class="btn" href="search.html?where=Bengaluru">${ic('search',18,2.4)}Find a stay</a></section>
+
+<p class="tzdis">Places on this page are public attractions, restaurants and outdoor spots chosen as a guide. They are not run by or partnered with Broopi. Timings, bookings and access can change.</p>
+<details class="tzcr" id="credits"><summary>Photo credits</summary><ul>${Object.entries(CRED).filter(([k])=>!k.endsWith('-hero')).map(([k,[t,a,l,u]])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t.replace(/\.(jpe?g|png)$/i,''))}</a> by ${esc(a)}, ${esc(l)}, via Wikimedia Commons</li>`).join('')}</ul></details>`;
+
+let more=false;
+const drawGrid=()=>{const L=PL.filter(p=>cat==='all'||p.c===cat),lim=matchMedia('(max-width:640px)').matches?6:12,M=more||L.length<=lim+2?L:L.slice(0,lim);
+  $('#tzg').innerHTML=(M.map(card).join('')||'<p class="tzem">No places here yet.</p>')+(M.length<L.length?`<button type="button" class="tzmore" data-more>${ic('down',16,2.6)}Show all ${L.length} places</button>`:'');syncAdd()};
+const syncAdd=()=>$$('[data-add]').forEach(b=>{const on=(S.add||[]).includes(b.dataset.add)||plan().some(s=>s.p&&s.p.id===b.dataset.add&&!s.extra);b.setAttribute('aria-pressed',on);b.innerHTML=on?`${ic('check',14,2.8)}In my day`:`${ic('plus',14,2.6)}Add to my day`});
+const press=(box,attr,v)=>$$(`[${attr}]`,box).forEach(b=>b.setAttribute('aria-pressed',b.getAttribute(attr)===v));
+const update=(scroll)=>{save();press($('#fP'),'data-p',S.pace);press($('#fW'),'data-w',S.who);$('#fF').value=S.from;$('#qF').value=S.from;$('#qP').value=S.pace;$('#qW').value=S.who;
+  $$('#fL [data-l]').forEach(b=>b.setAttribute('aria-pressed',S.likes.includes(b.dataset.l)));drawPlan();if(scroll)$('#plan').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+
+$('#tzq').addEventListener('submit',e=>{e.preventDefault();S.from=$('#qF').value;S.pace=$('#qP').value;S.who=$('#qW').value;S.seed=0;S.out='';update(true)});
+$('#tzf').addEventListener('submit',e=>{e.preventDefault();S.from=$('#fF').value;S.seed=0;update(false);toast('Your plan is ready.')});
+$('#fF').addEventListener('change',()=>{S.from=$('#fF').value;update()});
+$('#tzf').addEventListener('click',e=>{const b=e.target.closest('button[type=button]');if(!b)return;
+  if(b.dataset.l){const k=b.dataset.l,on=S.likes.includes(k);if(on&&S.likes.length===1)return toast('Keep at least one thing you like.');S.likes=on?S.likes.filter(x=>x!==k):[...S.likes,k];
+    if(['treks','adventure','daytrip'].includes(k)&&!on&&S.pace!=='out'&&!S.likes.some(x=>['famous','food','coffee','extras'].includes(x)))S.pace='out';S.out=''}
+  if(b.dataset.p){S.pace=b.dataset.p;S.out=''}
+  if(b.dataset.w)S.who=b.dataset.w;
+  S.seed=0;update()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a],[data-add],[data-out],[data-rm],[data-c],[data-more]');if(!b)return;
+  if(b.hasAttribute('data-more')){more=true;drawGrid();return}
+  if(b.dataset.c){cat=b.dataset.c;more=false;press($('.tzc'),'data-c',cat);drawGrid();history.replaceState(null,'',cat==='all'?'#places':'#'+cat);return}
+  if(b.dataset.a==='shuffle'){S.seed=(S.seed||0)+1;if(S.pace==='out')S.out='';update()}
+  else if(b.dataset.a==='share'){const t=planText();if(navigator.share)navigator.share({title:'My Bengaluru day',text:t}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener')}
+  else if(b.dataset.out){S.pace='out';S.out=b.dataset.out;const c=P[b.dataset.out].c;if(!S.likes.includes(c))S.likes=[...S.likes,c];update(true)}
+  else if(b.dataset.add){const id=b.dataset.add;if(b.getAttribute('aria-pressed')==='true'){if((S.add||[]).includes(id)){S.add=S.add.filter(x=>x!==id);update();toast('Removed from your day.')}else toast('This place is already in your plan.');return}
+    if(S.pace==='out'){S.pace='full';S.out=''}S.add=[...(S.add||[]).filter(x=>x!==id),id].slice(-4);update();toast(`${P[id].n} added to your day.`)}
+  else if(b.dataset.rm){S.add=(S.add||[]).filter(x=>x!==b.dataset.rm);update()}});
+
+const h=location.hash.slice(1);if(CL[h]){cat=h;press($('.tzc'),'data-c',cat)}
+drawGrid();drawPlan();
+if(CL[h]||h==='places')requestAnimationFrame(()=>$('#places').scrollIntoView());else if(h==='plan')requestAnimationFrame(()=>$('#plan').scrollIntoView());
+B.applyLang();
+}
+</script>
+</body>
+</html>

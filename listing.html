@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=56">
+<link rel="stylesheet" href="site.css?v=57">
 <style>
 @view-transition{navigation:auto}
 .lw{max-width:1240px}
@@ -490,6 +490,36 @@ dialog.rtb{width:min(1080px,calc(100vw - 24px));max-width:none;max-height:calc(1
  body>footer{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
  .morest{padding-block:28px 32px}
 }
+/* phone fixes (client, 18 Dec): simple facts line, Before you book with the nights on top, simpler reviews */
+@media(max-width:760px){
+ .facts{display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:baseline;gap:2px 0;border:0;border-radius:0;padding:0}
+ .fact{display:inline-flex;padding:0;gap:0;font-size:14.5px;line-height:1.5;color:#3b3355;border:0!important}
+ .fact svg{display:none}
+ .fact>span{display:inline}
+ .fact small{display:inline;font-size:inherit;color:inherit}
+ .fact small::before{content:" · "}
+ .fact:first-child{flex-basis:100%;font-size:17px;font-weight:700;color:#1e1446;margin-bottom:2px}
+ .fact:nth-child(n+3)::before{content:"·";margin:0 7px;color:var(--muted)}
+ .ov{display:none}
+ .rtop{margin-top:14px}
+ .bars{display:flex;gap:0;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px 4px;scroll-padding-inline:16px;scroll-snap-type:x proximity}
+ .bars::-webkit-scrollbar{display:none}
+ .br{display:flex;flex-direction:column;align-items:flex-start;gap:2px;flex:none;min-width:108px;padding:0 14px;border-left:1px solid var(--line);scroll-snap-align:start;font-size:13px}
+ .br:first-child{border-left:0;padding-left:0}
+ .br span{order:1;color:#3b3355;font-weight:600;white-space:nowrap}
+ .br b{order:2;text-align:left;font-size:16px;color:#1e1446}
+ .br svg{order:3;margin-top:8px;width:22px;height:22px}
+ .br i{display:none}
+ .gm{margin-top:16px}
+ .gmc{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px}
+ .gmc::-webkit-scrollbar{display:none}
+ .gmc button{flex:none}
+}
+@media(max-width:560px){
+ .tmn{grid-row:1;grid-column:1/-1;justify-self:center}
+ .tmr>div:first-child{grid-row:2;grid-column:1}
+ .tmr>.r{grid-row:2;grid-column:2}
+}
 </style>
 </head>
 <body>
@@ -549,7 +579,7 @@ dialog.rtb{width:min(1080px,calc(100vw - 24px));max-width:none;max-height:calc(1
 <dialog class="lb" id="lb" aria-labelledby="lbC"><div class="lbh"><span id="lbC"></span><button class="dx" type="button" id="lbX" aria-label="Close photos"></button></div><div class="lbs"><img id="lbImg" src="" alt=""><button class="gn p" type="button" id="lbP" aria-label="Previous photo"></button><button class="gn n" type="button" id="lbN" aria-label="Next photo"></button></div><div class="lbt" id="lbT"></div></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="site.js?v=56"></script>
+<script src="site.js?v=57"></script>
 <script>
 {
 const {$,$$,esc,inr,pic,ic,U,AREAS,STAYS,GAL,AMEN,AM_IC,HOSTS,OFFERS,toast,showP,hideP,toggleP,Cal,Guests,guestText,guestN,today,addDays,fmt,fmtL,range,nightsOf,card,title,rnum,beds}=B;

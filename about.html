@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About us · Broopi</title>
+<meta name="description" content="Broopi is a property-booking platform from Bengaluru, built so that finding a place to stay feels clear, convenient and trustworthy. Meet the founders of Broopi Private Limited.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=57">
+<style>
+/* About us (client, 18–19 Dec). Text from Broopi's specification and the client's About us and company details documents. Nothing invented. */
+.abp{padding-top:22px;padding-bottom:80px}
+.abk{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--brand)}
+.abh2{font-size:clamp(24px,2.6vw,34px);letter-spacing:-.02em;line-height:1.15;color:#1e1446;margin:8px 0 10px}
+.abl{color:var(--muted);font-size:16px;line-height:1.6;max-width:60ch;margin:0}
+.abs{margin-top:72px}
+/* hero */
+.abhero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center}
+.abhero h1{font-size:clamp(32px,3.9vw,52px);line-height:1.04;letter-spacing:-.03em;color:#1e1446;margin:12px 0 16px}
+.abhero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.abhero .abl{font-size:17.5px}
+.abcta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.abcta .btn{min-height:50px;padding:0 24px}
+.abcta .btn svg,.ab2 .btn svg{flex:none}
+.abph{position:relative;display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:1fr 1fr;gap:14px;height:460px}
+.abph img{width:100%;height:100%;object-fit:cover;border-radius:24px;display:block}
+.abph img:first-child{grid-row:1/3}
+.abbdg{position:absolute;left:-22px;bottom:28px;display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:18px;background:#fff;box-shadow:0 22px 44px -22px rgba(60,10,120,.45);border:1px solid var(--line)}
+.abbdg i{width:42px;height:42px;border-radius:13px;background:var(--grad);color:#fff;display:grid;place-items:center;flex:none}
+.abbdg b{display:block;font-size:15px;color:#1e1446}
+.abbdg small{display:block;font-size:12.5px;color:var(--muted)}
+/* promise strip */
+.abst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:56px}
+.abst div{display:flex;gap:14px;align-items:flex-start;padding:20px;border-radius:20px;background:var(--tint);border:1px solid var(--line)}
+.abst i{width:44px;height:44px;border-radius:14px;background:#fff;color:var(--brand);display:grid;place-items:center;flex:none;box-shadow:0 6px 16px -10px rgba(80,18,150,.5)}
+.abst b{display:block;font-size:16px;color:#1e1446;margin-bottom:3px}
+.abst span{color:var(--muted);font-size:14px;line-height:1.5}
+/* verification */
+.abv{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:start;padding:44px;border-radius:30px;background:linear-gradient(140deg,#2b0f5c 0%,#4a1a8c 60%,#6d21b8 100%);color:#fff;position:relative;overflow:hidden}
+.abv::after{content:"";position:absolute;right:-120px;top:-120px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.14),transparent 65%);pointer-events:none}
+.abv .abk{color:#e9d5ff}
+.abv .abh2{color:#fff}
+.abv .abl{color:#e4d4f7}
+.abvl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative;z-index:1}
+.abvl li{display:flex;gap:12px;align-items:flex-start;padding:16px;border-radius:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+.abvl i{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.16);display:grid;place-items:center;flex:none}
+.abvl b{display:block;font-size:15px;margin-bottom:2px}
+.abvl small{display:block;font-size:13px;line-height:1.45;color:#e4d4f7}
+.abvn{margin:18px 0 0;font-size:13px;color:#d9c6f3;position:relative;z-index:1}
+/* steps */
+.absp{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;counter-reset:s}
+.absp li{position:relative;padding:20px 18px;border-radius:20px;background:#fff;border:1px solid var(--line);counter-increment:s}
+.absp li::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--tint2);color:var(--brand);font-weight:800;font-size:14px;margin-bottom:12px}
+.absp b{display:block;font-size:15px;color:#1e1446;margin-bottom:4px}
+.absp small{display:block;font-size:13px;line-height:1.45;color:var(--muted)}
+/* two sides */
+.ab2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
+.ab2>div{padding:28px;border-radius:24px;border:1px solid var(--line);background:#fff}
+.ab2 h3{display:flex;align-items:center;gap:10px;font-size:20px;color:#1e1446;margin:0 0 14px}
+.ab2 h3 i{width:40px;height:40px;border-radius:12px;background:var(--tint2);color:var(--brand);display:grid;place-items:center}
+.ab2 ul{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:10px}
+.ab2 li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.5;color:var(--ink2)}
+.ab2 li svg{color:var(--brand);flex:none;margin-top:2px}
+/* stay types + audience */
+.abty{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+.abty a{position:relative;display:block;aspect-ratio:4/5;border-radius:22px;overflow:hidden;color:#fff;text-decoration:none}
+.abty img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.abty a:hover img{transform:scale(1.05)}
+.abty span{position:absolute;inset:auto 0 0 0;padding:40px 16px 16px;background:linear-gradient(transparent,rgba(20,6,45,.82));font-weight:700;font-size:16px}
+.abty small{display:block;font-weight:500;font-size:12.5px;color:#eadcff;margin-top:2px}
+.abau{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.abau span{display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:999px;background:var(--tint);border:1px solid var(--line);font-weight:600;font-size:14px;color:#3b3355}
+.abau svg{color:var(--brand)}
+/* founders and leadership (client document, 18 Dec) */
+.abtm{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;margin-top:26px;align-items:stretch}
+.abf{display:grid;grid-template-columns:200px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:24px;row-gap:12px;padding:22px;border-radius:28px;border:1px solid var(--line);background:linear-gradient(160deg,var(--tint) 0%,#fff 55%)}
+.abf .ph{grid-row:1/4;position:relative;border-radius:22px;overflow:hidden;background:linear-gradient(170deg,#efe0fb,#fff);aspect-ratio:3/4;align-self:start}
+.abf .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 8%;display:block}
+.abf .mg{display:grid;place-items:center;height:100%;font-size:54px;font-weight:800;letter-spacing:-.02em;color:#fff;background:var(--grad)}
+.abf .hd{align-self:end}
+.abfb{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--grad);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.abf h3{font-size:24px;letter-spacing:-.02em;color:#1e1446;margin:10px 0 2px}
+.abf .hd small{display:block;font-size:14px;font-weight:700;color:var(--brand)}
+.abf .hd em{display:block;font-style:normal;font-size:13.5px;color:var(--muted);margin-top:2px}
+.abf p{margin:0;font-size:14.5px;line-height:1.6;color:var(--ink2)}
+.abf .tg{display:flex;flex-wrap:wrap;gap:6px;align-self:start}
+.abf .tg span{padding:5px 11px;border-radius:999px;background:#fff;border:1px solid var(--line2);font-size:12.5px;font-weight:600;color:#4b3f66}
+.abf.v{grid-template-columns:120px minmax(0,1fr);background:#fff}
+.abf.v .ph{aspect-ratio:1;border-radius:26px}
+/* focus, approach, journey */
+.ab3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+.ab3 div{padding:24px;border-radius:22px;background:#fff;border:1px solid var(--line)}
+.ab3 div:nth-child(2){background:var(--tint)}
+.ab3 i{width:42px;height:42px;border-radius:13px;background:var(--tint2);color:var(--brand);display:grid;place-items:center;margin-bottom:12px}
+.ab3 h3{font-size:17px;color:#1e1446;margin:0 0 6px}
+.ab3 p{margin:0;font-size:14px;line-height:1.6;color:var(--muted)}
+/* company */
+.abco{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) auto;gap:26px;align-items:center;padding:26px 30px;border-radius:26px;border:1px solid var(--line);background:#fff;box-shadow:0 20px 40px -34px rgba(60,10,120,.45)}
+.abco .nm{display:flex;align-items:center;gap:14px}
+.abco .nm img{width:52px;height:52px;padding:9px;border-radius:16px;background:var(--tint2)}
+.abco .nm b{display:block;font-size:17px;color:#1e1446}
+.abco .nm small{display:block;font-size:13px;color:var(--muted)}
+.abco dl{display:grid;grid-template-columns:repeat(3,minmax(0,auto));gap:6px 22px;margin:0}
+.abco dt{font-size:12px;font-weight:700;color:var(--muted)}
+.abco dd{margin:0;font-size:14px;font-weight:700;color:#1e1446;overflow-wrap:anywhere}
+.abco .btn{min-height:46px}
+.abco .btn svg{flex:none}
+/* closing */
+.abend{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:34px 38px;border-radius:28px;background:var(--tint2);border:1px solid var(--line2)}
+.abend h2{font-size:clamp(22px,2.2vw,28px);color:#1e1446;margin:0 0 6px;letter-spacing:-.01em}
+.abend p{margin:0;color:var(--muted)}
+.abend p a{color:var(--brand);font-weight:700;white-space:nowrap}
+.abend .abcta{margin:0}
+@media(max-width:1100px){.absp{grid-template-columns:repeat(3,minmax(0,1fr))}.abv{grid-template-columns:1fr;gap:26px}.abtm{grid-template-columns:1fr}.abco{grid-template-columns:1fr auto}.abco dl{grid-column:1/-1;grid-row:2}}
+@media(max-width:900px){.abhero{grid-template-columns:1fr;gap:30px}.abph{height:360px}.abbdg{left:14px}.abst{grid-template-columns:1fr}.ab2{grid-template-columns:1fr}.abty{grid-template-columns:1fr 1fr}.ab3{grid-template-columns:1fr}}
+@media(max-width:640px){
+ .abp{padding-top:14px;padding-bottom:40px}
+ .abs{margin-top:44px}
+ .abk{font-size:11.5px}
+ .abh2{font-size:22px;margin:6px 0 8px}
+ .abl,.abhero .abl{font-size:14px}
+ .abhero h1{font-size:31px;margin:8px 0 10px}
+ .abcta{margin-top:18px;gap:10px}
+ .abcta .btn{min-height:44px;padding:0 18px;font-size:14.5px;flex:1;justify-content:center}
+ .abph{height:250px;gap:10px;grid-template-columns:1.25fr 1fr}
+ .abph img{border-radius:16px}
+ .abbdg{left:10px;bottom:12px;padding:10px 12px;gap:10px;border-radius:14px}
+ .abbdg i{width:34px;height:34px;border-radius:10px}
+ .abbdg b{font-size:13.5px}.abbdg small{font-size:12px}
+ .abst{margin-top:28px;gap:10px}
+ .abst div{padding:14px;border-radius:16px;gap:12px}
+ .abst i{width:38px;height:38px;border-radius:12px}
+ .abst b{font-size:14.5px}.abst span{font-size:13px}
+ .abv{padding:22px 16px;border-radius:20px}
+ .abvl{grid-template-columns:1fr;gap:8px}
+ .abvl li{padding:12px;border-radius:14px}
+ .abvl i{width:34px;height:34px;border-radius:10px}
+ .abvl b{font-size:14px}.abvl small{font-size:12.5px}
+ .absp{grid-template-columns:1fr;gap:8px;margin-top:16px}
+ .absp li{display:grid;grid-template-columns:30px 1fr;column-gap:12px;padding:14px;border-radius:14px}
+ .absp li::before{grid-row:1/3;margin:0;width:28px;height:28px;font-size:13px}
+ .absp b{font-size:14px;margin:0}.absp small{font-size:12.5px}
+ .ab2{gap:10px;margin-top:16px}
+ .ab2>div{padding:16px;border-radius:16px}
+ .ab2 h3{font-size:17px;margin-bottom:10px}
+ .ab2 h3 i{width:34px;height:34px;border-radius:10px}
+ .ab2 li{font-size:13.5px}
+ .ab2 ul{margin-bottom:14px}
+ .abty{gap:10px;margin-top:16px}
+ .abty a{border-radius:16px}
+ .abty span{font-size:14px;padding:30px 12px 12px}
+ .abau{gap:8px}.abau span{font-size:13px;padding:7px 12px}
+ .abtm{gap:10px;margin-top:16px}
+ .abf,.abf.v{grid-template-columns:84px minmax(0,1fr);grid-template-rows:auto;column-gap:14px;row-gap:10px;padding:14px;border-radius:18px}
+ .abf .ph{grid-row:1;aspect-ratio:1;border-radius:16px}
+ .abf .mg{font-size:28px}
+ .abf .hd{align-self:center}
+ .abf p,.abf .tg{grid-column:1/-1}
+ .abfb{font-size:11px;padding:3px 8px}
+ .abf h3{font-size:18px;margin:6px 0 1px}
+ .abf .hd small{font-size:12.5px}.abf .hd em{font-size:12px}
+ .abf p{font-size:13.5px}
+ .abf .tg span{font-size:11.5px;padding:4px 9px}
+ .ab3{gap:10px;margin-top:16px}
+ .ab3 div{padding:16px;border-radius:16px;display:grid;grid-template-columns:38px 1fr;column-gap:12px;align-items:center}
+ .ab3 i{width:38px;height:38px;border-radius:12px;margin:0}
+ .ab3 p{grid-column:1/-1;margin-top:8px}
+ .ab3 h3{font-size:15px;margin:0 0 4px}.ab3 p{font-size:13px}
+ .abco{grid-template-columns:1fr;gap:14px;padding:16px;border-radius:18px}
+ .abco dl{grid-row:auto;grid-template-columns:1fr 1fr;gap:8px 14px}
+ .abco dl div:last-child{grid-column:1/-1}
+ .abco .nm img{width:44px;height:44px;border-radius:13px}
+ .abco .nm b{font-size:15.5px}
+ .abco .btn{width:100%;justify-content:center;min-height:44px}
+ .abend{padding:20px 16px;border-radius:20px}
+ .abend h2{font-size:20px}
+ .abend .abcta{width:100%}
+}
+</style>
+</head>
+<body>
+<div class="pv">Broopi design preview<span class="pvl"> · stays, prices, reviews and offers are</span><span class="pvs"> ·</span> sample content</div>
+<header class="top" id="top"></header>
+<main class="wrap abp" id="pg"></main>
+<footer id="foot"></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="site.js?v=57"></script>
+<script>
+{
+const {$,esc,ic}=B;
+B.initHeader({});
+const P=id=>`img/${id}.jpg`;
+const li=([i,b,s])=>`<li><i>${ic(i,18,2.2)}</i><span><b>${b}</b><small>${s}</small></span></li>`;
+const ck=t=>`<li>${ic('check',17,2.6)}<span>${t}</span></li>`;
+$('#pg').innerHTML=`
+<section class="abhero" aria-labelledby="abT">
+ <div><span class="abk">${ic('shield',16,2.4)}About Broopi</span>
+  <h1 id="abT">A more thoughtful way to <em>discover places to stay.</em></h1>
+  <p class="abl">Broopi is a property-booking platform built around a simple idea: finding a place to stay should feel clear, convenient and trustworthy. We are building a marketplace that helps guests discover stays and connect with property owners through a more organised booking experience.</p>
+  <div class="abcta"><a class="btn" href="search.html?where=Bengaluru">${ic('search',18,2.4)}Find a stay</a><a class="btn ghost" href="list-your-property.html">${ic('home',18,2.2)}List your property</a></div></div>
+ <div class="abph"><img src="${P('1600596542815-ffad4c1539a9')}" alt="A villa listed on Broopi" fetchpriority="high"><img src="${P('1502672260266-1c1ef2d93688')}" alt="A bright living room in a Broopi flat" loading="lazy"><img src="${P('1631049307264-da0ec9d70304')}" alt="A serviced suite bedroom" loading="lazy">
+  <div class="abbdg"><i>${ic('shield',20,2.4)}</i><span><b>Broopi Verified</b><small>Visited and checked by our team</small></span></div></div>
+</section>
+<div class="abst">
+ <div><i>${ic('shield',21,2.2)}</i><span><b>Verified before it's listed</b>Only homes our team has approved can carry the Broopi Verified badge.</span></div>
+ <div><i>${ic('star',21,2.2)}</i><span><b>Reviews from real stays</b>Only guests who completed a booking can leave a review.</span></div>
+ <div><i>${ic('wallet',21,2.2)}</i><span><b>Pay and chat on Broopi</b>Your payment stays protected and our support team can step in.</span></div>
+</div>
+
+<section class="abs" id="team" aria-labelledby="atmT"><span class="abk">${ic('users',16,2.4)}The people behind Broopi</span><h2 class="abh2" id="atmT">Our founders and leadership</h2>
+ <p class="abl">Broopi is shaped by the people building it every day. Our leadership brings an entrepreneurial mindset and a shared commitment to developing a dependable, guest-focused booking experience.</p>
+ <div class="abtm">
+  <article class="abf"><div class="ph"><img src="img/team/harshith-prasad.jpg?v=57" alt="Harshith Prasad, founder of Broopi" loading="lazy"></div>
+   <div class="hd"><span class="abfb">${ic('star',12,2.6)}Founder</span><h3>Harshith Prasad</h3><small>Founder · Head of Operations</small><em>Co-founder of Stain-33</em></div>
+   <p>A passionate entrepreneur and founder of Broopi, Harshith is also the co-founder of Stain-33. With strong experience in the home services industry, he specializes in operations, service management and customer experience. He has worked across service and sales domains, building reliable systems for cleaning, pest control and painting services across Bangalore.</p>
+   <div class="tg"><span>Operations</span><span>Service management</span><span>Customer experience</span></div></article>
+  <article class="abf v"><div class="ph"><span class="mg" aria-hidden="true">VP</span></div>
+   <div class="hd"><span class="abfb">${ic('shield',12,2.6)}Director</span><h3>Vinay Prasad</h3><small>Director &amp; Co-founder</small><em>Co-founder of Stain-33</em></div>
+   <p>Vinay Prasad is a technology-driven professional and Director at Broopi, with experience across multiple tech ventures. As Co-founder of Stain-33, he currently leads the technology and operations side of the business, ensuring seamless execution and scalable systems.</p>
+   <div class="tg"><span>Technology</span><span>Operations</span><span>Scalable systems</span></div></article>
+ </div>
+</section>
+
+<section class="abs" aria-labelledby="apT"><span class="abk">${ic('sparkle',16,2.4)}How we work</span><h2 class="abh2" id="apT">Clear information, thoughtful service</h2>
+ <div class="ab3">
+  <div><i>${ic('target',20,2.2)}</i><h3>Our focus</h3><p>Bringing together a range of accommodation options, presenting useful property information and making the journey from discovery to booking easier. Broopi's team manages property onboarding and listing creation, with an emphasis on reviewing property details before they are presented to guests.</p></div>
+  <div><i>${ic('heart',20,2.2)}</i><h3>Our approach</h3><p>We believe a good booking experience begins with clear information and thoughtful service. Broopi is being developed with a focus on property onboarding, useful listings, transparent booking information and support for both guests and property owners. We intend to keep improving the platform as we learn from the people who use it.</p></div>
+  <div><i>${ic('trend',20,2.2)}</i><h3>Our journey is just beginning</h3><p>Broopi is an evolving venture. We are starting with a focused approach, building the right foundations and working towards a platform that can serve more guests and property owners over time. Every listing, booking and piece of feedback is an opportunity to make the experience better.</p></div>
+ </div>
+</section>
+
+<section class="abs abv" aria-labelledby="avT">
+ <div><span class="abk">${ic('shield',16,2.4)}What Broopi Verified means</span><h2 class="abh2" id="avT">Every home is checked by a person, not just a form.</h2>
+  <p class="abl">Broopi runs onboarding, verification and publishing itself. Owners can't publish a listing on their own, so what you see is what our team approved.</p></div>
+ <div><ul class="abvl">${[
+  ['user','Owner and authority','We confirm who the owner or operator is and that they are allowed to list the home.'],
+  ['pin','Address and location','The inspected home must match the address, map pin and listing.'],
+  ['home','Site visit','Cleanliness, rooms, bathrooms, kitchen, furniture, utilities, access and safety.'],
+  ['check','Amenities and capacity','Only amenities and guest numbers our team saw are listed.'],
+  ['photo','Genuine photos','Photos must show the real home as it is today.'],
+  ['doc','Recorded outcome','Each check is saved with the date and the verifier, and the result.']].map(li).join('')}</ul>
+  <p class="abvn">The exact document checklist for each type of home is set by Broopi's legal and compliance team.</p></div>
+</section>
+
+<section class="abs" aria-labelledby="ahT"><span class="abk">${ic('calchk',16,2.4)}How a home joins Broopi</span><h2 class="abh2" id="ahT">From first call to first guest</h2>
+ <ol class="absp">${[
+  ['Owner registers','Broopi creates the owner account and profile.'],
+  ['Property details','Address, rooms, amenities and proposed price.'],
+  ['Documents','Identity, ownership or authority, and permissions.'],
+  ['Site inspection','Our verifier visits and records the checklist.'],
+  ['Approved and live','Only then is the listing published.']].map(([b,s])=>`<li><b>${b}</b><small>${s}</small></li>`).join('')}</ol>
+</section>
+
+<section class="abs" aria-labelledby="awT"><span class="abk">${ic('users',16,2.4)}Built for both sides</span><h2 class="abh2" id="awT">Simple for guests, clear for owners</h2>
+ <div class="ab2">
+  <div><h3><i>${ic('user',20,2.2)}</i>For guests</h3><ul>${[
+   'Verified homes with real photos and amenities',
+   'The full price with taxes before you pay',
+   'Your stay guide, Wi-Fi and directions on your booking page',
+   'Chat with Broopi support or raise a ticket any time'].map(ck).join('')}</ul><a class="btn ghost" href="help.html">${ic('help',18,2.2)}Visit the help centre</a></div>
+  <div><h3><i>${ic('home',20,2.2)}</i>For owners</h3><ul>${[
+   'Our team handles onboarding, verification and the listing',
+   'A dashboard for bookings, availability and pricing',
+   'Earnings with every deduction shown line by line',
+   'Payouts tracked with a statement for each booking'].map(ck).join('')}</ul><a class="btn ghost" href="list-your-property.html">${ic('arrow',18,2.2)}How onboarding works</a></div>
+ </div>
+</section>
+
+<section class="abs" aria-labelledby="atT"><span class="abk">${ic('pin',16,2.4)}Starting in Bengaluru</span><h2 class="abh2" id="atT">The kinds of stays we list</h2>
+ <p class="abl">We start with homes that suit short and longer stays across the city.</p>
+ <div class="abty">${[
+  ['Flat|Studio','Apartments','Flats and studios','1560448204-e02f11c3d0e2'],
+  ['Service apartment','Service apartments','With housekeeping','1618773928121-c32242e63f39'],
+  ['Villa|Resort villa','Villas','Space for groups','1613490493576-7fde63acd811'],
+  ['Holiday home','Holiday homes','Weekend escapes','1564013799919-ab600027ffc6']].map(([c,t,s,img])=>`<a href="search.html?where=Bengaluru&amp;kind=${encodeURIComponent(c)}"><img src="${P(img)}" alt="" loading="lazy"><span>${t}<small>${s}</small></span></a>`).join('')}</div>
+ <div class="abau" aria-label="Who Broopi is for">${[['users','Young travellers'],['heart','Couples'],['desk','Business travellers'],['home','Families and groups']].map(([i,t])=>`<span>${ic(i,17,2.2)}${t}</span>`).join('')}</div>
+</section>
+
+<section class="abs abco" aria-labelledby="acoT"><div class="nm"><img src="img/logo-icon.svg?v=57" alt=""><span><b id="acoT">Broopi Private Limited</b><small>Registered in 2023 · Bengaluru, Karnataka</small></span></div>
+ <dl><div><dt>CIN</dt><dd>U52241KA2023PTC175308</dd></div><div><dt>GSTIN</dt><dd>29AALCB7195H1Z2</dd></div><div><dt>Registered office</dt><dd>Rajajinagar, Bengaluru 560010</dd></div></dl>
+ <a class="btn ghost" href="company.html">${ic('building',18,2.2)}Company details</a></section>
+
+<section class="abs abend" aria-labelledby="aeT"><div><h2 id="aeT">Have a question for us?</h2><p>Write to <a href="mailto:support@broopi.in">support@broopi.in</a>, call <a href="tel:+918904747555">+91 89047 47555</a> or chat with our support team.</p></div>
+ <div class="abcta"><a class="btn" href="help.html#chat">${ic('chat',18,2.2)}Chat with support</a><a class="btn ghost" href="search.html?where=Bengaluru">${ic('search',18,2.4)}Browse stays</a></div></section>`;
+B.applyLang();
+}
+</script>
+</body>
+</html>
